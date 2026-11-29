@@ -146,76 +146,172 @@
         tu: 'You', pc: 'Computer', nuova: 'New game', prossima: 'Next hand', facile: 'Normal', difficile: 'Hard',
         tocca: 'Your turn: tap a card.', scegli: 'More than one take: tap the cards on the table, then the card again.', aspetta: 'The computer is thinking.',
         gioca: c => `The computer plays the ${c}`, prende: ' and takes', scopa: ' Scopa!', posa: '.',
-        smazzata: (a, b) => `Hand over: you ${a}, computer ${b}.`, fine: (a, b) => a > b ? `You win, ${a} to ${b}.` : `The computer wins, ${b} to ${a}.`
+        smazzata: (a, b) => `Hand over: you ${a}, computer ${b}.`, fine: (a, b) => a > b ? `You win, ${a} to ${b}.` : `The computer wins, ${b} to ${a}.`,
+        mazzo: n => `${n} in the deck`,
+        dice: { vai: 'Your lead. Go on.', inizio: 'I lead this one.', scopa: 'Scopa! Write it down.', brava: 'Nice sweep. Lucky.', conto: 'Let’s count.', vinco: 'Another glass on you.', perdo: 'The cards were marked.' }
     } : {
         tu: 'Tu', pc: 'Computer', nuova: 'Nuova partita', prossima: 'Prossima smazzata', facile: 'Normale', difficile: 'Difficile',
         tocca: 'Tocca a te: tocca una carta.', scegli: 'Più prese possibili: tocca le carte in tavola, poi di nuovo la tua carta.', aspetta: 'Il computer ci pensa.',
         gioca: c => `Il computer gioca il ${c.toLowerCase()}`, prende: ' e prende', scopa: ' Scopa!', posa: '.',
-        smazzata: (a, b) => `Smazzata finita: tu ${a}, computer ${b}.`, fine: (a, b) => a > b ? `Hai vinto, ${a} a ${b}.` : `Vince il computer, ${b} a ${a}.`
+        smazzata: (a, b) => `Smazzata finita: tu ${a}, computer ${b}.`, fine: (a, b) => a > b ? `Hai vinto, ${a} a ${b}.` : `Vince il computer, ${b} a ${a}.`,
+        mazzo: n => `${n} nel mazzo`,
+        dice: { vai: 'Comincia tu. Vai.', inizio: 'Questa la apro io.', scopa: 'Scopa! Segna.', brava: 'Bella scopa. Fortuna.', conto: 'Contiamo.', vinco: 'Un altro bicchiere, offri tu.', perdo: 'Le carte erano segnate.' }
     };
     const dep = window.OAKVX.deposito.crea();
     const calmo = () => doc.documentElement.classList.contains('calm');
     let livello = 'difficile', s = dep.riprendi('scopa') || nuova(Date.now() >>> 0), nota = '', scelta = null, segnate = [], attesa = 0;
-    const tavolo = window.OAKVX.tavolo.monta(radice, { onGioca, onAzione, onTavolo });
+    let vista = null, occupato = false;            // vista: il tavolo 2D o la scena 3D, scelta in fondo
 
     function salva() { dep.salva('scopa', s); }
+    const attiva = () => s.fase === 'gioco' && s.turno === 0;
+    function messaggio() {
+        const [a, b] = s.punteggi;
+        if (s.fase === 'finita') return T.fine(a, b);
+        if (s.fase === 'contata') return T.smazzata(a, b);
+        return (nota ? nota + ' ' : '') + (s.turno === 0 ? (scelta == null ? T.tocca : '') : T.aspetta);
+    }
+    function azioni() {
+        const out = [{ nome: 'nuova', etichetta: T.nuova, attiva: true }, { nome: 'livello', etichetta: livello === 'difficile' ? T.difficile : T.facile, attiva: true }];
+        if (s.fase === 'contata') out.unshift({ nome: 'prossima', etichetta: T.prossima, attiva: true });
+        return out;
+    }
+    async function disegna(opz = {}) {
+        occupato = true;
+        try { await vista.mostra(opz); } finally { occupato = false; }
+        if (vista.dopo) vista.dopo();
+    }
     function turnoComputer() {
         if (s.fase !== 'gioco' || s.turno !== 1) return;
         clearTimeout(attesa);
-        attesa = setTimeout(() => {
+        attesa = setTimeout(async () => {
             if (s.fase !== 'gioco' || s.turno !== 1) return;
             const m = mossaComputer(s, livello), c = s.mani[1][m.indice];
             s = gioca(s, m.indice, m.presa);
             const u = s.ultimaMossa;
             nota = T.gioca(D.nome(c, lingua)) + (u && u.presa ? T.prende + ' ' + u.presa.map(x => D.nome(x, lingua).toLowerCase()).join(', ') + '.' + (u.scopa ? T.scopa : '') : T.posa);
-            tavolo.annuncia(nota);
-            salva(); disegna(); turnoComputer();
-        }, calmo() ? 150 : 1000);
+            vista.annuncia(nota);
+            salva();
+            await disegna();
+            if (vista.parla) {
+                if (u && u.scopa) vista.parla(T.dice.scopa);
+                else if (s.fase !== 'gioco') vista.parla(s.punteggi[1] > s.punteggi[0] ? T.dice.vinco : T.dice.conto);
+            }
+            turnoComputer();
+        }, calmo() ? 150 : vista.pausa || 1000);
     }
     function onGioca(i) {
-        if (s.fase !== 'gioco' || s.turno !== 0) return;
+        if (occupato || !attiva()) return;
         const carta = s.mani[0][i], op = prese(s.tavolo, carta);
         if (op.length > 1 && !(scelta === i && segnate.length)) { scelta = i; segnate = []; nota = T.scegli; disegna(); return; }
         const nuovo = gioca(s, i, op.length > 1 ? segnate : undefined);
         if (nuovo === s) { nota = T.scegli; disegna(); return; }
         s = nuovo; scelta = null; segnate = []; nota = s.ultimaMossa && s.ultimaMossa.scopa ? T.scopa.trim() : '';
-        salva(); disegna(); turnoComputer();
+        salva();
+        disegna().then(() => {
+            if (vista.parla && s.ultimaMossa && s.ultimaMossa.scopa) vista.parla(T.dice.brava);
+            else if (vista.parla && s.fase !== 'gioco') vista.parla(s.punteggi[0] > s.punteggi[1] ? T.dice.perdo : T.dice.conto);
+            turnoComputer();
+        });
     }
     function onTavolo(j) {
-        if (scelta == null) return;
+        if (occupato || scelta == null) return;
         const id = s.tavolo[j].id;
         segnate = segnate.includes(id) ? segnate.filter(x => x !== id) : [...segnate, id];
         disegna();
     }
     function onAzione(nome) {
+        if (occupato) return;
         clearTimeout(attesa);
+        const rimescola = nome === 'nuova' || nome === 'prossima';
         if (nome === 'nuova') s = nuova(Date.now() >>> 0);
         if (nome === 'prossima') s = nuova(Date.now() >>> 0, s.punteggi, 1 - s.chiInizia);
         if (nome === 'livello') livello = livello === 'difficile' ? 'normale' : 'difficile';
         nota = ''; scelta = null; segnate = [];
-        salva(); disegna(); turnoComputer();
-    }
-    function disegna() {
-        const [a, b] = s.punteggi;
-        let messaggio;
-        if (s.fase === 'finita') messaggio = T.fine(a, b);
-        else if (s.fase === 'contata') messaggio = T.smazzata(a, b);
-        else messaggio = (nota ? nota + ' ' : '') + (s.turno === 0 ? (scelta == null ? T.tocca : '') : T.aspetta);
-        const azioni = [{ nome: 'nuova', etichetta: T.nuova, attiva: true }, { nome: 'livello', etichetta: livello === 'difficile' ? T.difficile : T.facile, attiva: true }];
-        if (s.fase === 'contata') azioni.unshift({ nome: 'prossima', etichetta: T.prossima, attiva: true });
-        tavolo.mostra({
-            dorso: 'siciliane',
-            avversari: [{ nome: `${T.pc} · ${b}`, carte: s.mani[1].length }],
-            tavolo: s.tavolo,
-            tavoloSelezionate: s.tavolo.map((c, j) => (segnate.includes(c.id) ? j : -1)).filter(j => j >= 0),
-            pila: s.mazzo.length,
-            mano: s.mani[0],
-            selezionate: scelta == null ? [] : [scelta],
-            manoAttiva: s.fase === 'gioco' && s.turno === 0,
-            messaggio: s.fase === 'gioco' ? `${T.tu} ${a} · ${messaggio}` : messaggio,
-            azioni
+        salva();
+        disegna({ nuova: rimescola }).then(() => {
+            if (rimescola && vista.parla) vista.parla(s.turno === 0 ? T.dice.vai : T.dice.inizio);
+            turnoComputer();
         });
     }
-    disegna();
-    turnoComputer();
+
+    /* --- tavolo 2D: senza WebGL, con ?tavolo=2d o se la scena 3D non parte --- */
+    function avvia2D() {
+        radice.classList.remove('bj3d'); radice.replaceChildren();
+        const tavolo = window.OAKVX.tavolo.monta(radice, { onGioca, onAzione, onTavolo });
+        vista = {
+            annuncia: t => tavolo.annuncia(t),
+            mostra() {
+                const [a, b] = s.punteggi;
+                tavolo.mostra({
+                    dorso: 'siciliane',
+                    avversari: [{ nome: `${T.pc} · ${b}`, carte: s.mani[1].length }],
+                    tavolo: s.tavolo,
+                    tavoloSelezionate: s.tavolo.map((c, j) => (segnate.includes(c.id) ? j : -1)).filter(j => j >= 0),
+                    pila: s.mazzo.length,
+                    mano: s.mani[0],
+                    selezionate: scelta == null ? [] : [scelta],
+                    manoAttiva: attiva(),
+                    messaggio: s.fase === 'gioco' ? `${T.tu} ${a} · ${messaggio()}` : messaggio(),
+                    azioni: azioni()
+                });
+            }
+        };
+        disegna();
+        turnoComputer();
+    }
+
+    /* --- scena 3D: tavolo d'osteria, l'avversario di cartoncino con la coppola --- */
+    async function avvia3D() {
+        radice.classList.add('bj3d');
+        radice.innerHTML = '<div class="bj3d__scena"></div><div class="bj3d__barra"><p class="bj3d__msg" aria-live="polite"></p><p class="bj3d__saldo t-meta"></p><div class="bj3d__azioni"></div></div>';
+        const contenitore = radice.querySelector('.bj3d__scena'), msg = radice.querySelector('.bj3d__msg'), punti = radice.querySelector('.bj3d__saldo'), azioniEl = radice.querySelector('.bj3d__azioni');
+        const modulo = await import(new URL('scopa3d.js', qui).href);
+        const scena = await modulo.creaScena(contenitore, { onCarta: onGioca, onTavolo });
+        let mostrato = null;
+        const bottone = (testo, fa, { spenta = false, premuto = null, carta = false } = {}) => {
+            const b = doc.createElement('button'); b.type = 'button'; b.className = 'bj3d__azione' + (carta ? ' bj3d__azione--carta' : ''); b.textContent = testo;
+            if (spenta || occupato) b.disabled = true;
+            if (premuto != null) b.setAttribute('aria-pressed', String(premuto));
+            b.addEventListener('click', fa);
+            return b;
+        };
+        function bottoni() {
+            msg.textContent = messaggio();
+            const [a, b] = s.punteggi;
+            punti.textContent = `${T.tu} ${a} · ${T.pc} ${b}` + (s.fase === 'gioco' ? ' · ' + T.mazzo(s.mazzo.length) : '');
+            const fuoco = doc.activeElement && azioniEl.contains(doc.activeElement) ? doc.activeElement.textContent : null;
+            const lista = [];
+            // la mano anche come bottoni: per la tastiera e per chi non vede la scena
+            if (attiva()) s.mani[0].forEach((c, i) => lista.push(bottone(D.nome(c, lingua), () => onGioca(i), { carta: true, premuto: scelta === i })));
+            if (attiva() && scelta != null) s.tavolo.forEach((c, j) => lista.push(bottone('◇ ' + D.nome(c, lingua), () => onTavolo(j), { carta: true, premuto: segnate.includes(c.id) })));
+            for (const x of azioni()) lista.push(bottone(x.etichetta, () => onAzione(x.nome), { spenta: !x.attiva }));
+            azioniEl.replaceChildren(...lista);
+            if (fuoco) { const b = [...azioniEl.children].find(x => x.textContent === fuoco && !x.disabled) || [...azioniEl.children].find(x => !x.disabled); if (b) b.focus(); }
+        }
+        vista = {
+            pausa: 700,
+            annuncia() {},
+            parla: t => scena.parla(t),
+            async mostra(opz = {}) {
+                const segni = { scelta, segnate, attiva: attiva() };
+                bottoni();
+                if (s === mostrato && !opz.nuova) { scena.segna(segni); return; }    // cambia solo la scelta
+                mostrato = s;
+                await scena.aggiorna(s, { ...segni, ...opz });
+            },
+            dopo: bottoni
+        };
+        mostrato = s;
+        occupato = true;
+        await scena.aggiorna(s, { scelta, segnate, attiva: attiva(), istantaneo: true });
+        occupato = false;
+        bottoni();
+        scena.parla(s.fase !== 'gioco' ? T.dice.conto : s.turno === 0 ? T.dice.vai : T.dice.inizio);
+        turnoComputer();
+    }
+
+    function webgl() { try { const c = doc.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } }
+    const qui = doc.currentScript && doc.currentScript.src;
+    if (webgl() && qui && window.OAKVX.regia && !/[?&]tavolo=2d/.test(location.search)) avvia3D().catch(e => { console.warn('scopa 3d non disponibile:', e); avvia2D(); });
+    else avvia2D();
 })();

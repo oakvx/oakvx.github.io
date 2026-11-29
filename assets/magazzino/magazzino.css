@@ -115,7 +115,9 @@
 .bj3d__azione { padding: .85rem 1.25rem; border: 1px solid var(--bianco-40); background: none; color: var(--bianco); font: 400 .8rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; touch-action: manipulation; }
 .bj3d__azione:hover:not([disabled]) { background: var(--bianco); color: var(--nero); }
 .bj3d__azione[disabled] { opacity: .35; cursor: default; }
-@media (max-width: 760px) { .bj3d__scena { height: 62vh; } .bj3d__azioni { justify-content: center; } }
+.bj3d__azione--carta { border-color: rgb(216 180 90 / .45); text-transform: none; font-family: var(--serif); font-style: italic; font-size: .95rem; letter-spacing: 0; }
+.bj3d__azione[aria-pressed="true"] { background: var(--cremisi, #c81035); border-color: var(--cremisi, #c81035); color: var(--bianco); }
+@media (max-width: 760px) { .bj3d__scena { height: 62vh; } .bj3d__azioni { justify-content: center; } .bj3d__azione--carta { padding: .6rem .8rem; font-size: .85rem; } }
 
 /* Magazzino 3D */
 .mg3d { margin: 0 var(--bordo) calc(var(--u) * 4); border: 1px solid var(--linea-forte); background: #050403; }
@@ -147,6 +149,9 @@ body:has(.pagina--magazzino) .testata::before { opacity: 1; background: linear-g
 .pagina--magazzino .mg3d { position: relative; margin: 0; border: 0; height: 100vh; height: 100dvh; min-height: 30rem; }
 .pagina--magazzino .mg3d__scena { position: absolute; inset: 0; height: auto; min-height: 0; }
 .pagina--magazzino .mg3d__barra, .pagina--magazzino .bj3d__barra { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; border: 0; padding: 4rem var(--bordo) 1.4rem; background: linear-gradient(to top, rgb(5 4 3 / .95) 40%, rgb(5 4 3 / 0)); }
+/* la barra lascia passare i tocchi verso la scena (le carte della scopa), tranne sui bottoni */
+.pagina--magazzino .bj3d__barra { pointer-events: none; }
+.pagina--magazzino .bj3d__azioni { pointer-events: auto; }
 .pagina--magazzino .gioco { position: relative; padding: 0; }
 .pagina--magazzino .gioco__testa { position: absolute; z-index: 3; top: 5.4rem; left: var(--bordo); right: var(--bordo); margin: 0; pointer-events: none; align-items: flex-start; }
 .pagina--magazzino .gioco__testa > * { pointer-events: auto; }

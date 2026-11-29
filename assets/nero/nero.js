@@ -1740,56 +1740,115 @@
         gatto: {
             box: '0 0 150 160',
             svg: `
+<defs>
+  <radialGradient id="mg-g-corpo" cx="52%" cy="35%" r="70%"><stop offset="0" stop-color="#2f2a33"/><stop offset=".55" stop-color="#141216"/><stop offset="1" stop-color="#060507"/></radialGradient>
+  <radialGradient id="mg-g-testa" cx="45%" cy="30%" r="75%"><stop offset="0" stop-color="#34303a"/><stop offset=".6" stop-color="#151317"/><stop offset="1" stop-color="#070608"/></radialGradient>
+  <linearGradient id="mg-g-coda" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0a090b"/><stop offset=".7" stop-color="#1d1a20"/><stop offset="1" stop-color="#2b2730"/></linearGradient>
+  <linearGradient id="mg-g-orecchio" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7a4450"/><stop offset="1" stop-color="#2a1519"/></linearGradient>
+  <radialGradient id="mg-g-iride" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fbe27a"/><stop offset=".55" stop-color="#d9ad2b"/><stop offset="1" stop-color="#6e8a1c"/></radialGradient>
+  <filter id="mg-g-ombra" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="2.4"/></filter>
+</defs>
+<ellipse cx="80" cy="153" rx="42" ry="5" fill="#000" opacity=".7" filter="url(#mg-g-ombra)"/>
 <g data-parte="coda" data-perno="104 146" data-molla="38 .18" data-limiti="-28 36" data-trascina>
-  <path class="m-linea" d="M104 146c22 2 34-12 30-32-3-14 2-24 12-30" fill="none" stroke-width="5"/>
-  <path class="m-nero" d="M104 146c22 2 34-12 30-32-3-14 2-24 12-30" fill="none" stroke-width="2.4"/>
+  <path d="M100 150c18 4 34-4 36-20 2-12-4-20 2-32 3-6 9-8 12-6-2 4-6 6-8 12-4 10 4 20-2 34-6 12-22 18-40 14z" fill="url(#mg-g-coda)" stroke="#5a5363" stroke-width=".7" stroke-opacity=".7"/>
+  <path d="M136 112c-2 6 0 12-1 18M141 98c-2 4-3 8-3 12" fill="none" stroke="#3d3844" stroke-width=".6" stroke-linecap="round"/>
 </g>
-<path class="m-corpo" d="M46 152c-9-27-4-56 16-66h30c20 10 25 39 16 66z"/>
-<path class="m-linea" d="M64 152l2-26M90 152l-2-26" fill="none"/>
+<path d="M44 152c-6-22-4-46 8-60 6-7 14-10 24-10h4c10 0 18 3 24 10 12 14 14 38 8 60z" fill="url(#mg-g-corpo)" stroke="#5a5363" stroke-width=".8" stroke-opacity=".75"/>
+<path d="M66 98c4 10 4 22 12 32 8-10 8-22 12-32-6 4-18 4-24 0z" fill="#25212a" opacity=".85"/>
+<path d="M70 104l2 6M76 106l1 7M82 106l-1 7M88 104l-2 6M73 116l2 5M83 116l-2 5" fill="none" stroke="#3f3a47" stroke-width=".6" stroke-linecap="round"/>
+<path d="M56 151c0-14 2-26 7-35h11c2 10 2 24 0 35z" fill="#121014" stroke="#4a4452" stroke-width=".6" stroke-opacity=".6"/>
+<path d="M85 151c-2-11-2-25 0-35h11c5 9 7 21 7 35z" fill="#121014" stroke="#4a4452" stroke-width=".6" stroke-opacity=".6"/>
+<ellipse cx="65" cy="150" rx="10" ry="4" fill="#19161b"/><ellipse cx="94" cy="150" rx="10" ry="4" fill="#19161b"/>
+<path d="M60 150v-2M65 151v-2M70 150v-2M89 150v-2M94 151v-2M99 150v-2" stroke="#3a3540" stroke-width=".6" stroke-linecap="round"/>
 <g data-parte="testa" data-perno="77 90" data-molla="60 .2" data-limiti="-20 20" data-guarda="1 0" data-trascina>
-  <path class="m-corpo" d="M52 74c0-11 4-20 10-25l-4-23 18 15h2l18-15-4 23c6 5 10 14 10 25 0 16-12 24-25 24S52 90 52 74z"/>
-  <path class="m-linea" d="M60 33l9 9M94 33l-9 9" fill="none" stroke-width="1"/>
-  <g data-occhio="65 70 2.2"><ellipse class="m-bianco" cx="65" cy="70" rx="6" ry="6.5"/><circle class="m-pupilla m-cremisi" cx="65" cy="70" r="2.8"/></g>
-  <g data-occhio="89 70 2.2"><ellipse class="m-bianco" cx="89" cy="70" rx="6" ry="6.5"/><circle class="m-pupilla m-cremisi" cx="89" cy="70" r="2.8"/></g>
-  <g class="m-palpebre"><path class="m-corpo" d="M58 63h14v14H58zM82 63h14v14H82z" stroke="none"/><path class="m-linea" d="M59 71c3 3 9 3 12 0M83 71c3 3 9 3 12 0" fill="none"/></g>
-  <path class="m-cremisi-pieno" d="M74 79h6l-3 4z"/>
-  <path class="m-linea" d="M77 83c-1 3-5 4-7 2M77 83c1 3 5 4 7 2M58 80l-14-3M58 84l-13 3M96 80l14-3M96 84l13 3" fill="none" stroke-width="1"/>
+  <path d="M53 62c-1-12 0-24 3-32 6 4 13 10 18 16z" fill="url(#mg-g-testa)" stroke="#5a5363" stroke-width=".7" stroke-opacity=".7"/>
+  <path d="M101 62c1-12 0-24-3-32-6 4-13 10-18 16z" fill="url(#mg-g-testa)" stroke="#5a5363" stroke-width=".7" stroke-opacity=".7"/>
+  <path d="M57.5 55c0-7 1-14 2-19 4 3 8 7 11 11z" fill="url(#mg-g-orecchio)"/>
+  <path d="M96.5 55c0-7-1-14-2-19-4 3-8 7-11 11z" fill="url(#mg-g-orecchio)"/>
+  <path d="M60 40l3 6M94 40l-3 6" stroke="#b9a7ad" stroke-width=".4" stroke-opacity=".6"/>
+  <path d="M50 72c0-16 12-28 27-28s27 12 27 28c0 13-11 24-27 24S50 85 50 72z" fill="url(#mg-g-testa)" stroke="#5a5363" stroke-width=".8" stroke-opacity=".75"/>
+  <path d="M51 74l-5 4 6 .5M51.5 79l-4 3.5 5.5-.5M103 74l5 4-6 .5M102.5 79l4 3.5-5.5-.5" fill="#100e12"/>
+  <ellipse cx="72" cy="53" rx="12" ry="4.5" fill="#fff" opacity=".05"/>
+  <ellipse cx="77" cy="83" rx="10.5" ry="7" fill="#1e1b21"/>
+  <g data-occhio="66 70 1.8"><ellipse cx="66" cy="70" rx="6.2" ry="5.6" fill="url(#mg-g-iride)" stroke="#000" stroke-width=".7"/><g class="m-pupilla"><ellipse cx="66" cy="70" rx="1.4" ry="4.6" fill="#050505"/><circle cx="67.8" cy="67.9" r="1.1" fill="#fff" opacity=".9"/></g></g>
+  <g data-occhio="88 70 1.8"><ellipse cx="88" cy="70" rx="6.2" ry="5.6" fill="url(#mg-g-iride)" stroke="#000" stroke-width=".7"/><g class="m-pupilla"><ellipse cx="88" cy="70" rx="1.4" ry="4.6" fill="#050505"/><circle cx="89.8" cy="67.9" r="1.1" fill="#fff" opacity=".9"/></g></g>
+  <g class="m-palpebre"><ellipse cx="66" cy="70" rx="7.2" ry="6.6" fill="#18151b"/><ellipse cx="88" cy="70" rx="7.2" ry="6.6" fill="#18151b"/><path d="M59 71c3 3 11 3 14 0M81 71c3 3 11 3 14 0" fill="none" stroke="#6a6274" stroke-width=".9" stroke-linecap="round"/></g>
+  <path d="M73.6 79h6.8c0 1.6-1.8 3.4-3.4 3.4s-3.4-1.8-3.4-3.4z" fill="#8c4b58"/>
+  <path d="M75.3 79.6h1.6" stroke="#c98a95" stroke-width=".5" stroke-linecap="round"/>
+  <path d="M77 82.5v1.2M77 83.7c-1 2.6-4.6 3.4-6.6 1.8M77 83.7c1 2.6 4.6 3.4 6.6 1.8" fill="none" stroke="#5a5363" stroke-width=".8" stroke-linecap="round"/>
+  <path d="M67 82l-23-4M67 85l-22 1.5M67 88l-19 6M87 82l23-4M87 85l22 1.5M87 88l19 6" fill="none" stroke="#e8e2dc" stroke-width=".5" stroke-opacity=".6" stroke-linecap="round"/>
 </g>
 <g class="m-zeta" aria-hidden="true"><text x="104" y="40">z</text><text x="114" y="26">z</text><text x="124" y="12">z</text></g>`,
         },
         corvo: {
             box: '0 0 150 140',
             svg: `
+<defs>
+  <radialGradient id="mg-c-corpo" cx="40%" cy="25%" r="80%"><stop offset="0" stop-color="#2a3354"/><stop offset=".45" stop-color="#10131f"/><stop offset="1" stop-color="#040405"/></radialGradient>
+  <linearGradient id="mg-c-ala" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#232a48"/><stop offset=".5" stop-color="#0e1019"/><stop offset="1" stop-color="#050507"/></linearGradient>
+  <radialGradient id="mg-c-testa" cx="45%" cy="30%" r="70%"><stop offset="0" stop-color="#303a60"/><stop offset=".55" stop-color="#11141f"/><stop offset="1" stop-color="#050506"/></radialGradient>
+  <linearGradient id="mg-c-piume" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a1f33"/><stop offset="1" stop-color="#050608"/></linearGradient>
+  <linearGradient id="mg-c-becco" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4a52"/><stop offset=".6" stop-color="#1f1f24"/><stop offset="1" stop-color="#0d0d10"/></linearGradient>
+  <filter id="mg-c-ombra" x="-20%" y="-80%" width="140%" height="260%"><feGaussianBlur stdDeviation="2"/></filter>
+</defs>
+<ellipse cx="82" cy="124" rx="30" ry="3.5" fill="#000" opacity=".7" filter="url(#mg-c-ombra)"/>
 <g data-parte="coda" data-perno="118 90" data-molla="45 .16" data-limiti="-18 26" data-trascina>
-  <path class="m-corpo" d="M114 84l32 18-6 4 4 6-34-16z"/>
+  <path d="M110 80c14 4 26 11 38 20-3 1-5 2-6 4 2 2 2 4 1 6-13-4-25-10-35-19z" fill="url(#mg-c-piume)" stroke="#3a4570" stroke-width=".6" stroke-opacity=".7"/>
+  <path d="M116 86l27 15M114 90l25 15M120 84l24 12" fill="none" stroke="#2c3556" stroke-width=".6" stroke-linecap="round"/>
 </g>
-<path class="m-linea" d="M74 100l-2 22m-6 0h14M90 100l2 22m-6 0h14" fill="none"/>
-<path class="m-corpo" d="M42 74c0-18 18-28 40-24 22 4 36 18 38 38-12 10-40 16-60 8-12-5-18-12-18-22z"/>
-<path class="m-linea" d="M62 70c16-6 36 2 46 18M70 80c12-2 24 2 32 10" fill="none" stroke-width="1"/>
+<path d="M74 98l-2 24M90 98l2 24" stroke="#2c2c31" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M74 104l-.4 3M73.4 110l-.3 3M90.2 104l.4 3M90.7 110l.3 3" stroke="#45454c" stroke-width=".6" stroke-linecap="round"/>
+<path d="M65 122h13M67 122l-4-2.5M78 122l3-2M86 122h13M97 122l4-2.5M86 122l-3-2" fill="none" stroke="#2c2c31" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M40 72c0-18 18-28 40-24 22 4 36 18 38 36-10 12-38 18-58 10-13-5-20-12-20-22z" fill="url(#mg-c-corpo)" stroke="#3a4570" stroke-width=".8" stroke-opacity=".8"/>
+<path d="M58 55c14-6 31-4 43 4-13-2-27-2-43-4z" fill="#5b6cb8" opacity=".35"/>
+<path d="M57 66c18-8 42-2 57 18-8 6-22 10-36 8-14-2-23-12-21-26z" fill="url(#mg-c-ala)" stroke="#3a4570" stroke-width=".7" stroke-opacity=".8"/>
+<path d="M68 72c11 2 23 8 31 14M64 78c10 4 21 8 29 10M76 68c10 2 21 6 29 12M86 92l6-4M80 93l5-4M92 90l6-4" fill="none" stroke="#3b4672" stroke-width=".65" stroke-linecap="round" stroke-opacity=".85"/>
+<path d="M62 64c12-5 26-4 38 3" fill="none" stroke="#7d8fd8" stroke-width=".6" stroke-opacity=".35" stroke-linecap="round"/>
 <g data-parte="testa" data-perno="56 62" data-molla="70 .22" data-limiti="-24 24" data-guarda=".25 -1.2" data-trascina>
-  <path class="m-corpo" d="M34 50c0-12 10-21 22-20 12 1 18 11 16 22-2 9-10 15-20 15-11 0-18-7-18-17z"/>
-  <path class="m-corpo" d="M36 44l-28 8 28 6z"/>
-  <path class="m-linea" d="M8 52h28" fill="none" stroke-width="1"/>
-  <g data-occhio="49 45 1.6"><circle class="m-cremisi-anello" cx="49" cy="45" r="5"/><circle class="m-pupilla m-bianco-pieno" cx="49" cy="45" r="2"/></g>
-  <g class="m-palpebre"><path class="m-corpo" d="M43 39h12v12H43z" stroke="none"/><path class="m-linea" d="M44 46c3 2 7 2 10 0" fill="none"/></g>
+  <path d="M34 50c0-12 10-21 22-20 12 1 18 11 16 22-2 9-10 15-20 15-11 0-18-7-18-17z" fill="url(#mg-c-testa)" stroke="#3a4570" stroke-width=".8" stroke-opacity=".8"/>
+  <path d="M40 60c4 6 10 9 18 8l-3 4 6-1-2 4c-8 1-16-4-19-11z" fill="#161b2d" opacity=".55"/>
+  <path d="M38 43c-11 0-23 3-31 9 9 1 21 1 31-1z" fill="url(#mg-c-becco)"/>
+  <path d="M38 51c-10 1-21 1-31 1 8 3 19 5 30 4z" fill="#1c1c21"/>
+  <path d="M11 50.5c8-3 17-4.5 26-4.5" fill="none" stroke="#fff" stroke-width=".6" stroke-opacity=".28" stroke-linecap="round"/>
+  <path d="M37 42c3-2.6 7-3 10-1" fill="none" stroke="#2c3556" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M52 34c6-1 11 2 14 6" fill="none" stroke="#7d8fd8" stroke-width=".6" stroke-opacity=".4" stroke-linecap="round"/>
+  <g data-occhio="49 45 1.4"><circle cx="49" cy="45" r="4" fill="#1a110c" stroke="#2c3556" stroke-width=".8"/><g class="m-pupilla"><circle cx="49" cy="45" r="2.4" fill="#000"/><circle cx="50.3" cy="43.8" r=".95" fill="#fff"/></g></g>
+  <g class="m-palpebre"><circle cx="49" cy="45" r="4.8" fill="#151826"/><path d="M44.5 45.5c3 2 6 2 9 0" fill="none" stroke="#3a4570" stroke-width=".9" stroke-linecap="round"/></g>
 </g>`,
         },
         paperella: {
             box: '0 0 140 130',
             svg: `
+<defs>
+  <radialGradient id="mg-p-corpo" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#fff1a0"/><stop offset=".45" stop-color="#ffd12e"/><stop offset="1" stop-color="#df9300"/></radialGradient>
+  <radialGradient id="mg-p-testa" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff6c4"/><stop offset=".45" stop-color="#ffd431"/><stop offset="1" stop-color="#e09a00"/></radialGradient>
+  <linearGradient id="mg-p-ala" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#e3a000"/></linearGradient>
+  <linearGradient id="mg-p-becco" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa64a"/><stop offset="1" stop-color="#e8590c"/></linearGradient>
+  <radialGradient id="mg-p-acqua" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7fb3d9" stop-opacity=".5"/><stop offset="1" stop-color="#7fb3d9" stop-opacity="0"/></radialGradient>
+  <linearGradient id="mg-p-riflesso" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf2a" stop-opacity=".35"/><stop offset="1" stop-color="#ffcf2a" stop-opacity="0"/></linearGradient>
+</defs>
+<ellipse cx="72" cy="117" rx="58" ry="7" fill="url(#mg-p-acqua)"/>
+<path d="M36 116c10 8 60 8 74 0" fill="none" stroke="url(#mg-p-riflesso)" stroke-width="5" stroke-linecap="round"/>
 <g class="m-galleggia">
-  <path class="m-corpo" d="M30 88c0-14 16-18 34-14l32-6c14-2 22 8 20 22-2 18-22 26-46 26-24 0-40-10-40-28z"/>
-  <path class="m-corpo" d="M114 78l14-14-4 20z"/>
-  <path class="m-linea" d="M62 90c8-7 24-7 30 4-8 7-22 7-30-4z" fill="none"/>
+  <path d="M110 80c4-6 10-12 18-16-1 8-3 15-6 20z" fill="url(#mg-p-corpo)"/>
+  <path d="M30 88c0-14 16-18 34-14l32-6c14-2 22 8 20 22-2 18-22 26-46 26-24 0-40-10-40-28z" fill="url(#mg-p-corpo)"/>
+  <path d="M32 96c6 14 22 20 40 20 22 0 40-8 44-24-6 14-24 20-44 20-18 0-32-6-40-16z" fill="#b86f00" opacity=".35"/>
+  <path d="M62 90c8-9 26-9 32 4-9 8-24 8-32-4z" fill="url(#mg-p-ala)" stroke="#c98600" stroke-width=".6" stroke-opacity=".6"/>
+  <path d="M66 90c6-4 16-4 22 1" fill="none" stroke="#fff" stroke-width=".8" stroke-opacity=".35" stroke-linecap="round"/>
+  <ellipse cx="48" cy="84" rx="10" ry="3.6" fill="#fff" opacity=".45" transform="rotate(-12 48 84)"/>
+  <ellipse cx="100" cy="80" rx="5" ry="2" fill="#fff" opacity=".3" transform="rotate(-20 100 80)"/>
   <g data-parte="testa" data-perno="56 76" data-molla="55 .18" data-limiti="-18 18" data-guarda=".2 -1" data-trascina>
-    <circle class="m-corpo" cx="52" cy="52" r="21"/>
-    <path class="m-cremisi-pieno" d="M33 54c-9-1-15 3-13 8 6 3 13 1 18-2z"/>
-    <path class="m-linea" d="M22 59c5 1 10 0 14-2" fill="none" stroke-width="1"/>
-    <g data-occhio="48 46 1.8"><circle class="m-bianco" cx="48" cy="46" r="5"/><circle class="m-pupilla m-nero-pieno" cx="48" cy="46" r="2.4"/></g>
-    <g class="m-palpebre"><path class="m-corpo" d="M42 40h12v12H42z" stroke="none"/><path class="m-linea" d="M43 47c3 2 7 2 10 0" fill="none"/></g>
+    <circle cx="52" cy="52" r="21" fill="url(#mg-p-testa)"/>
+    <ellipse cx="44" cy="40" rx="6.5" ry="3.6" fill="#fff" opacity=".7" transform="rotate(-25 44 40)"/>
+    <ellipse cx="59" cy="60" rx="5" ry="3" fill="#ff8a3d" opacity=".3"/>
+    <path d="M34 51c-9-2-16 0-17 5 5 2 13 1 19-1z" fill="url(#mg-p-becco)"/>
+    <path d="M34 57c-6 1-12 2-15 1 3 4 10 5 16 2z" fill="#d24a0f"/>
+    <path d="M21 54.5c4-1.6 8-1.8 11-1.2" fill="none" stroke="#fff" stroke-width=".7" stroke-opacity=".45" stroke-linecap="round"/>
+    <g data-occhio="47 46 1.4"><ellipse cx="47" cy="46" rx="4.4" ry="5" fill="#fff"/><g class="m-pupilla"><circle cx="47" cy="46.4" r="3" fill="#111"/><circle cx="48.1" cy="45.2" r="1" fill="#fff"/></g></g>
+    <g class="m-palpebre"><ellipse cx="47" cy="46" rx="5.2" ry="5.8" fill="#ffd22e"/><path d="M42.4 46.8c3 2 6.2 2 9.2 0" fill="none" stroke="#b97a00" stroke-width=".9" stroke-linecap="round"/></g>
   </g>
 </g>
-<path class="m-acqua" d="M14 122c10-4 20 4 30 0s20 4 30 0 20 4 30 0 20 4 30 0" fill="none"/>`,
+<path d="M14 122c10-4 20 4 30 0s20 4 30 0 20 4 30 0 20 4 30 0" fill="none" stroke="#9cc3e0" stroke-opacity=".35" stroke-width="1.2" stroke-linecap="round"/>`,
         },
     };
     const VERSI = {

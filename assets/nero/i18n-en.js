@@ -896,7 +896,7 @@ window.OAKVX_EN = {
     'cr.site3': 'The 3D game, reachable from the entrance menu, uses <a href="https://threejs.org/">three.js</a> (MIT licence, included in the game).',
     'foot.privacy': 'Privacy, i.e. almost nothing',
     'foot.before': 'How it looked before the black',
-    'cr.mascots': 'The black cat, the crow and the duck in the footer are hand-drawn in SVG for this site: line, pivots and springs live in the code.',
+    'cr.mascots': 'The black cat, the crow and the duck in the footer are hand-illustrated in SVG for this site: shading, pivots and springs live in the code.',
     'pv.label': 'Notes — privacy',
     'pv.title': 'What I know about you. <em>Almost nothing.</em>',
     'pv.intro': 'No cookies, no analytics, no ads. Here is exactly what stays in your browser and who sees your visit.',

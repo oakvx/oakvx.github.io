@@ -24,7 +24,7 @@ Successo = chi entra ci resta: legge testi naturali, vede effetti credibili, e t
 
 - Soldi veri, acquisti, registrazione, account, classifiche online (nella fase 1).
 - Effetti fini a sé stessi nel Magazzino (webcam distorta, sculture da schiacciare): oakvx li ha scartati esplicitamente.
-- Copiare pzkko o albertopecchini.it: niente testi, grafiche, nomi ($pzk), cercapersone 3D, ricette, mappe. Si prende solo il principio.
+- Copiare altri siti: niente testi, grafiche, nomi ($pzk), cercapersone 3D, ricette, mappe. Si prende solo il principio.
 
 ## Anti-obiettivi (fallimento anche se funziona)
 
@@ -92,7 +92,6 @@ Requisiti:
 - Tooltip con nome e a cosa serve, in tono oakvx.
 - Solo tecnologie usate davvero (dai repo e dalle pagine): HTML, CSS, JavaScript, TypeScript, React, Python, FastAPI, Node.js, PHP, C, PostgreSQL, MySQL, SQLite, Docker, Tauri, three.js, Git, GitHub Actions, Playwright. Loghi da Simple Icons (CC0), crediti in `assets/CREDITS.html`.
 - Posizione: Chi sono ("Con cosa lavoro" diventa questo) e Stile (con cosa è fatto il sito).
-- Ispirazione: albertopecchini.it/studio; implementazione e grafica nostre.
 
 ## Parte E — Magazzino
 

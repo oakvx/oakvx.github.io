@@ -798,7 +798,7 @@ window.OAKVX_EN = {
     'spinotto.light': 'Turn the light on',
     'spinotto.conceptTitle': "From automotive site <em>to demo. With a serious name.</em>",
     'spinotto.concept1': 'The project brings together services, approach, demo reviews, frequently asked questions and contacts in a single page with section navigation.',
-    'spinotto.concept2': 'I created the original structure and style. Alberto Pecchini took care of cleaning up the demo, the light theme, the fictional content and the images.',
+    'spinotto.concept2': 'I created the original structure and style.',
     'spinotto.problem': "The starting point: a showcase site template to reuse for any business. Spinotto Felice is made up: no purchases, no bookings, no disappointment.",
     'spinotto.processTitle': 'Navigation <em>and interactions.</em>',
     'spinotto.s1': 'By sections',

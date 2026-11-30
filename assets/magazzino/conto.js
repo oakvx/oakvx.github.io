@@ -22,7 +22,7 @@
         benvenuto: 'Welcome to the Warehouse. Pick your name and your character, then Save.',
         credenziali: 'Wrong email or password.', nonConfermata: 'Confirm your email first: there’s a link in your inbox.', registrato: 'Account created. Check your inbox to confirm the email, then sign in.',
         giaRegistrato: 'There’s already an account with this email: sign in, or use “Forgot your password?”.', pwCorta: 'The password needs at least 8 characters.',
-        recupero: 'If the email is right, a link to choose a new password is on its way.', scriviMail: 'Type your email first.', pwSalvata: 'Password saved.', troppe: 'Too many attempts. Wait a minute and try again.'
+        recupero: 'If the email is right, a link to choose a new password is on its way.', scriviMail: 'Type your email first.', pwSalvata: 'Password saved.', troppe: 'Too many attempts. Wait a minute and try again.', troppeMail: 'Too many emails sent in the last hour. Try again later, or sign in with your password or Discord.', ritornoNo: 'Sign-in didn’t go through: '
     } : {
         mandato: 'Guarda nella posta: c’è un link per entrare.', erroreMail: 'Non è andata. Controlla l’indirizzo e riprova tra un minuto.',
         discordNo: 'L’accesso con Discord non è ancora attivo.', salvato: 'Salvato.', nomeNo: 'Da 3 a 20 caratteri: lettere, numeri, punto o trattino basso.',
@@ -34,7 +34,7 @@
         benvenuto: 'Benvenuto nel Magazzino. Scegli come ti chiami e il tuo personaggio, poi Salva.',
         credenziali: 'Email o password sbagliate.', nonConfermata: 'Prima conferma l’email: c’è un link nella posta.', registrato: 'Conto creato. Guarda nella posta per confermare l’email, poi entra.',
         giaRegistrato: 'Con questa email c’è già un conto: entra, oppure usa «Password dimenticata?».', pwCorta: 'La password deve avere almeno 8 caratteri.',
-        recupero: 'Se l’email è giusta, ti arriva un link per scegliere una nuova password.', scriviMail: 'Prima scrivi la tua email.', pwSalvata: 'Password salvata.', troppe: 'Troppi tentativi. Aspetta un minuto e riprova.'
+        recupero: 'Se l’email è giusta, ti arriva un link per scegliere una nuova password.', scriviMail: 'Prima scrivi la tua email.', pwSalvata: 'Password salvata.', troppe: 'Troppi tentativi. Aspetta un minuto e riprova.', troppeMail: 'Troppe email mandate nell’ultima ora. Riprova più tardi, oppure entra con password o con Discord.', ritornoNo: 'L’accesso non è andato a buon fine: '
     };
 
     /* dopo il login si torna dove si era (per esempio nella stanza della Scopa): ?dopo=/percorso, solo dentro il sito */
@@ -47,6 +47,14 @@
         d = sicuro(d || dopoQui || '');
         if (d && d !== location.pathname + location.search + location.hash) location.href = d;
     }
+
+    // errore al ritorno da Discord o da un link via email (#error=…&error_description=…): lo si legge prima che il client pulisca l'indirizzo
+    const erroreRitorno = (() => {
+        const q = new URLSearchParams(location.hash.slice(1) + '&' + location.search.slice(1));
+        if (!q.get('error') && !q.get('error_code')) return null;
+        history.replaceState(null, '', location.pathname + '#conto');
+        return (q.get('error_description') || q.get('error') || '').replace(/\+/g, ' ');
+    })();
 
     const sb = window.supabase.createClient(URL_SB, CHIAVE, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'implicit' } });
     const dep = window.OAKVX.deposito.crea();
@@ -269,12 +277,14 @@
         }
         box.querySelectorAll('[data-modo]').forEach(b => b.addEventListener('click', () => mostraModo(b.dataset.modo)));
         mostraModo('entra');
+        if (erroreRitorno) { annuncia(stato, T.ritornoNo + erroreRitorno); doc.getElementById('scheda-conto')?.click(); }
         const errore = err => {
             const m = (err && (err.code || err.message) || '').toLowerCase();
             if (m.includes('invalid_credentials') || m.includes('invalid login')) return T.credenziali;
             if (m.includes('email_not_confirmed') || m.includes('not confirmed')) return T.nonConfermata;
             if (m.includes('already') || m.includes('user_already_exists')) return T.giaRegistrato;
             if (m.includes('weak_password') || m.includes('password should')) return T.pwCorta;
+            if (m.includes('over_email_send_rate_limit') || m.includes('email rate')) return T.troppeMail;
             if (m.includes('rate') || m.includes('too many')) return T.troppe;
             return T.erroreMail;
         };

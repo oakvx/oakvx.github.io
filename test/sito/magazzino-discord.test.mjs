@@ -89,3 +89,51 @@ test('avanzamento: tra 0 e 1', () => {
     assert.equal(D.avanzamento(0, 100, 50), .5);
     assert.equal(D.avanzamento(0, null, 50), 0);
 });
+
+const PROFILO = {
+    user: { id: '731520125093543998', banner: null, banner_color: '#faedd9', accent_color: 16444889, bio: '', pronouns: '', avatar_decoration_data: null },
+    user_profile: { bio: '', accent_color: 16444889, pronouns: '', profile_effect: null },
+    connected_accounts: [], badges: []
+};
+
+test('colore: interi e stringhe', () => {
+    assert.equal(D.colore(16444889), '#faedd9');
+    assert.equal(D.colore('#FAEDD9'), '#faedd9');
+    assert.equal(D.colore(null), null);
+    assert.equal(D.colore('rosso'), null);
+});
+
+test('tema: banner_color senza Nitro, theme_colors con Nitro', () => {
+    assert.deepEqual(j(D.tema(PROFILO)), { primario: '#faedd9', secondario: '#faedd9', nitro: false, chiaro: true });
+    const t = D.tema({ ...PROFILO, user_profile: { theme_colors: [0x1a1a2e, 0xc81035] } });
+    assert.deepEqual(j(t), { primario: '#1a1a2e', secondario: '#c81035', nitro: true, chiaro: false });
+    assert.equal(D.tema(null).primario, '#faedd9');
+});
+
+test('collegamenti: url per tipo, tipi sconosciuti saltati', () => {
+    const c = j(D.collegamenti([
+        { type: 'github', name: 'oakvx', id: '1', verified: true },
+        { type: 'spotify', name: 'Gabri', id: 'abc', verified: true },
+        { type: 'domain', name: 'oakvx.github.io', id: 'oakvx.github.io', verified: true },
+        { type: 'battlenet', name: 'x', id: '2' }
+    ]));
+    assert.deepEqual(c.map(x => x.url), ['https://github.com/oakvx', 'https://open.spotify.com/user/abc', 'https://oakvx.github.io']);
+    assert.equal(c[2].icona, 'sito');
+    assert.equal(c[0].verificato, true);
+});
+
+test('badge e banner', () => {
+    assert.deepEqual(j(D.badge([{ id: 'hypesquad', description: 'HypeSquad', icon: 'abc', link: null }, { id: 'x' }])),
+        [{ id: 'hypesquad', nome: 'HypeSquad', icona: 'https://cdn.discordapp.com/badge-icons/abc.png', link: null }]);
+    assert.equal(D.bannerUrl({ id: '1', banner: 'a_b' }), 'https://cdn.discordapp.com/banners/1/a_b.gif?size=600');
+    assert.equal(D.bannerUrl({ id: '1', banner: null }), null);
+});
+
+test('profilo: il tuo profilo vero, vuoto ma valido', () => {
+    const p = j(D.profilo(PROFILO));
+    assert.equal(p.bio, '');
+    assert.equal(p.banner, null);
+    assert.equal(p.tema.primario, '#faedd9');
+    assert.deepEqual(p.collegamenti, []);
+    assert.deepEqual(D.profilo(null).badge.length, 0);
+});

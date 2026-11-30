@@ -1,4 +1,4 @@
-/* Profilo Discord del Magazzino: dai dati di Lanyard a quello che si mostra. Funzioni pure
+/* Profilo Discord del Magazzino: dai dati di Lanyard (dal vivo) e di dcdn.dstn.to (profilo pubblico) a quello che si mostra. Funzioni pure
    (test in test/sito/magazzino-discord.test.mjs); social.js le applica alla pagina. */
 (() => {
     'use strict';
@@ -82,6 +82,75 @@
         return Math.min(1, Math.max(0, (ora - inizio) / (fine - inizio)));
     }
 
+
+    /* --- profilo pubblico (dcdn.dstn.to): banner, tema, bio, badge, collegamenti --- */
+
+    function bannerUrl(user, size = 600) {
+        if (!user || !user.id || !user.banner) return null;
+        const ext = user.banner.startsWith('a_') ? 'gif' : 'webp';
+        return `${CDN}/banners/${user.id}/${user.banner}.${ext}?size=${size}`;
+    }
+
+    function decorazioneUrl(dec) {
+        return dec && dec.asset ? `${CDN}/avatar-decoration-presets/${dec.asset}.png?size=160&passthrough=true` : null;
+    }
+
+    /** Un colore di Discord (intero o stringa) in #rrggbb, oppure null. */
+    function colore(c) {
+        if (c == null || c === '') return null;
+        if (typeof c === 'string') return /^#[0-9a-f]{6}$/i.test(c) ? c.toLowerCase() : null;
+        if (!Number.isFinite(c) || c < 0) return null;
+        return '#' + Math.round(c).toString(16).padStart(6, '0').slice(-6);
+    }
+
+    function chiaro(hex) {
+        const n = parseInt(hex.slice(1), 16), r = n >> 16 & 255, g = n >> 8 & 255, b = n & 255;
+        const lin = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; };
+        return .2126 * lin(r) + .7152 * lin(g) + .0722 * lin(b) > .4;
+    }
+
+    const TEMA_BASE = '#faedd9';
+    /** I due colori del profilo: quelli del tema Nitro se ci sono, altrimenti il colore del banner. */
+    function tema(profilo) {
+        const p = profilo || {}, u = p.user || {}, up = p.user_profile || {};
+        const tc = Array.isArray(up.theme_colors) ? up.theme_colors.map(colore).filter(Boolean) : [];
+        const primario = tc[0] || colore(u.banner_color) || colore(u.accent_color ?? up.accent_color) || TEMA_BASE;
+        const secondario = tc[1] || primario;
+        return { primario, secondario, nitro: tc.length > 0, chiaro: chiaro(primario) };
+    }
+
+    const LINK = {
+        github: n => `https://github.com/${n}`, tiktok: n => `https://www.tiktok.com/@${n}`, instagram: n => `https://www.instagram.com/${n}`,
+        twitch: n => `https://www.twitch.tv/${n}`, youtube: (n, id) => `https://www.youtube.com/channel/${id}`, twitter: n => `https://x.com/${n}`,
+        x: n => `https://x.com/${n}`, reddit: n => `https://www.reddit.com/user/${n}`, spotify: (n, id) => `https://open.spotify.com/user/${id}`,
+        steam: (n, id) => `https://steamcommunity.com/profiles/${id}`, soundcloud: n => `https://soundcloud.com/${n}`, kick: n => `https://kick.com/${n}`,
+        domain: n => `https://${n}`
+    };
+    const ICONA = { twitter: 'x', domain: 'sito' };
+
+    function collegamenti(lista) {
+        return (Array.isArray(lista) ? lista : []).map(c => {
+            const f = LINK[c && c.type];
+            if (!f || !c.name) return null;
+            return { tipo: c.type, nome: c.name, url: f(c.name, c.id), verificato: !!c.verified, icona: ICONA[c.type] || c.type };
+        }).filter(Boolean);
+    }
+
+    function badge(lista) {
+        return (Array.isArray(lista) ? lista : []).filter(b => b && b.icon).map(b => ({
+            id: b.id, nome: b.description || b.id, icona: `${CDN}/badge-icons/${b.icon}.png`, link: b.link || null
+        }));
+    }
+
+    function profilo(p) {
+        const u = (p && p.user) || {}, up = (p && p.user_profile) || {};
+        return {
+            bio: (up.bio ?? u.bio ?? '').trim(), pronomi: (up.pronouns ?? u.pronouns ?? '').trim(),
+            banner: bannerUrl(u), tema: tema(p), badge: badge(p && p.badges), collegamenti: collegamenti(p && p.connected_accounts),
+            decorazione: decorazioneUrl(u.avatar_decoration_data)
+        };
+    }
+
     window.OAKVX = window.OAKVX || {};
-    window.OAKVX.discord = { dataDaId, avatarUrl, badgeUrl, immagineAttivita, vista, avanzamento };
+    window.OAKVX.discord = { dataDaId, avatarUrl, badgeUrl, immagineAttivita, vista, avanzamento, bannerUrl, decorazioneUrl, colore, tema, collegamenti, badge, profilo };
 })();

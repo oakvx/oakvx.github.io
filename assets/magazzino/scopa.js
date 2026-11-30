@@ -148,6 +148,9 @@
         gioca: c => `The computer plays the ${c}`, prende: ' and takes', scopa: ' Scopa!', posa: '.',
         smazzata: (a, b) => `Hand over: you ${a}, computer ${b}.`, fine: (a, b) => a > b ? `You win, ${a} to ${b}.` : `The computer wins, ${b} to ${a}.`,
         mazzo: n => `${n} in the deck`,
+        sfida: 'Challenge a friend', copia: 'Copy the link', copiato: 'Link copied: send it to your friend.', esci: 'Leave the room', entra: 'Sign in to play',
+        attesa: 'Waiting for your friend. Send them the link.', serveLogin: 'To play with a friend you need a Warehouse account.', suoTurno: n => `${n} is thinking.`,
+        giocaAltro: (n, c) => `${n} plays the ${c}`, altro: 'Opponent',
         dice: { vai: 'Your lead. Go on.', inizio: 'I lead this one.', scopa: 'Scopa! Write it down.', brava: 'Nice sweep. Lucky.', conto: 'Let’s count.', vinco: 'Another glass on you.', perdo: 'The cards were marked.' }
     } : {
         tu: 'Tu', pc: 'Computer', nuova: 'Nuova partita', prossima: 'Prossima smazzata', facile: 'Normale', difficile: 'Difficile',
@@ -155,23 +158,44 @@
         gioca: c => `Il computer gioca il ${c.toLowerCase()}`, prende: ' e prende', scopa: ' Scopa!', posa: '.',
         smazzata: (a, b) => `Smazzata finita: tu ${a}, computer ${b}.`, fine: (a, b) => a > b ? `Hai vinto, ${a} a ${b}.` : `Vince il computer, ${b} a ${a}.`,
         mazzo: n => `${n} nel mazzo`,
+        sfida: 'Sfida un amico', copia: 'Copia il link', copiato: 'Link copiato: mandalo al tuo amico.', esci: 'Esci dalla stanza', entra: 'Entra per giocare',
+        attesa: 'Aspetto il tuo amico. Mandagli il link.', serveLogin: 'Per giocare con un amico serve un conto del Magazzino.', suoTurno: n => `${n} ci pensa.`,
+        giocaAltro: (n, c) => `${n} gioca il ${c.toLowerCase()}`, altro: 'Avversario',
         dice: { vai: 'Comincia tu. Vai.', inizio: 'Questa la apro io.', scopa: 'Scopa! Segna.', brava: 'Bella scopa. Fortuna.', conto: 'Contiamo.', vinco: 'Un altro bicchiere, offri tu.', perdo: 'Le carte erano segnate.' }
     };
     const dep = window.OAKVX.deposito.crea();
     const calmo = () => doc.documentElement.classList.contains('calm');
-    let livello = 'difficile', s = dep.riprendi('scopa') || nuova(Date.now() >>> 0), nota = '', scelta = null, segnate = [], attesa = 0;
+    // in due: ?stanza=CODICE. Le carte vere le tiene il server (Edge Function "scopa"), qui arriva solo la nostra vista
+    const STANZA = (new URLSearchParams(location.search).get('stanza') || '').toUpperCase();
+    const online = /^[A-Z0-9]{5}$/.test(STANZA) ? { codice: STANZA, versione: -1, avversario: null, errore: '', loggato: false } : null;
+    const vuota = () => ({ mazzo: [], tavolo: [], mani: [[], []], prese: [[], []], scope: [0, 0], turno: 1, chiInizia: 0, fase: 'attesa', punteggi: [0, 0], ultimaMossa: null });
+    const nomeAltro = () => (online ? (online.avversario && online.avversario.nome) || T.altro : T.pc);
+    const linkStanza = () => location.origin + location.pathname + '?stanza=' + (online ? online.codice : '');
+    let livello = 'difficile', s = online ? vuota() : dep.riprendi('scopa') || nuova(Date.now() >>> 0), nota = '', scelta = null, segnate = [], attesa = 0;
     let vista = null, occupato = false;            // vista: il tavolo 2D o la scena 3D, scelta in fondo
 
-    function salva() { dep.salva('scopa', s); }
+    function salva() { if (!online) dep.salva('scopa', s); }
     const attiva = () => s.fase === 'gioco' && s.turno === 0;
     function messaggio() {
         const [a, b] = s.punteggi;
-        if (s.fase === 'finita') return T.fine(a, b);
-        if (s.fase === 'contata') return T.smazzata(a, b);
-        return (nota ? nota + ' ' : '') + (s.turno === 0 ? (scelta == null ? T.tocca : '') : T.aspetta);
+        if (online && online.errore) return online.errore;
+        if (online && !online.loggato) return T.serveLogin;
+        if (s.fase === 'attesa') return T.attesa + ' ' + linkStanza();
+        if (s.fase === 'finita') return online ? (a > b ? T.fine(a, b) : `${nomeAltro()}: ${b} – ${a}.`) : T.fine(a, b);
+        if (s.fase === 'contata') return online ? T.smazzata(a, b).replace(T.pc.toLowerCase(), nomeAltro()).replace(T.pc, nomeAltro()) : T.smazzata(a, b);
+        return (nota ? nota + ' ' : '') + (s.turno === 0 ? (scelta == null ? T.tocca : '') : online ? T.suoTurno(nomeAltro()) : T.aspetta);
     }
     function azioni() {
-        const out = [{ nome: 'nuova', etichetta: T.nuova, attiva: true }, { nome: 'livello', etichetta: livello === 'difficile' ? T.difficile : T.facile, attiva: true }];
+        if (online) {
+            const o = [];
+            if (!online.loggato) o.push({ nome: 'entra', etichetta: T.entra, attiva: true });
+            else if (s.fase === 'attesa') o.push({ nome: 'copia', etichetta: T.copia, attiva: true });
+            else if (s.fase === 'contata') o.push({ nome: 'prossima', etichetta: T.prossima, attiva: true });
+            else if (s.fase === 'finita') o.push({ nome: 'prossima', etichetta: T.nuova, attiva: true });
+            o.push({ nome: 'esci', etichetta: T.esci, attiva: true });
+            return o;
+        }
+        const out = [{ nome: 'sfida', etichetta: T.sfida, attiva: true }, { nome: 'nuova', etichetta: T.nuova, attiva: true }, { nome: 'livello', etichetta: livello === 'difficile' ? T.difficile : T.facile, attiva: true }];
         if (s.fase === 'contata') out.unshift({ nome: 'prossima', etichetta: T.prossima, attiva: true });
         return out;
     }
@@ -181,7 +205,7 @@
         if (vista.dopo) vista.dopo();
     }
     function turnoComputer() {
-        if (s.fase !== 'gioco' || s.turno !== 1) return;
+        if (online || s.fase !== 'gioco' || s.turno !== 1) return;
         clearTimeout(attesa);
         attesa = setTimeout(async () => {
             if (s.fase !== 'gioco' || s.turno !== 1) return;
@@ -205,6 +229,7 @@
         if (op.length > 1 && !(scelta === i && segnate.length)) { scelta = i; segnate = []; nota = T.scegli; disegna(); return; }
         const nuovo = gioca(s, i, op.length > 1 ? segnate : undefined);
         if (nuovo === s) { nota = T.scegli; disegna(); return; }
+        if (online) { const presa = op.length > 1 ? segnate.slice() : undefined; scelta = null; segnate = []; nota = ''; manda({ azione: 'gioca', indice: i, presa }); return; }
         s = nuovo; scelta = null; segnate = []; nota = s.ultimaMossa && s.ultimaMossa.scopa ? T.scopa.trim() : '';
         salva();
         disegna().then(() => {
@@ -221,6 +246,14 @@
     }
     function onAzione(nome) {
         if (occupato) return;
+        if (nome === 'sfida') { sfida(); return; }
+        if (online) {
+            if (nome === 'esci') location.href = location.pathname;
+            else if (nome === 'entra') location.href = new URL('../#conto', location.href).href;
+            else if (nome === 'copia') (navigator.clipboard ? navigator.clipboard.writeText(linkStanza()) : Promise.reject()).then(() => { nota = ''; online.errore = ''; vista.annuncia(T.copiato); if (vista.dopo) vista.dopo(); }).catch(() => {});
+            else if (nome === 'prossima') manda({ azione: 'prossima' });
+            return;
+        }
         clearTimeout(attesa);
         const rimescola = nome === 'nuova' || nome === 'prossima';
         if (nome === 'nuova') s = nuova(Date.now() >>> 0);
@@ -244,7 +277,7 @@
                 const [a, b] = s.punteggi;
                 tavolo.mostra({
                     dorso: 'siciliane',
-                    avversari: [{ nome: `${T.pc} · ${b}`, carte: s.mani[1].length }],
+                    avversari: [{ nome: `${nomeAltro()} · ${b}`, carte: s.mani[1].length }],
                     tavolo: s.tavolo,
                     tavoloSelezionate: s.tavolo.map((c, j) => (segnate.includes(c.id) ? j : -1)).filter(j => j >= 0),
                     pila: s.mazzo.length,
@@ -278,7 +311,7 @@
         function bottoni() {
             msg.textContent = messaggio();
             const [a, b] = s.punteggi;
-            punti.textContent = `${T.tu} ${a} · ${T.pc} ${b}` + (s.fase === 'gioco' ? ' · ' + T.mazzo(s.mazzo.length) : '');
+            punti.textContent = `${T.tu} ${a} · ${nomeAltro()} ${b}` + (s.fase === 'gioco' ? ' · ' + T.mazzo(s.mazzo.length) : '');
             const fuoco = doc.activeElement && azioniEl.contains(doc.activeElement) ? doc.activeElement.textContent : null;
             const lista = [];
             // la mano anche come bottoni: per la tastiera e per chi non vede la scena
@@ -312,6 +345,57 @@
 
     function webgl() { try { const c = doc.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } }
     const qui = doc.currentScript && doc.currentScript.src;
-    if (webgl() && qui && window.OAKVX.regia && !/[?&]tavolo=2d/.test(location.search)) avvia3D().catch(e => { console.warn('scopa 3d non disponibile:', e); avvia2D(); });
+    /* --- in due: server e tempo reale --- */
+    const conto = () => window.OAKVX.conto && window.OAKVX.conto.sb;
+    async function chiama(corpo) {
+        const sb = conto();
+        if (!sb) throw new Error(T.serveLogin);
+        const { data, error } = await sb.functions.invoke('scopa', { body: { ...corpo, codice: online ? online.codice : undefined } });
+        if (error) {
+            let msg = error.message;
+            try { const j = await error.context.json(); if (j && j.errore) msg = j.errore; } catch {}
+            throw new Error(msg);
+        }
+        return data;
+    }
+    function applica(r) {
+        if (!r || r.versione === online.versione && r.partita) return;
+        const prima = s;
+        online.versione = r.versione; online.avversario = r.avversario; online.errore = '';
+        s = r.partita || vuota();
+        const u = s.ultimaMossa;
+        if (u && u.chi === 1 && prima.ultimaMossa !== u && s.fase !== 'attesa') {
+            nota = T.giocaAltro(nomeAltro(), D.nome(u.carta, lingua)) + (u.presa ? T.prende + ' ' + u.presa.map(x => D.nome(x, lingua).toLowerCase()).join(', ') + '.' + (u.scopa ? T.scopa : '') : T.posa);
+            vista.annuncia(nota);
+        }
+        disegna();
+    }
+    async function manda(corpo) {
+        try { applica(await chiama(corpo)); } catch (e) { online.errore = e.message; disegna(); setTimeout(aggiorna, 800); }
+    }
+    async function aggiorna() { try { applica(await chiama({ azione: 'vista' })); } catch (e) { online.errore = e.message; disegna(); } }
+    async function sfida() {
+        const sb = conto();
+        const { data } = sb ? await sb.auth.getSession() : { data: {} };
+        if (!data || !data.session) { location.href = new URL('../#conto', location.href).href; return; }
+        try { const r = await chiama({ azione: 'crea' }); location.href = location.pathname + '?stanza=' + r.codice; }
+        catch (e) { nota = e.message; disegna(); }
+    }
+    async function avviaOnline() {
+        avvia2D();
+        const sb = conto();
+        const { data } = sb ? await sb.auth.getSession() : { data: {} };
+        online.loggato = !!(data && data.session);
+        if (!online.loggato) { disegna(); return; }
+        await manda({ azione: 'entra' });
+        // ogni mossa cambia la versione della stanza: il tempo reale ci avvisa, e per sicurezza si ricontrolla ogni tanto
+        sb.channel('stanza-' + online.codice)
+            .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'stanze', filter: `codice=eq.${online.codice}` }, p => { if (p.new && p.new.versione !== online.versione) aggiorna(); })
+            .subscribe();
+        setInterval(() => { if (!doc.hidden) aggiorna(); }, 6000);
+    }
+
+    if (online) avviaOnline();
+    else if (webgl() && qui && window.OAKVX.regia && !/[?&]tavolo=2d/.test(location.search)) avvia3D().catch(e => { console.warn('scopa 3d non disponibile:', e); avvia2D(); });
     else avvia2D();
 })();

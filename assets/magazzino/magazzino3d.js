@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from '../../gioco/vendor/three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from '../../gioco/vendor/three/addons/utils/SkeletonUtils.js';
+import { mergeGeometries } from '../../gioco/vendor/three/addons/utils/BufferGeometryUtils.js';
 import { tela, grana, creaMazziere } from './blackjack3d.js';
 
 const K = () => window.OAKVX.corsia;
@@ -16,6 +17,28 @@ const lim01 = t => Math.min(1, Math.max(0, t));
 const MODELLI = new URL('modelli/', import.meta.url).href;
 
 /* ------------------------------------------------------------------ attrezzi */
+/* Prestazioni: i pezzi fermi con lo stesso materiale diventano una mesh sola (da centinaia di chiamate di disegno a poche decine).
+   Si uniscono solo i figli diretti di `padre`; i bersagli per il tocco (userData.i) restano a parte. */
+function unisci(padre, da = 0) {
+    const perMat = new Map();
+    padre.children.slice(da).forEach(o => {
+        if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || o.userData.i != null || o.material.transparent) return;
+        if (!perMat.has(o.material)) perMat.set(o.material, []);
+        perMat.get(o.material).push(o);
+    });
+    perMat.forEach((lista, m) => {
+        if (lista.length < 2 || lista.some(o => !o.geometry.index)) return;
+        const geos = lista.map(o => { o.updateMatrix(); const g = o.geometry.clone(); g.applyMatrix4(o.matrix); return g; });
+        const g = mergeGeometries(geos, false);
+        geos.forEach(x => x.dispose());
+        if (!g) return;
+        const mesh = new THREE.Mesh(g, m);
+        mesh.castShadow = lista.some(o => o.castShadow); mesh.receiveShadow = lista.some(o => o.receiveShadow);
+        lista.forEach(o => { padre.remove(o); o.geometry.dispose(); });
+        padre.add(mesh);
+    });
+}
+
 const mat = (colore, o = {}) => new THREE.MeshStandardMaterial({ color: colore, roughness: .6, metalness: 0, ...o });
 function scatola(w, h, d, m) { const x = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); x.castShadow = true; x.receiveShadow = true; return x; }
 function cilindro(rs, ri, h, m, seg = 28) { const x = new THREE.Mesh(new THREE.CylinderGeometry(rs, ri, h, seg), m); x.castShadow = true; x.receiveShadow = true; return x; }
@@ -188,8 +211,11 @@ export async function creaMagazzino(contenitore, { acceso = false, lingua = 'it'
     const corsia = K(), CASSE = corsia.CASSE, N = CASSE.length;
     const telefono = matchMedia('(max-width: 760px)').matches;
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+    const PR_MAX = Math.min(devicePixelRatio || 1, 1.5);
+    let pr = PR_MAX;
+    renderer.setPixelRatio(pr);
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+    renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;   // le ombre si ridisegnano solo quando serve (vedi ciclo)
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.35; renderer.outputColorSpace = THREE.SRGBColorSpace;
     contenitore.prepend(renderer.domElement);
     renderer.domElement.setAttribute('aria-hidden', 'true');
@@ -206,11 +232,19 @@ export async function creaMagazzino(contenitore, { acceso = false, lingua = 'it'
     faro.position.set(0, 3.2, 2.6); scena.add(emisfero, faro, faro.target);
     const NEON_X = [-.7, 1.3, 3.3, 5.3];
     const neonMat = NEON_X.map(() => new THREE.MeshStandardMaterial({ color: '#222', emissive: '#e8f2ff', emissiveIntensity: 0 }));
-    const neonLuce = NEON_X.map((x, i) => {
+    const segnoStatici = scena.children.length;
+    const staffaM = mat('#2a2d33');
+    NEON_X.forEach((x, i) => {
         const tubo = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, 1.3, 12), neonMat[i]); tubo.rotation.z = Math.PI / 2; tubo.position.set(x, 2.2, .3); scena.add(tubo);
-        const staffa = scatola(1.35, .05, .12, mat('#2a2d33')); staffa.position.set(x, 2.27, .3); scena.add(staffa);
-        const l = new THREE.PointLight('#dfeaff', 0, 7, 1.6); l.position.set(x, 2.0, .7); scena.add(l); return l;
+        const staffa = scatola(1.35, .05, .12, staffaM); staffa.position.set(x, 2.27, .3); scena.add(staffa);
     });
+    // la luce dei neon: solo i due tubi più vicini alla camera hanno una luce vera (prima erano quattro, sempre accese nello shader)
+    const neonLum = NEON_X.map(() => 0);
+    const neonLuce = [0, 1].map(() => { const l = new THREE.PointLight('#dfeaff', 0, 7, 1.6); scena.add(l); return l; });
+    function piazzaNeon(cx) {
+        const vicini = NEON_X.map((x, i) => i).sort((a, b) => Math.abs(NEON_X[a] - cx) - Math.abs(NEON_X[b] - cx)).slice(0, 2);
+        vicini.forEach((i, k) => { neonLuce[k].position.set(NEON_X[i], 2.0, .7); neonLuce[k].intensity = neonLum[i] * 8.5; });
+    }
 
     /* ambiente: pavimento, muro di fondo, scaffali di fondo, scaffale davanti */
     const PAV = -.62;
@@ -219,6 +253,7 @@ export async function creaMagazzino(contenitore, { acceso = false, lingua = 'it'
     const muroTex = texMuro(); muroTex.wrapS = THREE.RepeatWrapping; muroTex.repeat.set(3, 1);
     const muro = new THREE.Mesh(new THREE.PlaneGeometry(26, 5.6), mat('#fff', { map: muroTex, roughness: 1 })); muro.position.set(2, PAV + 2.8, -3.2); muro.receiveShadow = true; scena.add(muro);
 
+    const ripianoM = mat('#6b4a2a', { roughness: .85 });
     const acciaio = mat('#2b3a4a', { roughness: .45, metalness: .5 }), trave = mat('#c2561c', { roughness: .5, metalness: .3 });
     const PASSO = corsia.PASSO, YA = corsia.Y_RIPIANO_ALTO;
     const x0 = -.42, unita = PASSO * 4, nUnita = 2, xFine = x0 + unita * nUnita;
@@ -227,7 +262,7 @@ export async function creaMagazzino(contenitore, { acceso = false, lingua = 'it'
     for (let u = 0; u < nUnita; u++) {
         const cx = x0 + unita * (u + .5);
         for (const y of [...quote, YA + .62]) for (const dz of [-.2, .2]) { const t = scatola(unita, .07, .05, trave); t.position.set(cx, y - .05, dz); scena.add(t); }
-        for (const y of quote) { const p = scatola(unita - .06, .02, .46, mat('#6b4a2a', { roughness: .85 })); p.position.set(cx, y - .01, 0); p.receiveShadow = true; scena.add(p); }
+        for (const y of quote) { const p = scatola(unita - .06, .02, .46, ripianoM); p.position.set(cx, y - .01, 0); p.receiveShadow = true; scena.add(p); }
         const diagonale = scatola(.03, 1.9, .02, acciaio); diagonale.position.set(cx, PAV + 1.25, -.24); diagonale.rotation.z = .6; scena.add(diagonale);
     }
 
@@ -244,6 +279,8 @@ export async function creaMagazzino(contenitore, { acceso = false, lingua = 'it'
     const registro = scatola(.34, .025, .24, mat('#a8321f')); registro.position.set(BX + .45, .36 + .0125, .12); registro.rotation.y = .15; scena.add(registro);
     const campanello = new THREE.Mesh(new THREE.SphereGeometry(.05, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), mat('#d8b45a', { metalness: 1, roughness: .25 })); campanello.position.set(BX + .15, .36, .14); scena.add(campanello);
 
+    unisci(scena, segnoStatici);
+
     /* il magazziniere di cartoncino: annoiato, mezzo addormentato */
     const mz = creaMazziere({ gilet: '#5a3a22', papillon: '#d8b45a', targa: 'MAGAZZINO', berretto: '#3b3f46' });
     mz.radice.position.set(BX, -.29, -.12); scena.add(mz.radice);
@@ -255,6 +292,7 @@ export async function creaMagazzino(contenitore, { acceso = false, lingua = 'it'
     const L = corsia.LARGHEZZA_CASSA, P = corsia.PROFONDITA_CASSA, A = corsia.ALTEZZA_CASSA;
     const texCassa = texLegnoCassa(), legnoM = mat('#fff', { map: texCassa, roughness: .85 }), legnoScuro = mat('#7a5a34', { roughness: .85 }), ferro = mat('#8c8f94', { roughness: .4, metalness: .8 });
     const geoPallino = new THREE.CapsuleGeometry(.011, .024, 3, 6), matPallino = mat('#f6f4ee', { roughness: .95 });
+    const nastroM = mat('#b58a4a', { roughness: .5 });
     const casse = [], bersagli = [], dummy = new THREE.Object3D();
     CASSE.forEach((c, i) => {
         const g = new THREE.Group(), pos = corsia.postoCassa(i);
@@ -274,8 +312,10 @@ export async function creaMagazzino(contenitore, { acceso = false, lingua = 'it'
         const coperchio = new THREE.Group(); coperchio.position.set(0, A, -P / 2);
         const tavola = scatola(L + .03, .025, P + .03, legnoM); tavola.position.set(0, .0125, (P + .03) / 2); coperchio.add(tavola);
         for (const x of [-L / 2 + .06, L / 2 - .06]) { const s = scatola(.04, .02, P + .02, legnoScuro); s.position.set(x, .033, (P + .03) / 2); coperchio.add(s); }
-        if (!c.aperta) for (const [dx, ruota, w] of [[-.1, 0, .05], [.12, 0, .05]]) { const n = scatola(w, .004, P + .04, mat('#b58a4a', { roughness: .5 })); n.position.set(dx, .028, (P + .03) / 2); coperchio.add(n); }
+        if (!c.aperta) for (const [dx, ruota, w] of [[-.1, 0, .05], [.12, 0, .05]]) { const n = scatola(w, .004, P + .04, nastroM); n.position.set(dx, .028, (P + .03) / 2); coperchio.add(n); }
+        unisci(coperchio);
         g.add(coperchio);
+        unisci(g);
         let contenuto = null, riempi = null;
         if (c.aperta) {
             riempi = new THREE.InstancedMesh(geoPallino, matPallino, 130); riempi.castShadow = true;
@@ -330,7 +370,7 @@ export async function creaMagazzino(contenitore, { acceso = false, lingua = 'it'
         const media = lums.reduce((a, b) => a + b, 0) / lums.length;
         emisfero.intensity = .14 + .95 * media;
         faro.intensity = tutta ? 34 : 34 * media;
-        lums.forEach((v, i) => { neonMat[i].emissiveIntensity = v * 2.8; neonLuce[i].intensity = v * 7.5; });
+        lums.forEach((v, i) => { neonMat[i].emissiveIntensity = v * 2.8; neonLum[i] = v; }); piazzaNeon(camX);
         luceLampada.intensity = .5 + (tutta ? 1.4 : 1.4 * media); lampadina.material.emissiveIntensity = .5 + 2 * media;
     }
     applicaLuce(luceOn ? [1, 1, 1, 1] : [0, 0, 0, 0], luceOn);
@@ -404,11 +444,14 @@ export async function creaMagazzino(contenitore, { acceso = false, lingua = 'it'
             else p.xT = xT;
         }
     }
+    let camminano = false;
     function aggiornaGiocatori(dt) {
+        camminano = false;
         for (const p of personaggi.values()) {
             if (!p.g) continue;
             const dx = p.xT - p.x;
             if (Math.abs(dx) > .02) {
+                camminano = true;
                 p.x += Math.sign(dx) * Math.min(Math.abs(dx), dt * 1.1);
                 p.corpo.rotation.y += ((dx > 0 ? Math.PI / 2 : -Math.PI / 2) - p.corpo.rotation.y) * Math.min(1, dt * 10);
                 anima(p, 'walk');
@@ -489,7 +532,28 @@ export async function creaMagazzino(contenitore, { acceso = false, lingua = 'it'
     let raf = 0, visibile = true, prima = ora(), prossimoBattito = ora() + 2000;
     const io = new IntersectionObserver(([e]) => { visibile = e.isIntersecting; if (visibile && !raf) { prima = ora(); raf = requestAnimationFrame(ciclo); } }); io.observe(contenitore);
     const v3 = new THREE.Vector3();
+    /* Prestazioni: quando niente si muove e nessuno tocca, il capannone va a 30 fotogrammi al secondo
+       e le ombre si ridisegnano un fotogramma su tre; appena qualcosa si muove si torna al massimo. */
+    let fermo = false, salta = false, ultimoTocco = ora(), nOmbra = 0, neonX = NaN;
+    ['pointerdown', 'pointermove', 'wheel'].forEach(ev => contenitore.addEventListener(ev, () => { ultimoTocco = ora(); }, { passive: true }));
+    /* risoluzione adattiva: si guarda l'intervallo vero tra un fotogramma e l'altro;
+       sotto i ~45 fps si scende di un quarto (fino a 0,6), sopra i ~57 per qualche secondo si risale */
+    let tPrec = 0, somma = 0, campioni = 0;
+    function risoluzione(t, passo) {
+        const d = (tPrec ? t - tPrec : 16 * passo) / passo; tPrec = t;
+        if (d > 250) return;                                    // scheda tornata visibile: non conta
+        somma += d; campioni++;
+        const quanti = pr < PR_MAX ? 180 : 45;
+        if (campioni < quanti && !(campioni >= 45 && somma / campioni > 22)) return;
+        const media = somma / campioni; somma = 0; campioni = 0;
+        let nuovo = pr;
+        if (media > 22) nuovo = Math.max(.6, pr - .25);
+        else if (media < 17.5) nuovo = Math.min(PR_MAX, pr + .25);
+        if (nuovo !== pr) { pr = nuovo; renderer.setPixelRatio(pr); }
+    }
     function ciclo(t) {
+        risoluzione(t, fermo && t - ultimoTocco > 2000 ? 2 : 1);
+        if (fermo && t - ultimoTocco > 2000 && (salta = !salta)) { raf = visibile && !document.hidden ? requestAnimationFrame(ciclo) : 0; return; }
         raf = 0; const dt = Math.min(.05, (t - prima) / 1000); prima = t;
         // scheda nascosta (per esempio "Il tuo conto"): niente da disegnare, si riprende quando torna visibile
         if (!contenitore.clientWidth || !contenitore.clientHeight) { if (visibile && !document.hidden) raf = requestAnimationFrame(ciclo); return; }
@@ -538,6 +602,10 @@ export async function creaMagazzino(contenitore, { acceso = false, lingua = 'it'
         const x = Math.min(W - bw - 8, Math.max(8, px - bw / 2));
         fumetto.style.setProperty('--coda', Math.min(bw - 16, Math.max(16, px - x)) + 'px');
         fumetto.style.transform = `translate(${x}px, ${(1 - v3.y) / 2 * contenitore.clientHeight}px) translateY(-100%)`;
+        if (Math.abs(camX - neonX) > .05) { piazzaNeon(camX); neonX = camX; }
+        const muove = Math.abs(camXT - camX) > .002 || accendendo || camminano || casse.some(e => e.sel ? t - e.t0 < 3000 : e.lid > .01);
+        fermo = !muove;
+        if (muove || ++nOmbra % 3 === 0) renderer.shadowMap.needsUpdate = true;
         renderer.render(scena, camera);
         if (visibile && !document.hidden) raf = requestAnimationFrame(ciclo);
     }

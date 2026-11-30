@@ -106,7 +106,7 @@
     /* Carte siciliane vere: un'immagine per carta (assets/magazzino/carte-siciliane/<seme>-<valore>.webp),
        messa sopra la carta disegnata. Se l'immagine non si carica resta quella disegnata sotto. */
     // si accende quando le 40 immagini sono nel repository
-    const VERE = false;
+    const VERE = true;
     const CARTELLA = 'assets/magazzino/carte-siciliane/';
     const immagineSiciliana = (seme, valore) => `${CARTELLA}${seme}-${valore}.webp`;
     let radice = '/';
@@ -120,7 +120,7 @@
         const svg = carta(c);
         if (!VERE || !SICILIANI.has(c.seme)) return svg;
         const foto = `<clipPath id="cf-${c.seme}-${c.valore}"><rect x="2" y="2" width="196" height="296" rx="14"/></clipPath>` +
-            `<image href="${urlSiciliana(c.seme, c.valore)}" x="2" y="2" width="196" height="296" preserveAspectRatio="xMidYMid slice" clip-path="url(#cf-${c.seme}-${c.valore})"/>`;
+            `<rect x="2" y="2" width="196" height="296" rx="14" fill="#fff"/><g clip-path="url(#cf-${c.seme}-${c.valore})"><image href="${urlSiciliana(c.seme, c.valore)}" x="2" y="2" width="196" height="296" preserveAspectRatio="xMidYMid meet"/></g>`;
         return svg.replace(/<\/svg>$/, foto + '</svg>');
     }
 

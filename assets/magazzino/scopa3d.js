@@ -31,8 +31,8 @@ function texDaFoto(url, riserva) {
         img.onload = () => {
             const c = document.createElement('canvas'); c.width = 400; c.height = 600;
             const g = c.getContext('2d');
-            g.fillStyle = '#F4F1EA'; g.beginPath(); g.roundRect(0, 0, 400, 600, 28); g.fill(); g.save(); g.clip();
-            const s = Math.max(400 / img.width, 600 / img.height), w = img.width * s, h = img.height * s;
+            g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(0, 0, 400, 600, 28); g.fill(); g.save(); g.clip();
+            const s = Math.min(400 / img.width, 600 / img.height), w = img.width * s, h = img.height * s;
             g.drawImage(img, (400 - w) / 2, (600 - h) / 2, w, h); g.restore();
             const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; ok(t);
         };

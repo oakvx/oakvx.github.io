@@ -41,3 +41,10 @@ test('carte siciliane vere: percorso dell’immagine e carta disegnata sotto', a
     } else assert.ok(!svg.includes('<image'), 'spente finché le immagini non ci sono');
     assert.ok(!Dv.carta({ id: 'y', seme: 'cuori', valore: 5 }).includes('<image'), 'le francesi restano disegnate');
 });
+
+test('carte siciliane vere: ci sono tutte e 40', async () => {
+    const { existsSync } = await import('node:fs');
+    for (const seme of ['denari', 'coppe', 'spade', 'bastoni']) {
+        for (let v = 1; v <= 10; v++) assert.ok(existsSync(new URL(`../../assets/magazzino/carte-siciliane/${seme}-${v}.webp`, import.meta.url)), `${seme}-${v}`);
+    }
+});

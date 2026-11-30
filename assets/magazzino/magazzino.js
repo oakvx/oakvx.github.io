@@ -45,7 +45,16 @@
     try { giaAcceso = sessionStorage.getItem(CHIAVE) === '1'; } catch {}
     const calmo = () => doc.documentElement.classList.contains('calm');
 
+    // il capannone parte quando la saracinesca è aperta (o non c'è): prima sarebbe lavoro sprecato
+    const saracinesca = () => new Promise(ok => {
+        const s = doc.querySelector('[data-saracinesca]');
+        if (!s || s.hidden || window.OAKVX.saracinescaAperta) return ok();
+        doc.addEventListener('mgp:saracinesca-aperta', () => ok(), { once: true });
+        setTimeout(ok, 6000);
+    });
+
     (async () => {
+        await saracinesca();
         const [{ creaMagazzino }] = await Promise.all([import(new URL('magazzino3d.js', qui).href)]);
         sezione.hidden = false;
         const K = window.OAKVX.corsia, CASSE = K.CASSE;

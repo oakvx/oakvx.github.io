@@ -18,7 +18,8 @@
         motivi: { puntata: 'Bet', vincita: 'Win', 'mano persa': 'Lost hand', ricarica: 'Top-up' }, tu: 'you', nessuno: 'Nobody here yet.',
         personaggio: n => `Character ${n}`, accetta: 'Accept', rifiuta: 'Decline', annulla: 'Cancel', attesa: 'waiting', togli: 'Remove', sfida: 'Challenge',
         online: 'online', offline: 'offline', nonTrovato: 'Nobody with that name.', giaAmici: 'You’re already connected.', richiesta: 'Request sent.', seStesso: 'That’s you.',
-        nessunAmico: 'No friends yet. Add someone by name, or tap them in the warehouse.', ricevute: 'Requests', inviate: 'Sent'
+        nessunAmico: 'No friends yet. Add someone by name, or tap them in the warehouse.', ricevute: 'Requests', inviate: 'Sent',
+        benvenuto: 'Welcome to the Warehouse. Pick your name and your character, then Save.'
     } : {
         mandato: 'Guarda nella posta: c’è un link per entrare.', erroreMail: 'Non è andata. Controlla l’indirizzo e riprova tra un minuto.',
         discordNo: 'L’accesso con Discord non è ancora attivo.', salvato: 'Salvato.', nomeNo: 'Da 3 a 20 caratteri: lettere, numeri, punto o trattino basso.',
@@ -26,10 +27,22 @@
         motivi: { puntata: 'Puntata', vincita: 'Vincita', 'mano persa': 'Mano persa', ricarica: 'Ricarica' }, tu: 'tu', nessuno: 'Ancora nessuno.',
         personaggio: n => `Personaggio ${n}`, accetta: 'Accetta', rifiuta: 'Rifiuta', annulla: 'Annulla', attesa: 'in attesa', togli: 'Togli', sfida: 'Sfida',
         online: 'online', offline: 'non c’è', nonTrovato: 'Nessuno con quel nome.', giaAmici: 'Siete già collegati.', richiesta: 'Richiesta mandata.', seStesso: 'Sei tu.',
-        nessunAmico: 'Ancora nessun amico. Aggiungi qualcuno per nome, o toccalo nel capannone.', ricevute: 'Richieste', inviate: 'Mandate'
+        nessunAmico: 'Ancora nessun amico. Aggiungi qualcuno per nome, o toccalo nel capannone.', ricevute: 'Richieste', inviate: 'Mandate',
+        benvenuto: 'Benvenuto nel Magazzino. Scegli come ti chiami e il tuo personaggio, poi Salva.'
     };
 
-    const sb = window.supabase.createClient(URL_SB, CHIAVE, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce' } });
+    /* dopo il login si torna dove si era (per esempio nella stanza della Scopa): ?dopo=/percorso, solo dentro il sito */
+    const DOPO = 'oakvx-dopo-login';
+    const sicuro = u => { try { const x = new URL(u, location.href); return x.origin === location.origin ? x.pathname + x.search + x.hash : null; } catch { return null; } };
+    const dopoQui = sicuro(new URLSearchParams(location.search).get('dopo') || '');
+    function tornaSeServe() {
+        let d = null;
+        try { d = localStorage.getItem(DOPO); localStorage.removeItem(DOPO); } catch {}
+        d = sicuro(d || dopoQui || '');
+        if (d && d !== location.pathname + location.search + location.hash) location.href = d;
+    }
+
+    const sb = window.supabase.createClient(URL_SB, CHIAVE, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'implicit' } });
     const dep = window.OAKVX.deposito.crea();
     const A = window.OAKVX.avatar;
     let utente = null, profilo = null, avatarBozza = null;
@@ -64,7 +77,7 @@
     /* ---------- profilo ---------- */
     async function caricaProfilo() {
         if (!utente) { profilo = null; mostraProfilo(); window.dispatchEvent(new CustomEvent('oakvx:conto', { detail: null })); return; }
-        const { data, error } = await sb.from('profili').select('id, nome, avatar, saldo, in_gioco').eq('id', utente.id).maybeSingle();
+        const { data, error } = await sb.from('profili').select('id, nome, avatar, saldo, in_gioco, creato_il, aggiornato_il').eq('id', utente.id).maybeSingle();
         if (error || !data) return;
         profilo = data;
         dep.forza(data.saldo);
@@ -74,6 +87,21 @@
         caricaMovimenti();
         caricaClassifica();
         caricaAmici();
+        benvenuto();
+    }
+
+    // primo ingresso: il profilo ha ancora il nome automatico e non è mai stato salvato
+    function benvenuto() {
+        if (!box || !profilo) return;
+        const nuovo = /_[0-9a-f]{6}$/.test(profilo.nome) && Math.abs(new Date(profilo.aggiornato_il) - new Date(profilo.creato_il)) < 5000;
+        const b = $('[data-conto-benvenuto]', box);
+        b.hidden = !nuovo;
+        if (!nuovo) return;
+        b.textContent = T.benvenuto;
+        const nome = $('[data-conto-nome]', box);
+        nome.value = profilo.nome.replace(/_[0-9a-f]{6}$/, '');
+        doc.getElementById('scheda-conto')?.click();
+        setTimeout(() => { nome.focus(); nome.select(); }, 300);
     }
 
     function mostraProfilo() {
@@ -212,6 +240,7 @@
         utente = s ? s.user : null;
         await caricaProfilo();
         if (!utente) caricaClassifica();
+        else if (profilo && !$('[data-conto-benvenuto]:not([hidden])')) tornaSeServe();
     }
     sb.auth.getSession().then(({ data }) => sessione(data.session));
     sb.auth.onAuthStateChange((evento, s) => { if (evento === 'SIGNED_IN' || evento === 'SIGNED_OUT') { avatarBozza = null; if ((s && s.user && s.user.id) !== (utente && utente.id)) sessione(s); } });
@@ -224,11 +253,13 @@
             e.preventDefault();
             const bottone = e.target.querySelector('button');
             bottone.disabled = true;
+            try { if (dopoQui) localStorage.setItem(DOPO, dopoQui); } catch {}
             const { error } = await sb.auth.signInWithOtp({ email: e.target.email.value.trim(), options: { emailRedirectTo: ritorno() } });
             bottone.disabled = false;
             annuncia(stato, error ? T.erroreMail : T.mandato);
         });
         $('[data-conto-discord]', box)?.addEventListener('click', async () => {
+            try { if (dopoQui) localStorage.setItem(DOPO, dopoQui); } catch {}
             const { error } = await sb.auth.signInWithOAuth({ provider: 'discord', options: { redirectTo: ritorno() } });
             if (error) annuncia(stato, T.discordNo);
         });
@@ -244,6 +275,7 @@
             annuncia(esito, T.salvato);
             avatarBozza = null;
             await caricaProfilo();
+            tornaSeServe();
         });
         $('[data-conto-aggiungi]', box)?.addEventListener('submit', async e => {
             e.preventDefault();

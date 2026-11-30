@@ -149,7 +149,7 @@
         smazzata: (a, b) => `Hand over: you ${a}, computer ${b}.`, fine: (a, b) => a > b ? `You win, ${a} to ${b}.` : `The computer wins, ${b} to ${a}.`,
         mazzo: n => `${n} in the deck`,
         sfida: 'Challenge a friend', copia: 'Copy the link', copiato: 'Link copied: send it to your friend.', esci: 'Leave the room', entra: 'Sign in to play',
-        attesa: 'Waiting for your friend. Send them the link.', serveLogin: 'To play with a friend you need a Warehouse account.', suoTurno: n => `${n} is thinking.`,
+        attesa: c => `Room code: ${c}. Give it to your friend: they type it in “Have a code?”.`, copiaCodice: 'Copy the code', codiceCopiato: 'Code copied.', serveLogin: 'To play with a friend you need a Warehouse account.', suoTurno: n => `${n} is thinking.`,
         giocaAltro: (n, c) => `${n} plays the ${c}`, altro: 'Opponent',
         dice: { vai: 'Your lead. Go on.', inizio: 'I lead this one.', scopa: 'Scopa! Write it down.', brava: 'Nice sweep. Lucky.', conto: 'Let’s count.', vinco: 'Another glass on you.', perdo: 'The cards were marked.' }
     } : {
@@ -159,14 +159,15 @@
         smazzata: (a, b) => `Smazzata finita: tu ${a}, computer ${b}.`, fine: (a, b) => a > b ? `Hai vinto, ${a} a ${b}.` : `Vince il computer, ${b} a ${a}.`,
         mazzo: n => `${n} nel mazzo`,
         sfida: 'Sfida un amico', copia: 'Copia il link', copiato: 'Link copiato: mandalo al tuo amico.', esci: 'Esci dalla stanza', entra: 'Entra per giocare',
-        attesa: 'Aspetto il tuo amico. Mandagli il link.', serveLogin: 'Per giocare con un amico serve un conto del Magazzino.', suoTurno: n => `${n} ci pensa.`,
+        attesa: c => `Codice della stanza: ${c}. Dallo al tuo amico: lo scrive in «Hai un codice?».`, copiaCodice: 'Copia il codice', codiceCopiato: 'Codice copiato.', serveLogin: 'Per giocare con un amico serve un conto del Magazzino.', suoTurno: n => `${n} ci pensa.`,
         giocaAltro: (n, c) => `${n} gioca il ${c.toLowerCase()}`, altro: 'Avversario',
         dice: { vai: 'Comincia tu. Vai.', inizio: 'Questa la apro io.', scopa: 'Scopa! Segna.', brava: 'Bella scopa. Fortuna.', conto: 'Contiamo.', vinco: 'Un altro bicchiere, offri tu.', perdo: 'Le carte erano segnate.' }
     };
     const dep = window.OAKVX.deposito.crea();
     const calmo = () => doc.documentElement.classList.contains('calm');
     // in due: ?stanza=CODICE. Le carte vere le tiene il server (Edge Function "scopa"), qui arriva solo la nostra vista
-    const STANZA = (new URLSearchParams(location.search).get('stanza') || '').toUpperCase();
+    const parametri = new URLSearchParams(location.search);
+    const STANZA = (parametri.get('stanza') || parametri.get('codice') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
     const online = /^[A-Z0-9]{5}$/.test(STANZA) ? { codice: STANZA, versione: -1, avversario: null, errore: '', loggato: false } : null;
     const vuota = () => ({ mazzo: [], tavolo: [], mani: [[], []], prese: [[], []], scope: [0, 0], turno: 1, chiInizia: 0, fase: 'attesa', punteggi: [0, 0], ultimaMossa: null });
     const nomeAltro = () => (online ? (online.avversario && online.avversario.nome) || T.altro : T.pc);
@@ -180,7 +181,7 @@
         const [a, b] = s.punteggi;
         if (online && online.errore) return online.errore;
         if (online && !online.loggato) return T.serveLogin;
-        if (s.fase === 'attesa') return T.attesa + ' ' + linkStanza();
+        if (s.fase === 'attesa') return T.attesa(online.codice);
         if (s.fase === 'finita') return online ? (a > b ? T.fine(a, b) : `${nomeAltro()}: ${b} – ${a}.`) : T.fine(a, b);
         if (s.fase === 'contata') return online ? T.smazzata(a, b).replace(T.pc.toLowerCase(), nomeAltro()).replace(T.pc, nomeAltro()) : T.smazzata(a, b);
         return (nota ? nota + ' ' : '') + (s.turno === 0 ? (scelta == null ? T.tocca : '') : online ? T.suoTurno(nomeAltro()) : T.aspetta);
@@ -189,7 +190,7 @@
         if (online) {
             const o = [];
             if (!online.loggato) o.push({ nome: 'entra', etichetta: T.entra, attiva: true });
-            else if (s.fase === 'attesa') o.push({ nome: 'copia', etichetta: T.copia, attiva: true });
+            else if (s.fase === 'attesa') o.push({ nome: 'copiaCodice', etichetta: T.copiaCodice, attiva: true }, { nome: 'copia', etichetta: T.copia, attiva: true });
             else if (s.fase === 'contata') o.push({ nome: 'prossima', etichetta: T.prossima, attiva: true });
             else if (s.fase === 'finita') o.push({ nome: 'prossima', etichetta: T.nuova, attiva: true });
             o.push({ nome: 'esci', etichetta: T.esci, attiva: true });
@@ -249,7 +250,8 @@
         if (nome === 'sfida') { sfida(); return; }
         if (online) {
             if (nome === 'esci') location.href = location.pathname;
-            else if (nome === 'entra') location.href = new URL('../#conto', location.href).href;
+            else if (nome === 'entra') location.href = new URL('../?dopo=' + encodeURIComponent(location.pathname + location.search) + '#conto', location.href).href;
+            else if (nome === 'copiaCodice') (navigator.clipboard ? navigator.clipboard.writeText(online.codice) : Promise.reject()).then(() => vista.annuncia(T.codiceCopiato)).catch(() => {});
             else if (nome === 'copia') (navigator.clipboard ? navigator.clipboard.writeText(linkStanza()) : Promise.reject()).then(() => { nota = ''; online.errore = ''; vista.annuncia(T.copiato); if (vista.dopo) vista.dopo(); }).catch(() => {});
             else if (nome === 'prossima') manda({ azione: 'prossima' });
             return;
@@ -377,7 +379,7 @@
     async function sfida() {
         const sb = conto();
         const { data } = sb ? await sb.auth.getSession() : { data: {} };
-        if (!data || !data.session) { location.href = new URL('../#conto', location.href).href; return; }
+        if (!data || !data.session) { location.href = new URL('../?dopo=' + encodeURIComponent(location.pathname) + '#conto', location.href).href; return; }
         try { const r = await chiama({ azione: 'crea' }); location.href = location.pathname + '?stanza=' + r.codice; }
         catch (e) { nota = e.message; disegna(); }
     }
@@ -394,6 +396,13 @@
             .subscribe();
         setInterval(() => { if (!doc.hidden) aggiorna(); }, 6000);
     }
+
+    doc.querySelectorAll('[data-codice-form]').forEach(f => f.addEventListener('submit', e => {
+        e.preventDefault();
+        const c = (f.codice.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+        if (c.length === 5) location.href = location.pathname + '?stanza=' + c;
+        else f.codice.focus();
+    }));
 
     if (online) avviaOnline();
     else if (webgl() && qui && window.OAKVX.regia && !/[?&]tavolo=2d/.test(location.search)) avvia3D().catch(e => { console.warn('scopa 3d non disponibile:', e); avvia2D(); });

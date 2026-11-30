@@ -3,6 +3,11 @@
 <section class="gioco" aria-labelledby="gioco-titolo">
     <div class="gioco__testa">
         <h1 class="gioco__titolo" id="gioco-titolo" data-i18n-html="sp.title">Scopa. <em>Settebello o niente.</em></h1>
+        <form class="codice-form" data-codice-form>
+            <label for="codice-scopa" data-i18n="gm.code">Hai un codice?</label>
+            <input id="codice-scopa" name="codice" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" maxlength="5" pattern="[A-Za-z0-9]{5}" placeholder="AB3CD" required>
+            <button type="submit" data-i18n="gm.codeGo">Entra</button>
+        </form>
     <a class="gioco__regole t-meta" href="#regole-titolo" data-i18n="gm.rulesLink">Come si gioca ↓</a>
     </div>
     <div data-gioco="scopa"></div>

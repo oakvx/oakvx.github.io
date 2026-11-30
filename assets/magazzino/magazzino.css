@@ -182,3 +182,15 @@ body:has(.pagina--magazzino) .testata::before { opacity: 1; background: linear-g
     .pagina--magazzino .bj3d__azioni > * { grid-column: span 3; min-height: 44px; padding: .5rem .4rem; font-size: .72rem; }
     .pagina--magazzino .bj3d__azioni > .bj3d__azione--carta { grid-column: span 2; font-size: .82rem; }
 }
+
+/* "Hai un codice?": entra in una stanza della Scopa in due */
+.codice-form { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; pointer-events: auto; }
+.codice-form label { font: 400 .78rem/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--bianco-80); }
+.codice-form input {
+    width: 7.5rem; min-height: 44px; padding: .4rem .7rem; border-radius: 8px; border: 1px solid var(--bianco-40);
+    background: rgb(5 5 5 / .6); color: var(--bianco); font: 600 1.05rem/1 var(--mono); letter-spacing: .2em; text-transform: uppercase;
+}
+.codice-form button { min-height: 44px; padding: .4rem 1rem; border-radius: 8px; border: 0; background: var(--cremisi); color: #fff; font: 700 .85rem/1 var(--sans); cursor: pointer; }
+.codice-form--chiaro { margin: -.2rem 0 1.1rem; }
+.codice-form--chiaro label { color: rgb(22 18 14 / .62); }
+.codice-form--chiaro input { background: #fff; color: #16120e; border: 2px solid rgb(22 18 14 / .18); }

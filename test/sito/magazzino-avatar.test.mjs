@@ -16,7 +16,7 @@ test('modello e anteprima puntano a file che esistono', () => {
     A.PERSONAGGI.forEach((n, i) => {
         assert.ok(A.modello({ personaggio: i }).endsWith(`assets/magazzino/personaggi/${n}.glb`));
         assert.ok(existsSync(new URL(`../../assets/magazzino/personaggi/${n}.glb`, import.meta.url)), n);
-        assert.ok(existsSync(new URL(`../../assets/magazzino/personaggi/anteprime/${n}.png`, import.meta.url)), n);
+        assert.ok(existsSync(new URL(`../../assets/magazzino/personaggi/ritratti/${n}.webp`, import.meta.url)), n);
     });
 });
 

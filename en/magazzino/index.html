@@ -235,6 +235,11 @@
 
         <section class="mgp-giochi" aria-labelledby="giochi-titolo">
             <h2 class="mgp-giochi__titolo" id="giochi-titolo" data-i18n="mg.shelfAName">Cards</h2>
+            <form class="codice-form codice-form--chiaro" data-codice-form action="scopa/">
+                <label for="codice-mg" data-i18n="gm.codeScopa">Got a code for a Scopa game?</label>
+                <input id="codice-mg" name="codice" type="text" autocomplete="off" autocapitalize="characters" maxlength="5" pattern="[A-Za-z0-9]{5}" placeholder="AB3CD" required>
+                <button type="submit" data-i18n="gm.codeGo">Join</button>
+            </form>
             <ul class="mgp-giochi__elenco">
             <li class="gioco-card" data-cassa="blackjack"><a href="/en/magazzino/blackjack/" data-velo-n="M.1">
                 <img src="/assets/magazzino/copertine/blackjack.webp" width="800" height="413" alt="" loading="lazy">
@@ -272,6 +277,7 @@
             <p class="conto__stato" data-conto-stato aria-live="polite"></p>
         </div>
         <div class="conto__dentro" data-conto-dentro hidden>
+            <p class="conto__benvenuto" data-conto-benvenuto hidden role="status"></p>
             <form class="conto__profilo" data-conto-salva>
                 <div class="conto__avatar" data-conto-avatar></div>
                 <div class="conto__campi">

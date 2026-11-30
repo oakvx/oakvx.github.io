@@ -20,12 +20,12 @@
     }
     const nome = a => PERSONAGGI[normalizza(a).personaggio];
     const modello = a => `${radice}assets/magazzino/personaggi/${nome(a)}.glb`;
-    const anteprima = a => `${radice}assets/magazzino/personaggi/anteprime/${nome(a)}.png`;
+    const anteprima = a => `${radice}assets/magazzino/personaggi/ritratti/${nome(a)}.webp`;
 
     /** <img> dell'anteprima, come stringa. */
     function img(a, titolo = '') {
         const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-        return `<img src="${anteprima(a)}" width="64" height="64" alt="${esc(titolo)}" loading="lazy">`;
+        return `<img src="${anteprima(a)}" width="256" height="256" alt="${esc(titolo)}" loading="lazy">`;
     }
 
     function aCaso(rnd = Math.random) { return { personaggio: Math.floor(rnd() * PERSONAGGI.length) }; }

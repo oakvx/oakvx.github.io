@@ -397,3 +397,18 @@ body:has(.mgp)::before { opacity: .03; }
 .mg3d__menu b { font: 700 .95rem/1.2 var(--sans); padding: 0 .2rem .2rem; }
 .mg3d__menu button { min-height: 40px; padding: .4rem .8rem; border: 0; border-radius: 8px; background: #16120e; color: #f4f1ea; font: 700 .85rem/1 var(--sans); cursor: pointer; text-align: left; }
 .mg3d__menu button + button { background: rgb(22 18 14 / .08); color: #16120e; }
+
+/* ritratti dei personaggi (render 256 px, sfondo trasparente): sempre su un cerchio caldo */
+.conto__avatar, .conto-personaggio, .conto-amico__avatar img, .conto-classifica__avatar img {
+    background: radial-gradient(circle at 50% 38%, #fff7ec 0 45%, #ecd9bb 100%);
+}
+.conto__avatar { border-radius: 50%; aspect-ratio: 1; max-width: 12rem; box-shadow: inset 0 0 0 3px #fff, 0 6px 18px -8px rgb(40 22 6 / .5); overflow: hidden; }
+.conto__avatar img { width: 100%; height: 100%; object-fit: cover; }
+.conto__personaggi { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: .5rem; }
+.conto-personaggio { border-radius: 50%; border-width: 3px; overflow: hidden; transition: transform .15s; }
+.conto-personaggio:hover { transform: translateY(-2px); }
+.conto-personaggio img { object-fit: cover; }
+.conto-personaggio[aria-pressed="true"] { border-color: var(--cremisi); box-shadow: 0 0 0 3px rgb(200 16 53 / .2); }
+.conto-amico__avatar img, .conto-classifica__avatar img { object-fit: cover; box-shadow: inset 0 0 0 2px #fff; }
+.conto__benvenuto { margin-bottom: 1.2rem; padding: .9rem 1.1rem; border-radius: 12px; background: #fff4d1; border: 2px solid var(--giallo); font: 600 1rem/1.4 var(--sans); }
+.conto__benvenuto[hidden] { display: none; }

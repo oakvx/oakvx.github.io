@@ -89,7 +89,7 @@ body:has(.mgp)::before { opacity: .03; }
 .dc__pronomi[hidden] { display: none; }
 .dc__tag { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
 .dc__tag[hidden] { display: none; }
-.dc__tag span { padding: 1px 6px; border-radius: 6px; background: var(--dc-velo); font-size: .78rem; }
+.dc__tag span { padding: 1px 6px; border-radius: 6px; background: var(--dc-velo); font-size: .82rem; }
 .dc__tag img { border-radius: 3px; }
 .dc__tag img[hidden] { display: none; }
 .dc__badge { display: flex; flex-wrap: wrap; gap: 4px; width: max-content; padding: 4px 6px; border-radius: 8px; background: var(--dc-velo); list-style: none; }
@@ -115,7 +115,7 @@ body:has(.mgp)::before { opacity: .03; }
 
 .dc__sezione { padding: 12px; border-radius: 10px; background: var(--dc-velo); }
 .dc__sezione[hidden] { display: none; }
-.dc__titoletto { font-weight: 700; font-size: .78rem; line-height: 1.3; font-family: inherit; margin-bottom: 6px; }
+.dc__titoletto { font-weight: 700; font-size: .82rem; line-height: 1.3; font-family: inherit; margin-bottom: 6px; }
 .dc__titoletto ~ .dc__titoletto { margin-top: 12px; }
 .dc__sezione p { font-size: .9rem; line-height: 1.4; }
 .dc__bio { white-space: pre-line; }
@@ -143,7 +143,7 @@ body:has(.mgp)::before { opacity: .03; }
 .dc__ico { width: 22px; height: 22px; flex: none; fill: currentColor; padding: 6px; box-sizing: content-box; border-radius: 50%; background: var(--dc-velo); }
 .dc__collegamento-nome { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dc__spunta { width: 15px; height: 15px; flex: none; fill: #23a55a; }
-.dc__numero { margin-left: auto; color: var(--dc-tenue); font-size: .8rem; white-space: nowrap; }
+.dc__numero { margin-left: auto; color: var(--dc-tenue); font-size: .82rem; white-space: nowrap; }
 .dc__numero b { color: var(--dc-testo); }
 .dc__fuori { width: 14px; height: 14px; flex: none; margin-left: auto; color: var(--dc-tenue); }
 .dc__numero + .dc__fuori { margin-left: 4px; }

@@ -309,8 +309,10 @@
             calmo: calmo()
         });
         if (!ok) return;
-        // subito dopo la pagina: chi clicca presto deve trovarla pronta
-        const dopo = () => setTimeout(caricaPistola, 0);
+        // quando il browser è libero: non ruba banda e CPU al primo disegno della pagina
+        const dopo = () => 'requestIdleCallback' in window
+            ? requestIdleCallback(caricaPistola, { timeout: 2500 })
+            : setTimeout(caricaPistola, 1200);
         if (document.readyState === 'complete') dopo(); else addEventListener('load', dopo, { once: true });
         // chi punta subito un link non deve aspettare l'inattività
         document.addEventListener('pointerover', e => {

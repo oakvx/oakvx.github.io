@@ -188,7 +188,7 @@ export async function creaMagazzino(contenitore, { acceso = false, lingua = 'it'
     const corsia = K(), CASSE = corsia.CASSE, N = CASSE.length;
     const telefono = matchMedia('(max-width: 760px)').matches;
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, telefono ? 1.5 : 2));
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.35; renderer.outputColorSpace = THREE.SRGBColorSpace;
     contenitore.prepend(renderer.domElement);
@@ -202,7 +202,7 @@ export async function creaMagazzino(contenitore, { acceso = false, lingua = 'it'
     /* luci: ambiente, un faro con le ombre che segue la camera, quattro neon */
     const emisfero = new THREE.HemisphereLight('#c9d8ff', '#2a1a10', 0);
     const faro = new THREE.SpotLight('#fff1d6', 0, 14, .9, .6, 1.4);
-    faro.castShadow = true; faro.shadow.mapSize.set(telefono ? 1024 : 2048, telefono ? 1024 : 2048); faro.shadow.bias = -.0005; faro.shadow.radius = 3;
+    faro.castShadow = true; faro.shadow.mapSize.set(1024, 1024); faro.shadow.bias = -.0005; faro.shadow.radius = 3;
     faro.position.set(0, 3.2, 2.6); scena.add(emisfero, faro, faro.target);
     const NEON_X = [-.7, 1.3, 3.3, 5.3];
     const neonMat = NEON_X.map(() => new THREE.MeshStandardMaterial({ color: '#222', emissive: '#e8f2ff', emissiveIntensity: 0 }));

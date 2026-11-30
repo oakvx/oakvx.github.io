@@ -1,5 +1,7 @@
 # Home con più respiro
 
+> Stato: implementato il 2026-11-30 secondo `docs/superpowers/plans/2026-11-30-home-respiro.md`. In più: tolte anche le croci d'angolo dell'apertura della home; la disponibilità sta a destra, sotto il filetto.
+
 ## Perché
 
 oakvx vuole il sito "più curato e più premium". La home è troppo piena: vuole più spazio e meno elementi.

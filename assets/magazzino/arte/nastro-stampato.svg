@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="40" viewBox="0 0 360 40">
-  <rect width="360" height="40" fill="#C81035"/>
-  <rect y="3" width="360" height="1.5" fill="#fff" fill-opacity=".25"/>
-  <rect y="35.5" width="360" height="1.5" fill="#000" fill-opacity=".18"/>
-  <g font-family="Archivo, 'Arial Narrow', sans-serif" font-weight="800" font-size="17" letter-spacing="2.5" fill="#F4F1EA">
-    <text x="12" y="26.5">MAGAZZINO</text><text x="140" y="26.5">✦</text><text x="166" y="26.5">OAKVX.</text><text x="258" y="26.5">✦</text><text x="284" y="26.5">M-01</text>
-  </g>
-</svg>

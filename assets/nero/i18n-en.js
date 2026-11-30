@@ -510,7 +510,7 @@ window.OAKVX_EN = {
     'gm.briscola': "Briscola",
     'gm.scopa': "Scopa",
     'gm.scala40': "Scala 40",
-    'cr.magazzinoProfilo': "In the Warehouse, the social icons come from <a href=\"https://simpleicons.org/\">Simple Icons</a> (CC0) and the trademarks belong to their owners; the live Discord profile comes from <a href=\"https://github.com/Phineas/lanyard\">Lanyard</a> and the public profile on <a href=\"https://dcdn.dstn.to/\">dstn.to</a>. The shutter clunk is by <a href=\"https://www.kenney.nl/\">Kenney</a> (CC0); the rumble of the metal, the shutter and the cardboard graphics are made in code for this site.",
+    'cr.magazzinoProfilo': "In the Warehouse, the social icons come from <a href=\"https://simpleicons.org/\">Simple Icons</a> (CC0) and the trademarks belong to their owners; the live Discord profile comes from <a href=\"https://github.com/Phineas/lanyard\">Lanyard</a> and the public profile on <a href=\"https://dcdn.dstn.to/\">dstn.to</a>. The shutter clunk is by <a href=\"https://www.kenney.nl/\">Kenney</a> (CC0). The shutter metal is <a href=\"https://polyhaven.com/a/painted_metal_shutter\">Painted Metal Shutter</a> from Poly Haven (photo by Charlotte Baglioni, CC0), tinted crimson; the cardboard background and the hazard tape are <a href=\"https://ambientcg.com/a/Cardboard002\">Cardboard002</a> and <a href=\"https://ambientcg.com/a/Sticker001\">Sticker001</a> from ambientCG (CC0). The rumble of the metal, the stencil and the stickers are made in code for this site.",
     'cr.carte': "The Sicilian cards in Scopa and Briscola are scans of a traditional deck, cut out card by card.",
     'mgp.clubAlt': "Club from the Sicilian deck",
     'mgp.socialAria': "Socials",

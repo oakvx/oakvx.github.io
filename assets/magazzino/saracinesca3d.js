@@ -47,7 +47,7 @@ export async function creaSaracinesca(contenitore, { lingua = 'it' } = {}) {
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.4;
     renderer.domElement.setAttribute('aria-hidden', 'true');
 
     const scena = new THREE.Scene();
@@ -71,7 +71,17 @@ export async function creaSaracinesca(contenitore, { lingua = 'it' } = {}) {
     if (mappa) { mappa.colorSpace = THREE.SRGBColorSpace; mappa.anisotropy = 4; }
 
     // la vernice: il cremisi sotto, la grafica sopra (la grafica ha lo sfondo trasparente)
-    const materiale = new THREE.MeshStandardMaterial({ color: '#c0102f', metalness: .55, roughness: .42 });
+    // lamiera vera (Poly Haven, Painted Metal Shutter, CC0): colore, rilievo e ruvidezza/metallo; il cremisi la tinge
+    const caricatore = new THREE.TextureLoader();
+    const tex = (nome, srgb) => new Promise(ok => caricatore.load(new URL(`arte/${nome}`, import.meta.url).href, t => {
+        t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(W / H, 1); t.anisotropy = 4;
+        if (srgb) t.colorSpace = THREE.SRGBColorSpace; ok(t);
+    }, undefined, () => ok(null)));
+    const [lamiera, rilievo, arm] = await Promise.all([tex('lamiera.webp', true), tex('lamiera-rilievo.webp'), tex('lamiera-arm.webp')]);
+    const materiale = new THREE.MeshStandardMaterial({
+        color: '#ff4466', map: lamiera, normalMap: rilievo, normalScale: new THREE.Vector2(1.2, 1.2),
+        roughnessMap: arm, metalnessMap: arm, roughness: 1, metalness: .55
+    });
     const materialeArte = mappa ? new THREE.MeshStandardMaterial({ map: mappa, transparent: true, metalness: .2, roughness: .6, polygonOffset: true, polygonOffsetFactor: -1 }) : null;
 
     const stecche = [];
@@ -145,7 +155,7 @@ export async function creaSaracinesca(contenitore, { lingua = 'it' } = {}) {
         distruggi() {
             cancelAnimationFrame(raf);
             scena.traverse(o => { if (o.geometry) o.geometry.dispose(); });
-            materiale.dispose(); materialeArte?.dispose(); mappa?.dispose();
+            materiale.dispose(); materialeArte?.dispose(); mappa?.dispose(); lamiera?.dispose(); rilievo?.dispose(); arm?.dispose();
             renderer.dispose();
             renderer.domElement.remove();
         }

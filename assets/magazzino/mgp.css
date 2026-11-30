@@ -13,7 +13,7 @@
     position: relative;
     min-height: 100vh;
     padding: calc(var(--testata) + clamp(1rem, 2.5vw, 2.2rem)) var(--bordo) clamp(3rem, 6vw, 5rem);
-    background: #b88b5c url("arte/kraft.svg") center / 480px;
+    background: #c09060 url("arte/cartone.webp") center / 420px;
     color: var(--inchiostro);
     isolation: isolate;
 }
@@ -23,8 +23,9 @@ body:has(.mgp)::before { opacity: .03; }
 .mgp::before, .mgp::after {
     content: ""; position: absolute; z-index: -1; pointer-events: none;
 }
-.mgp::before { width: 220px; height: 60px; top: 7.5rem; right: 3%; background: url("arte/nastro.svg") center / contain no-repeat; rotate: -8deg; opacity: .9; }
-.mgp::after { width: 96px; height: 70px; bottom: 9rem; left: 2.4%; background: url("arte/etichetta-fragile.svg") center / contain no-repeat; rotate: 7deg; }
+/* nastro segnaletico vero (ambientCG Sticker001) attraverso il cartone */
+.mgp::before { left: -4%; right: -4%; height: 42px; bottom: 11rem; background: url("arte/nastro-segnaletico.webp") left center / auto 100% repeat-x; rotate: -3deg; box-shadow: 0 6px 12px rgb(40 22 6 / .35); opacity: .95; }
+.mgp::after { content: none; }
 
 .mgp-griglia {
     max-width: 1360px; margin: 0 auto;
@@ -64,10 +65,10 @@ body:has(.mgp)::before { opacity: .03; }
 
 .dc__banner {
     height: 120px;
-    background-color: color-mix(in srgb, var(--tema-1) 70%, #c81035);
-    background-image: url("arte/nastro-stampato.svg"), repeating-linear-gradient(-45deg, #b60e30 0 14px, #c81035 14px 28px);
-    background-size: auto 30px, auto;
-    background-position: -40px 22%, 0 0;
+    background-color: #c09060;
+    background-image: url("arte/nastro-segnaletico.webp"), url("arte/cartone.webp");
+    background-size: auto 34px, 300px;
+    background-position: -30px 26%, center;
     background-repeat: repeat-x, repeat;
 }
 .dc__avatar { position: absolute; left: 16px; top: 72px; width: 92px; height: 92px; }
@@ -278,14 +279,16 @@ body:has(.mgp)::before { opacity: .03; }
 .saracinesca__stecca {
     position: absolute; left: 0; right: 0; top: calc(var(--i) * var(--h)); height: calc(var(--h) + 1px);
     z-index: var(--i);
-    background-color: #b50d2f;
+    /* lamiera vera (Poly Haven, Painted Metal Shutter) tinta di cremisi, con la grafica sopra */
+    background-color: #f0244c;
     background-image:
         url("arte/saracinesca.svg"),
-        linear-gradient(180deg, rgb(255 255 255 / .22) 0, rgb(255 255 255 / .05) 18%, rgb(0 0 0 / .0) 45%, rgb(0 0 0 / .22) 82%, rgb(0 0 0 / .5) 100%),
-        repeating-linear-gradient(90deg, rgb(0 0 0 / .05) 0 2px, transparent 2px 160px);
-    background-size: 100vw 100dvh, 100% 100%, auto;
+        linear-gradient(180deg, rgb(255 255 255 / .16) 0, rgb(0 0 0 / 0) 40%, rgb(0 0 0 / .18) 85%, rgb(0 0 0 / .42) 100%),
+        url("arte/lamiera.webp");
+    background-size: 100vw 100dvh, 100% 100%, auto calc(var(--h) * 2);
     background-position: center calc(var(--i) * var(--h) * -1), 0 0, 0 0;
-    background-repeat: no-repeat;
+    background-repeat: no-repeat, no-repeat, repeat;
+    background-blend-mode: normal, normal, multiply;
     box-shadow: 0 -1px 0 rgb(0 0 0 / .35) inset;
     transition: transform .7s cubic-bezier(.62, 0, .32, 1) var(--ritardo, 0ms);
     will-change: transform;

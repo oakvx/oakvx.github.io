@@ -189,7 +189,7 @@ export async function creaMagazzino(contenitore, { acceso = false, lingua = 'it'
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, telefono ? 1.5 : 2));
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1; renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.35; renderer.outputColorSpace = THREE.SRGBColorSpace;
     contenitore.prepend(renderer.domElement);
     renderer.domElement.setAttribute('aria-hidden', 'true');
     renderer.domElement.style.touchAction = 'pan-y';
@@ -326,9 +326,9 @@ export async function creaMagazzino(contenitore, { acceso = false, lingua = 'it'
     let luceOn = acceso || calmo(), accendendo = false, t0acc = 0, risolvi = null, promessaAcc = Promise.resolve();
     function applicaLuce(lums, tutta) {
         const media = lums.reduce((a, b) => a + b, 0) / lums.length;
-        emisfero.intensity = .07 + .55 * media;
+        emisfero.intensity = .14 + .95 * media;
         faro.intensity = tutta ? 34 : 34 * media;
-        lums.forEach((v, i) => { neonMat[i].emissiveIntensity = v * 2.6; neonLuce[i].intensity = v * 5.5; });
+        lums.forEach((v, i) => { neonMat[i].emissiveIntensity = v * 2.8; neonLuce[i].intensity = v * 7.5; });
         luceLampada.intensity = .5 + (tutta ? 1.4 : 1.4 * media); lampadina.material.emissiveIntensity = .5 + 2 * media;
     }
     applicaLuce(luceOn ? [1, 1, 1, 1] : [0, 0, 0, 0], luceOn);
@@ -361,7 +361,7 @@ export async function creaMagazzino(contenitore, { acceso = false, lingua = 'it'
     }
     let giu = null;
     const cv = renderer.domElement;
-    cv.addEventListener('pointerdown', ev => { giu = { x: ev.clientX, camX0: camXT, mosso: false, tipo: ev.pointerType }; cv.setPointerCapture(ev.pointerId); });
+    cv.addEventListener('pointerdown', ev => { giu = { x: ev.clientX, t: ora(), camX0: camXT, mosso: false, tipo: ev.pointerType }; cv.setPointerCapture(ev.pointerId); });
     cv.addEventListener('pointermove', ev => {
         if (giu) {
             const dx = ev.clientX - giu.x;
@@ -372,7 +372,14 @@ export async function creaMagazzino(contenitore, { acceso = false, lingua = 'it'
     const rilascia = ev => {
         if (!giu) return;
         const g = giu; giu = null;
-        if (g.mosso) { const i = corsia.cassaVicina(camXT); if (i !== selezione) seleziona(i); return; }
+        if (g.mosso) {
+            // una strisciata veloce passa alla cassa accanto, anche se il dito si è mosso poco
+            const verso = corsia.gesto(ev.clientX - g.x, ora() - g.t);
+            const aperte = CASSE.map((c, k) => (c.aperta ? k : -1)).filter(k => k >= 0);
+            const k = aperte.indexOf(selezione);
+            if (verso && k >= 0) { const j = aperte[Math.min(aperte.length - 1, Math.max(0, k + verso))]; if (j !== selezione) { seleziona(j); return; } }
+            const i = corsia.cassaVicina(camXT); if (i !== selezione) seleziona(i); return;
+        }
         if (!luceOn) { accendi(); return; }
         const i = cassaSotto(ev);
         if (i < 0) return;

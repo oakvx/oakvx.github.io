@@ -510,6 +510,7 @@ window.OAKVX_EN = {
     'gm.briscola': "Briscola",
     'gm.scopa': "Scopa",
     'gm.scala40': "Scala 40",
+    'cr.magazzinoProfilo': "In the Warehouse, the social icons come from <a href=\"https://simpleicons.org/\">Simple Icons</a> (CC0) and the trademarks belong to their owners; the live Discord profile comes from <a href=\"https://github.com/Phineas/lanyard\">Lanyard</a> and the public profile on <a href=\"https://dcdn.dstn.to/\">dstn.to</a>. The shutter clunk is by <a href=\"https://www.kenney.nl/\">Kenney</a> (CC0); the rumble of the metal, the shutter and the cardboard graphics are made in code for this site.",
     'mgp.socialAria': "Socials",
     'mgp.avatarAlt': "oakvx's Discord avatar",
     'mgp.offline': "Offline",

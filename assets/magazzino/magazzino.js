@@ -16,7 +16,7 @@
         chiusa: 'That one’s still packed. Come back later.',
         casse: {
             blackjack: 'The dealer is in no hurry. Neither am I.', briscola: 'Briscola. Keep an eye on the trump.', scopa: 'Everyone wants the settebello.',
-            'scala-40': 'Forty to open. Always forty.', 'gioco-3d': 'The 3D one. About a quarter of an hour.', terminale: 'Talk to the machine. I don’t talk much.'
+            'scala-40': 'Forty to open. Always forty.'
         }
     } : {
         luce: 'Eh. Finalmente la luce.',
@@ -24,7 +24,7 @@
         chiusa: 'Quella è ancora imballata. Torna dopo.',
         casse: {
             blackjack: 'Il banco non ha fretta. Io nemmeno.', briscola: 'Briscola. Occhio alla briscola.', scopa: 'Il settebello lo vogliono tutti.',
-            'scala-40': 'Quaranta per aprire. Sempre quaranta.', 'gioco-3d': 'Quello in 3D. Un quarto d’ora, circa.', terminale: 'Parla con la macchina. Io parlo poco.'
+            'scala-40': 'Quaranta per aprire. Sempre quaranta.'
         }
     };
 

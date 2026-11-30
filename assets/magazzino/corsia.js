@@ -7,14 +7,12 @@
 
     const LARGHEZZA_CASSA = .52, PROFONDITA_CASSA = .38, ALTEZZA_CASSA = .34, PASSO = .72, Y_RIPIANO_ALTO = 1.02;
 
-    // le casse: sei giochi pronti (ripiano basso), sette ancora negli scatoloni (ripiano alto, chiuse)
+    // le casse: quattro giochi di carte pronti (ripiano basso), sette ancora negli scatoloni (ripiano alto, chiuse)
     const CASSE = [
         { id: 'blackjack', codice: 'A-01', nome: 'Blackjack', nomeEn: 'Blackjack', emblema: 'fiche', aperta: true, href: 'blackjack/', livello: 0 },
         { id: 'briscola', codice: 'A-02', nome: 'Briscola', nomeEn: 'Briscola', emblema: 'carta-asso', aperta: true, href: 'briscola/', livello: 0 },
         { id: 'scopa', codice: 'A-03', nome: 'Scopa', nomeEn: 'Scopa', emblema: 'scopa', aperta: true, href: 'scopa/', livello: 0 },
         { id: 'scala-40', codice: 'A-04', nome: 'Scala 40', nomeEn: 'Scala 40', emblema: 'scala', aperta: true, href: 'scala-40/', livello: 0 },
-        { id: 'gioco-3d', codice: 'C-01', nome: 'Il gioco 3D', nomeEn: 'The 3D game', emblema: 'cubo-occhio', aperta: true, href: '../gioco/', livello: 0 },
-        { id: 'terminale', codice: 'C-02', nome: 'Il terminale', nomeEn: 'The terminal', emblema: 'monitor', aperta: true, href: '../chi-sono/#term-titolo', livello: 0 },
         { id: 'roulette', codice: 'B-01', nome: 'Roulette', nomeEn: 'Roulette', emblema: 'ruota', aperta: false, href: null, livello: 1 },
         { id: 'texas', codice: 'B-02', nome: 'Texas hold’em', nomeEn: 'Texas hold’em', emblema: 'cappello', aperta: false, href: null, livello: 1 },
         { id: 'solitario', codice: 'B-03', nome: 'Solitario', nomeEn: 'Solitaire', emblema: 'carta-sola', aperta: false, href: null, livello: 1 },
@@ -105,6 +103,13 @@
         });
     }
 
+
+    /** Strisciata sul capannone: -1 cassa precedente, 1 successiva, 0 niente (troppo corta o troppo lenta). */
+    function gesto(dx, dt) {
+        if (Math.abs(dx) < 40 || dt > 600) return 0;
+        return dx < 0 ? 1 : -1;
+    }
+
     const OAKVX = window.OAKVX || (window.OAKVX = {});
-    OAKVX.corsia = { CASSE, postoCassa, limitiCamera, cassaVicina, riempimento, puffo, poseAnnoiato, occhiAnnoiato, accensione, LARGHEZZA_CASSA, PROFONDITA_CASSA, ALTEZZA_CASSA, PASSO, Y_RIPIANO_ALTO, X_BANCONE, X_FINE };
+    OAKVX.corsia = { gesto, CASSE, postoCassa, limitiCamera, cassaVicina, riempimento, puffo, poseAnnoiato, occhiAnnoiato, accensione, LARGHEZZA_CASSA, PROFONDITA_CASSA, ALTEZZA_CASSA, PASSO, Y_RIPIANO_ALTO, X_BANCONE, X_FINE };
 })();

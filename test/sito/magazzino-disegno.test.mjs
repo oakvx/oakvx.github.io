@@ -30,3 +30,14 @@ test('dorso dei due mazzi', () => {
     assert.ok(D.dorso('siciliane').startsWith('<svg') && D.dorso('francesi').startsWith('<svg'));
     assert.notEqual(D.dorso('siciliane'), D.dorso('francesi'));
 });
+
+test('carte siciliane vere: percorso dell’immagine e carta disegnata sotto', async () => {
+    const { disegno: Dv } = await carica('assets/magazzino/disegno.js');
+    assert.equal(Dv.immagineSiciliana('denari', 7), 'assets/magazzino/carte-siciliane/denari-7.webp');
+    const svg = Dv.carta({ id: 'x', seme: 'coppe', valore: 1 });
+    if (Dv.carteVere) {
+        assert.ok(svg.includes('carte-siciliane/coppe-1.webp'));
+        assert.ok(svg.indexOf('<image') > svg.indexOf('<rect'), 'l’immagine sta sopra la carta disegnata');
+    } else assert.ok(!svg.includes('<image'), 'spente finché le immagini non ci sono');
+    assert.ok(!Dv.carta({ id: 'y', seme: 'cuori', valore: 5 }).includes('<image'), 'le francesi restano disegnate');
+});

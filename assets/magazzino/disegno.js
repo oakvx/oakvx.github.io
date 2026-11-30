@@ -103,6 +103,27 @@
             `<text x="100" y="160" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="34" fill="${OSSO}">oakvx</text></svg>`;
     }
 
+    /* Carte siciliane vere: un'immagine per carta (assets/magazzino/carte-siciliane/<seme>-<valore>.webp),
+       messa sopra la carta disegnata. Se l'immagine non si carica resta quella disegnata sotto. */
+    // si accende quando le 40 immagini sono nel repository
+    const VERE = false;
+    const CARTELLA = 'assets/magazzino/carte-siciliane/';
+    const immagineSiciliana = (seme, valore) => `${CARTELLA}${seme}-${valore}.webp`;
+    let radice = '/';
+    try {
+        const qui = window.document && window.document.currentScript && window.document.currentScript.src;
+        if (qui) radice = qui.replace(/assets\/magazzino\/disegno\.js.*$/, '');
+    } catch {}
+    const urlSiciliana = (seme, valore) => radice + immagineSiciliana(seme, valore);
+
+    function cartaConFoto(c) {
+        const svg = carta(c);
+        if (!VERE || !SICILIANI.has(c.seme)) return svg;
+        const foto = `<clipPath id="cf-${c.seme}-${c.valore}"><rect x="2" y="2" width="196" height="296" rx="14"/></clipPath>` +
+            `<image href="${urlSiciliana(c.seme, c.valore)}" x="2" y="2" width="196" height="296" preserveAspectRatio="xMidYMid slice" clip-path="url(#cf-${c.seme}-${c.valore})"/>`;
+        return svg.replace(/<\/svg>$/, foto + '</svg>');
+    }
+
     const OAKVX = window.OAKVX || (window.OAKVX = {});
-    OAKVX.disegno = { carta, dorso, nome };
+    OAKVX.disegno = { carta: cartaConFoto, cartaDisegnata: carta, dorso, nome, immagineSiciliana, urlSiciliana, carteVere: VERE };
 })();

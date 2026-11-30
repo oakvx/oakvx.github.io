@@ -300,7 +300,16 @@
             });
         } catch {}
     }
+    // la festa vera è in 3D (nastro3d.js); senza WebGL, con la modalità calma o se il modulo non parte, il nastro CSS
     function festaScopa(mia) {
+        const sotto = mia ? (en ? 'You swept the table' : 'Hai pulito il tavolo') : (en ? `${nomeAltro()} swept the table` : `${nomeAltro()} ha pulito il tavolo`);
+        if (calmo() || !qui || !webgl()) { festaCss(mia); return; }
+        doc.querySelector('.festa-scopa')?.remove();
+        fanfara();
+        if (navigator.vibrate && mia) try { navigator.vibrate([30, 40, 60]); } catch {}
+        import(new URL('nastro3d.js', qui).href).then(m => m.festa3d({ mia, sotto })).catch(e => { console.warn('nastro 3d:', e); festaCss(mia, true); });
+    }
+    function festaCss(mia, giaSuonata = false) {
         doc.querySelector('.festa-scopa')?.remove();
         const f = doc.createElement('div');
         f.className = 'festa-scopa' + (mia ? '' : ' festa-scopa--loro');
@@ -321,10 +330,10 @@
                 c.style.background = colori[i % colori.length];
                 cor.append(c);
             }
-            fanfara();
+            if (!giaSuonata) fanfara();
         }
         doc.body.append(f);
-        if (navigator.vibrate && mia) try { navigator.vibrate([30, 40, 60]); } catch {}
+        if (!giaSuonata && navigator.vibrate && mia) try { navigator.vibrate([30, 40, 60]); } catch {}
         setTimeout(() => f.classList.add('via'), calmo() ? 1400 : 2300);
         setTimeout(() => f.remove(), calmo() ? 1800 : 3000);
     }

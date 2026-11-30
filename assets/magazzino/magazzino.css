@@ -293,3 +293,8 @@ body:has(.pagina--magazzino) .testata::before { opacity: 1; background: linear-g
 
 /* le etichette che nel resto del sito sono in monospazio piccolo qui sono in Bricolage: sotto i 13px non si leggono */
 body:has(.pagina--magazzino) :is(.testata__magazzino, .testata__indice, .tavolo__azione, .bj3d__azione, .codice-form label, .codice-form button) { font-size: max(13px, .82rem); }
+
+/* Scopa! in 3D: la tela trasparente sopra il lampo; il testo per i lettori di schermo resta nel documento */
+.festa-scopa--3d .festa-scopa__tela { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .2s linear; }
+.festa-scopa__voce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.festa-scopa--3d.via { animation: fs-via .45s ease forwards; }

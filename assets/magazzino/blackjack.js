@@ -166,7 +166,7 @@
 
     function chiudi(battute) {
         const e = esito(s);
-        if (e.vincita > 0) dep.paga(e.vincita);
+        dep.chiudiMano(Math.round(e.vincita));
         const puntato = s.mani.reduce((a, m) => a + m.puntata, 0);
         const bj = s.mani.length === 1 && punteggio(s.mani[0].carte).blackjack && e.vincita > puntato;
         finale = (bj ? T.bj + ' ' : '') + (e.vincita > puntato ? T.vinto(e.vincita - puntato) : e.vincita === puntato ? T.pari : T.perso);

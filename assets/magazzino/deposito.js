@@ -28,15 +28,27 @@
         const imposta = n => scrivi(CHIAVE_GETTONI, String(n));
         const valida = n => typeof n === 'number' && Number.isInteger(n) && n > 0;
 
+        // con un account (conto.js) ogni movimento va anche al database, che tiene il saldo vero
+        const segnala = (tipo, n) => { try { window.dispatchEvent(new CustomEvent('oakvx:movimento', { detail: { tipo, n } })); } catch {} };
+
         return {
             saldo,
             scommetti(n) {
                 if (!valida(n) || n > saldo()) return false;
                 imposta(saldo() - n);
+                segnala('punta', n);
                 return true;
             },
             paga(n) { if (valida(n)) imposta(saldo() + n); },
-            ricarica() { if (saldo() < PUNTATA_MINIMA) imposta(SALDO_INIZIALE); },
+            /** Chiude la mano: paga la vincita (anche 0) e lo dice al conto. */
+            chiudiMano(n) {
+                const v = Number.isInteger(n) && n > 0 ? n : 0;
+                if (v) imposta(saldo() + v);
+                segnala('incassa', v);
+            },
+            ricarica() { if (saldo() < PUNTATA_MINIMA) { imposta(SALDO_INIZIALE); segnala('ricarica', 0); } },
+            /** Il saldo che arriva dal database vince su quello del browser. */
+            forza(n) { if (Number.isInteger(n) && n >= 0) imposta(n); },
             salva(gioco, stato) { scrivi(chiavePartita(gioco), JSON.stringify(stato)); },
             riprendi(gioco) {
                 const v = leggi(chiavePartita(gioco));

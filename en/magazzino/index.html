@@ -27,6 +27,9 @@
 <script src="/assets/magazzino/schede.js" defer></script>
 <script src="/assets/magazzino/saracinesca.js" defer></script>
 <script src="/assets/magazzino/magazzino.js" defer></script>
+<script src="/assets/vendor/supabase/supabase.js" defer></script>
+<script src="/assets/magazzino/avatar.js" defer></script>
+<script src="/assets/magazzino/conto.js" defer></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Free card games in the browser | oakvx Warehouse</title>
 <meta name="description" content="The oakvx Warehouse: Sicilian cards, blackjack with fake chips and classics to play in the browser. Free, no sign-up.">
@@ -201,6 +204,7 @@
 <div class="mgp-pannello">
     <div class="mgp-schede" role="tablist" aria-label="Sections" data-i18n-aria="mgp.tabsAria" data-schede>
         <button class="mgp-scheda" type="button" role="tab" id="scheda-magazzino" aria-controls="pannello-magazzino" aria-selected="true" data-i18n="nav.warehouse">Warehouse</button>
+        <button class="mgp-scheda" type="button" role="tab" id="scheda-conto" aria-controls="pannello-conto" aria-selected="false" data-i18n="conto.tab">Your account</button>
     </div>
 
     <div class="mgp-sezione" role="tabpanel" id="pannello-magazzino" aria-labelledby="scheda-magazzino" tabindex="0">
@@ -253,6 +257,53 @@
             </a></li>
             </ul>
         </section>
+    </div>
+
+    <div class="mgp-sezione conto" role="tabpanel" id="pannello-conto" aria-labelledby="scheda-conto" tabindex="0" hidden data-conto>
+        <div class="conto__fuori" data-conto-fuori>
+            <h2 class="mgp-sezione__titolo" data-i18n-html="conto.title">An account of your own. <em>Your chips stay put.</em></h2>
+            <p class="mgp-sezione__coda" data-i18n="conto.coda">Your balance survives a new phone, you get your own avatar and a spot on the leaderboard. No password: I send you a link.</p>
+            <form class="conto__accesso" data-conto-form>
+                <label class="conto__etichetta" for="conto-email" data-i18n="conto.email">Your email</label>
+                <div class="conto__riga"><input id="conto-email" name="email" type="email" required autocomplete="email" placeholder="nome@esempio.it"><button class="conto__bottone" type="submit" data-i18n="conto.send">Send me the link</button></div>
+            </form>
+            <button class="conto__discord" type="button" data-conto-discord><svg class="dc__ico" aria-hidden="true"><use href="/assets/magazzino/arte/social.svg#si-discord"></use></svg><span data-i18n="conto.discord">Sign in with Discord</span></button>
+            <p class="conto__stato" data-conto-stato aria-live="polite"></p>
+        </div>
+        <div class="conto__dentro" data-conto-dentro hidden>
+            <form class="conto__profilo" data-conto-salva>
+                <div class="conto__avatar" data-conto-avatar></div>
+                <div class="conto__campi">
+                    <label class="conto__etichetta" for="conto-nome" data-i18n="conto.name">Name in the Warehouse</label>
+                    <input id="conto-nome" type="text" minlength="3" maxlength="20" pattern="[A-Za-z0-9_.]{3,20}" autocomplete="nickname" data-conto-nome>
+                    <div class="conto__scelte">
+                        <div class="conto-scelta" data-scelta="pelle"><span data-i18n="conto.skin">Skin</span><button type="button" data-verso="-" aria-label="Pelle: precedente">‹</button><output>1 / 1</output><button type="button" data-verso="+" aria-label="Pelle: successivo">›</button></div>
+                        <div class="conto-scelta" data-scelta="capelli"><span data-i18n="conto.hair">Hair</span><button type="button" data-verso="-" aria-label="Capelli: precedente">‹</button><output>1 / 1</output><button type="button" data-verso="+" aria-label="Capelli: successivo">›</button></div>
+                        <div class="conto-scelta" data-scelta="coloreCapelli"><span data-i18n="conto.hairColour">Colour</span><button type="button" data-verso="-" aria-label="Colore: precedente">‹</button><output>1 / 1</output><button type="button" data-verso="+" aria-label="Colore: successivo">›</button></div>
+                        <div class="conto-scelta" data-scelta="maglia"><span data-i18n="conto.shirt">Shirt</span><button type="button" data-verso="-" aria-label="Maglia: precedente">‹</button><output>1 / 1</output><button type="button" data-verso="+" aria-label="Maglia: successivo">›</button></div>
+                        <div class="conto-scelta" data-scelta="cappello"><span data-i18n="conto.hat">Hat</span><button type="button" data-verso="-" aria-label="Cappello: precedente">‹</button><output>1 / 1</output><button type="button" data-verso="+" aria-label="Cappello: successivo">›</button></div>
+                    </div>
+                    <div class="conto__azioni">
+                        <button class="conto__bottone" type="submit" data-i18n="conto.save">Save</button>
+                        <button class="conto__secondario" type="button" data-conto-caso data-i18n="conto.random">Random</button>
+                        <span class="conto__stato" data-conto-esito aria-live="polite"></span>
+                    </div>
+                </div>
+            </form>
+            <div class="conto__colonne">
+                <section class="conto__riquadro">
+                    <h3 class="conto__titoletto" data-i18n="conto.balance">Balance</h3>
+                    <p class="conto__saldo"><b data-conto-saldo>—</b> <span data-i18n="mg.chips">Chips</span></p>
+                    <ul class="conto__movimenti" data-conto-movimenti></ul>
+                    <p class="conto__stato" data-conto-sync aria-live="polite"></p>
+                </section>
+                <section class="conto__riquadro">
+                    <h3 class="conto__titoletto" data-i18n="conto.top">Leaderboard</h3>
+                    <ol class="conto-classifica" data-conto-classifica></ol>
+                </section>
+            </div>
+            <button class="conto__secondario conto__esci" type="button" data-conto-esci data-i18n="conto.logout">Sign out</button>
+        </div>
     </div>
 </div>
 

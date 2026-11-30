@@ -228,32 +228,29 @@
             </div>
         </section>
 
-        <section class="scaffale" aria-labelledby="scaffale-a">
-            <header class="scaffale__testa">
-                <p class="t-meta">(i) <span data-i18n="mg.shelfA">Shelf A</span></p>
-                <h2 id="scaffale-a" data-i18n="mg.shelfAName">Cards</h2>
-            </header>
-            <ul class="casse">
-                <li class="cassa" data-cassa="blackjack"><a class="cassa__link" href="/en/magazzino/blackjack/" data-velo-n="M.1"><p class="cassa__codice t-meta">A-01</p><h3 class="cassa__nome">Blackjack</h3><p class="cassa__riga" data-i18n="mg.bj">You against the dealer, with chips worth nothing.</p><span class="cassa__stato t-meta" data-i18n="mg.play">Play</span></a></li>
-                <li class="cassa" data-cassa="briscola"><a class="cassa__link" href="/en/magazzino/briscola/" data-velo-n="M.2"><p class="cassa__codice t-meta">A-02</p><h3 class="cassa__nome">Briscola</h3><p class="cassa__riga" data-i18n="mg.br">Sicilian cards, one on one. The computer doesn't cheat. I think.</p><span class="cassa__stato t-meta" data-i18n="mg.play">Play</span></a></li>
-                <li class="cassa" data-cassa="scopa"><a class="cassa__link" href="/en/magazzino/scopa/" data-velo-n="M.3"><p class="cassa__codice t-meta">A-03</p><h3 class="cassa__nome">Scopa</h3><p class="cassa__riga" data-i18n="mg.sc">Sicilian cards, settebello and primiera. The computer counts well.</p><span class="cassa__stato t-meta" data-i18n="mg.play">Play</span></a></li>
-                <li class="cassa" data-cassa="scala-40"><a class="cassa__link" href="/en/magazzino/scala-40/" data-velo-n="M.4"><p class="cassa__codice t-meta">A-04</p><h3 class="cassa__nome">Scala 40</h3><p class="cassa__riga" data-i18n="mg.s40">Two decks, four jokers, open with 40.</p><span class="cassa__stato t-meta" data-i18n="mg.play">Play</span></a></li>
-            </ul>
-        </section>
-
-        <section class="scaffale" aria-labelledby="scaffale-b">
-            <header class="scaffale__testa">
-                <p class="t-meta">(ii) <span data-i18n="mg.shelfB">Shelf B</span></p>
-                <h2 id="scaffale-b" data-i18n="mg.shelfBName">Still in the boxes</h2>
-            </header>
-            <ul class="casse casse--piccole">
-                <li class="cassa cassa--chiusa" data-cassa="roulette"><p class="cassa__codice t-meta">B-01</p><h3 class="cassa__nome">Roulette</h3><span class="cassa__stato t-meta" data-i18n="mg.soon">Coming soon</span></li>
-                <li class="cassa cassa--chiusa" data-cassa="texas"><p class="cassa__codice t-meta">B-02</p><h3 class="cassa__nome">Texas hold’em</h3><span class="cassa__stato t-meta" data-i18n="mg.soon">Coming soon</span></li>
-                <li class="cassa cassa--chiusa" data-cassa="solitario"><p class="cassa__codice t-meta">B-03</p><h3 class="cassa__nome" data-i18n="mg.solitaire">Solitaire</h3><span class="cassa__stato t-meta" data-i18n="mg.soon">Coming soon</span></li>
-                <li class="cassa cassa--chiusa" data-cassa="sudoku"><p class="cassa__codice t-meta">B-04</p><h3 class="cassa__nome">Sudoku</h3><span class="cassa__stato t-meta" data-i18n="mg.soon">Coming soon</span></li>
-                <li class="cassa cassa--chiusa" data-cassa="campo-minato"><p class="cassa__codice t-meta">B-05</p><h3 class="cassa__nome" data-i18n="mg.mines">Minesweeper</h3><span class="cassa__stato t-meta" data-i18n="mg.soon">Coming soon</span></li>
-                <li class="cassa cassa--chiusa" data-cassa="dama"><p class="cassa__codice t-meta">B-06</p><h3 class="cassa__nome" data-i18n="mg.draughts">Draughts</h3><span class="cassa__stato t-meta" data-i18n="mg.soon">Coming soon</span></li>
-                <li class="cassa cassa--chiusa" data-cassa="forza-4"><p class="cassa__codice t-meta">B-07</p><h3 class="cassa__nome" data-i18n="mg.four">Four in a row</h3><span class="cassa__stato t-meta" data-i18n="mg.soon">Coming soon</span></li>
+        <section class="mgp-giochi" aria-labelledby="giochi-titolo">
+            <h2 class="mgp-giochi__titolo" id="giochi-titolo" data-i18n="mg.shelfAName">Cards</h2>
+            <ul class="mgp-giochi__elenco">
+            <li class="gioco-card" data-cassa="blackjack"><a href="/en/magazzino/blackjack/" data-velo-n="M.1">
+                <img src="/assets/magazzino/copertine/blackjack.webp" width="800" height="413" alt="" loading="lazy">
+                <span class="gioco-card__testo"><span class="gioco-card__nome" data-velo-nome>Blackjack</span><span class="gioco-card__riga" data-i18n="mg.bj">You against the dealer, with chips worth nothing.</span></span>
+                <span class="gioco-card__gioca" data-i18n="mg.play">Play</span>
+            </a></li>
+            <li class="gioco-card" data-cassa="briscola"><a href="/en/magazzino/briscola/" data-velo-n="M.2">
+                <img src="/assets/magazzino/copertine/briscola.webp" width="800" height="413" alt="" loading="lazy">
+                <span class="gioco-card__testo"><span class="gioco-card__nome" data-velo-nome>Briscola</span><span class="gioco-card__riga" data-i18n="mg.br">Sicilian cards, one on one. The computer doesn't cheat. I think.</span></span>
+                <span class="gioco-card__gioca" data-i18n="mg.play">Play</span>
+            </a></li>
+            <li class="gioco-card" data-cassa="scopa"><a href="/en/magazzino/scopa/" data-velo-n="M.3">
+                <img src="/assets/magazzino/copertine/scopa.webp" width="800" height="413" alt="" loading="lazy">
+                <span class="gioco-card__testo"><span class="gioco-card__nome" data-velo-nome>Scopa</span><span class="gioco-card__riga" data-i18n="mg.sc">Sicilian cards, settebello and primiera. The computer counts well.</span></span>
+                <span class="gioco-card__gioca" data-i18n="mg.play">Play</span>
+            </a></li>
+            <li class="gioco-card" data-cassa="scala-40"><a href="/en/magazzino/scala-40/" data-velo-n="M.4">
+                <img src="/assets/magazzino/copertine/scala-40.webp" width="800" height="413" alt="" loading="lazy">
+                <span class="gioco-card__testo"><span class="gioco-card__nome" data-velo-nome>Scala 40</span><span class="gioco-card__riga" data-i18n="mg.s40">Two decks, four jokers, open with 40.</span></span>
+                <span class="gioco-card__gioca" data-i18n="mg.play">Play</span>
+            </a></li>
             </ul>
         </section>
     </div>

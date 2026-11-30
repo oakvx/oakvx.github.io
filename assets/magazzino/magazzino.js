@@ -34,7 +34,7 @@
     // il testo di ogni cassa si legge dall'elenco in HTML, già nella lingua giusta
     const dalla = {};
     doc.querySelectorAll('[data-cassa]').forEach(li => {
-        dalla[li.dataset.cassa] = { nome: (li.querySelector('.cassa__nome') || {}).textContent || '', riga: (li.querySelector('.cassa__riga') || {}).textContent || '' };
+        dalla[li.dataset.cassa] = { nome: (li.querySelector('.cassa__nome, .gioco-card__nome') || {}).textContent || '', riga: (li.querySelector('.cassa__riga, .gioco-card__riga') || {}).textContent || '' };
     });
 
     const scenaEl = sezione.querySelector('.mg3d__scena'), nomeEl = sezione.querySelector('.mg3d__nome'), rigaEl = sezione.querySelector('.mg3d__riga');

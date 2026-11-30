@@ -24,7 +24,7 @@ body:has(.mgp)::before { opacity: .03; }
     content: ""; position: absolute; z-index: -1; pointer-events: none;
 }
 /* nastro segnaletico vero (ambientCG Sticker001) attraverso il cartone */
-.mgp::before { left: -4%; right: -4%; height: 42px; bottom: 11rem; background: url("arte/nastro-segnaletico.webp") left center / auto 100% repeat-x; rotate: -3deg; box-shadow: 0 6px 12px rgb(40 22 6 / .35); opacity: .95; }
+.mgp::before { left: -4%; right: -4%; height: 42px; bottom: 1.2rem; background: url("arte/nastro-segnaletico.webp") left center / auto 100% repeat-x; rotate: -3deg; box-shadow: 0 6px 12px rgb(40 22 6 / .35); opacity: .95; }
 .mgp::after { content: none; }
 
 .mgp-griglia {
@@ -49,35 +49,35 @@ body:has(.mgp)::before { opacity: .03; }
 .mgp-social { min-width: 0; }
 .dc {
     --tema-1: #faedd9; --tema-2: #faedd9;
-    --dc-testo: #2e2a25; --dc-tenue: #6b645b; --dc-velo: rgb(255 255 255 / .55); --dc-linea: rgb(46 42 37 / .12);
+    --dc-testo: #2e2a25; --dc-tenue: #6b645b; --dc-velo: rgb(46 42 37 / .05); --dc-linea: rgb(46 42 37 / .12);
     position: relative; overflow: hidden;
     border-radius: 16px;
-    background: linear-gradient(180deg, var(--tema-1), var(--tema-2));
+    /* come su Discord: la scheda è neutra; solo con il tema Nitro prende i colori del profilo */
+    background: #fbf9f6;
     box-shadow: var(--ombra);
     color: var(--dc-testo);
     font-family: "gg sans", "Noto Sans", Archivo, "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-stretch: 100%;
 }
-.dc::before { content: ""; position: absolute; inset: 0; background: rgb(255 255 255 / .28); pointer-events: none; }
+.dc::before { content: none; }
+.dc--nitro { background: linear-gradient(180deg, var(--tema-1), var(--tema-2)); }
+.dc--nitro::before { content: ""; position: absolute; inset: 0; background: rgb(255 255 255 / .28); pointer-events: none; }
 .dc--scuro { --dc-testo: #f2efe9; --dc-tenue: #b9b2a8; --dc-velo: rgb(0 0 0 / .32); --dc-linea: rgb(255 255 255 / .12); }
 .dc--scuro::before { background: rgb(0 0 0 / .25); }
 .dc > * { position: relative; }
 
 .dc__banner {
     height: 120px;
-    background-color: #c09060;
-    background-image: url("arte/nastro-segnaletico.webp"), url("arte/cartone.webp");
-    background-size: auto 34px, 300px;
-    background-position: -30px 26%, center;
-    background-repeat: repeat-x, repeat;
+    /* come su Discord: il banner del profilo se c'è, altrimenti il suo colore */
+    background: var(--banner, #faedd9);
 }
 .dc__avatar { position: absolute; left: 16px; top: 72px; width: 92px; height: 92px; }
-.dc__foto { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 6px var(--tema-1); background: var(--tema-1); }
+.dc__foto { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 6px var(--dc-fondo, #fbf9f6); background: var(--dc-fondo, #fbf9f6); }
 .dc__decorazione { position: absolute; inset: -12%; width: 124%; height: 124%; pointer-events: none; }
 .dc__decorazione[hidden] { display: none; }
 .dc__pallino {
     position: absolute; right: -2px; bottom: 2px; width: 26px; height: 26px; border-radius: 50%;
-    border: 5px solid var(--tema-1); background: #80848e;
+    border: 5px solid var(--dc-fondo, #fbf9f6); background: #80848e;
 }
 [data-stato="online"].dc__pallino, [data-stato="online"].dc__stato-pallino { background: #23a55a; }
 [data-stato="idle"].dc__pallino, [data-stato="idle"].dc__stato-pallino { background: #f0b232; }
@@ -104,7 +104,7 @@ body:has(.mgp)::before { opacity: .03; }
     transition: filter .15s, background .15s;
     touch-action: manipulation;
 }
-.dc__messaggio { background: color-mix(in srgb, var(--tema-1) 45%, #4a4135); color: #fff; padding: 0 16px; }
+.dc__messaggio { background: #5865f2; color: #fff; padding: 0 16px; }
 .dc__messaggio svg { width: 18px; height: 18px; fill: currentColor; }
 .dc__icona { width: 44px; background: var(--dc-velo); color: var(--dc-testo); }
 .dc__icona svg { width: 20px; height: 20px; }
@@ -209,42 +209,32 @@ body:has(.mgp)::before { opacity: .03; }
 .mgp .mg3d__nome { font-size: clamp(1.3rem, 2.4vw, 2rem); }
 .mgp .bj3d__azione { min-height: 48px; min-width: 48px; justify-content: center; }
 
-/* scaffali: casse come etichette di spedizione */
-.mgp .scaffale { padding: 0; border: 0; }
-.mgp .scaffale + .scaffale { margin-top: clamp(1.6rem, 3vw, 2.6rem); }
-.mgp .scaffale__testa { margin-bottom: 1rem; }
-.mgp .scaffale__testa h2 { color: var(--inchiostro); }
-.mgp .casse { gap: 1rem; }
-.mgp .cassa {
-    min-height: 11rem;
-    background: #fffdf7;
-    border: 2px solid var(--inchiostro); border-radius: 12px;
-    color: var(--inchiostro);
-    box-shadow: 4px 4px 0 var(--inchiostro);
+/* I giochi: copertine vere (screenshot delle partite) */
+.mgp-giochi__titolo { margin-bottom: 1rem; font: 800 clamp(1.4rem, 2.4vw, 2rem)/1 var(--sans); font-stretch: 70%; text-transform: uppercase; letter-spacing: .03em; color: var(--inchiostro); }
+.mgp-giochi__elenco { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.8rem, 1.6vw, 1.2rem); }
+.gioco-card a {
+    position: relative; display: grid; grid-template-rows: auto 1fr; height: 100%;
+    border-radius: 14px; overflow: hidden; background: #fff; color: var(--inchiostro); text-decoration: none;
+    box-shadow: 0 1px 0 rgb(255 255 255 / .6) inset, 0 10px 24px -14px rgb(40 22 6 / .6), 0 0 0 1px rgb(22 18 14 / .08);
     transition: transform .2s, box-shadow .2s;
 }
-.mgp .casse--piccole .cassa { min-height: 7rem; }
-.mgp .cassa__link { color: inherit; text-decoration: none; border-radius: 10px; }
-.mgp .cassa__codice { background: var(--giallo); color: var(--inchiostro) !important; border: 1.5px solid var(--inchiostro); border-radius: 4px; }
-.mgp .cassa__nome { background: none; padding: 0; color: var(--inchiostro); }
-.mgp .cassa__riga { background: none; padding: 0; color: var(--inchiostro-60); }
-.mgp .cassa:not(.cassa--chiusa) .cassa__stato {
-    padding: .45rem .75rem; border-radius: 8px; background: var(--cremisi); color: #fff !important;
+.gioco-card img { display: block; width: 100%; height: auto; aspect-ratio: 800 / 413; object-fit: cover; background: #0d0a08; }
+.gioco-card__testo { display: grid; gap: .25rem; padding: .85rem 1rem 1rem; padding-right: 5.5rem; }
+.gioco-card__nome { font: 700 1.15rem/1.15 var(--sans); font-stretch: 100%; }
+.gioco-card__riga { color: var(--inchiostro-60); font-size: .92rem; line-height: 1.35; }
+.gioco-card__gioca {
+    position: absolute; right: .9rem; bottom: .95rem;
+    padding: .55rem .9rem; border-radius: 999px; background: var(--cremisi); color: #fff;
+    font: 700 .85rem/1 var(--sans); font-stretch: 100%;
 }
-.mgp .cassa:not(.cassa--chiusa):hover, .mgp .cassa:not(.cassa--chiusa):focus-within {
-    transform: translate(-2px, -2px) rotate(-.5deg); box-shadow: 7px 7px 0 var(--inchiostro); border-color: var(--inchiostro);
-}
-.mgp .cassa--chiusa {
-    opacity: 1; background: repeating-linear-gradient(-45deg, #f1ead8 0 10px, #ebe2cc 10px 20px);
-    border-style: dashed; box-shadow: none;
-}
-.mgp .cassa--chiusa .cassa__nome { color: var(--inchiostro-60); }
-.mgp .cassa--chiusa .cassa__stato { color: var(--inchiostro-60); }
+.gioco-card a:hover, .gioco-card a:focus-visible { transform: translateY(-3px); box-shadow: 0 1px 0 rgb(255 255 255 / .6) inset, 0 16px 30px -14px rgb(40 22 6 / .7), 0 0 0 1px rgb(22 18 14 / .12); }
+@media (max-width: 600px) { .mgp-giochi__elenco { grid-template-columns: 1fr; } }
+:root.calm .gioco-card a { transition: none; }
 
 .mgp .prossimo { position: relative; max-width: 1360px; margin: clamp(2rem, 5vw, 4rem) auto 0; color: var(--inchiostro); }
 .mgp .prossimo .t-meta { color: var(--inchiostro-60); }
 
-:root.calm .dc__messaggio, :root.calm .mgp .cassa, :root.calm .dc__barra i { transition: none; }
+:root.calm .dc__messaggio, :root.calm .dc__barra i { transition: none; }
 
 /* ------------------------------------------------------------- telefono */
 @media (max-width: 900px) {

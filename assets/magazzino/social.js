@@ -141,9 +141,15 @@
 
     function mostraProfilo(p) {
         const pr = D.profilo(p);
-        box.style.setProperty('--tema-1', pr.tema.primario);
-        box.style.setProperty('--tema-2', pr.tema.secondario);
-        box.classList.toggle('dc--scuro', !pr.tema.chiaro);
+        // il colore del banner vale per il banner; i colori della scheda solo con il tema Nitro
+        box.style.setProperty('--banner', pr.tema.primario);
+        if (pr.tema.nitro) {
+            box.style.setProperty('--tema-1', pr.tema.primario);
+            box.style.setProperty('--tema-2', pr.tema.secondario);
+            box.style.setProperty('--dc-fondo', pr.tema.primario);
+            box.classList.add('dc--nitro');
+            box.classList.toggle('dc--scuro', !pr.tema.chiaro);
+        }
         const banner = $('[data-dc-banner]');
         if (pr.banner) banner.style.background = `url("${pr.banner}") center / cover no-repeat`;
         if (pr.bio) $('[data-dc-bio]').textContent = pr.bio;

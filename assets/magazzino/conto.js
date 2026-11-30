@@ -1,5 +1,5 @@
-/* Conto del Magazzino (Supabase): login con link via email o con Discord, profilo con nome e avatar,
-   saldo dei gettoni tenuto dal database e classifica. Senza conto i giochi restano com'erano (gettoni nel browser).
+/* Conto del Magazzino (Supabase): login con link via email o con Discord, profilo con nome e personaggio 3D,
+   saldo dei gettoni tenuto dal database, classifica e amici. Senza conto i giochi restano com'erano.
    Il saldo si muove solo con le funzioni del database punta / incassa / ricarica (vedi docs/supabase/). */
 (() => {
     'use strict';
@@ -8,29 +8,36 @@
     const CHIAVE = 'sb_publishable_hsC1S7L0GEGwijKUdpIrlw_2JUp01nN';   // chiave pubblicabile: è fatta per stare nel sito
 
     const doc = window.document;
-    if (!doc || !window.supabase || !window.OAKVX || !window.OAKVX.deposito) return;
+    if (!doc || !window.supabase || !window.OAKVX || !window.OAKVX.deposito || !window.OAKVX.avatar) return;
     const en = doc.documentElement.lang === 'en';
     const locale = en ? 'en-GB' : 'it-IT';
     const T = en ? {
         mandato: 'Check your inbox: there’s a link to sign in.', erroreMail: 'That didn’t work. Check the address and try again in a minute.',
         discordNo: 'Discord sign-in isn’t switched on yet.', salvato: 'Saved.', nomeNo: '3–20 characters: letters, numbers, dot or underscore.',
-        nomePreso: 'Someone already has that name.', esci: 'Sign out', sync: 'The database didn’t accept that move: the balance is back to the real one.',
-        motivi: { puntata: 'Bet', vincita: 'Win', 'mano persa': 'Lost hand', ricarica: 'Top-up' }, tu: 'you', gettoni: 'chips', nessuno: 'Nobody here yet.'
+        nomePreso: 'Someone already has that name.', sync: 'The database didn’t accept that move: the balance is back to the real one.',
+        motivi: { puntata: 'Bet', vincita: 'Win', 'mano persa': 'Lost hand', ricarica: 'Top-up' }, tu: 'you', nessuno: 'Nobody here yet.',
+        personaggio: n => `Character ${n}`, accetta: 'Accept', rifiuta: 'Decline', annulla: 'Cancel', attesa: 'waiting', togli: 'Remove', sfida: 'Challenge',
+        online: 'online', offline: 'offline', nonTrovato: 'Nobody with that name.', giaAmici: 'You’re already connected.', richiesta: 'Request sent.', seStesso: 'That’s you.',
+        nessunAmico: 'No friends yet. Add someone by name, or tap them in the warehouse.', ricevute: 'Requests', inviate: 'Sent'
     } : {
         mandato: 'Guarda nella posta: c’è un link per entrare.', erroreMail: 'Non è andata. Controlla l’indirizzo e riprova tra un minuto.',
         discordNo: 'L’accesso con Discord non è ancora attivo.', salvato: 'Salvato.', nomeNo: 'Da 3 a 20 caratteri: lettere, numeri, punto o trattino basso.',
-        nomePreso: 'Quel nome ce l’ha già qualcuno.', esci: 'Esci', sync: 'Il database non ha accettato la mossa: il saldo torna quello vero.',
-        motivi: { puntata: 'Puntata', vincita: 'Vincita', 'mano persa': 'Mano persa', ricarica: 'Ricarica' }, tu: 'tu', gettoni: 'gettoni', nessuno: 'Ancora nessuno.'
+        nomePreso: 'Quel nome ce l’ha già qualcuno.', sync: 'Il database non ha accettato la mossa: il saldo torna quello vero.',
+        motivi: { puntata: 'Puntata', vincita: 'Vincita', 'mano persa': 'Mano persa', ricarica: 'Ricarica' }, tu: 'tu', nessuno: 'Ancora nessuno.',
+        personaggio: n => `Personaggio ${n}`, accetta: 'Accetta', rifiuta: 'Rifiuta', annulla: 'Annulla', attesa: 'in attesa', togli: 'Togli', sfida: 'Sfida',
+        online: 'online', offline: 'non c’è', nonTrovato: 'Nessuno con quel nome.', giaAmici: 'Siete già collegati.', richiesta: 'Richiesta mandata.', seStesso: 'Sei tu.',
+        nessunAmico: 'Ancora nessun amico. Aggiungi qualcuno per nome, o toccalo nel capannone.', ricevute: 'Richieste', inviate: 'Mandate'
     };
 
     const sb = window.supabase.createClient(URL_SB, CHIAVE, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce' } });
     const dep = window.OAKVX.deposito.crea();
     const A = window.OAKVX.avatar;
-    let utente = null, profilo = null;
+    let utente = null, profilo = null, avatarBozza = null;
 
     const $ = (s, r = doc) => r.querySelector(s);
     const box = $('[data-conto]');
     const annuncia = (el, testo) => { if (el) el.textContent = testo || ''; };
+    const el = (tag, cls, testo) => { const e = doc.createElement(tag); if (cls) e.className = cls; if (testo != null) e.textContent = testo; return e; };
 
     /* ---------- saldo: il database ha l'ultima parola ---------- */
     function saldoVero(n) {
@@ -40,8 +47,6 @@
         if (profilo) profilo.saldo = n;
         mostraProfilo();
     }
-
-    // le mosse vanno al database una alla volta, nell'ordine in cui sono avvenute
     let coda = Promise.resolve();
     window.addEventListener('oakvx:movimento', e => {
         if (!utente) return;
@@ -50,7 +55,7 @@
             const chiamata = tipo === 'punta' ? sb.rpc('punta', { quanto: n }) : tipo === 'incassa' ? sb.rpc('incassa', { quanto: n }) : tipo === 'ricarica' ? sb.rpc('ricarica') : null;
             if (!chiamata) return;
             const { data, error } = await chiamata;
-            if (error) { console.warn('conto:', error.message); await caricaProfilo(); annuncia($('[data-conto-sync]'), T.sync); return; }
+            if (error) { console.warn('conto:', error.message); await caricaProfilo(); annuncia(box && $('[data-conto-sync]', box), T.sync); return; }
             saldoVero(data);
             caricaMovimenti();
         });
@@ -58,18 +63,19 @@
 
     /* ---------- profilo ---------- */
     async function caricaProfilo() {
-        if (!utente) { profilo = null; mostraProfilo(); return; }
+        if (!utente) { profilo = null; mostraProfilo(); window.dispatchEvent(new CustomEvent('oakvx:conto', { detail: null })); return; }
         const { data, error } = await sb.from('profili').select('id, nome, avatar, saldo, in_gioco').eq('id', utente.id).maybeSingle();
         if (error || !data) return;
         profilo = data;
         dep.forza(data.saldo);
         window.dispatchEvent(new CustomEvent('oakvx:gettoni'));
+        window.dispatchEvent(new CustomEvent('oakvx:conto', { detail: { id: data.id, nome: data.nome, avatar: A.normalizza(data.avatar) } }));
         mostraProfilo();
         caricaMovimenti();
         caricaClassifica();
+        caricaAmici();
     }
 
-    let avatarBozza = null;
     function mostraProfilo() {
         doc.documentElement.classList.toggle('conto-dentro', !!profilo);
         if (!box) return;
@@ -77,25 +83,30 @@
         $('[data-conto-dentro]', box).hidden = !profilo;
         if (!profilo) return;
         if (!avatarBozza) avatarBozza = A.normalizza(profilo.avatar);
-        $('[data-conto-avatar]', box).innerHTML = A.svg(avatarBozza, profilo.nome);
+        $('[data-conto-avatar]', box).innerHTML = A.img(avatarBozza, profilo.nome);
         const nome = $('[data-conto-nome]', box);
         if (doc.activeElement !== nome) nome.value = profilo.nome;
         $('[data-conto-saldo]', box).textContent = profilo.saldo.toLocaleString(locale);
-        box.querySelectorAll('[data-scelta]').forEach(el => {
-            const k = el.dataset.scelta;
-            el.querySelector('output').textContent = `${avatarBozza[k] + 1} / ${A.SCELTE[k].length}`;
-        });
+        const griglia = $('[data-conto-personaggi]', box);
+        if (griglia && !griglia.children.length) {
+            griglia.replaceChildren(...A.PERSONAGGI.map((_, i) => {
+                const b = el('button', 'conto-personaggio'); b.type = 'button'; b.dataset.i = i;
+                b.innerHTML = A.img({ personaggio: i }, T.personaggio(i + 1));
+                b.addEventListener('click', () => { avatarBozza = { personaggio: i }; mostraProfilo(); });
+                return b;
+            }));
+        }
+        griglia?.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.i) === avatarBozza.personaggio)));
     }
 
     async function caricaMovimenti() {
         const ul = box && $('[data-conto-movimenti]', box);
         if (!ul || !utente) return;
-        const { data } = await sb.from('movimenti').select('delta, motivo, saldo_dopo, creato_il').order('creato_il', { ascending: false }).limit(6);
+        const { data } = await sb.from('movimenti').select('delta, motivo, creato_il').order('creato_il', { ascending: false }).limit(6);
         ul.replaceChildren(...(data || []).map(m => {
-            const li = doc.createElement('li');
-            const a = doc.createElement('span'); a.textContent = T.motivi[m.motivo] || m.motivo;
-            const b = doc.createElement('b'); b.textContent = (m.delta > 0 ? '+' : '') + m.delta.toLocaleString(locale); b.className = m.delta >= 0 ? 'piu' : 'meno';
-            li.append(a, b); return li;
+            const li = el('li');
+            const b = el('b', m.delta >= 0 ? 'piu' : 'meno', (m.delta > 0 ? '+' : '') + m.delta.toLocaleString(locale));
+            li.append(el('span', null, T.motivi[m.motivo] || m.motivo), b); return li;
         }));
     }
 
@@ -104,16 +115,97 @@
         if (!ol) return;
         const { data, error } = await sb.from('profili').select('id, nome, avatar, saldo').order('saldo', { ascending: false }).limit(10);
         if (error) return;
-        if (!data.length) { const li = doc.createElement('li'); li.textContent = T.nessuno; ol.replaceChildren(li); return; }
+        if (!data.length) { ol.replaceChildren(el('li', null, T.nessuno)); return; }
         ol.replaceChildren(...data.map(p => {
-            const li = doc.createElement('li');
+            const li = el('li');
             if (utente && p.id === utente.id) li.classList.add('io');
-            const fig = doc.createElement('span'); fig.className = 'conto-classifica__avatar'; fig.innerHTML = A.svg(p.avatar, p.nome);
-            const n = doc.createElement('span'); n.className = 'conto-classifica__nome'; n.textContent = p.nome + (utente && p.id === utente.id ? ` (${T.tu})` : '');
-            const s = doc.createElement('b'); s.textContent = p.saldo.toLocaleString(locale);
-            li.append(fig, n, s); return li;
+            const fig = el('span', 'conto-classifica__avatar'); fig.innerHTML = A.img(p.avatar, '');
+            li.append(fig, el('span', 'conto-classifica__nome', p.nome + (utente && p.id === utente.id ? ` (${T.tu})` : '')), el('b', null, p.saldo.toLocaleString(locale)));
+            return li;
         }));
     }
+
+    /* ---------- amici ---------- */
+    let amicizie = [], persone = {};
+    async function caricaAmici() {
+        if (!utente) return;
+        const { data } = await sb.from('amicizie').select('id, da, a, stato');
+        amicizie = data || [];
+        const ids = [...new Set(amicizie.map(x => (x.da === utente.id ? x.a : x.da)))];
+        persone = {};
+        if (ids.length) {
+            const { data: p } = await sb.from('profili').select('id, nome, avatar').in('id', ids);
+            (p || []).forEach(x => { persone[x.id] = x; });
+        }
+        mostraAmici();
+    }
+
+    function mostraAmici() {
+        const ul = box && $('[data-conto-amici]', box);
+        if (!ul || !utente) return;
+        const P = window.OAKVX.presenza;
+        const riga = (x, altri) => {
+            const id = x.da === utente.id ? x.a : x.da, p = persone[id] || { nome: '…', avatar: {} };
+            const li = el('li', 'conto-amico');
+            const fig = el('span', 'conto-amico__avatar'); fig.innerHTML = A.img(p.avatar, '');
+            const testo = el('span', 'conto-amico__nome', p.nome);
+            if (x.stato === 'accettata') {
+                const on = !!(P && P.online(id));
+                const pallino = el('span', 'conto-amico__stato', on ? T.online : T.offline);
+                pallino.dataset.online = String(on);
+                testo.append(pallino);
+            }
+            li.append(fig, testo);
+            for (const [etichetta, fa, cls] of altri(id)) {
+                const b = el('button', cls || 'conto__secondario', etichetta); b.type = 'button'; b.addEventListener('click', fa); li.append(b);
+            }
+            return li;
+        };
+        const accettate = amicizie.filter(x => x.stato === 'accettata');
+        const ricevute = amicizie.filter(x => x.stato === 'attesa' && x.a === utente.id);
+        const inviate = amicizie.filter(x => x.stato === 'attesa' && x.da === utente.id);
+        const out = [];
+        if (ricevute.length) out.push(el('li', 'conto-amici__titolo', T.ricevute));
+        ricevute.forEach(x => out.push(riga(x, () => [[T.accetta, () => cambia(x, 'accetta'), 'conto__bottone'], [T.rifiuta, () => cambia(x, 'togli')]])));
+        accettate.forEach(x => out.push(riga(x, id => {
+            const on = P && P.online(id);
+            const azioni = [];
+            if (on) azioni.push([T.sfida, () => P.sfida(id), 'conto__bottone']);
+            azioni.push([T.togli, () => cambia(x, 'togli')]);
+            return azioni;
+        })));
+        if (inviate.length) out.push(el('li', 'conto-amici__titolo', T.inviate));
+        inviate.forEach(x => out.push(riga(x, () => [[T.annulla, () => cambia(x, 'togli')]])));
+        if (!out.length) out.push(el('li', 'conto-amici__vuoto', T.nessunAmico));
+        ul.replaceChildren(...out);
+    }
+
+    async function cambia(x, cosa) {
+        const altro = x.da === utente.id ? x.a : x.da;
+        if (cosa === 'accetta') await sb.from('amicizie').update({ stato: 'accettata' }).eq('id', x.id);
+        else await sb.from('amicizie').delete().eq('id', x.id);
+        window.OAKVX.presenza && window.OAKVX.presenza.avvisaAmici(altro);
+        caricaAmici();
+    }
+
+    /** Chiede l'amicizia a un profilo (per id, dal capannone, o per nome, dal modulo). Restituisce un messaggio. */
+    async function aggiungi({ id, nome }) {
+        if (!utente) return '';
+        if (!id) {
+            const { data } = await sb.from('profili').select('id').eq('nome', nome).maybeSingle();
+            if (!data) return T.nonTrovato;
+            id = data.id;
+        }
+        if (id === utente.id) return T.seStesso;
+        const { error } = await sb.from('amicizie').insert({ da: utente.id, a: id });
+        if (error) return error.code === '23505' ? T.giaAmici : error.message;
+        window.OAKVX.presenza && window.OAKVX.presenza.avvisaAmici(id);
+        caricaAmici();
+        return T.richiesta;
+    }
+
+    window.addEventListener('oakvx:presenti', mostraAmici);
+    window.addEventListener('oakvx:amici-cambiati', caricaAmici);
 
     /* ---------- login ---------- */
     async function sessione(s) {
@@ -122,7 +214,7 @@
         if (!utente) caricaClassifica();
     }
     sb.auth.getSession().then(({ data }) => sessione(data.session));
-    sb.auth.onAuthStateChange((evento, s) => { if (evento === 'SIGNED_IN' || evento === 'SIGNED_OUT') { avatarBozza = null; sessione(s); } });
+    sb.auth.onAuthStateChange((evento, s) => { if (evento === 'SIGNED_IN' || evento === 'SIGNED_OUT') { avatarBozza = null; if ((s && s.user && s.user.id) !== (utente && utente.id)) sessione(s); } });
 
     const ritorno = () => location.origin + location.pathname + '#conto';
 
@@ -130,10 +222,9 @@
         const stato = $('[data-conto-stato]', box);
         $('[data-conto-form]', box)?.addEventListener('submit', async e => {
             e.preventDefault();
-            const email = e.target.email.value.trim();
             const bottone = e.target.querySelector('button');
             bottone.disabled = true;
-            const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: ritorno() } });
+            const { error } = await sb.auth.signInWithOtp({ email: e.target.email.value.trim(), options: { emailRedirectTo: ritorno() } });
             bottone.disabled = false;
             annuncia(stato, error ? T.erroreMail : T.mandato);
         });
@@ -142,16 +233,6 @@
             if (error) annuncia(stato, T.discordNo);
         });
         $('[data-conto-esci]', box)?.addEventListener('click', () => sb.auth.signOut());
-
-        // editor dell'avatar: frecce per ogni scelta, "a caso", salva
-        box.querySelectorAll('[data-scelta]').forEach(el => {
-            const k = el.dataset.scelta;
-            el.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
-                const n = A.SCELTE[k].length;
-                avatarBozza[k] = (avatarBozza[k] + (b.dataset.verso === '-' ? n - 1 : 1)) % n;
-                mostraProfilo();
-            }));
-        });
         $('[data-conto-caso]', box)?.addEventListener('click', () => { avatarBozza = A.aCaso(); mostraProfilo(); });
         $('[data-conto-salva]', box)?.addEventListener('submit', async e => {
             e.preventDefault();
@@ -161,9 +242,16 @@
             const { error } = await sb.from('profili').update({ nome, avatar: avatarBozza }).eq('id', utente.id);
             if (error) { annuncia(esito, error.code === '23505' ? T.nomePreso : error.message); return; }
             annuncia(esito, T.salvato);
+            avatarBozza = null;
             await caricaProfilo();
+        });
+        $('[data-conto-aggiungi]', box)?.addEventListener('submit', async e => {
+            e.preventDefault();
+            const campo = e.target.nome;
+            annuncia($('[data-conto-amici-esito]', box), await aggiungi({ nome: campo.value.trim() }));
+            campo.value = '';
         });
     }
 
-    window.OAKVX.conto = { sb, utente: () => utente, profilo: () => profilo };
+    window.OAKVX.conto = { sb, utente: () => utente, profilo: () => (profilo ? { id: profilo.id, nome: profilo.nome, avatar: A.normalizza(profilo.avatar) } : null), aggiungi };
 })();

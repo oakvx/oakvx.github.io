@@ -105,6 +105,46 @@
         const aspettaLuce = setInterval(() => { if (scena.acceso() && nav.hidden) { clearInterval(aspettaLuce); try { sessionStorage.setItem(CHIAVE, '1'); } catch {} mostraNav(true); nomeEl.textContent = en ? 'Pick a crate' : 'Scegli una cassa'; gioca.hidden = true; dice(BATTUTE.luce); } }, 200);
         if (scena.acceso()) { nomeEl.textContent = en ? 'Pick a crate' : 'Scegli una cassa'; gioca.hidden = true; setTimeout(() => dice(BATTUTE.idle[0]), 900); }
 
+        // gli altri giocatori collegati (presenza.js) e io, come personaggi nel corridoio
+        const T2 = en ? { sfida: 'Challenge to Scopa', amico: 'Add as friend' } : { sfida: 'Sfida a Scopa', amico: 'Aggiungi agli amici' };
+        let io = window.OAKVX.conto && window.OAKVX.conto.profilo ? window.OAKVX.conto.profilo() : null, presenti = [], ultimaX = null;
+        const Av = () => window.OAKVX.avatar;
+        function aggiornaGiocatori() {
+            if (!Av()) return;
+            const lista = presenti.map(p => ({ id: p.id, nome: p.nome, modello: Av().modello({ personaggio: p.personaggio }), x: p.x }));
+            if (io) lista.push({ id: io.id, nome: io.nome, modello: Av().modello(io.avatar), x: scena.posizione(), io: true });
+            scena.giocatori(lista);
+        }
+        window.addEventListener('oakvx:presenti', e => { presenti = e.detail || []; aggiornaGiocatori(); });
+        window.addEventListener('oakvx:conto', e => { io = e.detail; aggiornaGiocatori(); });
+        aggiornaGiocatori();
+        setInterval(() => {
+            const x = scena.posizione();
+            if (ultimaX !== null && Math.abs(x - ultimaX) < .05) return;
+            ultimaX = x;
+            window.dispatchEvent(new CustomEvent('oakvx:posizione', { detail: { x } }));
+            aggiornaGiocatori();
+        }, 300);
+
+        const menu = doc.createElement('div');
+        menu.className = 'mg3d__menu'; menu.hidden = true; menu.setAttribute('role', 'menu');
+        scenaEl.append(menu);
+        scena.su('giocatore', g => {
+            const p = presenti.find(x => x.id === g.id);
+            if (!p) return;
+            const nome = doc.createElement('b'); nome.textContent = p.nome;
+            const sfida = doc.createElement('button'); sfida.type = 'button'; sfida.setAttribute('role', 'menuitem'); sfida.textContent = T2.sfida;
+            sfida.addEventListener('click', () => { menu.hidden = true; window.OAKVX.presenza && window.OAKVX.presenza.sfida(p.id); });
+            const amico = doc.createElement('button'); amico.type = 'button'; amico.setAttribute('role', 'menuitem'); amico.textContent = T2.amico;
+            amico.addEventListener('click', async () => { amico.disabled = true; const m = window.OAKVX.conto ? await window.OAKVX.conto.aggiungi({ id: p.id }) : ''; amico.textContent = m || T2.amico; setTimeout(() => { menu.hidden = true; }, 1400); });
+            menu.replaceChildren(nome, sfida, amico);
+            menu.style.left = g.px + 'px'; menu.style.top = g.py + 'px';
+            menu.hidden = false;
+            sfida.focus({ preventScroll: true });
+        });
+        doc.addEventListener('pointerdown', e => { if (!menu.hidden && !menu.contains(e.target)) menu.hidden = true; }, true);
+        menu.addEventListener('keydown', e => { if (e.key === 'Escape') menu.hidden = true; });
+
         // ogni tanto il magazziniere dice qualcosa, senza alzare la testa
         setInterval(() => {
             if (doc.hidden || parlando || !scena.acceso() || Date.now() - ultimaBattuta < 12000) return;

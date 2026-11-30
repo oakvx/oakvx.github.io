@@ -30,6 +30,7 @@
 <script src="/assets/vendor/supabase/supabase.js" defer></script>
 <script src="/assets/magazzino/avatar.js" defer></script>
 <script src="/assets/magazzino/conto.js" defer></script>
+<script src="/assets/magazzino/presenza.js" defer></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Free card games in the browser | oakvx Warehouse</title>
 <meta name="description" content="The oakvx Warehouse: Sicilian cards, blackjack with fake chips and classics to play in the browser. Free, no sign-up.">
@@ -276,13 +277,8 @@
                 <div class="conto__campi">
                     <label class="conto__etichetta" for="conto-nome" data-i18n="conto.name">Name in the Warehouse</label>
                     <input id="conto-nome" type="text" minlength="3" maxlength="20" pattern="[A-Za-z0-9_.]{3,20}" autocomplete="nickname" data-conto-nome>
-                    <div class="conto__scelte">
-                        <div class="conto-scelta" data-scelta="pelle"><span data-i18n="conto.skin">Skin</span><button type="button" data-verso="-" aria-label="Pelle: precedente">‹</button><output>1 / 1</output><button type="button" data-verso="+" aria-label="Pelle: successivo">›</button></div>
-                        <div class="conto-scelta" data-scelta="capelli"><span data-i18n="conto.hair">Hair</span><button type="button" data-verso="-" aria-label="Capelli: precedente">‹</button><output>1 / 1</output><button type="button" data-verso="+" aria-label="Capelli: successivo">›</button></div>
-                        <div class="conto-scelta" data-scelta="coloreCapelli"><span data-i18n="conto.hairColour">Colour</span><button type="button" data-verso="-" aria-label="Colore: precedente">‹</button><output>1 / 1</output><button type="button" data-verso="+" aria-label="Colore: successivo">›</button></div>
-                        <div class="conto-scelta" data-scelta="maglia"><span data-i18n="conto.shirt">Shirt</span><button type="button" data-verso="-" aria-label="Maglia: precedente">‹</button><output>1 / 1</output><button type="button" data-verso="+" aria-label="Maglia: successivo">›</button></div>
-                        <div class="conto-scelta" data-scelta="cappello"><span data-i18n="conto.hat">Hat</span><button type="button" data-verso="-" aria-label="Cappello: precedente">‹</button><output>1 / 1</output><button type="button" data-verso="+" aria-label="Cappello: successivo">›</button></div>
-                    </div>
+                    <p class="conto__etichetta" id="conto-pg-et" data-i18n="conto.character">Your character in the warehouse</p>
+                    <div class="conto__personaggi" role="group" aria-labelledby="conto-pg-et" data-conto-personaggi></div>
                     <div class="conto__azioni">
                         <button class="conto__bottone" type="submit" data-i18n="conto.save">Save</button>
                         <button class="conto__secondario" type="button" data-conto-caso data-i18n="conto.random">Random</button>
@@ -302,6 +298,16 @@
                     <ol class="conto-classifica" data-conto-classifica></ol>
                 </section>
             </div>
+            <section class="conto__riquadro conto__amici">
+                <h3 class="conto__titoletto" data-i18n="conto.friends">Friends</h3>
+                <form class="conto__riga" data-conto-aggiungi>
+                    <label class="sr-only" for="conto-amico" data-i18n="conto.addLabel">Name of the person to add</label>
+                    <input id="conto-amico" name="nome" type="text" required minlength="3" maxlength="20" placeholder="nome_nel_magazzino" autocomplete="off">
+                    <button class="conto__bottone" type="submit" data-i18n="conto.add">Add</button>
+                </form>
+                <p class="conto__stato" data-conto-amici-esito aria-live="polite"></p>
+                <ul class="conto-amici" data-conto-amici></ul>
+            </section>
             <button class="conto__secondario conto__esci" type="button" data-conto-esci data-i18n="conto.logout">Sign out</button>
         </div>
     </div>

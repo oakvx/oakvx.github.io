@@ -4,6 +4,7 @@
    Poly Haven (CC0) in modelli/. Posti, pose, polistirolo e neon vengono da corsia.js (funzioni pure, testate). */
 import * as THREE from 'three';
 import { GLTFLoader } from '../../gioco/vendor/three/addons/loaders/GLTFLoader.js';
+import * as SkeletonUtils from '../../gioco/vendor/three/addons/utils/SkeletonUtils.js';
 import { tela, grana, creaMazziere } from './blackjack3d.js';
 
 const K = () => window.OAKVX.corsia;
@@ -340,6 +341,95 @@ export async function creaMagazzino(contenitore, { acceso = false, lingua = 'it'
         return promessaAcc;
     }
 
+    /* giocatori: i personaggi di Kenney («Mini Characters», CC0) di chi è collegato, nel corridoio davanti agli scaffali */
+    const ascoltatoriG = [];
+    const personaggi = new Map(), bersagliG = [], modelli = new Map();
+    const caricaModello = url => { if (!modelli.has(url)) modelli.set(url, caricatore.loadAsync(url).catch(() => null)); return modelli.get(url); };
+    const hash = t => [...t].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+    function etichetta(testo, io) {
+        const c = document.createElement('canvas'); c.width = 512; c.height = 112;
+        const g = c.getContext('2d');
+        g.font = '600 52px Archivo, Arial, sans-serif';
+        const w = Math.min(500, g.measureText(testo).width + 56);
+        g.fillStyle = io ? '#c81035' : 'rgba(22,18,14,.86)';
+        g.beginPath(); g.roundRect((512 - w) / 2, 12, w, 88, 44); g.fill();
+        g.fillStyle = '#f4f1ea'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(testo, 256, 58, 470);
+        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+        const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true }));
+        sp.scale.set(.62, .136, 1); sp.renderOrder = 10;
+        return sp;
+    }
+    function togliGiocatore(id) {
+        const p = personaggi.get(id); if (!p) return;
+        if (p.g) { scena.remove(p.g); p.g.traverse(o => { const k = bersagliG.indexOf(o); if (k >= 0) bersagliG.splice(k, 1); }); }
+        personaggi.delete(id);
+    }
+    async function creaGiocatore(id, dati) {
+        const p = personaggi.get(id);
+        const gltf = await caricaModello(dati.modello);
+        if (!gltf || personaggi.get(id) !== p) return;
+        const m = SkeletonUtils.clone(gltf.scene);
+        m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.userData.giocatore = id; bersagliG.push(o); } });
+        const corpo = adatta(m, .6, true);
+        const g = new THREE.Group(); g.add(corpo);
+        const tag = etichetta(dati.nome, dati.io); tag.position.y = .74; tag.scale.set(.5, .11, 1); g.add(tag);
+        p.z = .5 + (hash(id) % 3) * .1;
+        g.position.set(p.x, PAV, p.z);
+        scena.add(g);
+        p.g = g; p.corpo = corpo; p.mixer = new THREE.AnimationMixer(m);
+        const clip = n => gltf.animations.find(a => a.name === n);
+        p.azioni = { idle: clip('idle') && p.mixer.clipAction(clip('idle')), walk: clip('walk') && p.mixer.clipAction(clip('walk')) };
+        p.corrente = null;
+        anima(p, 'idle');
+    }
+    function anima(p, nome) {
+        if (p.corrente === nome || !p.azioni || !p.azioni[nome]) return;
+        const nuova = p.azioni[nome].reset().play();
+        if (p.corrente && p.azioni[p.corrente]) p.azioni[p.corrente].crossFadeTo(nuova, .25, false);
+        p.corrente = nome;
+    }
+    /** lista: [{ id, nome, modello, x, io }] */
+    function giocatori(lista) {
+        const vivi = new Set(lista.map(g => g.id));
+        for (const id of [...personaggi.keys()]) if (!vivi.has(id)) togliGiocatore(id);
+        for (const d of lista) {
+            const xT = Math.min(lim.max + 1, Math.max(lim.min - 1, (Number(d.x) || 0) + .38));
+            let p = personaggi.get(d.id);
+            if (p && (p.modello !== d.modello || p.nome !== d.nome)) { togliGiocatore(d.id); p = null; }
+            if (!p) { p = { x: xT, xT, modello: d.modello, nome: d.nome, io: !!d.io }; personaggi.set(d.id, p); creaGiocatore(d.id, d); }
+            else p.xT = xT;
+        }
+    }
+    function aggiornaGiocatori(dt) {
+        for (const p of personaggi.values()) {
+            if (!p.g) continue;
+            const dx = p.xT - p.x;
+            if (Math.abs(dx) > .02) {
+                p.x += Math.sign(dx) * Math.min(Math.abs(dx), dt * 1.1);
+                p.corpo.rotation.y += ((dx > 0 ? Math.PI / 2 : -Math.PI / 2) - p.corpo.rotation.y) * Math.min(1, dt * 10);
+                anima(p, 'walk');
+            } else {
+                p.corpo.rotation.y += (0 - p.corpo.rotation.y) * Math.min(1, dt * 6);
+                anima(p, 'idle');
+            }
+            p.g.position.x = p.x;
+            p.mixer.update(calmo() ? 0 : dt);
+        }
+    }
+    function giocatoreSotto(ev) {
+        if (!bersagliG.length) return null;
+        const r = renderer.domElement.getBoundingClientRect();
+        p2.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+        raggio.setFromCamera(p2, camera);
+        const h = raggio.intersectObjects(bersagliG, false)[0];
+        if (!h) return null;
+        const id = h.object.userData.giocatore, p = personaggi.get(id);
+        if (!p || p.io) return null;
+        p.g.getWorldPosition(v3g); v3g.y += 1; v3g.project(camera);
+        return { id, px: (v3g.x + 1) / 2 * r.width, py: (1 - v3g.y) / 2 * r.height };
+    }
+    const v3g = new THREE.Vector3();
+
     /* eventi e puntatore */
     const ascoltatori = { seleziona: [], gioca: [], chiusa: [] };
     const emetti = (e, v) => ascoltatori[e].forEach(f => f(v));
@@ -381,6 +471,8 @@ export async function creaMagazzino(contenitore, { acceso = false, lingua = 'it'
             const i = corsia.cassaVicina(camXT); if (i !== selezione) seleziona(i); return;
         }
         if (!luceOn) { accendi(); return; }
+        const gio = giocatoreSotto(ev);
+        if (gio) { ascoltatoriG.forEach(f => f(gio)); return; }
         const i = cassaSotto(ev);
         if (i < 0) return;
         if (!CASSE[i].aperta) { emetti('chiusa', i); return; }
@@ -403,6 +495,7 @@ export async function creaMagazzino(contenitore, { acceso = false, lingua = 'it'
             applicaLuce(lums, false); luceLampada.intensity = .5 + 1.4 * lums.reduce((a, b) => a + b, 0) / 4;
             if (tt > 1.9) { accendendo = false; luceOn = true; applicaLuce([1, 1, 1, 1], true); luceLampada.intensity = 1.9; risolvi && risolvi(); }
         } else if (luceOn && !calmo()) { const f = .96 + .04 * Math.sin(t / 90) * Math.sin(t / 530); neonMat.forEach((m, i) => { m.emissiveIntensity = 2.6 * (i === 2 ? f : 1); }); }
+        aggiornaGiocatori(dt);
         // camera
         camX += (camXT - camX) * (1 - Math.exp(-dt * (calmo() ? 40 : 5)));
         camera.position.x = camX; camera.position.y = (camera.aspect < 1 ? .95 : .9) + (calmo() ? 0 : Math.sin(t / 2600) * .008);
@@ -455,7 +548,8 @@ export async function creaMagazzino(contenitore, { acceso = false, lingua = 'it'
 
     return {
         seleziona, selezionata: () => selezione, accendi, acceso: () => luceOn, parla,
-        su(evento, cb) { ascoltatori[evento].push(cb); },
+        giocatori, posizione: () => camXT,
+        su(evento, cb) { if (evento === 'giocatore') ascoltatoriG.push(cb); else ascoltatori[evento].push(cb); },
         distruggi() { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); renderer.dispose(); cv.remove(); fumetto.remove(); }
     };
 }

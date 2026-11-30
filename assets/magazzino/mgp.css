@@ -357,3 +357,43 @@ body:has(.mgp)::before { opacity: .03; }
     .conto__avatar { max-width: 10rem; }
 }
 .conto__fuori .mgp-sezione__titolo { margin-bottom: 1rem; }
+
+/* personaggi 3D (Kenney) e amici */
+.conto__avatar { display: grid; place-items: center; }
+.conto__avatar img { width: 75%; height: auto; image-rendering: auto; }
+.conto__personaggi { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: .4rem; }
+.conto-personaggio { aspect-ratio: 1; padding: 0; border: 2px solid transparent; border-radius: 12px; background: #fff; cursor: pointer; box-shadow: 0 0 0 1px rgb(22 18 14 / .08); }
+.conto-personaggio img { width: 100%; height: 100%; display: block; }
+.conto-personaggio[aria-pressed="true"] { border-color: var(--cremisi); background: #fff4f0; }
+.conto__amici { margin-top: 1rem; }
+.conto-amici { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; gap: .35rem; }
+.conto-amico { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; padding: .3rem; border-radius: 10px; }
+.conto-amico:hover { background: rgb(22 18 14 / .04); }
+.conto-amico__avatar img { width: 40px; height: 40px; display: block; border-radius: 50%; background: #f1e7d6; }
+.conto-amico__nome { flex: 1; min-width: 8rem; font-weight: 600; display: flex; align-items: center; gap: .5rem; }
+.conto-amico__stato { font: 400 .8rem/1 var(--mono); color: var(--inchiostro-60); display: inline-flex; align-items: center; gap: .3rem; }
+.conto-amico__stato::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: #80848e; }
+.conto-amico__stato[data-online="true"]::before { background: #23a55a; }
+.conto-amico .conto__bottone, .conto-amico .conto__secondario { min-height: 40px; padding: .4rem .8rem; font-size: .85rem; }
+.conto-amici__titolo { margin-top: .6rem; font: 700 .82rem/1.2 var(--sans); color: var(--inchiostro-60); }
+.conto-amici__vuoto { color: var(--inchiostro-60); font-size: .95rem; }
+.conto-classifica__avatar img { width: 2.2rem; height: 2.2rem; display: block; border-radius: 50%; background: #f1e7d6; }
+
+/* avviso di sfida, in basso al centro */
+.mgp-avviso {
+    position: fixed; left: 50%; bottom: 1.4rem; z-index: 2900; translate: -50% 0;
+    display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; max-width: min(92vw, 34rem);
+    padding: .8rem 1rem; border-radius: 14px; background: #16120e; color: #f4f1ea; box-shadow: 0 16px 40px rgb(0 0 0 / .45);
+    font: 500 1rem/1.3 var(--sans);
+}
+.mgp-avviso p { flex: 1 1 12rem; }
+.mgp-avviso__si, .mgp-avviso__no { min-height: 44px; padding: .5rem 1rem; border-radius: 10px; border: 0; font: 700 .95rem/1 var(--sans); cursor: pointer; display: inline-flex; align-items: center; text-decoration: none; }
+.mgp-avviso__si { background: var(--cremisi); color: #fff; }
+.mgp-avviso__no { background: rgb(255 255 255 / .12); color: #f4f1ea; }
+
+/* menu sopra un giocatore nel capannone */
+.mg3d__menu { position: absolute; z-index: 4; display: grid; gap: .35rem; padding: .6rem; border-radius: 12px; background: #f4f1ea; color: #16120e; box-shadow: 0 10px 28px rgb(0 0 0 / .5); translate: -50% -100%; }
+.mg3d__menu[hidden] { display: none; }
+.mg3d__menu b { font: 700 .95rem/1.2 var(--sans); padding: 0 .2rem .2rem; }
+.mg3d__menu button { min-height: 40px; padding: .4rem .8rem; border: 0; border-radius: 8px; background: #16120e; color: #f4f1ea; font: 700 .85rem/1 var(--sans); cursor: pointer; text-align: left; }
+.mg3d__menu button + button { background: rgb(22 18 14 / .08); color: #16120e; }

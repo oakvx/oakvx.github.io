@@ -128,10 +128,11 @@
     }
 
     /* ----------------------------------------------------------------------
-       Testata che si ritira scorrendo.
+       Testata che si ritira scorrendo, segnapagina con avanzamento.
        ---------------------------------------------------------------------- */
     function initScorrimento() {
         const testata = $('[data-testata]');
+        const barra = $('.segnapagina');
         let last = scrollY, ticking = false;
         const update = () => {
             ticking = false;
@@ -140,6 +141,10 @@
                 testata.classList.toggle('sopra', y > 40);
                 testata.classList.toggle('nascosta', y > 280 && y > last + 4);
                 if (y < last - 4 || y < 280) testata.classList.remove('nascosta');
+            }
+            if (barra) {
+                const max = document.documentElement.scrollHeight - innerHeight;
+                barra.style.setProperty('--avanzamento', max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
             }
             last = y;
         };
@@ -974,12 +979,29 @@
 
 
     /* ----------------------------------------------------------------------
-       Follower TikTok nella sezione "Questo sito" (da social.json).
+       Numeri dal vivo nell'apertura: commit (dagli stessi dati della sezione
+       "Questo sito"), follower TikTok (da social.json), ultimo commit.
        ---------------------------------------------------------------------- */
     function initVivi() {
-        const box = $('#commit-sito');
-        if (!box || !$('[data-vivo="tiktok"]', box)) return;
+        const box = $('.apertura__vivi');
+        if (!box) return;
         const set = (k, v) => { const el = $(`[data-vivo="${k}"]`, box); if (el && v != null) el.textContent = v; };
+        const commit = dati => {
+            set('commit', dati.totale.toLocaleString(t('locale')));
+            if (dati.ultimo) set('ultimo', dati.ultimo);
+            const barre = $('[data-vivo="barre"]', box);
+            const oggi = new Date(); oggi.setHours(12, 0, 0, 0);
+            const giorni = [];
+            for (let i = 13; i >= 0; i--) {
+                const d = new Date(oggi); d.setDate(d.getDate() - i);
+                const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+                giorni.push(dati.giorni?.[k] || 0);
+            }
+            const max = Math.max(1, ...giorni);
+            barre.replaceChildren(...giorni.map(n => { const i = document.createElement('i'); i.style.height = (n / max * 100).toFixed(1) + '%'; return i; }));
+        };
+        try { const s = JSON.parse($('#commit-sito-dati')?.textContent || 'null'); if (s) commit(s); } catch {}
+        addEventListener('nero:commit', e => commit(e.detail));
         const base = new URL('assets/social/', new URL($('script[src*="nero/nero.js"]').src, location.href).href.replace(/assets\/nero\/nero\.js.*$/, ''));
         fetch(new URL('social.json', base), { cache: 'no-cache' })
             .then(r => r.json())
@@ -1305,7 +1327,7 @@
         const vivo = el => [el, ...el.querySelectorAll('*')].some(n => n.matches('button, [aria-live], [role="status"], time') ||
             [...n.attributes].some(a => a.name.startsWith('data-') && !a.name.startsWith('data-i18n') && a.name !== 'data-split'));
         const voci = $$('main .t-meta, .colophon .t-meta').filter(el => {
-            if (el.closest('.testata, .indice, .ingresso, [aria-hidden="true"]')) return false;
+            if (el.closest('.testata, .indice, .segnapagina, .ingresso, [aria-hidden="true"]')) return false;
             const testo = el.textContent.trim();
             return testo.length > 1 && testo.length <= 72 && !vivo(el);
         });

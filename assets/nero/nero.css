@@ -190,7 +190,7 @@ em, i { font-style: italic; }
 
 .sezione {
     position: relative;
-    padding: clamp(6rem, calc(var(--u) * 13), 11rem) var(--bordo);
+    padding: clamp(3.5rem, calc(var(--u) * 7.5), 6rem) var(--bordo);
 }
 
 .regola {
@@ -242,8 +242,8 @@ a:hover .freccia--giu { transform: rotate(135deg) translate(.1em, -.1em); }
 .testata > * { pointer-events: auto; }
 .testata.nascosta { transform: translateY(-110%); }
 .testata::before {
-    content: ""; position: absolute; inset: 0 0 -1.5rem;
-    background: linear-gradient(var(--nero) 0 60%, rgb(5 5 5 / 0));
+    content: ""; position: absolute; inset: 0 0 -2rem;
+    background: linear-gradient(var(--nero), rgb(5 5 5 / .7) 55%, transparent);
     opacity: 0; transition: opacity .5s; pointer-events: none; z-index: -1;
 }
 .testata.sopra::before { opacity: 1; }
@@ -365,6 +365,29 @@ a:hover .freccia--giu { transform: rotate(135deg) translate(.1em, -.1em); }
     .indice__nota { display: none; }
 }
 
+/* --------------------------------------------------------------------------
+   Segnapagina: numero, titolo e avanzamento, in basso a sinistra.
+   -------------------------------------------------------------------------- */
+
+.segnapagina {
+    /* in verticale, dentro il margine sinistro: non copre mai il contenuto */
+    position: fixed; left: calc(var(--bordo) / 2); bottom: 1.6rem; z-index: 800;
+    display: flex; align-items: center; gap: .8rem;
+    writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg);
+    pointer-events: none;
+    mix-blend-mode: difference;
+    white-space: nowrap;
+}
+.segnapagina b { color: var(--bianco); font-weight: 400; }
+.segnapagina__barra {
+    position: relative; width: 1px; height: 4.5rem; background: var(--linea-forte);
+    overflow: hidden;
+}
+.segnapagina__barra i {
+    position: absolute; inset: 0; background: var(--cremisi);
+    transform-origin: bottom; transform: scaleY(var(--avanzamento, 0));
+}
+@media (max-width: 900px) { .segnapagina { display: none; } }
 
 @keyframes velo-sicurezza { to { opacity: 0; visibility: hidden; } }
 
@@ -588,7 +611,7 @@ html.sparo-arrivo::after {
 .colophon__griglia {
     display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gola); row-gap: 2.2rem;
     margin-top: clamp(5rem, calc(var(--u) * 10), 6.84rem);
-    padding-top: clamp(1.6rem, calc(var(--u) * 2.6), 2.4rem);
+    padding-top: 1.6rem;
     border-top: 1px solid var(--linea);
 }
 .colophon__griglia > div { grid-column: span 3; }
@@ -642,9 +665,8 @@ html.sparo-arrivo::after {
     display: grid;
     grid-template-columns: repeat(12, 1fr);
     grid-template-rows: 1fr auto auto;
-    row-gap: clamp(1.5rem, calc(var(--u) * 3), 3rem);
     column-gap: var(--gola);
-    padding: calc(var(--testata) + 1.5rem) var(--bordo) clamp(3rem, calc(var(--u) * 6), 5.5rem);
+    padding: calc(var(--testata) + 1.5rem) var(--bordo) 3.4rem;
     overflow: hidden;
     isolation: isolate;
 }
@@ -654,6 +676,12 @@ html.sparo-arrivo::after {
 .apertura__campo .campo__ripiego {
     background: radial-gradient(closest-side at 64% 46%, rgb(232 230 225 / .1), transparent 70%);
 }
+.apertura__meta {
+    grid-column: 1 / -1; grid-row: 1;
+    align-self: start;
+    display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.apertura__meta span:nth-child(2) { text-align: center; }
 .apertura__titolo {
     grid-column: 1 / -1; grid-row: 2;
     margin: 0 0 -.02em -.03em;
@@ -685,7 +713,18 @@ html.sparo-arrivo::after {
 }
 .apertura__frase { display: block; margin-bottom: .5rem; color: var(--bianco); font: 400 1.25em/1.25 var(--serif); }
 .apertura__frase em { color: var(--cremisi); }
-@media (max-width: 900px) { .apertura__intro { grid-column: 1 / -1; } }
+.apertura__ruoli { grid-column: 7 / span 3; display: grid; gap: .1rem; }
+.apertura__ruoli li::before { content: "— "; color: var(--cremisi); }
+.apertura__azione { grid-column: 10 / span 3; justify-self: end; }
+@media (max-width: 900px) {
+    .apertura__intro { grid-column: 1 / -1; }
+    .apertura__ruoli { grid-column: 1 / span 7; }
+    .apertura__azione { grid-column: 8 / span 5; }
+    .apertura__meta span:nth-child(2) { display: none; }
+}
+@media (max-width: 560px) {
+    .apertura__ruoli, .apertura__azione { grid-column: 1 / -1; justify-self: start; }
+}
 /* Sul telefono la scultura scende fino al testo: una velatura del nero lo tiene leggibile. */
 @media (max-width: 900px) {
     .apertura__piede { position: relative; }
@@ -698,13 +737,57 @@ html.sparo-arrivo::after {
 
 
 
+/* Cerchio di misura e mirino sulla scultura (stesso centro di data-spostamento 0.12, 0.1) */
+.apertura__mirino {
+    position: absolute; z-index: -1; pointer-events: none;
+    left: 56%; top: 45%;
+    width: min(52vh, 36vw); aspect-ratio: 1;
+    translate: -50% -50%;
+    scale: calc(1 - var(--uscita, 0) * .22); opacity: calc(1 - var(--uscita, 0) * 1.2);
+}
+.apertura__cerchio { position: absolute; inset: 0; border: 1px solid rgb(232 230 225 / .14); border-radius: 50%; }
+.apertura__cerchio::before { content: ""; position: absolute; inset: 18%; border: 1px dashed rgb(232 230 225 / .08); border-radius: 50%; }
+.apertura__croce { position: absolute; inset: 22%; }
+.apertura__croce::before, .apertura__croce::after { content: ""; position: absolute; background: var(--cremisi); opacity: .8; }
+.apertura__croce::before { left: 50%; top: 0; bottom: 0; width: 1px; }
+.apertura__croce::after { top: 50%; left: 0; right: 0; height: 1px; }
+@media (max-aspect-ratio: 23/20) { .apertura__mirino { left: 50%; width: min(70vw, 44vh); } }
+
+
+
+/* Annotazioni accanto alla scultura: una riga, una freccia sottile */
+.apertura__nota { position: absolute; white-space: nowrap; color: var(--bianco-60); text-transform: none; letter-spacing: .02em; }
+.apertura__nota::before { content: ""; position: absolute; top: 50%; height: 1px; width: 3.2rem; background: var(--bianco-40); }
+.apertura__nota--a { top: 12%; right: 100%; margin-right: 1rem; }
+.apertura__nota--a::before { left: calc(100% + .6rem); transform: rotate(18deg); transform-origin: left center; }
+/* La seconda nota sta sotto la prima: a destra della scultura c'è la colonna dei numeri dal vivo. */
+.apertura__nota--b { top: calc(12% + 1.9em); right: 100%; margin-right: 1rem; }
+.apertura__nota--b::before { content: none; }
+@media (max-width: 1100px) { .apertura__nota { display: none; } }
+
+/* Colonna dei numeri dal vivo, a destra della scultura */
+.apertura__vivi {
+    position: absolute; z-index: 1;
+    right: var(--bordo); top: calc(var(--testata) + 4.5rem);
+    width: clamp(13rem, 18vw, 17rem);
+    display: grid; gap: 1.1rem;
+}
+.apertura__vivi > div { padding-top: .55rem; border-top: 1px solid var(--linea-forte); }
+.apertura__vivi dt { color: var(--bianco-40); margin-bottom: .3rem; }
+.apertura__vivi dd { color: var(--bianco-80); text-transform: none; letter-spacing: .02em; }
+.apertura__vivi b { font: 300 clamp(1.8rem, calc(var(--u) * 2.8), 2.6rem)/1 var(--serif); letter-spacing: -.02em; color: var(--bianco); font-variant-numeric: lining-nums; }
+.apertura__barre { display: flex; align-items: flex-end; gap: 2px; height: 1.6rem; margin-top: .5rem; }
+.apertura__barre i { flex: 1; min-height: 1px; background: var(--bianco-60); }
+.apertura__barre i:last-child { background: var(--cremisi); }
+@media (max-width: 900px) { .apertura__vivi { display: none; } }
+
 /* Uscita dall'apertura, guidata da --uscita (0 → 1) */
 .apertura { --uscita: 0; }
 .apertura__campo { scale: calc(1 - var(--uscita) * .22); opacity: calc(1 - var(--uscita) * .9); transform-origin: 56% 45%; }
 .apertura__titolo { filter: blur(calc(var(--uscita) * 5px)); }
 .apertura__lettera { translate: 0 calc(var(--uscita) * (-30% - var(--i) * 22%)); }
 .apertura__lettera:last-child { translate: 0 calc(var(--uscita) * -12%); }
-.apertura__piede { translate: 0 calc(var(--uscita) * -3rem); opacity: calc(1 - var(--uscita) * 1.4); }
+.apertura__meta, .apertura__piede, .apertura__vivi { translate: 0 calc(var(--uscita) * -3rem); opacity: calc(1 - var(--uscita) * 1.4); }
 
 /* Nastro di testo */
 .nastro {
@@ -728,7 +811,7 @@ html.sparo-arrivo::after {
 /* Manifesto: le parole si accendono mentre scorri. */
 .manifesto {
     display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gola);
-    padding-block: clamp(6rem, calc(var(--u) * 13), 11rem);
+    padding-block: clamp(5rem, calc(var(--u) * 11), 8rem);
 }
 .manifesto > .t-meta { grid-column: 1 / span 3; padding-top: 1.2em; }
 .manifesto__testo {
@@ -742,28 +825,9 @@ html.sparo-arrivo::after {
 .manifesto__testo .cremisi { font-style: italic; }
 .js .manifesto__testo .p-scorri { opacity: var(--luce, .16); transition: opacity .25s linear; }
 .calm .manifesto__testo .p-scorri { opacity: 1; }
-.manifesto__firma {
-    grid-column: 4 / span 9; margin-top: clamp(2.5rem, calc(var(--u) * 4.5), 4rem);
-    font: italic 400 clamp(1.05rem, calc(var(--u) * 1.4), 1.3rem)/1.3 var(--serif);
-    color: var(--bianco-60);
-}
-.manifesto__azioni {
-    grid-column: 4 / span 9; margin-top: clamp(1.2rem, calc(var(--u) * 2), 1.8rem);
-    display: flex; flex-wrap: wrap; column-gap: clamp(2rem, calc(var(--u) * 5), 5rem); row-gap: .6rem;
-}
-.manifesto__link {
-    font: 400 clamp(1.6rem, calc(var(--u) * 3.2), 2.8rem)/1.15 var(--serif);
-    letter-spacing: -.02em;
-    background: linear-gradient(var(--cremisi), var(--cremisi)) left bottom / 0 1px no-repeat;
-    padding-bottom: .12em;
-    transition: background-size .6s var(--entra), color .3s;
-}
-.manifesto__link .freccia { width: .5em; height: .5em; margin-left: .25em; vertical-align: .08em; color: var(--cremisi); }
-.manifesto__link:hover, .manifesto__link:focus-visible { background-size: 100% 1px; }
-.calm .manifesto__link { transition: none; }
+.manifesto__firma { grid-column: 4 / span 9; margin-top: 3rem; display: flex; gap: 2rem; flex-wrap: wrap; }
 @media (max-width: 820px) {
-    .manifesto > .t-meta, .manifesto__testo, .manifesto__firma, .manifesto__azioni { grid-column: 1 / -1; }
-    .manifesto__azioni { flex-direction: column; align-items: flex-start; }
+    .manifesto > .t-meta, .manifesto__testo, .manifesto__firma { grid-column: 1 / -1; }
     .manifesto > .t-meta { margin-bottom: 2rem; padding: 0; }
 }
 
@@ -1516,7 +1580,7 @@ html.sparo-arrivo::after {
 @keyframes pulsa { 50% { opacity: .25; } }
 .calm .stato::before { animation: none; }
 /* Disponibilità: in home sotto la presentazione, in Contatti sotto la frase d'apertura. */
-.apertura__stato { grid-column: 8 / span 5; justify-self: end; align-self: end; margin-top: 0; color: var(--bianco-60); }
+.apertura__stato { grid-column: 1 / span 6; grid-row: 2; margin-top: 0; color: var(--bianco-80); }
 /* .chi-apertura > .t-meta la stenderebbe su tutta la riga, giustificata ai lati. */
 .chi-apertura > .chi-apertura__stato { grid-column: 7 / span 6; justify-content: flex-start; gap: .7rem; margin-top: 0; color: var(--bianco-80); }
 /* Il pallino resta accanto alla prima riga anche quando il testo va a capo. */
@@ -1525,6 +1589,7 @@ html.sparo-arrivo::after {
 /* Sul telefono la disponibilità sta subito sotto la presentazione. */
 @media (max-width: 900px) {
     .apertura__stato { grid-column: 1 / -1; grid-row: auto; order: 1; }
+    .apertura__ruoli, .apertura__azione { order: 2; }
 }
 @media (max-width: 820px) { .chi-apertura > .chi-apertura__stato { grid-column: 1 / -1; } }
 
@@ -1652,7 +1717,7 @@ html.sparo-arrivo::after {
 .paused .sparo { display: none; }
 
 @media print {
-    body::before, .testata, .indice, .cursore, .campo, .tieni { display: none !important; }
+    body::before, .testata, .indice, .segnapagina, .cursore, .campo, .tieni { display: none !important; }
     html, body { background: #fff; color: #000; }
 }
 
@@ -1678,9 +1743,9 @@ html.sparo-arrivo::after {
     background-repeat: no-repeat;
 }
 
-/* Croci di riferimento ai quattro angoli delle aperture (non in home), sul filo del margine. */
+/* Croci di riferimento ai quattro angoli delle aperture, sul filo del margine. */
 .apertura, .chi-apertura, .caso-apertura, .fo-apertura, .vuoto, .crediti-apertura { position: relative; }
-.chi-apertura::after, .caso-apertura::after, .fo-apertura::after, .vuoto::after, .crediti-apertura::after {
+.apertura::after, .chi-apertura::after, .caso-apertura::after, .fo-apertura::after, .vuoto::after, .crediti-apertura::after {
     --croce: rgb(232 230 225 / .45);
     --b: calc(var(--bordo) - 7px);
     content: ""; position: absolute; z-index: 0; pointer-events: none;
@@ -1698,7 +1763,7 @@ html.sparo-arrivo::after {
         calc(100% - var(--b)) calc(100% - 7px), calc(100% - var(--b) - 7px) 100%;
     background-repeat: no-repeat;
 }
-@media (max-width: 600px) { .chi-apertura::after, .caso-apertura::after, .fo-apertura::after, .vuoto::after, .crediti-apertura::after { display: none; } }
+@media (max-width: 600px) { .apertura::after, .chi-apertura::after, .caso-apertura::after, .fo-apertura::after, .vuoto::after, .crediti-apertura::after { display: none; } }
 
 /* --------------------------------------------------------------------------
    Lavori in colonne: quattro progetti separati da filetti verticali

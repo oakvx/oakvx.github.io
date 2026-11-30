@@ -57,7 +57,8 @@ test('vista: Spotify prima del gioco', () => {
         activities: [{ type: 0, name: 'Gioco', application_id: '5' }, { type: 2, name: 'Spotify' }]
     };
     const a = j(D.vista(d, 'it').attivita);
-    assert.deepEqual(a, { tipo: 'spotify', titolo: 'Canzone', riga: 'Artista, Altro', immagine: 'https://i.scdn.co/image/x', inizio: 1000, fine: 2000 });
+    const { tipo, titolo, riga, immagine, inizio, fine } = a;
+    assert.deepEqual({ tipo, titolo, riga, immagine, inizio, fine }, { tipo: 'spotify', titolo: 'Canzone', riga: 'Artista, Altro', immagine: 'https://i.scdn.co/image/x', inizio: 1000, fine: 2000 });
 });
 
 test('vista: gioco senza immagini', () => {
@@ -136,4 +137,30 @@ test('profilo: il tuo profilo vero, vuoto ma valido', () => {
     assert.equal(p.tema.primario, '#faedd9');
     assert.deepEqual(p.collegamenti, []);
     assert.deepEqual(D.profilo(null).badge.length, 0);
+});
+
+test('attivitaTutte: Spotify, gioco con immagine piccola e stato, tutti insieme', () => {
+    const l = j(D.attivitaTutte({
+        listening_to_spotify: true, spotify: { song: 'S', artist: 'A', album: 'Disco', track_id: 't1', timestamps: { start: 1, end: 2 } },
+        activities: [
+            { type: 4, name: 'Custom Status', state: 'huh?' },
+            { type: 2, name: 'Spotify' },
+            { type: 0, name: 'Gioco', application_id: '42', details: 'Livello 3', state: 'In squadra', timestamps: { start: 10 },
+              assets: { large_image: 'grande', large_text: 'Mappa', small_image: 'mp:external/x.png', small_text: 'Rango' } }
+        ]
+    }));
+    assert.deepEqual(l.map(a => a.tipo), ['spotify', 'gioco', 'stato']);
+    assert.equal(l[0].url, 'https://open.spotify.com/track/t1');
+    assert.deepEqual(l[0].righe, ['A', 'Disco']);
+    assert.deepEqual(l[1].righe, ['Livello 3', 'In squadra']);
+    assert.ok(l[1].immagine.endsWith('/app-assets/42/grande.png'));
+    assert.equal(l[1].piccola, 'https://media.discordapp.net/external/x.png');
+    assert.equal(l[1].testoPiccola, 'Rango');
+    assert.equal(l[2].titolo, 'huh?');
+});
+
+test('durata: minuti e ore', () => {
+    assert.equal(D.durata(65000), '1:05');
+    assert.equal(D.durata(3723000), '1:02:03');
+    assert.equal(D.durata(-5), '0:00');
 });

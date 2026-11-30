@@ -121,8 +121,17 @@ body:has(.mgp)::before { opacity: .03; }
 .dc__sezione p { font-size: .9rem; line-height: 1.4; }
 .dc__bio { white-space: pre-line; }
 
-.dc__attivita-riga { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; }
-.dc__attivita-riga:has(.dc__attivita-img[hidden]) { grid-template-columns: 1fr; }
+.dc__attivita-lista { display: contents; }
+.dc__attivita { animation: mgp-sfuma .4s cubic-bezier(.22, 1, .36, 1) both; }
+.dc__attivita-riga { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; }
+.dc__attivita-riga:not(:has(.dc__attivita-arte)) { grid-template-columns: 1fr; }
+.dc__attivita-arte { position: relative; width: 60px; height: 60px; }
+.dc__attivita-piccola { position: absolute; right: -5px; bottom: -5px; width: 22px; height: 22px; border-radius: 50%; object-fit: cover; border: 3px solid var(--dc-sezione, #f0eee9); background: var(--dc-sezione, #f0eee9); }
+a.dc__attivita-titolo { color: inherit; text-decoration: none; display: block; }
+a.dc__attivita-titolo:hover { text-decoration: underline; }
+.dc__attivita-tempo { color: var(--dc-tenue); font-variant-numeric: tabular-nums; }
+.dc__attivita[data-tipo="gioco"] .dc__attivita-tempo { color: #13843a; font-weight: 600; }
+.dc__attivita-tempi { display: flex; justify-content: space-between; margin-top: 4px; font-size: .82rem; font-variant-numeric: tabular-nums; }
 .dc__attivita-img { width: 60px; height: 60px; border-radius: 8px; object-fit: cover; }
 .dc__attivita-img[hidden] { display: none; }
 .dc__attivita-testo { min-width: 0; }
@@ -177,6 +186,7 @@ body:has(.mgp)::before { opacity: .03; }
 .mgp-scheda:hover { color: var(--inchiostro); }
 .mgp-scheda[aria-selected="true"] { color: var(--inchiostro); }
 .mgp-scheda[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px; background: var(--inchiostro); }
+.mgp-schede.ha-cursore .mgp-scheda::after { content: none; }
 .mgp-sezione { padding: clamp(1.2rem, 2.6vw, 2.2rem); }
 .mgp-sezione[hidden] { display: none; }
 .mgp-sezione:focus-visible { outline-offset: -4px; }
@@ -427,3 +437,63 @@ body:has(.mgp)::before { opacity: .03; }
 .conto__nuova { margin-bottom: 1.2rem; display: grid; gap: .5rem; }
 .conto__nuova[hidden] { display: none; }
 .conto__fondo { margin-top: 1.2rem; }
+
+/* ------------------------------------------------------------ transizioni
+   Ogni cambio ha il suo movimento: cursori che scivolano, pannelli che entrano dal lato giusto,
+   righe che arrivano una dopo l'altra. Con «riduci movimento» o la modalità calma resta tutto fermo. */
+:root { --molla: cubic-bezier(.22, 1, .36, 1); }
+.mgp-schede { position: relative; }
+.mgp-scheda { transition: color .25s ease; }
+.mgp-schede.ha-cursore::before {
+    content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; border-radius: 2px; background: var(--inchiostro);
+    width: var(--cur-w, 0); transform: translateX(var(--cur-x, 0));
+    transition: transform .45s var(--molla), width .45s var(--molla);
+}
+.mgp-sezione:not([hidden]) { animation: mgp-entra .5s var(--molla) both; }
+.mgp-pannello[data-verso="avanti"] .mgp-sezione:not([hidden]) { animation-name: mgp-da-destra; }
+.mgp-pannello[data-verso="indietro"] .mgp-sezione:not([hidden]) { animation-name: mgp-da-sinistra; }
+@keyframes mgp-entra { from { opacity: 0; transform: translateY(12px); } }
+@keyframes mgp-da-destra { from { opacity: 0; transform: translateX(28px); } }
+@keyframes mgp-da-sinistra { from { opacity: 0; transform: translateX(-28px); } }
+
+.conto__modi { position: relative; isolation: isolate; }
+.conto__modi button { position: relative; z-index: 1; transition: color .25s ease, background-color .25s ease, box-shadow .25s ease; }
+.conto__modi.ha-cursore button[aria-selected="true"] { background: none; box-shadow: none; }
+.conto__modi.ha-cursore::before {
+    content: ""; position: absolute; z-index: 0; top: .25rem; bottom: .25rem; left: 0; border-radius: 9px;
+    background: #fff; box-shadow: 0 1px 3px rgb(22 18 14 / .15);
+    width: var(--cur-w, 0); transform: translateX(var(--cur-x, 0));
+    transition: transform .4s var(--molla), width .4s var(--molla);
+}
+.conto [data-solo]:not([hidden]) { animation: mgp-sfuma .35s var(--molla) both; }
+.conto__fuori:not([hidden]), .conto__dentro:not([hidden]), .conto__benvenuto:not([hidden]), [data-conto-nuova]:not([hidden]) { animation: mgp-entra .55s var(--molla) both; }
+.conto__stato:not(:empty) { animation: mgp-sfuma .3s ease both; }
+@keyframes mgp-sfuma { from { opacity: 0; transform: translateY(4px); } }
+
+.conto-classifica li, .conto-amici li, .conto__movimenti li { animation: mgp-riga .45s var(--molla) both; }
+.conto-classifica li:nth-child(2), .conto-amici li:nth-child(2), .conto__movimenti li:nth-child(2) { animation-delay: .04s; }
+.conto-classifica li:nth-child(3), .conto-amici li:nth-child(3), .conto__movimenti li:nth-child(3) { animation-delay: .08s; }
+.conto-classifica li:nth-child(4), .conto-amici li:nth-child(4), .conto__movimenti li:nth-child(4) { animation-delay: .12s; }
+.conto-classifica li:nth-child(5), .conto-amici li:nth-child(5), .conto__movimenti li:nth-child(5) { animation-delay: .16s; }
+.conto-classifica li:nth-child(n+6), .conto-amici li:nth-child(n+6), .conto__movimenti li:nth-child(n+6) { animation-delay: .2s; }
+@keyframes mgp-riga { from { opacity: 0; transform: translateX(-10px); } }
+
+.conto__bottone, .conto__discord, .conto__secondario, .conto__testo, .mgp-avviso__si, .mgp-avviso__no, .mg3d__menu button {
+    transition: background-color .25s ease, color .25s ease, box-shadow .25s ease, transform .2s var(--molla), opacity .25s ease;
+}
+.conto__bottone:active, .conto__discord:active, .conto__secondario:active, .mgp-avviso__si:active, .mgp-avviso__no:active, .mg3d__menu button:active { transform: scale(.96); }
+.conto__personaggi button, .conto__personaggi label { transition: transform .25s var(--molla), box-shadow .25s ease, border-color .25s ease; }
+.conto__personaggi button:hover, .conto__personaggi label:hover { transform: translateY(-2px); }
+.conto input { transition: border-color .2s ease, box-shadow .2s ease; }
+.mgp-avviso:not([hidden]) { animation: mgp-sale .5s var(--molla) both; }
+.mg3d__menu:not([hidden]) { animation: mgp-pop .28s var(--molla) both; }
+@keyframes mgp-sale { from { opacity: 0; transform: translateY(18px); } }
+@keyframes mgp-pop { from { opacity: 0; scale: .92; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .mgp-sezione, .conto *, .mgp-avviso, .mg3d__menu { animation: none !important; transition: none !important; }
+    .mgp-schede::before, .conto__modi::before { transition: none !important; }
+}
+:root.calm .mgp-sezione, :root.calm .conto *, :root.calm .mgp-avviso, :root.calm .mg3d__menu { animation: none !important; transition: none !important; }
+:root.calm .mgp-schede::before, :root.calm .conto__modi::before { transition: none !important; }
+.dc__attivita[data-tipo="spotify"] .dc__barra i { background: #1db954; }

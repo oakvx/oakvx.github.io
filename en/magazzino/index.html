@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script type="importmap">{"imports":{"three":"/gioco/vendor/three/three.module.js"}}</script>
+<script>/(^|[#&])(access_token|error_description)=/.test(location.hash.slice(1))&&!/^[/](en[/])?magazzino[/]/.test(location.pathname)&&location.replace('/magazzino/'+location.hash)</script>
 <script data-ingresso-bootstrap>(()=>{const r=document.documentElement;let seen=false;try{seen=sessionStorage.getItem('oakvx-ingresso')==='1'}catch{}const v=new URLSearchParams(location.search).get('ingresso'),bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);if(v==='1'||(v!=='0'&&!seen&&!bot)){r.classList.add('ingresso-attivo');setTimeout(()=>{if(!window.__oakvxIngresso)r.classList.remove('ingresso-attivo')},1500)}})();</script>
 <link rel="stylesheet" href="/assets/ingresso/ingresso.css">
 <script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,paused=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);try{lang=localStorage.getItem('lang');paused=localStorage.getItem('motion')==='paused'}catch{}const q=new URLSearchParams(location.search).get('lang');if(q==='it'||q==='en'){lang=q;try{localStorage.setItem('lang',q)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.dataset.staticLang!=='en'&&r.dataset.langEnUrl&&!bot){location.replace(r.dataset.langEnUrl+location.hash);return}const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||paused)r.classList.add('calm');if(paused)r.classList.add('paused');try{const e=Date.now()-Number(sessionStorage.getItem('nero-sparo'));if(!reduce&&!paused&&e>=0&&e<3000)r.classList.add('sparo-arrivo')}catch{}})();</script>
@@ -160,17 +161,7 @@
             </div>
             <p class="dc__stato" data-dc-statobox><span class="dc__stato-pallino" data-stato="offline" data-dc-statopallino aria-hidden="true"></span><span data-discord-stato aria-live="polite" data-i18n="mgp.offline">Offline</span></p>
 
-            <section class="dc__sezione dc__attivita" data-discord-attivita hidden aria-labelledby="dc-att-tipo">
-                <h3 class="dc__titoletto" id="dc-att-tipo" data-attivita-tipo></h3>
-                <div class="dc__attivita-riga">
-                    <img class="dc__attivita-img" data-attivita-img src="" width="60" height="60" alt="" hidden>
-                    <div class="dc__attivita-testo">
-                        <p class="dc__attivita-titolo" data-attivita-titolo></p>
-                        <p class="dc__attivita-sotto" data-attivita-riga></p>
-                        <div class="dc__barra" data-attivita-barra hidden><i></i></div>
-                    </div>
-                </div>
-            </section>
+            <div class="dc__attivita-lista" data-discord-attivita aria-live="polite"></div>
 
             <button class="dc__altro" type="button" aria-expanded="false" aria-controls="dc-extra" data-altro data-i18n="mgp.more">More</button>
             <div class="dc__extra" id="dc-extra">
@@ -272,7 +263,6 @@
             <div class="conto__modi" role="tablist" aria-label="How to sign in" data-i18n-aria="conto.modiAria" data-conto-modi>
                 <button type="button" role="tab" aria-selected="true" data-modo="entra" data-i18n="conto.login">Sign in</button>
                 <button type="button" role="tab" aria-selected="false" data-modo="registrati" data-i18n="conto.signup">Sign up</button>
-                <button type="button" role="tab" aria-selected="false" data-modo="link" data-i18n="conto.linkTab">Email link</button>
             </div>
             <form class="conto__accesso" data-conto-accesso data-modo-attivo="entra">
                 <label class="conto__etichetta" for="conto-email" data-i18n="conto.email">Your email</label>
@@ -282,9 +272,8 @@
                     <input id="conto-password" name="password" type="password" minlength="8" autocomplete="current-password">
                 </div>
                 <p class="conto__nota" data-solo="registrati" data-i18n="conto.pwHint">At least 8 characters.</p>
-                <p class="conto__nota" data-solo="link" data-i18n="conto.linkHint">I send you a link: open it and you’re in, even from another phone.</p>
                 <div class="conto__azioni">
-                    <button class="conto__bottone" type="submit" data-conto-invia><span data-solo="entra" data-i18n="conto.login">Sign in</span><span data-solo="registrati" data-i18n="conto.signupGo">Create the account</span><span data-solo="link" data-i18n="conto.send">Send me the link</span></button>
+                    <button class="conto__bottone" type="submit" data-conto-invia><span data-solo="entra" data-i18n="conto.login">Sign in</span><span data-solo="registrati" data-i18n="conto.signupGo">Create the account</span></button>
                     <button class="conto__testo" type="button" data-solo="entra" data-conto-dimenticata data-i18n="conto.forgot">Forgot your password?</button>
                 </div>
             </form>

@@ -39,17 +39,7 @@
             </div>
             <p class="dc__stato" data-dc-statobox><span class="dc__stato-pallino" data-stato="offline" data-dc-statopallino aria-hidden="true"></span><span data-discord-stato aria-live="polite" data-i18n="mgp.offline">Offline</span></p>
 
-            <section class="dc__sezione dc__attivita" data-discord-attivita hidden aria-labelledby="dc-att-tipo">
-                <h3 class="dc__titoletto" id="dc-att-tipo" data-attivita-tipo></h3>
-                <div class="dc__attivita-riga">
-                    <img class="dc__attivita-img" data-attivita-img src="" width="60" height="60" alt="" hidden>
-                    <div class="dc__attivita-testo">
-                        <p class="dc__attivita-titolo" data-attivita-titolo></p>
-                        <p class="dc__attivita-sotto" data-attivita-riga></p>
-                        <div class="dc__barra" data-attivita-barra hidden><i></i></div>
-                    </div>
-                </div>
-            </section>
+            <div class="dc__attivita-lista" data-discord-attivita aria-live="polite"></div>
 
             <button class="dc__altro" type="button" aria-expanded="false" aria-controls="dc-extra" data-altro data-i18n="mgp.more">Altro</button>
             <div class="dc__extra" id="dc-extra">
@@ -151,7 +141,6 @@
             <div class="conto__modi" role="tablist" aria-label="Come entrare" data-i18n-aria="conto.modiAria" data-conto-modi>
                 <button type="button" role="tab" aria-selected="true" data-modo="entra" data-i18n="conto.login">Entra</button>
                 <button type="button" role="tab" aria-selected="false" data-modo="registrati" data-i18n="conto.signup">Registrati</button>
-                <button type="button" role="tab" aria-selected="false" data-modo="link" data-i18n="conto.linkTab">Link via email</button>
             </div>
             <form class="conto__accesso" data-conto-accesso data-modo-attivo="entra">
                 <label class="conto__etichetta" for="conto-email" data-i18n="conto.email">La tua email</label>
@@ -161,9 +150,8 @@
                     <input id="conto-password" name="password" type="password" minlength="8" autocomplete="current-password">
                 </div>
                 <p class="conto__nota" data-solo="registrati" data-i18n="conto.pwHint">Almeno 8 caratteri.</p>
-                <p class="conto__nota" data-solo="link" data-i18n="conto.linkHint">Ti mando un link: lo apri e sei dentro, anche da un altro telefono.</p>
                 <div class="conto__azioni">
-                    <button class="conto__bottone" type="submit" data-conto-invia><span data-solo="entra" data-i18n="conto.login">Entra</span><span data-solo="registrati" data-i18n="conto.signupGo">Crea il conto</span><span data-solo="link" data-i18n="conto.send">Mandami il link</span></button>
+                    <button class="conto__bottone" type="submit" data-conto-invia><span data-solo="entra" data-i18n="conto.login">Entra</span><span data-solo="registrati" data-i18n="conto.signupGo">Crea il conto</span></button>
                     <button class="conto__testo" type="button" data-solo="entra" data-conto-dimenticata data-i18n="conto.forgot">Password dimenticata?</button>
                 </div>
             </form>

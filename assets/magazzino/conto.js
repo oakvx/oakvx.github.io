@@ -48,6 +48,12 @@
         if (d && d !== location.pathname + location.search + location.hash) location.href = d;
     }
 
+    // ritorno da Discord: se l'indirizzo è finito come #conto#access_token=… il client non lo riconosce, lo si rimette in forma
+    (() => {
+        const h = location.hash, i = h.search(/(access_token|error_description|error)=/);
+        if (i > 1) history.replaceState(null, '', location.pathname + location.search + '#' + h.slice(i));
+    })();
+    const APRI = 'oakvx-apri-conto';
     // errore al ritorno da Discord o da un link via email (#error=…&error_description=…): lo si legge prima che il client pulisca l'indirizzo
     const erroreRitorno = (() => {
         const q = new URLSearchParams(location.hash.slice(1) + '&' + location.search.slice(1));
@@ -252,6 +258,8 @@
     /* ---------- login ---------- */
     async function sessione(s) {
         utente = s ? s.user : null;
+        // appena rientrati da Discord o da un'email: si apre la scheda del conto
+        if (utente) { let apri = null; try { apri = localStorage.getItem(APRI); localStorage.removeItem(APRI); } catch {} if (apri) doc.getElementById('scheda-conto')?.click(); }
         await caricaProfilo();
         if (!utente) caricaClassifica();
         else if (profilo && !$('[data-conto-benvenuto]:not([hidden])')) tornaSeServe();
@@ -259,24 +267,29 @@
     sb.auth.getSession().then(({ data }) => sessione(data.session));
     sb.auth.onAuthStateChange((evento, s) => { if (evento === 'SIGNED_IN' || evento === 'SIGNED_OUT') { avatarBozza = null; if ((s && s.user && s.user.id) !== (utente && utente.id)) sessione(s); } });
 
-    const ritorno = () => location.origin + location.pathname + '#conto';
+    // niente #conto qui: Supabase ci attacca i token dopo un altro #, e il client non li leggerebbe
+    const ritorno = () => location.origin + location.pathname;
+    const ricordaConto = () => { try { localStorage.setItem(APRI, '1'); } catch {} };
 
     if (box) {
         const stato = $('[data-conto-stato]', box);
         // tre modi per entrare: password, registrazione, link via email
         const modulo = $('[data-conto-accesso]', box);
         const modo = () => modulo.dataset.modoAttivo;
+        const modi = $('[data-conto-modi]', box);
+        const cursoreModi = () => { if (window.OAKVX.cursore && modi) requestAnimationFrame(() => window.OAKVX.cursore(modi, $('[aria-selected="true"]', modi))); };
         function mostraModo(m) {
             modulo.dataset.modoAttivo = m;
             box.querySelectorAll('[data-modo]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.modo === m)));
+            cursoreModi();
             modulo.querySelectorAll('[data-solo]').forEach(x => { x.hidden = !x.dataset.solo.split(' ').includes(m); });
             const pw = modulo.password;
-            pw.required = m !== 'link';
             pw.autocomplete = m === 'registrati' ? 'new-password' : 'current-password';
             annuncia(stato, '');
         }
         box.querySelectorAll('[data-modo]').forEach(b => b.addEventListener('click', () => mostraModo(b.dataset.modo)));
         mostraModo('entra');
+        doc.addEventListener('mgp:scheda', cursoreModi);
         if (erroreRitorno) { annuncia(stato, T.ritornoNo + erroreRitorno); doc.getElementById('scheda-conto')?.click(); }
         const errore = err => {
             const m = (err && (err.code || err.message) || '').toLowerCase();
@@ -304,16 +317,14 @@
                     // con un'email già registrata Supabase risponde senza errore ma senza identità
                     if (error) annuncia(stato, errore(error));
                     else if (data.user && Array.isArray(data.user.identities) && !data.user.identities.length) annuncia(stato, T.giaRegistrato);
-                    else if (!data.session) annuncia(stato, T.registrato);
-                } else {
-                    const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: ritorno() } });
-                    annuncia(stato, error ? errore(error) : T.mandato);
+                    else if (!data.session) { ricordaConto(); annuncia(stato, T.registrato); }
                 }
             } finally { bottone.disabled = false; }
         });
         $('[data-conto-dimenticata]', box)?.addEventListener('click', async () => {
             const email = modulo.email.value.trim();
             if (!email) { annuncia(stato, T.scriviMail); modulo.email.focus(); return; }
+            ricordaConto();
             const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: ritorno() });
             annuncia(stato, error ? errore(error) : T.recupero);
         });
@@ -330,6 +341,7 @@
         });
         $('[data-conto-discord]', box)?.addEventListener('click', async () => {
             try { if (dopoQui) localStorage.setItem(DOPO, dopoQui); } catch {}
+            ricordaConto();
             const { error } = await sb.auth.signInWithOAuth({ provider: 'discord', options: { redirectTo: ritorno() } });
             if (error) annuncia(stato, T.discordNo);
         });

@@ -35,30 +35,49 @@
         return `${CDN}/app-assets/${appId}/${chiave}.png`;
     }
 
-    function attivita(d) {
+    /* Rich presence: tutte le attività, nell'ordine in cui le mostra Discord (Spotify, giochi, il resto, lo stato). */
+    function attivitaTutte(d) {
+        d = d || {};
+        const out = [];
+        const lista = Array.isArray(d.activities) ? d.activities : [];
         if (d.listening_to_spotify && d.spotify) {
             const s = d.spotify;
-            return {
-                tipo: 'spotify', titolo: s.song || 'Spotify', riga: (s.artist || '').split(';').map(x => x.trim()).filter(Boolean).join(', '),
-                immagine: s.album_art_url || null, inizio: s.timestamps?.start ?? null, fine: s.timestamps?.end ?? null
-            };
+            const artisti = (s.artist || '').split(';').map(x => x.trim()).filter(Boolean).join(', ');
+            out.push({
+                tipo: 'spotify', nome: 'Spotify', titolo: s.song || 'Spotify', riga: artisti, righe: [artisti, s.album || ''].filter(Boolean),
+                immagine: s.album_art_url || null, piccola: null, testoImmagine: s.album || '', testoPiccola: '',
+                inizio: s.timestamps?.start ?? null, fine: s.timestamps?.end ?? null,
+                url: s.track_id ? 'https://open.spotify.com/track/' + s.track_id : null
+            });
         }
-        const lista = Array.isArray(d.activities) ? d.activities : [];
-        const gioco = lista.find(a => a.type === 0) || lista.find(a => a.type !== 4 && a.type !== 2);
-        if (gioco) {
-            return {
-                tipo: gioco.type === 0 ? 'gioco' : 'altro', titolo: gioco.name || '',
-                riga: [gioco.details, gioco.state].filter(Boolean).join(' · '),
-                immagine: immagineAttivita(gioco.application_id, gioco.assets?.large_image),
-                inizio: gioco.timestamps?.start ?? null, fine: gioco.timestamps?.end ?? null
-            };
-        }
+        const TIPO = { 0: 'gioco', 1: 'diretta', 2: 'ascolta', 3: 'guarda', 5: 'compete' };
+        lista.filter(a => a.type !== 4 && !(a.type === 2 && a.name === 'Spotify' && out.length))
+            .sort((a, b) => (a.type === 0 ? 0 : 1) - (b.type === 0 ? 0 : 1))
+            .forEach(a => {
+                const righe = [a.details, a.state].filter(Boolean);
+                out.push({
+                    tipo: a.type === 0 ? 'gioco' : 'altro', sottotipo: TIPO[a.type] || 'altro', nome: a.name || '', titolo: a.name || '',
+                    riga: righe.join(' · '), righe,
+                    immagine: immagineAttivita(a.application_id, a.assets?.large_image),
+                    piccola: immagineAttivita(a.application_id, a.assets?.small_image),
+                    testoImmagine: a.assets?.large_text || '', testoPiccola: a.assets?.small_text || '',
+                    inizio: a.timestamps?.start ?? null, fine: a.timestamps?.end ?? null,
+                    url: a.type === 1 && a.url ? a.url : null
+                });
+            });
         const stato = lista.find(a => a.type === 4);
         if (stato && (stato.state || stato.emoji?.name)) {
             const emoji = stato.emoji && !stato.emoji.id ? stato.emoji.name : '';
-            return { tipo: 'stato', titolo: [emoji, stato.state].filter(Boolean).join(' '), riga: '', immagine: null, inizio: null, fine: null };
+            out.push({ tipo: 'stato', nome: '', titolo: [emoji, stato.state].filter(Boolean).join(' '), riga: '', righe: [], immagine: null, piccola: null, testoImmagine: '', testoPiccola: '', inizio: null, fine: null, url: null });
         }
-        return null;
+        return out;
+    }
+    const attivita = d => attivitaTutte(d)[0] || null;
+
+    /** Tempo in m:ss (o h:mm:ss) per la rich presence. */
+    function durata(ms) {
+        const t = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, sec = String(t % 60).padStart(2, '0');
+        return h ? `${h}:${String(m).padStart(2, '0')}:${sec}` : `${m}:${sec}`;
     }
 
     function vista(dati, lingua = 'it') {
@@ -73,7 +92,8 @@
             avatar: avatarUrl(u),
             stato,
             statoTesto: (STATI[lingua] || STATI.it)[stato],
-            attivita: attivita(d)
+            attivita: attivita(d),
+            attivitaTutte: attivitaTutte(d)
         };
     }
 
@@ -152,5 +172,5 @@
     }
 
     window.OAKVX = window.OAKVX || {};
-    window.OAKVX.discord = { dataDaId, avatarUrl, badgeUrl, immagineAttivita, vista, avanzamento, bannerUrl, decorazioneUrl, colore, tema, collegamenti, badge, profilo };
+    window.OAKVX.discord = { dataDaId, avatarUrl, badgeUrl, immagineAttivita, attivitaTutte, durata, vista, avanzamento, bannerUrl, decorazioneUrl, colore, tema, collegamenti, badge, profilo };
 })();

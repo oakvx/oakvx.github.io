@@ -16,8 +16,9 @@
     const $ = s => box.querySelector(s);
     const qui = doc.currentScript ? doc.currentScript.src : location.href;
     const sprite = new URL('arte/social.svg', qui).href;
-    const TIPI = en ? { spotify: 'Listening to Spotify', gioco: 'Playing', altro: 'Activity', stato: 'Status' }
-        : { spotify: 'Ascolta Spotify', gioco: 'Sta giocando', altro: 'Attività', stato: 'Stato' };
+    const TIPI = en ? { spotify: 'Listening to Spotify', gioco: 'Playing', diretta: 'Streaming', ascolta: 'Listening to', guarda: 'Watching', compete: 'Competing in', altro: 'Activity', stato: 'Status' }
+        : { spotify: 'Ascolta Spotify', gioco: 'Sta giocando', diretta: 'In diretta', ascolta: 'Ascolta', guarda: 'Guarda', compete: 'Compete in', altro: 'Attività', stato: 'Stato' };
+    const TRASCORSI = en ? 'elapsed' : 'trascorsi', RESTANTI = en ? 'left' : 'rimasti';
 
     /* ---------- piccoli comandi ---------- */
     const altro = $('[data-altro]');
@@ -49,20 +50,69 @@
     }
 
     /* ---------- dal vivo ---------- */
-    let attuale = null, statoPrima = null, barraTimer = 0;
+    let statoPrima = null, barraTimer = 0;
 
-    function barra() {
-        const b = $('[data-attivita-barra]');
-        const a = attuale && attuale.attivita;
-        if (!b) return;
-        const vale = a && a.tipo === 'spotify' && a.inizio != null && a.fine != null;
-        b.hidden = !vale;
-        if (vale) b.style.setProperty('--avanzamento', D.avanzamento(a.inizio, a.fine, Date.now()).toFixed(4));
+    /* rich presence: una sezione per attività; ogni secondo si aggiornano solo tempi e barre */
+    let firma = '';
+    function tick() {
+        const ora = Date.now();
+        box.querySelectorAll('[data-rp-tempo]').forEach(t => {
+            const inizio = Number(t.dataset.inizio) || null, fine = Number(t.dataset.fine) || null;
+            if (inizio && fine) {
+                t.querySelector('[data-rp-da]').textContent = D.durata(Math.min(ora, fine) - inizio);
+                t.querySelector('[data-rp-a]').textContent = D.durata(fine - inizio);
+                t.querySelector('.dc__barra').style.setProperty('--avanzamento', D.avanzamento(inizio, fine, ora).toFixed(4));
+            } else if (fine) t.textContent = D.durata(fine - ora) + ' ' + RESTANTI;
+            else if (inizio) t.textContent = D.durata(ora - inizio) + ' ' + TRASCORSI;
+        });
+    }
+    function sezioneAttivita(a) {
+        const el = (tag, cls, testo) => { const e = doc.createElement(tag); if (cls) e.className = cls; if (testo) e.textContent = testo; return e; };
+        const sez = el('section', 'dc__sezione dc__attivita');
+        sez.dataset.tipo = a.tipo;
+        sez.append(el('h3', 'dc__titoletto', a.tipo === 'gioco' || a.tipo === 'spotify' || a.tipo === 'stato' ? TIPI[a.tipo] : `${TIPI[a.sottotipo] || TIPI.altro}${a.sottotipo !== 'altro' ? ' ' + a.nome : ''}`));
+        const riga = el('div', 'dc__attivita-riga');
+        if (a.immagine) {
+            const arte = el('div', 'dc__attivita-arte');
+            const g = el('img', 'dc__attivita-img'); g.width = 60; g.height = 60; g.alt = ''; g.loading = 'lazy'; g.title = a.testoImmagine;
+            g.onerror = () => arte.remove(); g.src = a.immagine; arte.append(g);
+            if (a.piccola) {
+                const pi = el('img', 'dc__attivita-piccola'); pi.width = 22; pi.height = 22; pi.alt = a.testoPiccola; pi.title = a.testoPiccola;
+                pi.onerror = () => pi.remove(); pi.src = a.piccola; arte.append(pi);
+            }
+            riga.append(arte);
+        }
+        const testo = el('div', 'dc__attivita-testo');
+        const titolo = el(a.url ? 'a' : 'p', 'dc__attivita-titolo', a.titolo);
+        if (a.url) { titolo.href = a.url; titolo.target = '_blank'; titolo.rel = 'noopener noreferrer'; }
+        testo.append(titolo);
+        a.righe.forEach(r => testo.append(el('p', 'dc__attivita-sotto', r)));
+        if (a.inizio || a.fine) {
+            const t = el(a.inizio && a.fine ? 'div' : 'p', 'dc__attivita-tempo');
+            t.dataset.rpTempo = ''; if (a.inizio) t.dataset.inizio = a.inizio; if (a.fine) t.dataset.fine = a.fine;
+            if (a.inizio && a.fine) {
+                const b = el('div', 'dc__barra'); b.append(el('i'));
+                const tempi = el('p', 'dc__attivita-tempi'); const da = el('span'); da.dataset.rpDa = ''; const fi = el('span'); fi.dataset.rpA = '';
+                tempi.append(da, fi); t.append(b, tempi);
+            }
+            testo.append(t);
+        }
+        riga.append(testo);
+        sez.append(riga);
+        return sez;
+    }
+    function mostraAttivita(lista) {
+        const boxA = $('[data-discord-attivita]');
+        if (!boxA) return;
+        const nuova = JSON.stringify(lista);
+        if (nuova !== firma) { firma = nuova; boxA.replaceChildren(...lista.map(sezioneAttivita)); }
+        tick();
+        clearInterval(barraTimer);
+        if (lista.some(a => a.inizio || a.fine)) barraTimer = setInterval(tick, 1000);
     }
 
     function mostra(dati) {
         const v = D.vista(dati, lingua);
-        attuale = v;
         if (v.nome) $('[data-discord-nome]').textContent = v.nome;
         if (v.username) $('[data-discord-username]').textContent = v.username;
         $('[data-discord-tagbox]').hidden = !v.tag;
@@ -78,22 +128,10 @@
         box.dataset.stato = v.stato;
         if (v.stato !== statoPrima) { $('[data-discord-stato]').textContent = v.statoTesto; statoPrima = v.stato; }
 
-        const a = v.attivita, boxA = $('[data-discord-attivita]');
-        boxA.hidden = !a;
-        if (a) {
-            boxA.dataset.tipo = a.tipo;
-            $('[data-attivita-tipo]').textContent = TIPI[a.tipo];
-            $('[data-attivita-titolo]').textContent = a.titolo;
-            $('[data-attivita-riga]').textContent = a.riga;
-            $('[data-attivita-riga]').hidden = !a.riga;
-            immagine($('[data-attivita-img]'), a.immagine);
-        }
+        mostraAttivita(v.attivitaTutte || []);
         // la decorazione dell'avatar arriva anche da Lanyard
         const dec = D.decorazioneUrl(dati && dati.discord_user && dati.discord_user.avatar_decoration_data);
         if (dec) immagine($('[data-dc-decorazione]'), dec);
-        barra();
-        clearInterval(barraTimer);
-        if (a && a.tipo === 'spotify') barraTimer = setInterval(barra, 1000);
     }
 
     let ripiego = 0;

@@ -105,9 +105,11 @@
         const aspettaLuce = setInterval(() => { if (scena.acceso() && nav.hidden) { clearInterval(aspettaLuce); try { sessionStorage.setItem(CHIAVE, '1'); } catch {} mostraNav(true); nomeEl.textContent = en ? 'Pick a crate' : 'Scegli una cassa'; gioca.hidden = true; dice(BATTUTE.luce); } }, 200);
         if (scena.acceso()) { nomeEl.textContent = en ? 'Pick a crate' : 'Scegli una cassa'; gioca.hidden = true; setTimeout(() => dice(BATTUTE.idle[0]), 900); }
 
-        // gli altri giocatori collegati (presenza.js) e io, come personaggi nel corridoio
-        const T2 = en ? { sfida: 'Challenge to Scopa', amico: 'Add as friend' } : { sfida: 'Sfida a Scopa', amico: 'Aggiungi agli amici' };
-        let io = window.OAKVX.conto && window.OAKVX.conto.profilo ? window.OAKVX.conto.profilo() : null, presenti = [], ultimaX = null;
+        // nel corridoio camminano solo io e i miei amici collegati in questo momento (presenza.js + amicizie accettate)
+        const T2 = en ? { sfida: 'Challenge to Scopa' } : { sfida: 'Sfida a Scopa' };
+        let io = window.OAKVX.conto && window.OAKVX.conto.profilo ? window.OAKVX.conto.profilo() : null, tutti = [], presenti = [], ultimaX = null;
+        let amici = new Set(window.OAKVX.conto && window.OAKVX.conto.amici ? window.OAKVX.conto.amici() : []);
+        const filtra = () => { presenti = tutti.filter(p => amici.has(p.id)); aggiornaGiocatori(); };
         const Av = () => window.OAKVX.avatar;
         function aggiornaGiocatori() {
             if (!Av()) return;
@@ -115,8 +117,9 @@
             if (io) lista.push({ id: io.id, nome: io.nome, modello: Av().modello(io.avatar), x: scena.posizione(), io: true });
             scena.giocatori(lista);
         }
-        window.addEventListener('oakvx:presenti', e => { presenti = e.detail || []; aggiornaGiocatori(); });
-        window.addEventListener('oakvx:conto', e => { io = e.detail; aggiornaGiocatori(); });
+        window.addEventListener('oakvx:presenti', e => { tutti = e.detail || []; filtra(); });
+        window.addEventListener('oakvx:amici', e => { amici = new Set(e.detail || []); filtra(); });
+        window.addEventListener('oakvx:conto', e => { io = e.detail; if (!io) amici = new Set(); filtra(); });
         aggiornaGiocatori();
         setInterval(() => {
             const x = scena.posizione();
@@ -135,9 +138,7 @@
             const nome = doc.createElement('b'); nome.textContent = p.nome;
             const sfida = doc.createElement('button'); sfida.type = 'button'; sfida.setAttribute('role', 'menuitem'); sfida.textContent = T2.sfida;
             sfida.addEventListener('click', () => { menu.hidden = true; window.OAKVX.presenza && window.OAKVX.presenza.sfida(p.id); });
-            const amico = doc.createElement('button'); amico.type = 'button'; amico.setAttribute('role', 'menuitem'); amico.textContent = T2.amico;
-            amico.addEventListener('click', async () => { amico.disabled = true; const m = window.OAKVX.conto ? await window.OAKVX.conto.aggiungi({ id: p.id }) : ''; amico.textContent = m || T2.amico; setTimeout(() => { menu.hidden = true; }, 1400); });
-            menu.replaceChildren(nome, sfida, amico);
+            menu.replaceChildren(nome, sfida);
             menu.style.left = g.px + 'px'; menu.style.top = g.py + 'px';
             menu.hidden = false;
             sfida.focus({ preventScroll: true });

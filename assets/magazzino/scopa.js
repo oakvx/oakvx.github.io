@@ -204,6 +204,7 @@
         occupato = true;
         try { await vista.mostra(opz); } finally { occupato = false; }
         if (vista.dopo) vista.dopo();
+        forseFesta();
     }
     function turnoComputer() {
         if (online || s.fase !== 'gioco' || s.turno !== 1) return;
@@ -269,6 +270,71 @@
         });
     }
 
+    // stanza in attesa: il codice grande al centro del tavolo, da leggere ad alta voce o copiare
+    function cartelloCodice(dove) {
+        let cartello = dove.querySelector('.stanza-codice');
+        if (online && online.loggato && s.fase === 'attesa') {
+            if (!cartello) { cartello = doc.createElement('div'); cartello.className = 'stanza-codice'; dove.append(cartello); }
+            cartello.innerHTML = '';
+            const et = doc.createElement('p'); et.className = 'stanza-codice__et'; et.textContent = en ? 'Room code' : 'Codice della stanza';
+            const c = doc.createElement('p'); c.className = 'stanza-codice__codice'; c.textContent = online.codice;
+            cartello.append(et, c);
+        } else if (cartello) cartello.remove();
+    }
+
+    /* --- Scopa! a tutto schermo: un nastro che attraversa lo schermo, il titolo, coriandoli di carta e una fanfara breve.
+       Parte una volta per scopa, dopo che le carte sono arrivate nel mazzetto; mai al caricamento della pagina. */
+    const chiaveMossa = st => { const u = st && st.ultimaMossa; return u && u.scopa ? [u.chi, u.carta && u.carta.id, st.mazzo.length, st.tavolo.length, st.mani[0].length, st.mani[1].length].join('|') : ''; };
+    let ultimaScopa = chiaveMossa(s);
+    function fanfara() {
+        try {
+            const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+            const ac = fanfara.ac || (fanfara.ac = new AC()); if (ac.state === 'suspended') ac.resume();
+            const t0 = ac.currentTime + .02, vol = ac.createGain(); vol.gain.value = .16; vol.connect(ac.destination);
+            [[523.25, 0], [659.25, .1], [783.99, .2], [1046.5, .32]].forEach(([f, dt], k) => {
+                const o = ac.createOscillator(), g = ac.createGain();
+                o.type = k === 3 ? 'triangle' : 'square'; o.frequency.value = f;
+                g.gain.setValueAtTime(0, t0 + dt); g.gain.linearRampToValueAtTime(k === 3 ? .9 : .5, t0 + dt + .015);
+                g.gain.exponentialRampToValueAtTime(.001, t0 + dt + (k === 3 ? .9 : .22));
+                o.connect(g).connect(vol); o.start(t0 + dt); o.stop(t0 + dt + 1);
+            });
+        } catch {}
+    }
+    function festaScopa(mia) {
+        doc.querySelector('.festa-scopa')?.remove();
+        const f = doc.createElement('div');
+        f.className = 'festa-scopa' + (mia ? '' : ' festa-scopa--loro');
+        f.setAttribute('role', 'status');
+        const sotto = mia ? (en ? 'You swept the table' : 'Hai pulito il tavolo') : (en ? `${nomeAltro()} swept the table` : `${nomeAltro()} ha pulito il tavolo`);
+        f.innerHTML = '<div class="festa-scopa__lampo"></div><div class="festa-scopa__nastro"><span class="festa-scopa__coda festa-scopa__coda--s"></span><span class="festa-scopa__coda festa-scopa__coda--d"></span><p class="festa-scopa__titolo"></p><p class="festa-scopa__sotto"></p></div><div class="festa-scopa__coriandoli"></div>';
+        f.querySelector('.festa-scopa__titolo').textContent = 'Scopa!';
+        f.querySelector('.festa-scopa__sotto').textContent = sotto;
+        if (!calmo()) {
+            const cor = f.querySelector('.festa-scopa__coriandoli'), colori = ['#c8102e', '#d8b45a', '#f4f1ea', '#1f6f3f', '#16120e'];
+            for (let i = 0; i < 46; i++) {
+                const c = doc.createElement('i');
+                c.style.setProperty('--x', (Math.random() * 100).toFixed(1) + 'vw');
+                c.style.setProperty('--dx', ((Math.random() - .5) * 30).toFixed(1) + 'vw');
+                c.style.setProperty('--r', Math.round((Math.random() - .5) * 1440) + 'deg');
+                c.style.setProperty('--t', (1.6 + Math.random() * 1.4).toFixed(2) + 's');
+                c.style.setProperty('--d', (Math.random() * .5).toFixed(2) + 's');
+                c.style.background = colori[i % colori.length];
+                cor.append(c);
+            }
+            fanfara();
+        }
+        doc.body.append(f);
+        if (navigator.vibrate && mia) try { navigator.vibrate([30, 40, 60]); } catch {}
+        setTimeout(() => f.classList.add('via'), calmo() ? 1400 : 2300);
+        setTimeout(() => f.remove(), calmo() ? 1800 : 3000);
+    }
+    function forseFesta() {
+        const k = chiaveMossa(s);
+        if (!k || k === ultimaScopa) return;
+        ultimaScopa = k;
+        festaScopa(s.ultimaMossa.chi === 0);
+    }
+
     /* --- tavolo 2D: senza WebGL, con ?tavolo=2d o se la scena 3D non parte --- */
     function avvia2D() {
         radice.classList.remove('bj3d'); radice.replaceChildren();
@@ -289,15 +355,7 @@
                     messaggio: s.fase === 'gioco' ? `${T.tu} ${a} · ${messaggio()}` : messaggio(),
                     azioni: azioni()
                 });
-                // stanza in attesa: il codice grande al centro del tavolo, da leggere ad alta voce o copiare
-                let cartello = radice.querySelector('.stanza-codice');
-                if (online && online.loggato && s.fase === 'attesa') {
-                    if (!cartello) { cartello = doc.createElement('div'); cartello.className = 'stanza-codice'; radice.append(cartello); }
-                    cartello.innerHTML = '';
-                    const et = doc.createElement('p'); et.className = 'stanza-codice__et'; et.textContent = en ? 'Room code' : 'Codice della stanza';
-                    const c = doc.createElement('p'); c.className = 'stanza-codice__codice'; c.textContent = online.codice;
-                    cartello.append(et, c);
-                } else if (cartello) cartello.remove();
+                cartelloCodice(radice);
             }
         };
         disegna();
@@ -330,12 +388,13 @@
             if (attiva() && scelta != null) s.tavolo.forEach((c, j) => lista.push(bottone('◇ ' + D.nome(c, lingua), () => onTavolo(j), { carta: true, premuto: segnate.includes(c.id) })));
             for (const x of azioni()) lista.push(bottone(x.etichetta, () => onAzione(x.nome), { spenta: !x.attiva }));
             azioniEl.replaceChildren(...lista);
+            cartelloCodice(radice);
             if (fuoco) { const b = [...azioniEl.children].find(x => x.textContent === fuoco && !x.disabled) || [...azioniEl.children].find(x => !x.disabled); if (b) b.focus(); }
         }
         vista = {
             pausa: 700,
             annuncia() {},
-            parla: t => scena.parla(t),
+            parla: t => { if (!online) scena.parla(t); },
             async mostra(opz = {}) {
                 const segni = { scelta, segnate, attiva: attiva() };
                 bottoni();
@@ -350,7 +409,7 @@
         await scena.aggiorna(s, { scelta, segnate, attiva: attiva(), istantaneo: true });
         occupato = false;
         bottoni();
-        scena.parla(s.fase !== 'gioco' ? T.dice.conto : s.turno === 0 ? T.dice.vai : T.dice.inizio);
+        if (!online) scena.parla(s.fase !== 'gioco' ? T.dice.conto : s.turno === 0 ? T.dice.vai : T.dice.inizio);
         turnoComputer();
     }
 
@@ -392,8 +451,10 @@
         try { const r = await chiama({ azione: 'crea' }); location.href = location.pathname + '?stanza=' + r.codice; }
         catch (e) { nota = e.message; disegna(); }
     }
+    const usa3D = () => webgl() && qui && window.OAKVX.regia && !/[?&]tavolo=2d/.test(location.search);
     async function avviaOnline() {
-        avvia2D();
+        if (usa3D()) await avvia3D().catch(e => { console.warn('scopa 3d non disponibile:', e); avvia2D(); });
+        else avvia2D();
         const sb = conto();
         const { data } = sb ? await sb.auth.getSession() : { data: {} };
         online.loggato = !!(data && data.session);
@@ -414,6 +475,6 @@
     }));
 
     if (online) { doc.querySelectorAll('[data-codice-form]').forEach(f => { f.hidden = true; }); avviaOnline(); }
-    else if (webgl() && qui && window.OAKVX.regia && !/[?&]tavolo=2d/.test(location.search)) avvia3D().catch(e => { console.warn('scopa 3d non disponibile:', e); avvia2D(); });
+    else if (usa3D()) avvia3D().catch(e => { console.warn('scopa 3d non disponibile:', e); avvia2D(); });
     else avvia2D();
 })();

@@ -199,3 +199,44 @@ body:has(.pagina--magazzino) .testata::before { opacity: 1; background: linear-g
 .stanza-codice { position: absolute; left: 50%; top: 42%; translate: -50% -50%; z-index: 2; text-align: center; padding: 1.4rem 2rem; border-radius: 18px; background: rgb(5 5 5 / .55); border: 1px solid var(--bianco-40); box-shadow: 0 20px 50px rgb(0 0 0 / .4); }
 .stanza-codice__et { font: 400 .8rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--bianco-60); }
 .stanza-codice__codice { margin-top: .6rem; font: 700 clamp(2.6rem, 8vw, 4.6rem)/1 var(--mono); letter-spacing: .25em; padding-left: .25em; color: var(--bianco); user-select: all; }
+
+/* ---------------------------------------------------------------- Scopa! a tutto schermo
+   Lampo, un nastro cremisi con le code piegate che entra di traverso, il titolo che rimbalza,
+   coriandoli di carta che cadono. Con la modalità calma resta solo il nastro, fermo. */
+.festa-scopa { position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center; pointer-events: none; overflow: hidden; }
+.festa-scopa__lampo { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgb(255 236 190 / .55), rgb(10 6 4 / .72) 62%); animation: fs-lampo .45s ease-out both; }
+.festa-scopa__nastro {
+    position: relative; width: min(1100px, 118vw); padding: clamp(1rem, 2.6vw, 1.8rem) 0 clamp(1.1rem, 2.6vw, 1.7rem);
+    text-align: center; color: #fff8ec;
+    background: linear-gradient(180deg, #e0213f 0%, #c8102e 48%, #9c0b23 100%);
+    box-shadow: 0 0 0 3px #d8b45a inset, 0 0 0 7px #9c0b23 inset, 0 24px 60px rgb(0 0 0 / .45);
+    rotate: -6deg;
+    animation: fs-nastro .7s cubic-bezier(.2, 1.4, .35, 1) both;
+}
+.festa-scopa__coda { position: absolute; top: 22%; width: clamp(70px, 10vw, 130px); height: 100%; background: #8a0a1f; z-index: -1; }
+.festa-scopa__coda--s { left: calc(clamp(70px, 10vw, 130px) * -.7); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 26% 50%); }
+.festa-scopa__coda--d { right: calc(clamp(70px, 10vw, 130px) * -.7); clip-path: polygon(0 0, 100% 0, 74% 50%, 100% 100%, 0 100%); }
+.festa-scopa__titolo {
+    font: italic 400 clamp(4.2rem, 15vw, 10rem)/.9 var(--serif); letter-spacing: -.03em;
+    text-shadow: 0 4px 0 #6d0718, 0 10px 30px rgb(0 0 0 / .35);
+    animation: fs-titolo .9s cubic-bezier(.2, 1.6, .3, 1) .12s both;
+}
+.festa-scopa__sotto { margin-top: 1rem; font: 600 clamp(.85rem, 1.8vw, 1.05rem)/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: #f6dd9c; animation: fs-sale .5s ease .35s both; }
+.festa-scopa--loro .festa-scopa__nastro { background: linear-gradient(180deg, #2b2f36 0%, #1b1e23 100%); box-shadow: 0 0 0 3px #d8b45a inset, 0 0 0 7px #111 inset, 0 24px 60px rgb(0 0 0 / .45); rotate: 5deg; }
+.festa-scopa--loro .festa-scopa__coda { background: #0e1013; }
+.festa-scopa--loro .festa-scopa__titolo { text-shadow: 0 4px 0 #000, 0 10px 30px rgb(0 0 0 / .35); }
+.festa-scopa__coriandoli i {
+    position: absolute; top: -4vh; left: var(--x); width: 10px; height: 16px; border-radius: 2px;
+    animation: fs-cade var(--t) cubic-bezier(.25, .4, .4, 1) var(--d) both;
+}
+.festa-scopa__coriandoli i:nth-child(3n) { width: 14px; height: 9px; }
+.festa-scopa__coriandoli i:nth-child(4n) { border-radius: 50%; width: 9px; height: 9px; }
+.festa-scopa.via { animation: fs-via .6s ease forwards; }
+@keyframes fs-lampo { 0% { opacity: 0; } 25% { opacity: 1; background-color: rgb(255 248 220 / .5); } 100% { opacity: 1; } }
+@keyframes fs-nastro { from { transform: translateX(-120vw) scaleY(.4); } 70% { transform: translateX(2vw) scaleY(1.08); } to { transform: none; } }
+@keyframes fs-titolo { from { transform: scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes fs-sale { from { transform: translateY(10px); opacity: 0; } }
+@keyframes fs-cade { from { transform: translate(0, 0) rotate(0); opacity: 1; } 85% { opacity: 1; } to { transform: translate(var(--dx), 112vh) rotate(var(--r)); opacity: 0; } }
+@keyframes fs-via { to { opacity: 0; transform: scale(1.04); } }
+:root.calm .festa-scopa *, :root.calm .festa-scopa { animation-duration: .01s !important; animation-delay: 0s !important; }
+@media (prefers-reduced-motion: reduce) { .festa-scopa *, .festa-scopa { animation-duration: .01s !important; animation-delay: 0s !important; } }

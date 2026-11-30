@@ -186,7 +186,10 @@
             (p || []).forEach(x => { persone[x.id] = x; });
         }
         mostraAmici();
+        window.dispatchEvent(new CustomEvent('oakvx:amici', { detail: [...amiciAccettati()] }));
     }
+    // gli amici veri (richiesta accettata): solo loro camminano nel capannone
+    const amiciAccettati = () => new Set(utente ? amicizie.filter(x => x.stato === 'accettata').map(x => (x.da === utente.id ? x.a : x.da)) : []);
 
     function mostraAmici() {
         const ul = box && $('[data-conto-amici]', box);
@@ -367,5 +370,5 @@
         });
     }
 
-    window.OAKVX.conto = { sb, utente: () => utente, profilo: () => (profilo ? { id: profilo.id, nome: profilo.nome, avatar: A.normalizza(profilo.avatar) } : null), aggiungi };
+    window.OAKVX.conto = { sb, utente: () => utente, profilo: () => (profilo ? { id: profilo.id, nome: profilo.nome, avatar: A.normalizza(profilo.avatar) } : null), aggiungi, amici: amiciAccettati };
 })();

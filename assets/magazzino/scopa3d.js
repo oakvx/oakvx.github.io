@@ -41,6 +41,7 @@ function texDaFoto(url, riserva) {
     });
 }
 function faccia(c) {
+    if (c && c.coperta) c = null;                       // carte dell'avversario in due: si vede solo il dorso
     const k = c ? c.id : 'dorso';
     if (!cacheFacce.has(k)) cacheFacce.set(k, c ? (!D().carteVere ? texDaSvg(D().cartaDisegnata(c)) : texDaFoto(D().urlSiciliana(c.seme, c.valore), D().cartaDisegnata(c))) : texDaSvg(D().dorso('siciliane')));
     return cacheFacce.get(k);
@@ -292,6 +293,20 @@ export async function creaScena(contenitore, { onCarta, onTavolo } = {}) {
             return;
         }
 
+        // in due le carte dell'altro arrivano coperte (altro-0, altro-1…): quella giocata si prende da una coperta sparita,
+        // si mette al suo posto la carta vera e poi vola come le altre
+        const u0 = st.ultimaMossa;
+        if (u0 && u0.chi === 1 && u0.carta && !carte.has(u0.carta.id) && prima.mani[1].some(c => c.coperta)) {
+            const restano = new Set(st.mani[1].map(c => c.id));
+            const vecchia = prima.mani[1].filter(c => !restano.has(c.id)).map(c => carte.get(c.id)).find(Boolean)
+                || [...carte.values()].filter(x => x.zona === 'altra').pop();
+            if (vecchia) {
+                const x = await creaCarta(u0.carta);
+                x.g.position.copy(vecchia.g.position); x.g.rotation.copy(vecchia.g.rotation); x.zona = 'altra';
+                togli(vecchia);
+                prima = { ...prima, mani: [prima.mani[0], [...prima.mani[1].filter(c => c.id !== vecchia.id), u0.carta]] };
+            }
+        }
         // la mossa appena fatta
         const u = st.ultimaMossa, nelle = (s, chi, id) => s.mani[chi].some(c => c.id === id);
         if (u && carte.has(u.carta.id) && nelle(prima, u.chi, u.carta.id) && !nelle(st, u.chi, u.carta.id)) {

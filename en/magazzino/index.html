@@ -268,16 +268,41 @@
     <div class="mgp-sezione conto" role="tabpanel" id="pannello-conto" aria-labelledby="scheda-conto" tabindex="0" hidden data-conto>
         <div class="conto__fuori" data-conto-fuori>
             <h2 class="mgp-sezione__titolo" data-i18n-html="conto.title">An account of your own. <em>Your chips stay put.</em></h2>
-            <p class="mgp-sezione__coda" data-i18n="conto.coda">Your balance survives a new phone, you get your own avatar and a spot on the leaderboard. No password: I send you a link.</p>
-            <form class="conto__accesso" data-conto-form>
+            <p class="mgp-sezione__coda" data-i18n="conto.coda2">Your balance survives a new phone, you pick your character and get a spot on the leaderboard.</p>
+            <div class="conto__modi" role="tablist" aria-label="How to sign in" data-i18n-aria="conto.modiAria" data-conto-modi>
+                <button type="button" role="tab" aria-selected="true" data-modo="entra" data-i18n="conto.login">Sign in</button>
+                <button type="button" role="tab" aria-selected="false" data-modo="registrati" data-i18n="conto.signup">Sign up</button>
+                <button type="button" role="tab" aria-selected="false" data-modo="link" data-i18n="conto.linkTab">Email link</button>
+            </div>
+            <form class="conto__accesso" data-conto-accesso data-modo-attivo="entra">
                 <label class="conto__etichetta" for="conto-email" data-i18n="conto.email">Your email</label>
-                <div class="conto__riga"><input id="conto-email" name="email" type="email" required autocomplete="email" placeholder="nome@esempio.it"><button class="conto__bottone" type="submit" data-i18n="conto.send">Send me the link</button></div>
+                <input id="conto-email" name="email" type="email" required autocomplete="email" placeholder="nome@esempio.it">
+                <div class="conto__password" data-solo="entra registrati">
+                    <label class="conto__etichetta" for="conto-password" data-i18n="conto.password">Password</label>
+                    <input id="conto-password" name="password" type="password" minlength="8" autocomplete="current-password">
+                </div>
+                <p class="conto__nota" data-solo="registrati" data-i18n="conto.pwHint">At least 8 characters.</p>
+                <p class="conto__nota" data-solo="link" data-i18n="conto.linkHint">I send you a link: open it and you’re in, even from another phone.</p>
+                <div class="conto__azioni">
+                    <button class="conto__bottone" type="submit" data-conto-invia><span data-solo="entra" data-i18n="conto.login">Sign in</span><span data-solo="registrati" data-i18n="conto.signupGo">Create the account</span><span data-solo="link" data-i18n="conto.send">Send me the link</span></button>
+                    <button class="conto__testo" type="button" data-solo="entra" data-conto-dimenticata data-i18n="conto.forgot">Forgot your password?</button>
+                </div>
             </form>
             <button class="conto__discord" type="button" data-conto-discord><svg class="dc__ico" aria-hidden="true"><use href="/assets/magazzino/arte/social.svg#si-discord"></use></svg><span data-i18n="conto.discord">Sign in with Discord</span></button>
             <p class="conto__stato" data-conto-stato aria-live="polite"></p>
         </div>
         <div class="conto__dentro" data-conto-dentro hidden>
             <p class="conto__benvenuto" data-conto-benvenuto hidden role="status"></p>
+            <form class="conto__riquadro conto__nuova" data-conto-nuova hidden>
+                <h3 class="conto__titoletto" data-i18n="conto.newPw">Choose a password</h3>
+                <p class="conto__nota" data-i18n="conto.newPwHint">Next time you sign in with email and password, no waiting for the link.</p>
+                <div class="conto__riga">
+                    <label class="sr-only" for="conto-nuova" data-i18n="conto.password">Password</label>
+                    <input id="conto-nuova" name="password" type="password" minlength="8" required autocomplete="new-password">
+                    <button class="conto__bottone" type="submit" data-i18n="conto.save">Save</button>
+                </div>
+                <p class="conto__stato" data-conto-nuova-esito aria-live="polite"></p>
+            </form>
             <form class="conto__profilo" data-conto-salva>
                 <div class="conto__avatar" data-conto-avatar></div>
                 <div class="conto__campi">
@@ -314,7 +339,10 @@
                 <p class="conto__stato" data-conto-amici-esito aria-live="polite"></p>
                 <ul class="conto-amici" data-conto-amici></ul>
             </section>
-            <button class="conto__secondario conto__esci" type="button" data-conto-esci data-i18n="conto.logout">Sign out</button>
+            <div class="conto__azioni conto__fondo">
+                <button class="conto__secondario" type="button" data-conto-imposta data-i18n="conto.setPw">Set or change the password</button>
+                <button class="conto__secondario" type="button" data-conto-esci data-i18n="conto.logout">Sign out</button>
+            </div>
         </div>
     </div>
 </div>

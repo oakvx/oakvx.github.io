@@ -412,3 +412,18 @@ body:has(.mgp)::before { opacity: .03; }
 .conto-amico__avatar img, .conto-classifica__avatar img { object-fit: cover; box-shadow: inset 0 0 0 2px #fff; }
 .conto__benvenuto { margin-bottom: 1.2rem; padding: .9rem 1.1rem; border-radius: 12px; background: #fff4d1; border: 2px solid var(--giallo); font: 600 1rem/1.4 var(--sans); }
 .conto__benvenuto[hidden] { display: none; }
+
+/* accesso: Entra / Registrati / Link via email */
+.conto__modi { display: inline-flex; gap: .25rem; margin-top: 1.4rem; padding: .25rem; border-radius: 12px; background: rgb(22 18 14 / .07); }
+.conto__modi button { min-height: 40px; padding: .4rem .9rem; border: 0; border-radius: 9px; background: none; color: var(--inchiostro-60); font: 600 .92rem/1 var(--sans); cursor: pointer; }
+.conto__modi button[aria-selected="true"] { background: #fff; color: var(--inchiostro); box-shadow: 0 1px 3px rgb(22 18 14 / .15); }
+.conto__accesso { display: grid; gap: .45rem; margin-top: 1rem; }
+.conto__accesso input, .conto input[type="password"] { min-height: 48px; padding: .6rem .9rem; border-radius: 10px; border: 2px solid rgb(22 18 14 / .18); background: #fff; color: var(--inchiostro); font: 400 1rem/1.2 var(--sans); }
+.conto__password { display: grid; gap: .45rem; margin-top: .3rem; }
+.conto__accesso [hidden] { display: none !important; }
+.conto__nota { color: var(--inchiostro-60); font-size: .92rem; }
+.conto__accesso .conto__azioni { margin-top: .5rem; }
+.conto__testo { min-height: 44px; border: 0; background: none; color: var(--inchiostro); text-decoration: underline; text-underline-offset: 3px; font: 500 .92rem/1 var(--sans); cursor: pointer; }
+.conto__nuova { margin-bottom: 1.2rem; display: grid; gap: .5rem; }
+.conto__nuova[hidden] { display: none; }
+.conto__fondo { margin-top: 1.2rem; }

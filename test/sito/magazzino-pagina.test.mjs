@@ -16,8 +16,8 @@ for (const file of ['magazzino/index.html', 'en/magazzino/index.html']) {
 
     test(`${file}: schede e sezione Magazzino con i giochi di carte`, () => {
         const html = leggi(file);
-        assert.equal(html.match(/role="tablist"/g)?.length, 1);
-        assert.equal(html.match(/role="tab"[ >]/g)?.length, 2);
+        const schede = html.slice(html.indexOf('data-schede'), html.indexOf('role="tabpanel"'));
+        assert.equal(schede.match(/role="tab"[ >]/g)?.length, 2, 'Magazzino e Il tuo conto');
         const i = html.indexOf('role="tabpanel"');
         assert.ok(i > 0);
         const pannello = html.slice(i, html.indexOf('id="pannello-conto"'));
@@ -30,6 +30,6 @@ for (const file of ['magazzino/index.html', 'en/magazzino/index.html']) {
 for (const file of ['magazzino/index.html', 'en/magazzino/index.html']) {
     test(`${file}: scheda del conto con login, avatar e classifica`, () => {
         const html = leggi(file);
-        for (const c of ['id="pannello-conto"', 'data-conto-form', 'data-conto-discord', 'data-conto-avatar', 'data-conto-classifica', 'vendor/supabase/supabase.js', 'magazzino/conto.js']) assert.ok(html.includes(c), c);
+        for (const c of ['id="pannello-conto"', 'data-conto-accesso', 'data-modo="registrati"', 'data-conto-dimenticata', 'data-conto-nuova', 'data-conto-discord', 'data-conto-avatar', 'data-conto-classifica', 'vendor/supabase/supabase.js', 'magazzino/conto.js']) assert.ok(html.includes(c), c);
     });
 }

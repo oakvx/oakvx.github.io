@@ -19,7 +19,10 @@
         personaggio: n => `Character ${n}`, accetta: 'Accept', rifiuta: 'Decline', annulla: 'Cancel', attesa: 'waiting', togli: 'Remove', sfida: 'Challenge',
         online: 'online', offline: 'offline', nonTrovato: 'Nobody with that name.', giaAmici: 'You’re already connected.', richiesta: 'Request sent.', seStesso: 'That’s you.',
         nessunAmico: 'No friends yet. Add someone by name, or tap them in the warehouse.', ricevute: 'Requests', inviate: 'Sent',
-        benvenuto: 'Welcome to the Warehouse. Pick your name and your character, then Save.'
+        benvenuto: 'Welcome to the Warehouse. Pick your name and your character, then Save.',
+        credenziali: 'Wrong email or password.', nonConfermata: 'Confirm your email first: there’s a link in your inbox.', registrato: 'Account created. Check your inbox to confirm the email, then sign in.',
+        giaRegistrato: 'There’s already an account with this email: sign in, or use “Forgot your password?”.', pwCorta: 'The password needs at least 8 characters.',
+        recupero: 'If the email is right, a link to choose a new password is on its way.', scriviMail: 'Type your email first.', pwSalvata: 'Password saved.', troppe: 'Too many attempts. Wait a minute and try again.'
     } : {
         mandato: 'Guarda nella posta: c’è un link per entrare.', erroreMail: 'Non è andata. Controlla l’indirizzo e riprova tra un minuto.',
         discordNo: 'L’accesso con Discord non è ancora attivo.', salvato: 'Salvato.', nomeNo: 'Da 3 a 20 caratteri: lettere, numeri, punto o trattino basso.',
@@ -28,7 +31,10 @@
         personaggio: n => `Personaggio ${n}`, accetta: 'Accetta', rifiuta: 'Rifiuta', annulla: 'Annulla', attesa: 'in attesa', togli: 'Togli', sfida: 'Sfida',
         online: 'online', offline: 'non c’è', nonTrovato: 'Nessuno con quel nome.', giaAmici: 'Siete già collegati.', richiesta: 'Richiesta mandata.', seStesso: 'Sei tu.',
         nessunAmico: 'Ancora nessun amico. Aggiungi qualcuno per nome, o toccalo nel capannone.', ricevute: 'Richieste', inviate: 'Mandate',
-        benvenuto: 'Benvenuto nel Magazzino. Scegli come ti chiami e il tuo personaggio, poi Salva.'
+        benvenuto: 'Benvenuto nel Magazzino. Scegli come ti chiami e il tuo personaggio, poi Salva.',
+        credenziali: 'Email o password sbagliate.', nonConfermata: 'Prima conferma l’email: c’è un link nella posta.', registrato: 'Conto creato. Guarda nella posta per confermare l’email, poi entra.',
+        giaRegistrato: 'Con questa email c’è già un conto: entra, oppure usa «Password dimenticata?».', pwCorta: 'La password deve avere almeno 8 caratteri.',
+        recupero: 'Se l’email è giusta, ti arriva un link per scegliere una nuova password.', scriviMail: 'Prima scrivi la tua email.', pwSalvata: 'Password salvata.', troppe: 'Troppi tentativi. Aspetta un minuto e riprova.'
     };
 
     /* dopo il login si torna dove si era (per esempio nella stanza della Scopa): ?dopo=/percorso, solo dentro il sito */
@@ -249,14 +255,68 @@
 
     if (box) {
         const stato = $('[data-conto-stato]', box);
-        $('[data-conto-form]', box)?.addEventListener('submit', async e => {
+        // tre modi per entrare: password, registrazione, link via email
+        const modulo = $('[data-conto-accesso]', box);
+        const modo = () => modulo.dataset.modoAttivo;
+        function mostraModo(m) {
+            modulo.dataset.modoAttivo = m;
+            box.querySelectorAll('[data-modo]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.modo === m)));
+            modulo.querySelectorAll('[data-solo]').forEach(x => { x.hidden = !x.dataset.solo.split(' ').includes(m); });
+            const pw = modulo.password;
+            pw.required = m !== 'link';
+            pw.autocomplete = m === 'registrati' ? 'new-password' : 'current-password';
+            annuncia(stato, '');
+        }
+        box.querySelectorAll('[data-modo]').forEach(b => b.addEventListener('click', () => mostraModo(b.dataset.modo)));
+        mostraModo('entra');
+        const errore = err => {
+            const m = (err && (err.code || err.message) || '').toLowerCase();
+            if (m.includes('invalid_credentials') || m.includes('invalid login')) return T.credenziali;
+            if (m.includes('email_not_confirmed') || m.includes('not confirmed')) return T.nonConfermata;
+            if (m.includes('already') || m.includes('user_already_exists')) return T.giaRegistrato;
+            if (m.includes('weak_password') || m.includes('password should')) return T.pwCorta;
+            if (m.includes('rate') || m.includes('too many')) return T.troppe;
+            return T.erroreMail;
+        };
+        modulo.addEventListener('submit', async e => {
             e.preventDefault();
-            const bottone = e.target.querySelector('button');
+            const email = modulo.email.value.trim(), password = modulo.password.value;
+            const bottone = $('[data-conto-invia]', modulo);
             bottone.disabled = true;
             try { if (dopoQui) localStorage.setItem(DOPO, dopoQui); } catch {}
-            const { error } = await sb.auth.signInWithOtp({ email: e.target.email.value.trim(), options: { emailRedirectTo: ritorno() } });
-            bottone.disabled = false;
-            annuncia(stato, error ? T.erroreMail : T.mandato);
+            try {
+                if (modo() === 'entra') {
+                    const { error } = await sb.auth.signInWithPassword({ email, password });
+                    if (error) annuncia(stato, errore(error));
+                } else if (modo() === 'registrati') {
+                    if (password.length < 8) { annuncia(stato, T.pwCorta); return; }
+                    const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: ritorno() } });
+                    // con un'email già registrata Supabase risponde senza errore ma senza identità
+                    if (error) annuncia(stato, errore(error));
+                    else if (data.user && Array.isArray(data.user.identities) && !data.user.identities.length) annuncia(stato, T.giaRegistrato);
+                    else if (!data.session) annuncia(stato, T.registrato);
+                } else {
+                    const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: ritorno() } });
+                    annuncia(stato, error ? errore(error) : T.mandato);
+                }
+            } finally { bottone.disabled = false; }
+        });
+        $('[data-conto-dimenticata]', box)?.addEventListener('click', async () => {
+            const email = modulo.email.value.trim();
+            if (!email) { annuncia(stato, T.scriviMail); modulo.email.focus(); return; }
+            const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: ritorno() });
+            annuncia(stato, error ? errore(error) : T.recupero);
+        });
+        // nuova password: dopo il link di recupero, o quando la si vuole impostare dal conto
+        const nuova = $('[data-conto-nuova]', box);
+        const apriNuova = () => { nuova.hidden = false; setTimeout(() => nuova.password.focus(), 100); };
+        sb.auth.onAuthStateChange(evento => { if (evento === 'PASSWORD_RECOVERY') { doc.getElementById('scheda-conto')?.click(); apriNuova(); } });
+        $('[data-conto-imposta]', box)?.addEventListener('click', apriNuova);
+        nuova.addEventListener('submit', async e => {
+            e.preventDefault();
+            const { error } = await sb.auth.updateUser({ password: nuova.password.value });
+            annuncia($('[data-conto-nuova-esito]', box), error ? errore(error) : T.pwSalvata);
+            if (!error) { nuova.password.value = ''; setTimeout(() => { nuova.hidden = true; }, 1500); }
         });
         $('[data-conto-discord]', box)?.addEventListener('click', async () => {
             try { if (dopoQui) localStorage.setItem(DOPO, dopoQui); } catch {}

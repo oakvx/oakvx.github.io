@@ -312,6 +312,7 @@ export async function creaMagazzino(contenitore, { acceso = false, lingua = 'it'
     let visLarg = 4, camX = 0, camXT = 0, lim = { min: 0, max: 0 }, selezione = -1;
     function dimensiona() {
         const w = contenitore.clientWidth, h = contenitore.clientHeight;
+        if (!w || !h) return;
         renderer.setSize(w, h, false); camera.aspect = w / h;
         const verticale = camera.aspect < 1;
         camera.fov = verticale ? 62 : 44; camera.position.set(camX, verticale ? .95 : .9, verticale ? 3.3 : 2.75);
@@ -490,6 +491,8 @@ export async function creaMagazzino(contenitore, { acceso = false, lingua = 'it'
     const v3 = new THREE.Vector3();
     function ciclo(t) {
         raf = 0; const dt = Math.min(.05, (t - prima) / 1000); prima = t;
+        // scheda nascosta (per esempio "Il tuo conto"): niente da disegnare, si riprende quando torna visibile
+        if (!contenitore.clientWidth || !contenitore.clientHeight) { if (visibile && !document.hidden) raf = requestAnimationFrame(ciclo); return; }
         // luce
         if (accendendo) {
             const tt = (t - t0acc) / 1000;

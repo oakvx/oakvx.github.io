@@ -289,6 +289,15 @@
                     messaggio: s.fase === 'gioco' ? `${T.tu} ${a} · ${messaggio()}` : messaggio(),
                     azioni: azioni()
                 });
+                // stanza in attesa: il codice grande al centro del tavolo, da leggere ad alta voce o copiare
+                let cartello = radice.querySelector('.stanza-codice');
+                if (online && online.loggato && s.fase === 'attesa') {
+                    if (!cartello) { cartello = doc.createElement('div'); cartello.className = 'stanza-codice'; radice.append(cartello); }
+                    cartello.innerHTML = '';
+                    const et = doc.createElement('p'); et.className = 'stanza-codice__et'; et.textContent = en ? 'Room code' : 'Codice della stanza';
+                    const c = doc.createElement('p'); c.className = 'stanza-codice__codice'; c.textContent = online.codice;
+                    cartello.append(et, c);
+                } else if (cartello) cartello.remove();
             }
         };
         disegna();
@@ -404,7 +413,7 @@
         else f.codice.focus();
     }));
 
-    if (online) avviaOnline();
+    if (online) { doc.querySelectorAll('[data-codice-form]').forEach(f => { f.hidden = true; }); avviaOnline(); }
     else if (webgl() && qui && window.OAKVX.regia && !/[?&]tavolo=2d/.test(location.search)) avvia3D().catch(e => { console.warn('scopa 3d non disponibile:', e); avvia2D(); });
     else avvia2D();
 })();

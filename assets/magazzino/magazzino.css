@@ -194,3 +194,8 @@ body:has(.pagina--magazzino) .testata::before { opacity: 1; background: linear-g
 .codice-form--chiaro { margin: -.2rem 0 1.1rem; }
 .codice-form--chiaro label { color: rgb(22 18 14 / .62); }
 .codice-form--chiaro input { background: #fff; color: #16120e; border: 2px solid rgb(22 18 14 / .18); }
+.codice-form[hidden] { display: none; }
+[data-gioco="scopa"] { position: relative; }
+.stanza-codice { position: absolute; left: 50%; top: 42%; translate: -50% -50%; z-index: 2; text-align: center; padding: 1.4rem 2rem; border-radius: 18px; background: rgb(5 5 5 / .55); border: 1px solid var(--bianco-40); box-shadow: 0 20px 50px rgb(0 0 0 / .4); }
+.stanza-codice__et { font: 400 .8rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--bianco-60); }
+.stanza-codice__codice { margin-top: .6rem; font: 700 clamp(2.6rem, 8vw, 4.6rem)/1 var(--mono); letter-spacing: .25em; padding-left: .25em; color: var(--bianco); user-select: all; }

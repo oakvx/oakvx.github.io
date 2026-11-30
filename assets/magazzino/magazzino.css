@@ -173,3 +173,12 @@ body:has(.pagina--magazzino) .testata::before { opacity: 1; background: linear-g
     .pagina--magazzino .gioco__testa { top: 4.8rem; }
     .pagina--magazzino .tavolo { padding-top: 11.5rem; }
 }
+
+/* Telefono: messaggio su tutta la riga, carte giocabili in una riga sola, gli altri comandi più piccoli sotto */
+@media (max-width: 760px) {
+    .pagina--magazzino .bj3d__barra { grid-template-columns: 1fr; gap: .5rem; padding-top: 3rem; }
+    .pagina--magazzino .bj3d__saldo { justify-self: start; }
+    .pagina--magazzino .bj3d__azioni { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .4rem; }
+    .pagina--magazzino .bj3d__azioni > * { grid-column: span 3; min-height: 44px; padding: .5rem .4rem; font-size: .72rem; }
+    .pagina--magazzino .bj3d__azioni > .bj3d__azione--carta { grid-column: span 2; font-size: .82rem; }
+}

@@ -41,8 +41,9 @@
     const prec = sezione.querySelector('[data-prec]'), succ = sezione.querySelector('[data-succ]'), gioca = sezione.querySelector('[data-gioca]'), cordino = sezione.querySelector('[data-cordino]');
     const nav = sezione.querySelector('.mg3d__nav');
     const CHIAVE = 'oakvx-magazzino-luce';
-    let giaAcceso = false;
-    try { giaAcceso = sessionStorage.getItem(CHIAVE) === '1'; } catch {}
+    // dentro una pagina chiara il capannone parte con la luce accesa
+    let giaAcceso = true;
+    try { giaAcceso = sessionStorage.getItem(CHIAVE) !== '0'; } catch {}
     const calmo = () => doc.documentElement.classList.contains('calm');
 
     // il capannone parte quando la saracinesca è aperta (o non c'è): prima sarebbe lavoro sprecato

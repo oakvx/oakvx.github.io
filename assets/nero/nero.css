@@ -190,7 +190,7 @@ em, i { font-style: italic; }
 
 .sezione {
     position: relative;
-    padding: clamp(6rem, calc(var(--u) * 13), 11rem) var(--bordo);
+    padding: clamp(5rem, calc(var(--u) * 10.5), 8.5rem) var(--bordo);
 }
 
 .regola {
@@ -610,9 +610,12 @@ html.sparo-arrivo::after {
     white-space: nowrap;
 }
 .colophon__firma b { font-weight: inherit; -webkit-text-stroke-color: rgb(200 16 53 / .6); }
+/* la riga finale sta sotto la firma e sopra le mascotte: prima finiva sotto il disegno */
 .colophon__fondo {
-    position: absolute; left: var(--bordo); right: var(--bordo); bottom: 1.1rem;
-    display: flex; justify-content: space-between; gap: 1rem;
+    position: relative; z-index: 3;
+    margin: 0 calc(var(--bordo) * -1); padding: 1rem var(--bordo) 1.1rem;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1rem;
+    background: var(--nero); border-top: 1px solid var(--linea);
 }
 .colophon__fondo a:hover { color: var(--bianco); }
 
@@ -728,7 +731,7 @@ html.sparo-arrivo::after {
 /* Manifesto: le parole si accendono mentre scorri. */
 .manifesto {
     display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gola);
-    padding-block: clamp(6rem, calc(var(--u) * 13), 11rem);
+    padding-block: clamp(5rem, calc(var(--u) * 10.5), 8.5rem);
 }
 .manifesto > .t-meta { grid-column: 1 / span 3; padding-top: 1.2em; }
 .manifesto__testo {

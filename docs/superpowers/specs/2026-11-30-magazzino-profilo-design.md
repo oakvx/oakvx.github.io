@@ -1,5 +1,12 @@
 # Magazzino: saracinesca 3D, profilo Discord dal vivo, sezioni
 
+> Stato (30-11): fatti profilo, schede, saracinesca CSS e three.js con suono, capannone (strisciata, luce, solo giochi di carte).
+> Cambi chiesti da oakvx durante il lavoro: stile **identico a pzkko.it**, quindi la colonna sinistra è una scheda profilo
+> in stile Discord (banner, avatar con stato, tag, Messaggio + copia, Profilo/Membro da, Collegamenti con spunte, Altri social)
+> e il pannello destro ha la barra semitrasparente con le schede sottolineate; dal profilo si legge tutto quello che danno
+> Lanyard e dcdn.dstn.to (bio, pronomi, banner, colori del tema, badge, collegamenti, decorazione). Suono della saracinesca aggiunto.
+> In sospeso: carte siciliane vere (Wikimedia Commons risponde 429 da questo ambiente).
+
 Data: 30 novembre 2026 · Pagina `/magazzino/` (e `/en/magazzino/`)
 
 ## Perché

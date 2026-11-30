@@ -56,7 +56,7 @@ body:has(.mgp)::before { opacity: .03; }
     background: #fbf9f6;
     box-shadow: var(--ombra);
     color: var(--dc-testo);
-    font-family: "gg sans", "Noto Sans", Archivo, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: var(--mg-font, "Magazzino", Arial, sans-serif);
     font-stretch: 100%;
 }
 .dc::before { content: none; }
@@ -177,7 +177,7 @@ a.dc__attivita-titolo:hover { text-decoration: underline; }
     display: flex; gap: clamp(1rem, 2.2vw, 2rem); padding: 0 clamp(1rem, 2.4vw, 2rem);
     overflow-x: auto; scrollbar-width: none;
     border-bottom: 1px solid rgb(22 18 14 / .1);
-    font-family: "gg sans", "Noto Sans", Archivo, "Helvetica Neue", Helvetica, Arial, sans-serif; font-stretch: 100%;
+    font-family: var(--mg-font, "Magazzino", Arial, sans-serif); font-stretch: 100%;
 }
 .mgp-scheda {
     position: relative; min-height: 56px; padding: 0; border: 0;

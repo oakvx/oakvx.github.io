@@ -42,7 +42,7 @@ function unisci(padre, da = 0) {
 const mat = (colore, o = {}) => new THREE.MeshStandardMaterial({ color: colore, roughness: .6, metalness: 0, ...o });
 function scatola(w, h, d, m) { const x = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); x.castShadow = true; x.receiveShadow = true; return x; }
 function cilindro(rs, ri, h, m, seg = 28) { const x = new THREE.Mesh(new THREE.CylinderGeometry(rs, ri, h, seg), m); x.castShadow = true; x.receiveShadow = true; return x; }
-const testo = (g, s, x, y, size, colore, peso = 800) => { g.fillStyle = colore; g.font = `${peso} ${size}px "Nero Sans", Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, x, y); };
+const testo = (g, s, x, y, size, colore, peso = 800) => { g.fillStyle = colore; g.font = `${peso} ${size}px "Magazzino", Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, x, y); };
 
 /** Scala e posa un oggetto: il lato più lungo (o l'altezza) diventa `misura`, base sul piano y=0, centrato in x. */
 function adatta(obj, misura, perAltezza = false) {
@@ -88,8 +88,8 @@ function texStencil(c, lingua) {
         g.clearRect(0, 0, W, H);
         const nome = (lingua === 'en' ? c.nomeEn : c.nome).toUpperCase();
         testo(g, c.codice, 52, 24, 34, '#1b120c', 700);
-        let size = 84; g.font = `800 ${size}px "Nero Sans", Arial, sans-serif`;
-        while (g.measureText(nome).width > W - 36 && size > 28) { size -= 4; g.font = `800 ${size}px "Nero Sans", Arial, sans-serif`; }
+        let size = 84; g.font = `800 ${size}px "Magazzino", Arial, sans-serif`;
+        while (g.measureText(nome).width > W - 36 && size > 28) { size -= 4; g.font = `800 ${size}px "Magazzino", Arial, sans-serif`; }
         const y = c.aperta ? H * .64 : H * .5;
         testo(g, nome, W / 2, y, size, '#1b120c', 800);
         g.globalCompositeOperation = 'destination-out';
@@ -141,7 +141,7 @@ const EMBLEMI = {
     },
     monitor() {
         const t = tela(256, 200, (g, W, H) => {
-            g.fillStyle = '#04200f'; g.fillRect(0, 0, W, H); g.fillStyle = '#6dff9c'; g.font = '700 46px "Cascadia Code", monospace'; g.textAlign = 'left'; g.textBaseline = 'top';
+            g.fillStyle = '#04200f'; g.fillRect(0, 0, W, H); g.fillStyle = '#6dff9c'; g.font = '700 46px "Magazzino", monospace'; g.textAlign = 'left'; g.textBaseline = 'top';
             g.fillText('> oakvx_', 18, 24); g.fillText('> ciao', 18, 84); g.fillStyle = 'rgba(109,255,156,.8)'; g.fillRect(18, 150, 24, 30);
         });
         const g = new THREE.Group(), beige = mat('#cbc4b2', { roughness: .7 });
@@ -207,7 +207,7 @@ function carta(lettera, colore, seme) {
 
 /* ------------------------------------------------------------------ la scena */
 export async function creaMagazzino(contenitore, { acceso = false, lingua = 'it' } = {}) {
-    try { await document.fonts.load('800 60px "Nero Sans"'); await document.fonts.load('700 40px "Nero Sans"'); } catch {}
+    try { await document.fonts.load('800 60px "Magazzino"'); await document.fonts.load('700 40px "Magazzino"'); } catch {}
     const corsia = K(), CASSE = corsia.CASSE, N = CASSE.length;
     const telefono = matchMedia('(max-width: 760px)').matches;
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -390,7 +390,7 @@ export async function creaMagazzino(contenitore, { acceso = false, lingua = 'it'
     function etichetta(testo, io) {
         const c = document.createElement('canvas'); c.width = 512; c.height = 112;
         const g = c.getContext('2d');
-        g.font = '600 52px Archivo, Arial, sans-serif';
+        g.font = '600 52px "Magazzino", Arial, sans-serif';
         const w = Math.min(500, g.measureText(testo).width + 56);
         g.fillStyle = io ? '#c81035' : 'rgba(22,18,14,.86)';
         g.beginPath(); g.roundRect((512 - w) / 2, 12, w, 88, 44); g.fill();

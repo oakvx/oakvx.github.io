@@ -56,7 +56,7 @@
         `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" role="img"><title>${esc(titolo)}</title>` +
         `<rect x="2" y="2" width="196" height="296" rx="14" fill="${CARTA}" stroke="${NERO}" stroke-opacity=".25" stroke-width="2"/>${corpo}</svg>`;
     const indice = (testo, c) =>
-        `<g font-family="Fraunces, Georgia, serif" font-size="30" font-weight="600" fill="${c}" text-anchor="middle">` +
+        `<g font-family="Magazzino, Arial, sans-serif" font-size="30" font-weight="600" fill="${c}" text-anchor="middle">` +
         `<text x="22" y="38">${testo}</text><text x="178" y="282" transform="rotate(180 178 272)">${testo}</text></g>`;
 
     // figure: sagome geometriche, con il seme in mano
@@ -79,7 +79,7 @@
     function carta(c) {
         const titolo = nome(c, 'it');
         if (c.seme === 'jolly') {
-            return cornice(titolo, `<g font-family="Archivo, Arial, sans-serif" font-weight="800" fill="${CREMISI}" text-anchor="middle">` +
+            return cornice(titolo, `<g font-family=""Magazzino", Arial, sans-serif" font-weight="800" fill="${CREMISI}" text-anchor="middle">` +
                 `<text x="100" y="140" font-size="40" letter-spacing="4">JOLLY</text></g>` +
                 `<path d="M100 170 L110 196 L138 196 L116 212 L124 240 L100 224 L76 240 L84 212 L62 196 L90 196Z" fill="${NERO}"/>`);
         }
@@ -100,7 +100,7 @@
         const id = tipo === 'siciliane' ? 'd-s' : 'd-f';
         return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" role="img"><title>${tipo === 'siciliane' ? 'Dorso, carte siciliane' : 'Dorso, carte francesi'}</title><defs>${motivo}</defs>` +
             `<rect x="2" y="2" width="196" height="296" rx="14" fill="${CREMISI}"/><rect x="14" y="14" width="172" height="272" rx="8" fill="url(#${id})" stroke="${OSSO}" stroke-opacity=".5"/>` +
-            `<text x="100" y="160" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="34" fill="${OSSO}">oakvx</text></svg>`;
+            `<text x="100" y="160" text-anchor="middle" font-family="Magazzino, Arial, sans-serif" font-style="italic" font-size="34" fill="${OSSO}">oakvx</text></svg>`;
     }
 
     /* Carte siciliane vere: un'immagine per carta (assets/magazzino/carte-siciliane/<seme>-<valore>.webp),

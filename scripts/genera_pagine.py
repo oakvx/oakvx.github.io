@@ -225,6 +225,14 @@ def seo_nuova(route: str) -> str:
         '<script type="application/json" id="seo-translations">' + _j.dumps(trad, ensure_ascii=False) + '</script>',
     ])
 
+def font_preload(a, route):
+    """Il Magazzino ha la sua famiglia (Bricolage Grotesque, magazzino.css); il resto del sito Fraunces e Archivo."""
+    if route.startswith('/magazzino'):
+        return f'<link rel="preload" href="{a}magazzino/font/bricolage.woff2" as="font" type="font/woff2" crossorigin>'
+    return (f'<link rel="preload" href="{a}nero/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>\n'
+            f'<link rel="preload" href="{a}nero/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>')
+
+
 BOOT = """<script>/(^|[#&])(access_token|error_description)=/.test(location.hash.slice(1))&&!/^[/](en[/])?magazzino[/]/.test(location.pathname)&&location.replace('/magazzino/'+location.hash)</script>
 <script data-ingresso-bootstrap>(()=>{const r=document.documentElement;let seen=false;try{seen=sessionStorage.getItem('oakvx-ingresso')==='1'}catch{}const v=new URLSearchParams(location.search).get('ingresso'),bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);if(v==='1'||(v!=='0'&&!seen&&!bot)){r.classList.add('ingresso-attivo');setTimeout(()=>{if(!window.__oakvxIngresso)r.classList.remove('ingresso-attivo')},1500)}})();</script>"""
 
@@ -315,8 +323,7 @@ def main():
 <link rel="icon" href="{a}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{a}favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="{a}apple-touch-icon.png">
-<link rel="preload" href="{a}nero/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{a}nero/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+{font_preload(a, route)}
 <link rel="stylesheet" href="{a}nero/nero.css">
 {chr(10).join(scripts)}
 {seo_nuova(route) if route in SEO_NUOVE else seo_block(old)}

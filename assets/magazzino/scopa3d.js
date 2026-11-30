@@ -81,8 +81,8 @@ function texPanno(w, h) {
         g.strokeStyle = ORO; g.globalAlpha = .8; g.lineWidth = 7; g.strokeRect(46, 46, W - 92, H - 92);
         g.lineWidth = 2.5; g.strokeRect(70, 70, W - 140, H - 140); g.globalAlpha = 1;
         g.textAlign = 'center'; g.textBaseline = 'middle';
-        g.fillStyle = 'rgba(216,180,90,.16)'; g.font = `italic 600 ${W * .07}px "Nero Serif", Georgia, serif`; g.fillText('Settebello o niente', W / 2, H * .5);
-        g.fillStyle = 'rgba(232,230,225,.3)'; g.font = `600 ${W * .016}px "Nero Sans", Arial, sans-serif`;
+        g.fillStyle = 'rgba(216,180,90,.16)'; g.font = `700 ${W * .07}px "Magazzino", Arial, sans-serif`; g.fillText('Settebello o niente', W / 2, H * .5);
+        g.fillStyle = 'rgba(232,230,225,.3)'; g.font = `600 ${W * .016}px "Magazzino", Arial, sans-serif`;
         g.fillText('OAKVX  ·  OSTERIA DEL MAGAZZINO  ·  SI GIOCA A 11', W / 2, H - 120);
     });
 }
@@ -130,7 +130,7 @@ function posti(st, stretto) {
         out.set(c.id, { zona: 'tavolo', i: j, pos: [(col - (per - 1) / 2) * passo, .003, -.1 + (riga - (righe - 1) / 2) * .29], rot: [0, giro(c.id), 0] });
     });
     const m0 = st.mani[0];
-    m0.forEach((c, i) => { const d = i - (m0.length - 1) / 2; out.set(c.id, { zona: 'mano', i, pos: [d * .2, .17 - Math.abs(d) * .01, .5], rot: [1.0, -d * .07, 0] }); });
+    m0.forEach((c, i) => { const d = i - (m0.length - 1) / 2; out.set(c.id, { zona: 'mano', i, pos: stretto ? [d * .215, .16 - Math.abs(d) * .01, .5] : [d * .2, .17 - Math.abs(d) * .01, .5], rot: [stretto ? .62 : 1.0, -d * .07, 0] }); });
     const m1 = st.mani[1];
     m1.forEach((c, i) => { const d = i - (m1.length - 1) / 2; out.set(c.id, { zona: 'altra', i, pos: [d * .11, .004 + i * .002, -.6], rot: [0, d * .12, Math.PI] }); });
     return out;
@@ -138,7 +138,7 @@ function posti(st, stretto) {
 
 /* ------------------------------------------------------------------ scena */
 export async function creaScena(contenitore, { onCarta, onTavolo } = {}) {
-    try { await document.fonts.load('600 64px "Nero Serif"'); await document.fonts.load('700 40px "Nero Sans"'); } catch {}
+    try { await document.fonts.load('600 64px "Magazzino"'); await document.fonts.load('700 40px "Magazzino"'); } catch {}
     const telefono = matchMedia('(max-width: 760px)').matches;
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, telefono ? 1.5 : 2));
@@ -272,7 +272,7 @@ export async function creaScena(contenitore, { onCarta, onTavolo } = {}) {
         const w = contenitore.clientWidth, h = contenitore.clientHeight;
         renderer.setSize(w, h, false); camera.aspect = w / h;
         stretto = camera.aspect < 1;
-        if (stretto) { camera.fov = 60; camera.position.set(0, 2.15, 1.95); camera.lookAt(0, .02, -.22); }
+        if (stretto) { camera.fov = 62; camera.position.set(0, 2.5, 1.62); camera.lookAt(0, -.05, -.2); }   // telefono: più dall'alto, il tavolo riempie lo schermo
         else { camera.fov = 44; camera.position.set(0, 1.42, 2.1); camera.lookAt(0, .34, -.3); }
         camera.updateProjectionMatrix();
         if (prima && !occupato) disponi(prima, true);

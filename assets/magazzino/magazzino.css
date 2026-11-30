@@ -1,3 +1,25 @@
+/* ------------------------------------------------------------ la famiglia del Magazzino
+   Bricolage Grotesque (OFL, font/Bricolage-OFL.txt), variabile: peso 200–800, larghezza 75–100%, dimensione ottica.
+   Una sola famiglia per tutto il Magazzino: testata, pannelli, giochi, bottoni e le scritte dentro le scene 3D.
+   Si cambia qui: --mg-font. Il corsivo non c'è, e non lo si finge (font-synthesis: none). */
+@font-face {
+    font-family: "Magazzino";
+    src: url('font/bricolage.woff2') format('woff2-variations'), url('font/bricolage.woff2') format('woff2');
+    font-weight: 200 800; font-stretch: 75% 100%; font-style: normal; font-display: swap;
+}
+body:has(.pagina--magazzino) {
+    --mg-font: "Magazzino", "Helvetica Neue", Arial, system-ui, sans-serif;
+    --serif: var(--mg-font); --sans: var(--mg-font); --mono: var(--mg-font);
+    font-family: var(--mg-font); font-synthesis: none;
+}
+/* titoli: pesanti e stretti, come un cartello di bottega */
+body:has(.pagina--magazzino) :is(.gioco__titolo, .mgp-sezione__titolo, .magazzino-apertura__titolo, .regole h2, .mg3d__nome, .festa-scopa__titolo) {
+    font-weight: 760; font-stretch: 78%; letter-spacing: -.03em; font-optical-sizing: auto;
+}
+body:has(.pagina--magazzino) :is(.gioco__titolo, .mgp-sezione__titolo, .magazzino-apertura__titolo) em { font-weight: 560; font-stretch: 90%; }
+/* messaggi e righe in corsivo: senza corsivo, un peso più leggero e più largo */
+body:has(.pagina--magazzino) :is(.bj3d__msg, .tavolo__messaggio, .mgp-sezione__coda, .magazzino-apertura__coda, .bj3d__azione--carta) { font-weight: 450; font-stretch: 92%; }
+
 /* Magazzino: un deposito ordinato, dentro la palette del sito. */
 
 .magazzino-apertura { padding: max(8rem, calc(var(--u) * 14)) var(--bordo) calc(var(--u) * 6); }
@@ -240,3 +262,34 @@ body:has(.pagina--magazzino) .testata::before { opacity: 1; background: linear-g
 @keyframes fs-via { to { opacity: 0; transform: scale(1.04); } }
 :root.calm .festa-scopa *, :root.calm .festa-scopa { animation-duration: .01s !important; animation-delay: 0s !important; }
 @media (prefers-reduced-motion: reduce) { .festa-scopa *, .festa-scopa { animation-duration: .01s !important; animation-delay: 0s !important; } }
+
+/* ---------------------------------------------------------------- telefono: giocare con una mano
+   La testata del gioco si riduce al titolo, il codice va sotto il tavolo, il messaggio sta su una riga,
+   le carte si toccano direttamente sulla scena (i bottoni-carta restano per tastiera e lettori di schermo)
+   e i comandi scorrono in una riga sola. */
+.codice-form--sotto { display: none; }
+@media (max-width: 760px) {
+    .pagina--magazzino .gioco__testa { top: 4.4rem; }
+    .pagina--magazzino .gioco__testa .codice-form, .pagina--magazzino .gioco__testa .gioco__regole { display: none; }
+    .pagina--magazzino .gioco__titolo { font-size: clamp(1.45rem, 7vw, 1.9rem); line-height: 1; }
+    .codice-form--sotto { display: flex; justify-content: center; padding: 1.2rem var(--bordo) 0; }
+    .codice-form--sotto[hidden] { display: none; }
+    .pagina--magazzino .bj3d__barra { padding: 2.2rem .8rem calc(.8rem + env(safe-area-inset-bottom)); gap: .35rem; }
+    .pagina--magazzino .bj3d__msg { font-size: .98rem; line-height: 1.25; }
+    .pagina--magazzino .bj3d__saldo { font-size: .8rem; }
+    .pagina--magazzino .bj3d__azioni {
+        display: flex; flex-wrap: nowrap; gap: .4rem; overflow-x: auto; scrollbar-width: none;
+        margin: 0 -.8rem; padding: .1rem .8rem; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+    }
+    .pagina--magazzino .bj3d__azioni::-webkit-scrollbar { display: none; }
+    .pagina--magazzino .bj3d__azioni > * { flex: 0 0 auto; min-height: 44px; padding: .5rem .9rem; font-size: .8rem; scroll-snap-align: start; border-radius: 10px; }
+}
+/* con il dito le carte si toccano sulla scena: i bottoni-carta escono dalla vista, non dalla tastiera */
+@media (max-width: 760px) and (pointer: coarse) {
+    .pagina--magazzino .bj3d__azioni > .bj3d__azione--carta:not(:focus-visible) {
+        position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; white-space: nowrap;
+    }
+}
+
+/* le etichette che nel resto del sito sono in monospazio piccolo qui sono in Bricolage: sotto i 13px non si leggono */
+body:has(.pagina--magazzino) :is(.testata__magazzino, .testata__indice, .tavolo__azione, .bj3d__azione, .codice-form label, .codice-form button) { font-size: max(13px, .82rem); }

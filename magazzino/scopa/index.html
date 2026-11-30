@@ -13,8 +13,7 @@
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../assets/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-<link rel="preload" href="../../assets/nero/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../../assets/nero/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/magazzino/font/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/nero/nero.css">
 <link rel="stylesheet" href="../../assets/magazzino/magazzino.css">
 <script src="../../assets/nero/proiettile.js" defer></script>
@@ -131,6 +130,13 @@
     </div>
     <div data-gioco="scopa"></div>
 </section>
+
+<!-- sul telefono il campo del codice sta qui, sotto il tavolo: in alto coprirebbe la scena -->
+<form class="codice-form codice-form--sotto" data-codice-form>
+    <label for="codice-scopa-2" data-i18n="gm.code">Hai un codice?</label>
+    <input id="codice-scopa-2" name="codice" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" maxlength="5" pattern="[A-Za-z0-9]{5}" placeholder="AB3CD" required>
+    <button type="submit" data-i18n="gm.codeGo">Entra</button>
+</form>
 
 <section class="regole" aria-labelledby="regole-titolo">
     <h2 id="regole-titolo" data-i18n="gm.rules">Come si gioca</h2>

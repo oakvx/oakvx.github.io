@@ -34,7 +34,7 @@ function textureFelt(raggio) {
         grana(g, W, H, 9, 60000);
         const cx = W / 2, cy = H / 2, s = W / 2 / raggio;            // metri → pixel
         const arco = (r, testo, size, colore) => {
-            g.save(); g.fillStyle = colore; g.font = `600 ${size}px "Nero Serif", Georgia, serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+            g.save(); g.fillStyle = colore; g.font = `600 ${size}px "Magazzino", Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
             const lettere = [...testo], ampio = lettere.reduce((a, l) => a + g.measureText(l).width, 0) + (lettere.length - 1) * size * .12;
             let ang = Math.PI / 2 + (ampio / 2) / (r * s);
             for (const l of lettere) {
@@ -189,7 +189,7 @@ export function creaMazziere(opz = {}) {
         g.fillStyle = '#e8e6e1'; g.beginPath(); g.moveTo(W * .7, H * .38); g.lineTo(W * .82, H * .36); g.lineTo(W * .76, H * .3); g.fill();
         // targhetta
         tondo(g, W * .18, H * .4, W * .2, H * .06, 6); g.fillStyle = ORO; g.fill();
-        g.fillStyle = GILET; g.font = `700 ${W * .035}px "Nero Sans", Arial, sans-serif`; g.textAlign = 'center'; g.fillText(targa, W * .28, H * .445);
+        g.fillStyle = GILET; g.font = `700 ${W * .035}px "Magazzino", Arial, sans-serif`; g.textAlign = 'center'; g.fillText(targa, W * .28, H * .445);
         g.restore();
         // colletto e papillon
         g.fillStyle = '#fff'; g.beginPath(); g.moveTo(W * .38, H * .02); g.lineTo(W * .5, H * .12); g.lineTo(W * .44, H * .16); g.closePath(); g.moveTo(W * .62, H * .02); g.lineTo(W * .5, H * .12); g.lineTo(W * .56, H * .16); g.closePath(); g.fill();
@@ -272,7 +272,7 @@ function materialiFiche(valore) {
         g.fillStyle = base; g.beginPath(); g.arc(W / 2, H / 2, W / 2, 0, 7); g.fill();
         g.fillStyle = righe; for (let i = 0; i < 8; i++) { g.save(); g.translate(W / 2, H / 2); g.rotate(i * Math.PI / 4); g.fillRect(-10, -W / 2, 20, 34); g.restore(); }
         g.strokeStyle = righe; g.lineWidth = 5; g.setLineDash([8, 8]); g.beginPath(); g.arc(W / 2, H / 2, W * .33, 0, 7); g.stroke(); g.setLineDash([]);
-        g.fillStyle = righe; g.font = `700 ${valore >= 100 ? 54 : 64}px "Nero Sans", Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(valore), W / 2, H / 2 + 3);
+        g.fillStyle = righe; g.font = `700 ${valore >= 100 ? 54 : 64}px "Magazzino", Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(valore), W / 2, H / 2 + 3);
     });
     const lato = tela(256, 32, (g, W, H) => { g.fillStyle = base; g.fillRect(0, 0, W, H); g.fillStyle = righe; for (let i = 0; i < 8; i++) g.fillRect(i * 32 + 6, 0, 14, H); });
     const m = [new THREE.MeshStandardMaterial({ map: lato, roughness: .5 }), new THREE.MeshStandardMaterial({ map: sopra, roughness: .45 }), new THREE.MeshStandardMaterial({ map: sopra, roughness: .45 })];
@@ -297,7 +297,7 @@ function fichesPer(importo) {
 
 /* ------------------------------------------------------------------ scena */
 export async function creaScena(contenitore) {
-    try { await document.fonts.load('600 64px "Nero Serif"'); await document.fonts.load('700 40px "Nero Sans"'); } catch {}
+    try { await document.fonts.load('600 64px "Magazzino"'); await document.fonts.load('700 40px "Magazzino"'); } catch {}
     const telefono = matchMedia('(max-width: 760px)').matches;
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, telefono ? 1.5 : 2));

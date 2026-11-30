@@ -369,9 +369,12 @@ export async function creaMagazzino(contenitore, { acceso = false, lingua = 'it'
         const gltf = await caricaModello(dati.modello);
         if (!gltf || personaggi.get(id) !== p) return;
         const m = SkeletonUtils.clone(gltf.scene);
-        m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.userData.giocatore = id; bersagliG.push(o); } });
+        m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
         const corpo = adatta(m, .6, true);
         const g = new THREE.Group(); g.add(corpo);
+        // bersaglio invisibile per il tocco: le mesh animate non si colpiscono bene col raggio
+        const bersaglio = new THREE.Mesh(new THREE.BoxGeometry(.42, .78, .36), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false }));
+        bersaglio.position.y = .39; bersaglio.userData.giocatore = id; g.add(bersaglio); bersagliG.push(bersaglio);
         const tag = etichetta(dati.nome, dati.io); tag.position.y = .74; tag.scale.set(.5, .11, 1); g.add(tag);
         p.z = .5 + (hash(id) % 3) * .1;
         g.position.set(p.x, PAV, p.z);

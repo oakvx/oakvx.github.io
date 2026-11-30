@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <defs><filter id="o" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".3"/></filter></defs>
+  <g filter="url(#o)"><circle cx="60" cy="60" r="56" fill="#F4F1EA"/><circle cx="60" cy="60" r="48" fill="#C81035"/></g>
+  <text x="60" y="70" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="600" font-size="30" fill="#F4F1EA">oakvx<tspan fill="#050505">.</tspan></text>
+  <path d="M22 40 A44 44 0 0 1 60 16" stroke="#fff" stroke-opacity=".35" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>

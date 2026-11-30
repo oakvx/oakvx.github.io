@@ -106,7 +106,6 @@
         </div>
     </div>
 </div>
-<p class="segnapagina t-meta" aria-hidden="true"><b>01</b><span data-titolo data-i18n="nav.home">Entrance</span><span class="segnapagina__barra"><i></i></span></p>
 
 <main id="main" class="pagina pagina--home">
 
@@ -115,34 +114,9 @@
         <canvas></canvas>
         <div class="campo__ripiego" aria-hidden="true"></div>
     </div>
-    <div class="apertura__mirino" aria-hidden="true"><span class="apertura__cerchio"></span><span class="apertura__croce"></span><span class="apertura__nota apertura__nota--a t-meta" data-i18n="home.noteHold">press and hold: it breaks, then puts itself back together</span><span class="apertura__nota apertura__nota--b t-meta" data-i18n="home.noteLight">the light follows the cursor. nothing else does</span></div>
-    <dl class="apertura__vivi t-meta" aria-label="Live numbers" data-i18n-aria="home.liveAria">
-        <div><dt data-i18n="home.liveCommits">Commits to this site</dt><dd><b data-vivo="commit">—</b><span class="apertura__barre" data-vivo="barre" aria-hidden="true"></span></dd></div>
-        <div><dt>TikTok @oakvx.sh</dt><dd><b data-vivo="tiktok">—</b> <span data-i18n="home.liveFollowers">followers</span></dd></div>
-        <div><dt data-i18n="home.liveTime">Time in Sassuolo</dt><dd><b><time data-ora>--:--</time></b></dd></div>
-        <div><dt data-i18n="home.liveLast">Latest commit</dt><dd data-vivo="ultimo">—</dd></div>
-        <div><dt data-i18n="home.liveRepos">Public repos</dt><dd><b data-api="repo">—</b></dd></div>
-        <div><dt data-i18n="home.liveActivity">Latest activity on GitHub</dt><dd data-api="attivita">—</dd></div>
-    </dl>
-    <p class="apertura__meta t-meta">
-        <span data-i18n="home.metaA">Portfolio — 2026</span>
-        <span data-i18n="home.metaB">Web development · Backend · Design</span>
-        <span>44.53° N — 10.78° E</span>
-    </p>
     <h1 class="apertura__titolo" id="apertura-titolo"><span class="sr-only" data-i18n="home.h1Sr">Gabriele Lucia, known as oakvx: developer and designer.</span><span data-lettere aria-hidden="true">oakvx.</span></h1>
     <div class="apertura__piede">
         <p class="apertura__intro" data-i18n-html="home.intro"><span class="apertura__frase">I make websites, software and graphics. They usually work on the first try. <em>Usually.</em></span> Gabriele Lucia, Sassuolo. Computer Engineering student at UNIMORE.</p>
-        <ul class="apertura__ruoli t-meta">
-            <li data-i18n="home.role1">Web development</li>
-            <li data-i18n="home.role2">Backend and data</li>
-            <li data-i18n="home.role3">Graphics and interfaces</li>
-        </ul>
-        <div class="apertura__azione">
-            <button class="tieni t-meta" type="button" data-tieni="campo-apertura" aria-describedby="stato-apertura">
-                <span class="tieni__anello" aria-hidden="true"><svg viewbox="0 0 36 36"><circle class="fondo" cx="18" cy="18" r="15.9" pathlength="100"></circle><circle class="carica" cx="18" cy="18" r="15.9" pathlength="100"></circle></svg></span>
-                <span class="tieni__testo"><span data-i18n="home.hold">Press and hold</span><small><span data-i18n="home.holdNote">you break it, it recovers</span> · <span id="stato-apertura" data-campo-stato="campo-apertura" aria-live="polite">01 / 02</span></small></span>
-            </button>
-        </div>
         <p class="stato apertura__stato t-meta" data-i18n="home.status">Available for freelance projects · now, Modena area or remote</p>
     </div>
 </section>
@@ -156,7 +130,8 @@
 <section class="manifesto contenitore" aria-label="Method" data-i18n-aria="home.manifestoAria">
     <p class="t-meta">(i) <span data-i18n="home.manifestoLabel">Method</span></p>
     <p class="manifesto__testo" data-scorri-parole data-i18n-html="home.manifesto">I started out of curiosity and stayed for the problems. I like figuring out <em>what isn't working</em>, fixing it and pretending it was easy. Code and graphics, to me, are <span class="cremisi">the same job seen from two sides.</span></p>
-    <p class="manifesto__firma t-meta"><span data-i18n="home.manifestoSign">— oakvx, Sassuolo</span><a class="filo" href="/en/metodo/" data-velo-n="05"><span data-velo-nome data-i18n="home.methodLink">How I work</span> <span class="freccia" aria-hidden="true"></span></a><a class="filo" href="/en/chi-sono/" data-velo-n="03"><span data-velo-nome data-i18n="home.manifestoLink">The long version</span> <span class="freccia" aria-hidden="true"></span></a></p>
+    <p class="manifesto__firma" data-i18n="home.manifestoSign">— oakvx, Sassuolo</p>
+    <div class="manifesto__azioni"><a class="manifesto__link" href="/en/metodo/" data-velo-n="05"><span data-velo-nome data-i18n="home.methodLink">How I work</span> <span class="freccia" aria-hidden="true"></span></a><a class="manifesto__link" href="/en/chi-sono/" data-velo-n="03"><span data-velo-nome data-i18n="home.manifestoLink">The long version</span> <span class="freccia" aria-hidden="true"></span></a></div>
 </section>
 
 <section class="sezione lavori" id="lavori" aria-labelledby="lavori-titolo">
@@ -279,18 +254,21 @@
         <p class="sezione-nota rivela" data-i18n="home.siteNote">Every commit to this repository, day by day, live from GitHub. Yes, some days I overdid it.</p>
     </header>
     <div class="cantiere__corpo">
-        <p class="cantiere__numero"><span data-commit-totale>297</span> <span class="t-meta" data-i18n="home.siteUnit">commits</span></p>
+        <p class="cantiere__numero"><span data-commit-totale>283</span> <span class="t-meta" data-i18n="home.siteUnit">commits</span></p>
         <dl class="cantiere__dati t-meta">
             <div><dt data-i18n="home.siteFirst">First commit</dt><dd data-commit-primo>4 nov 2026</dd></div>
-            <div><dt data-i18n="home.siteDays">Working days</dt><dd data-commit-giorni>8</dd></div>
-            <div><dt data-i18n="home.siteBest">Busiest day</dt><dd data-commit-record>204 · 27 nov 2026</dd></div>
-            <div><dt data-i18n="home.siteLast">Latest</dt><dd><a class="filo" href="https://github.com/oakvx/oakvx.github.io/commits" target="_blank" rel="noopener noreferrer" data-commit-ultimo>Magia: la scultura diventa testo, inchiostro al clic, torcia segreta con Alt</a></dd></div>
+            <div><dt data-i18n="home.siteDays">Working days</dt><dd data-commit-giorni>10</dd></div>
+            <div><dt data-i18n="home.siteBest">Busiest day</dt><dd data-commit-record>151 · 27 nov 2026</dd></div>
+            <div><dt data-i18n="home.siteLast">Latest</dt><dd><a class="filo" href="https://github.com/oakvx/oakvx.github.io/commits" target="_blank" rel="noopener noreferrer" data-commit-ultimo>Magazzino: carte siciliane vere in Scopa e Briscola, ritagliate carta per carta</a></dd></div>
+            <div><dt>TikTok @oakvx.sh</dt><dd><b data-vivo="tiktok">—</b> <span data-i18n="home.liveFollowers">followers</span></dd></div>
+            <div><dt data-i18n="home.liveRepos">Public repos</dt><dd data-api="repo">—</dd></div>
+            <div><dt data-i18n="home.liveActivity">Latest activity on GitHub</dt><dd data-api="attivita">—</dd></div>
         </dl>
         <div class="cantiere__grafico" data-commit-grafico role="img" aria-label="Commits per day" data-i18n-aria="home.siteChartAria"></div>
         <p class="cantiere__asse t-meta" aria-hidden="true"><span data-commit-da>4 nov 2026</span><span data-i18n="home.siteToday">today</span></p>
         <p class="cantiere__stato t-meta" data-commit-stato aria-live="polite"></p>
     </div>
-    <script type="application/json" id="commit-sito-dati">{"totale": 297, "giorni": {"2026-11-04": 1, "2026-11-07": 6, "2026-11-09": 1, "2026-11-19": 2, "2026-11-21": 20, "2026-11-26": 57, "2026-11-27": 204, "2026-11-28": 6}, "ultimo": "Magia: la scultura diventa testo, inchiostro al clic, torcia segreta con Alt"}</script>
+    <script type="application/json" id="commit-sito-dati">{"totale": 283, "giorni": {"2026-11-04": 1, "2026-11-07": 6, "2026-11-09": 1, "2026-11-19": 2, "2026-11-21": 20, "2026-11-26": 57, "2026-11-27": 151, "2026-11-28": 14, "2026-11-29": 15, "2026-11-30": 16}, "ultimo": "Magazzino: carte siciliane vere in Scopa e Briscola, ritagliate carta per carta"}</script>
 </section>
 
 </main>

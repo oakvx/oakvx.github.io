@@ -5,16 +5,16 @@ import { carica } from './carica.mjs';
 const { corsia: C } = await carica('assets/magazzino/corsia.js');
 const j = x => JSON.parse(JSON.stringify(x));
 
-test('CASSE: 13 casse, sei aperte in basso, sette chiuse in alto, id e codici unici', () => {
-    assert.equal(C.CASSE.length, 13);
+test('CASSE: 11 casse, quattro giochi di carte in basso, sette chiuse in alto, id e codici unici', () => {
+    assert.equal(C.CASSE.length, 11);
     const aperte = C.CASSE.filter(c => c.aperta), chiuse = C.CASSE.filter(c => !c.aperta);
-    assert.equal(aperte.length, 6);
-    assert.deepEqual(j(aperte.map(c => c.id)), ['blackjack', 'briscola', 'scopa', 'scala-40', 'gioco-3d', 'terminale']);
+    assert.equal(aperte.length, 4);
+    assert.deepEqual(j(aperte.map(c => c.id)), ['blackjack', 'briscola', 'scopa', 'scala-40']);
     assert.ok(aperte.every(c => c.livello === 0 && c.href));
     assert.ok(chiuse.every(c => c.livello === 1 && !c.href));
-    assert.equal(new Set(C.CASSE.map(c => c.id)).size, 13);
-    assert.equal(new Set(C.CASSE.map(c => c.codice)).size, 13);
-    assert.equal(new Set(C.CASSE.map(c => c.emblema)).size, 13, 'ogni gioco ha il suo emblema');
+    assert.equal(new Set(C.CASSE.map(c => c.id)).size, 11);
+    assert.equal(new Set(C.CASSE.map(c => c.codice)).size, 11);
+    assert.equal(new Set(C.CASSE.map(c => c.emblema)).size, 11, 'ogni gioco ha il suo emblema');
 });
 
 test('postoCassa: stesso passo, livelli diversi, nessuna sovrapposizione', () => {
@@ -76,4 +76,11 @@ test('accensione: quattro neon che si accendono a scatti, tutti accesi dopo 1,4 
     let scatti = 0, prima = 0;
     for (let t = 0; t < 1.4; t += .02) { const lum = j(C.accensione(t)).reduce((a, b) => a + b, 0); if (Math.abs(lum - prima) > .4) scatti++; prima = lum; }
     assert.ok(scatti >= 4, 'si accendono a scatti, non con una dissolvenza');
+});
+
+test('gesto: strisciata veloce e abbastanza lunga', () => {
+    assert.equal(C.gesto(-80, 200), 1);
+    assert.equal(C.gesto(80, 200), -1);
+    assert.equal(C.gesto(-20, 200), 0);
+    assert.equal(C.gesto(-200, 900), 0);
 });

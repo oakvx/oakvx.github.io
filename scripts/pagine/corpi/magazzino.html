@@ -1,64 +1,148 @@
-<main id="main" class="pagina pagina--magazzino">
+<main id="main" class="pagina pagina--magazzino mgp">
 
-<section class="mg3d" data-magazzino-3d hidden aria-labelledby="mg3d-titolo">
-    <h2 class="mg3d__titolo" id="mg3d-titolo" data-i18n="mg.hall">Il capannone</h2>
-    <div class="mg3d__scena"></div>
-    <div class="mg3d__barra">
-        <div class="mg3d__testo"><p class="mg3d__nome" data-i18n="mg.dark">Qui è buio</p><p class="mg3d__riga" aria-live="polite"></p></div>
-        <button type="button" class="bj3d__azione mg3d__cordino" data-cordino data-i18n="mg.cord">Tira il cordino</button>
-        <div class="mg3d__nav" hidden>
-            <button type="button" class="bj3d__azione" data-prec aria-label="Cassa precedente" data-i18n-aria="mg.prev">←</button>
-            <button type="button" class="bj3d__azione" data-succ aria-label="Cassa successiva" data-i18n-aria="mg.next2">→</button>
-            <a class="bj3d__azione mg3d__gioca" data-gioca href="#" hidden data-i18n="mg.play">Gioca</a>
+<div class="saracinesca" data-saracinesca aria-hidden="true">
+    <span class="saracinesca__rullo"></span>
+    <span class="saracinesca__stecca" style="--i:0"></span>
+    <span class="saracinesca__stecca" style="--i:1"></span>
+    <span class="saracinesca__stecca" style="--i:2"></span>
+    <span class="saracinesca__stecca" style="--i:3"></span>
+    <span class="saracinesca__stecca" style="--i:4"></span>
+    <span class="saracinesca__stecca" style="--i:5"></span>
+    <span class="saracinesca__stecca" style="--i:6"></span>
+    <span class="saracinesca__stecca" style="--i:7"></span>
+    <span class="saracinesca__stecca" style="--i:8"></span>
+    <span class="saracinesca__stecca" style="--i:9"></span>
+    <span class="saracinesca__stecca" style="--i:10"></span>
+    <span class="saracinesca__stecca" style="--i:11"></span>
+    <span class="saracinesca__stecca" style="--i:12"></span>
+    <span class="saracinesca__stecca" style="--i:13"></span>
+</div>
+<script>(()=>{const e=document.querySelector('[data-saracinesca]'),r=document.documentElement,q=new URLSearchParams(location.search).get('saracinesca');let v=false;try{v=sessionStorage.getItem('oakvx-saracinesca')==='1'}catch{}if(q==='0'||r.classList.contains('calm')||(v&&q!=='1')){e.hidden=true}else{r.classList.add('saracinesca-chiusa')}})();</script>
+
+<div class="mgp-griglia">
+
+<aside class="mgp-social" aria-label="Social" data-i18n-aria="mgp.socialAria">
+    <article class="dc" data-discord data-discord-id="731520125093543998" aria-labelledby="discord-nome">
+        <div class="dc__banner" data-dc-banner aria-hidden="true"></div>
+        <div class="dc__avatar">
+            <img class="dc__foto" data-discord-avatar src="%R%assets/magazzino/profilo/avatar.webp" width="92" height="92" alt="Avatar Discord di oakvx" data-i18n-alt="mgp.avatarAlt">
+            <img class="dc__decorazione" data-dc-decorazione src="" alt="" hidden>
+            <span class="dc__pallino" data-discord-pallino data-stato="offline" aria-hidden="true"></span>
         </div>
+        <div class="dc__corpo">
+            <h2 class="dc__nome" id="discord-nome" data-discord-nome>oakvx!!</h2>
+            <p class="dc__sotto"><span data-discord-username>oakvxx</span><span class="dc__pronomi" data-dc-pronomi hidden></span><span class="dc__tag" data-discord-tagbox><img data-discord-badge src="" width="14" height="14" alt="" hidden><span data-discord-tag>LUA</span></span></p>
+            <ul class="dc__badge" data-dc-badge aria-label="Badge" hidden></ul>
+            <div class="dc__azioni">
+                <a class="dc__messaggio" href="https://discord.com/users/731520125093543998" target="_blank" rel="noopener noreferrer" data-no-velo><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg><span data-i18n="mgp.message">Messaggio</span></a>
+                <button class="dc__icona" type="button" data-dc-copia aria-label="Copia il nome utente" data-i18n-aria="mgp.copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 5.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+            </div>
+            <p class="dc__stato" data-dc-statobox><span class="dc__stato-pallino" data-stato="offline" data-dc-statopallino aria-hidden="true"></span><span data-discord-stato aria-live="polite" data-i18n="mgp.offline">Offline</span></p>
+
+            <section class="dc__sezione dc__attivita" data-discord-attivita hidden aria-labelledby="dc-att-tipo">
+                <h3 class="dc__titoletto" id="dc-att-tipo" data-attivita-tipo></h3>
+                <div class="dc__attivita-riga">
+                    <img class="dc__attivita-img" data-attivita-img src="" width="60" height="60" alt="" hidden>
+                    <div class="dc__attivita-testo">
+                        <p class="dc__attivita-titolo" data-attivita-titolo></p>
+                        <p class="dc__attivita-sotto" data-attivita-riga></p>
+                        <div class="dc__barra" data-attivita-barra hidden><i></i></div>
+                    </div>
+                </div>
+            </section>
+
+            <button class="dc__altro" type="button" aria-expanded="false" aria-controls="dc-extra" data-altro data-i18n="mgp.more">Altro</button>
+            <div class="dc__extra" id="dc-extra">
+                <section class="dc__sezione">
+                    <h3 class="dc__titoletto" data-i18n="mgp.about">Profilo</h3>
+                    <p class="dc__bio" data-dc-bio data-i18n="mgp.bio">Faccio siti, software e grafica a Sassuolo. Qui dentro tengo la roba che nel portfolio non ci sta.</p>
+                    <h3 class="dc__titoletto" data-i18n="mgp.since">Membro da</h3>
+                    <p data-discord-dal data-i18n="mgp.sinceDate">11 lug 2020</p>
+                </section>
+                <section class="dc__sezione">
+                    <h3 class="dc__titoletto" data-i18n="mgp.links">Collegamenti</h3>
+                    <ul class="dc__collegamenti" data-dc-collegamenti>
+                <li><a class="dc__collegamento" href="https://www.tiktok.com/@oakvx.sh" target="_blank" rel="noopener noreferrer" data-no-velo data-tipo="tiktok" data-nome="oakvx.sh"><svg class="dc__ico" aria-hidden="true"><use href="/assets/magazzino/arte/social.svg#si-tiktok"/></svg><span class="dc__collegamento-nome">oakvx.sh</span><svg class="dc__spunta" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M4.6 8.3l2.2 2.2 4.6-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="dc__numero"><b data-tiktok-follower>—</b> <span data-i18n="mgp.followers">follower</span></span><svg class="dc__fuori" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a></li>
+                <li><a class="dc__collegamento" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer" data-no-velo data-tipo="github" data-nome="oakvx"><svg class="dc__ico" aria-hidden="true"><use href="/assets/magazzino/arte/social.svg#si-github"/></svg><span class="dc__collegamento-nome">oakvx</span><svg class="dc__spunta" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M4.6 8.3l2.2 2.2 4.6-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="dc__fuori" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a></li>
+                <li><a class="dc__collegamento" href="%R%" data-tipo="domain" data-nome="oakvx.github.io"><svg class="dc__ico" aria-hidden="true"><use href="/assets/magazzino/arte/social.svg#si-sito"/></svg><span class="dc__collegamento-nome">oakvx.github.io</span><svg class="dc__spunta" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M4.6 8.3l2.2 2.2 4.6-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="dc__fuori" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a></li>
+                    </ul>
+                </section>
+                <section class="dc__sezione">
+                    <h3 class="dc__titoletto" data-i18n="mgp.otherSocials">Altri social</h3>
+                    <ul class="dc__social">
+                        <li><a href="https://discord.com/users/731520125093543998" target="_blank" rel="noopener noreferrer" data-no-velo aria-label="Discord"><svg class="dc__ico" aria-hidden="true"><use href="/assets/magazzino/arte/social.svg#si-discord"/></svg></a></li>
+                        <li><a href="https://www.tiktok.com/@oakvx.sh" target="_blank" rel="noopener noreferrer" data-no-velo aria-label="TikTok @oakvx.sh"><svg class="dc__ico" aria-hidden="true"><use href="/assets/magazzino/arte/social.svg#si-tiktok"/></svg></a></li>
+                        <li><a href="https://www.tiktok.com/@uvst.oakvx" target="_blank" rel="noopener noreferrer" data-no-velo aria-label="TikTok @uvst.oakvx"><svg class="dc__ico" aria-hidden="true"><use href="/assets/magazzino/arte/social.svg#si-tiktok"/></svg></a></li>
+                        <li><a href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer" data-no-velo aria-label="GitHub"><svg class="dc__ico" aria-hidden="true"><use href="/assets/magazzino/arte/social.svg#si-github"/></svg></a></li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+    </article>
+</aside>
+
+<div class="mgp-pannello">
+    <div class="mgp-schede" role="tablist" aria-label="Sezioni" data-i18n-aria="mgp.tabsAria" data-schede>
+        <button class="mgp-scheda" type="button" role="tab" id="scheda-magazzino" aria-controls="pannello-magazzino" aria-selected="true" data-i18n="nav.warehouse">Magazzino</button>
     </div>
-</section>
 
-<section class="magazzino-apertura" aria-labelledby="magazzino-titolo">
-    <p class="t-meta"><span data-i18n="mg.label">Magazzino · aperto anche di notte</span><span class="magazzino-saldo"><span data-i18n="mg.chips">Gettoni</span> <b data-gettoni>1.000</b></span></p>
-    <h1 class="magazzino-apertura__titolo" id="magazzino-titolo" data-split data-i18n-html="mg.title">Il Magazzino. <em>Roba da giocare, non da guardare.</em></h1>
-    <p class="magazzino-apertura__coda rivela" style="--ritardo:.4s" data-i18n="mg.coda">Carte, casinò con gettoni finti e qualche classico. Gratis, senza registrarti, e i soldi veri restano dove sono.</p>
-</section>
+    <div class="mgp-sezione" role="tabpanel" id="pannello-magazzino" aria-labelledby="scheda-magazzino" tabindex="0">
+        <header class="mgp-sezione__testa">
+            <h1 class="mgp-sezione__titolo" id="magazzino-titolo" data-i18n-html="mg.title">Il Magazzino. <em>Roba da giocare, non da guardare.</em></h1>
+            <p class="mgp-sezione__coda" data-i18n="mg.coda">Carte, casinò con gettoni finti e qualche classico. Gratis, senza registrarti, e i soldi veri restano dove sono.</p>
+            <p class="mgp-saldo t-meta"><span data-i18n="mg.chips">Gettoni</span> <b data-gettoni>1.000</b></p>
+            <figure class="mgp-lisciu">
+                <img src="/assets/magazzino/arte/bastone.svg" width="154" height="616" alt="Bastone delle carte siciliane" data-i18n-alt="mgp.clubAlt">
+                <figcaption lang="scn">vacci lisciu!</figcaption>
+            </figure>
+        </header>
 
-<section class="scaffale" aria-labelledby="scaffale-a">
-    <header class="scaffale__testa">
-        <p class="t-meta">(i) <span data-i18n="mg.shelfA">Scaffale A</span></p>
-        <h2 id="scaffale-a" data-i18n="mg.shelfAName">Carte</h2>
-    </header>
-    <ul class="casse">
-        <li class="cassa" data-cassa="blackjack"><a class="cassa__link" href="blackjack/" data-velo-n="M.1"><p class="cassa__codice t-meta">A-01</p><h3 class="cassa__nome">Blackjack</h3><p class="cassa__riga" data-i18n="mg.bj">Tu contro il banco, con gettoni che non valgono niente.</p><span class="cassa__stato t-meta" data-i18n="mg.play">Gioca</span></a></li>
-        <li class="cassa" data-cassa="briscola"><a class="cassa__link" href="briscola/" data-velo-n="M.2"><p class="cassa__codice t-meta">A-02</p><h3 class="cassa__nome">Briscola</h3><p class="cassa__riga" data-i18n="mg.br">Carte siciliane, uno contro uno. Il computer non bara. Credo.</p><span class="cassa__stato t-meta" data-i18n="mg.play">Gioca</span></a></li>
-        <li class="cassa" data-cassa="scopa"><a class="cassa__link" href="scopa/" data-velo-n="M.3"><p class="cassa__codice t-meta">A-03</p><h3 class="cassa__nome">Scopa</h3><p class="cassa__riga" data-i18n="mg.sc">Carte siciliane, settebello e primiera. Il computer conta bene.</p><span class="cassa__stato t-meta" data-i18n="mg.play">Gioca</span></a></li>
-        <li class="cassa" data-cassa="scala-40"><a class="cassa__link" href="scala-40/" data-velo-n="M.4"><p class="cassa__codice t-meta">A-04</p><h3 class="cassa__nome">Scala 40</h3><p class="cassa__riga" data-i18n="mg.s40">Due mazzi, quattro jolly, apri con 40.</p><span class="cassa__stato t-meta" data-i18n="mg.play">Gioca</span></a></li>
-    </ul>
-</section>
+        <section class="mg3d" data-magazzino-3d hidden aria-labelledby="mg3d-titolo">
+            <h2 class="mg3d__titolo" id="mg3d-titolo" data-i18n="mg.hall">Il capannone</h2>
+            <div class="mg3d__scena"></div>
+            <div class="mg3d__barra">
+                <div class="mg3d__testo"><p class="mg3d__nome" data-i18n="mg.dark">Qui è buio</p><p class="mg3d__riga" aria-live="polite"></p></div>
+                <button type="button" class="bj3d__azione mg3d__cordino" data-cordino data-i18n="mg.cord">Tira il cordino</button>
+                <div class="mg3d__nav" hidden>
+                    <button type="button" class="bj3d__azione" data-prec aria-label="Cassa precedente" data-i18n-aria="mg.prev">←</button>
+                    <button type="button" class="bj3d__azione" data-succ aria-label="Cassa successiva" data-i18n-aria="mg.next2">→</button>
+                    <a class="bj3d__azione mg3d__gioca" data-gioca href="#" hidden data-i18n="mg.play">Gioca</a>
+                </div>
+            </div>
+        </section>
 
-<section class="scaffale" aria-labelledby="scaffale-b">
-    <header class="scaffale__testa">
-        <p class="t-meta">(ii) <span data-i18n="mg.shelfB">Scaffale B</span></p>
-        <h2 id="scaffale-b" data-i18n="mg.shelfBName">Ancora negli scatoloni</h2>
-    </header>
-    <ul class="casse casse--piccole">
-        <li class="cassa cassa--chiusa" data-cassa="roulette"><p class="cassa__codice t-meta">B-01</p><h3 class="cassa__nome">Roulette</h3><span class="cassa__stato t-meta" data-i18n="mg.soon">In arrivo</span></li>
-        <li class="cassa cassa--chiusa" data-cassa="texas"><p class="cassa__codice t-meta">B-02</p><h3 class="cassa__nome">Texas hold’em</h3><span class="cassa__stato t-meta" data-i18n="mg.soon">In arrivo</span></li>
-        <li class="cassa cassa--chiusa" data-cassa="solitario"><p class="cassa__codice t-meta">B-03</p><h3 class="cassa__nome" data-i18n="mg.solitaire">Solitario</h3><span class="cassa__stato t-meta" data-i18n="mg.soon">In arrivo</span></li>
-        <li class="cassa cassa--chiusa" data-cassa="sudoku"><p class="cassa__codice t-meta">B-04</p><h3 class="cassa__nome">Sudoku</h3><span class="cassa__stato t-meta" data-i18n="mg.soon">In arrivo</span></li>
-        <li class="cassa cassa--chiusa" data-cassa="campo-minato"><p class="cassa__codice t-meta">B-05</p><h3 class="cassa__nome" data-i18n="mg.mines">Campo minato</h3><span class="cassa__stato t-meta" data-i18n="mg.soon">In arrivo</span></li>
-        <li class="cassa cassa--chiusa" data-cassa="dama"><p class="cassa__codice t-meta">B-06</p><h3 class="cassa__nome" data-i18n="mg.draughts">Dama</h3><span class="cassa__stato t-meta" data-i18n="mg.soon">In arrivo</span></li>
-        <li class="cassa cassa--chiusa" data-cassa="forza-4"><p class="cassa__codice t-meta">B-07</p><h3 class="cassa__nome" data-i18n="mg.four">Forza 4</h3><span class="cassa__stato t-meta" data-i18n="mg.soon">In arrivo</span></li>
-    </ul>
-</section>
+        <section class="scaffale" aria-labelledby="scaffale-a">
+            <header class="scaffale__testa">
+                <p class="t-meta">(i) <span data-i18n="mg.shelfA">Scaffale A</span></p>
+                <h2 id="scaffale-a" data-i18n="mg.shelfAName">Carte</h2>
+            </header>
+            <ul class="casse">
+                <li class="cassa" data-cassa="blackjack"><a class="cassa__link" href="blackjack/" data-velo-n="M.1"><p class="cassa__codice t-meta">A-01</p><h3 class="cassa__nome">Blackjack</h3><p class="cassa__riga" data-i18n="mg.bj">Tu contro il banco, con gettoni che non valgono niente.</p><span class="cassa__stato t-meta" data-i18n="mg.play">Gioca</span></a></li>
+                <li class="cassa" data-cassa="briscola"><a class="cassa__link" href="briscola/" data-velo-n="M.2"><p class="cassa__codice t-meta">A-02</p><h3 class="cassa__nome">Briscola</h3><p class="cassa__riga" data-i18n="mg.br">Carte siciliane, uno contro uno. Il computer non bara. Credo.</p><span class="cassa__stato t-meta" data-i18n="mg.play">Gioca</span></a></li>
+                <li class="cassa" data-cassa="scopa"><a class="cassa__link" href="scopa/" data-velo-n="M.3"><p class="cassa__codice t-meta">A-03</p><h3 class="cassa__nome">Scopa</h3><p class="cassa__riga" data-i18n="mg.sc">Carte siciliane, settebello e primiera. Il computer conta bene.</p><span class="cassa__stato t-meta" data-i18n="mg.play">Gioca</span></a></li>
+                <li class="cassa" data-cassa="scala-40"><a class="cassa__link" href="scala-40/" data-velo-n="M.4"><p class="cassa__codice t-meta">A-04</p><h3 class="cassa__nome">Scala 40</h3><p class="cassa__riga" data-i18n="mg.s40">Due mazzi, quattro jolly, apri con 40.</p><span class="cassa__stato t-meta" data-i18n="mg.play">Gioca</span></a></li>
+            </ul>
+        </section>
 
-<section class="scaffale" aria-labelledby="scaffale-c">
-    <header class="scaffale__testa">
-        <p class="t-meta">(iii) <span data-i18n="mg.shelfC">Scaffale C</span></p>
-        <h2 id="scaffale-c" data-i18n="mg.shelfCName">Già qui</h2>
-    </header>
-    <ul class="casse">
-        <li class="cassa" data-cassa="gioco-3d"><a class="cassa__link" href="../gioco/" data-velo-n="3D"><p class="cassa__codice t-meta">C-01</p><h3 class="cassa__nome" data-i18n="mg.game3d">Il gioco in 3D</h3><p class="cassa__riga" data-i18n="mg.game3dText">Un curatore al primo giorno di lavoro. Un quarto d’ora, da computer.</p><span class="cassa__stato t-meta" data-i18n="mg.play">Gioca</span></a></li>
-        <li class="cassa" data-cassa="terminale"><a class="cassa__link" href="../chi-sono/#term-titolo" data-velo-n="03"><p class="cassa__codice t-meta">C-02</p><h3 class="cassa__nome" data-i18n="mg.term">Il terminale</h3><p class="cassa__riga" data-i18n="mg.termText">Il terminale di Chi sono: scrivi e ti risponde.</p><span class="cassa__stato t-meta" data-i18n="mg.open">Apri</span></a></li>
-    </ul>
-</section>
+        <section class="scaffale" aria-labelledby="scaffale-b">
+            <header class="scaffale__testa">
+                <p class="t-meta">(ii) <span data-i18n="mg.shelfB">Scaffale B</span></p>
+                <h2 id="scaffale-b" data-i18n="mg.shelfBName">Ancora negli scatoloni</h2>
+            </header>
+            <ul class="casse casse--piccole">
+                <li class="cassa cassa--chiusa" data-cassa="roulette"><p class="cassa__codice t-meta">B-01</p><h3 class="cassa__nome">Roulette</h3><span class="cassa__stato t-meta" data-i18n="mg.soon">In arrivo</span></li>
+                <li class="cassa cassa--chiusa" data-cassa="texas"><p class="cassa__codice t-meta">B-02</p><h3 class="cassa__nome">Texas hold’em</h3><span class="cassa__stato t-meta" data-i18n="mg.soon">In arrivo</span></li>
+                <li class="cassa cassa--chiusa" data-cassa="solitario"><p class="cassa__codice t-meta">B-03</p><h3 class="cassa__nome" data-i18n="mg.solitaire">Solitario</h3><span class="cassa__stato t-meta" data-i18n="mg.soon">In arrivo</span></li>
+                <li class="cassa cassa--chiusa" data-cassa="sudoku"><p class="cassa__codice t-meta">B-04</p><h3 class="cassa__nome">Sudoku</h3><span class="cassa__stato t-meta" data-i18n="mg.soon">In arrivo</span></li>
+                <li class="cassa cassa--chiusa" data-cassa="campo-minato"><p class="cassa__codice t-meta">B-05</p><h3 class="cassa__nome" data-i18n="mg.mines">Campo minato</h3><span class="cassa__stato t-meta" data-i18n="mg.soon">In arrivo</span></li>
+                <li class="cassa cassa--chiusa" data-cassa="dama"><p class="cassa__codice t-meta">B-06</p><h3 class="cassa__nome" data-i18n="mg.draughts">Dama</h3><span class="cassa__stato t-meta" data-i18n="mg.soon">In arrivo</span></li>
+                <li class="cassa cassa--chiusa" data-cassa="forza-4"><p class="cassa__codice t-meta">B-07</p><h3 class="cassa__nome" data-i18n="mg.four">Forza 4</h3><span class="cassa__stato t-meta" data-i18n="mg.soon">In arrivo</span></li>
+            </ul>
+        </section>
+    </div>
+</div>
+
+</div>
 
 <a class="prossimo" href="../" data-velo-n="01" data-cursore="Avanti">
     <span class="t-meta"><span data-i18n="mg.next">Torna alla parte seria</span><span>01</span></span>

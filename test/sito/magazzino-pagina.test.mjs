@@ -1,0 +1,28 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const leggi = f => readFileSync(new URL('../../' + f, import.meta.url), 'utf8');
+
+for (const file of ['magazzino/index.html', 'en/magazzino/index.html']) {
+    test(`${file}: colonna social`, () => {
+        const html = leggi(file);
+        assert.ok(html.includes('href="https://discord.com/users/731520125093543998"'));
+        assert.ok(html.includes('data-discord-id="731520125093543998"'));
+        assert.ok(html.includes('oakvx!!'));
+        assert.ok(html.includes('assets/magazzino/profilo/avatar.webp'));
+        assert.ok(html.includes('data-tiktok'));
+    });
+
+    test(`${file}: schede e sezione Magazzino con i giochi di carte`, () => {
+        const html = leggi(file);
+        assert.equal(html.match(/role="tablist"/g)?.length, 1);
+        assert.equal(html.match(/role="tab"[ >]/g)?.length, 1);
+        const i = html.indexOf('role="tabpanel"');
+        assert.ok(i > 0);
+        const pannello = html.slice(i, html.indexOf('</main>'));
+        for (const g of ['blackjack/', 'briscola/', 'scopa/', 'scala-40/', 'data-magazzino-3d']) assert.ok(pannello.includes(g), g);
+        assert.ok(!pannello.includes('../gioco/'));
+        assert.ok(!pannello.includes('term-titolo'));
+    });
+}

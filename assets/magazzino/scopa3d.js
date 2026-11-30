@@ -24,9 +24,25 @@ function texDaSvg(svg) {
         img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     });
 }
+// la carta vera (immagine), con la carta disegnata come riserva se l'immagine non arriva
+function texDaFoto(url, riserva) {
+    return new Promise(ok => {
+        const img = new Image();
+        img.onload = () => {
+            const c = document.createElement('canvas'); c.width = 400; c.height = 600;
+            const g = c.getContext('2d');
+            g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(0, 0, 400, 600, 28); g.fill(); g.save(); g.clip();
+            const s = Math.min(400 / img.width, 600 / img.height), w = img.width * s, h = img.height * s;
+            g.drawImage(img, (400 - w) / 2, (600 - h) / 2, w, h); g.restore();
+            const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; ok(t);
+        };
+        img.onerror = () => ok(texDaSvg(riserva));
+        img.src = url;
+    });
+}
 function faccia(c) {
     const k = c ? c.id : 'dorso';
-    if (!cacheFacce.has(k)) cacheFacce.set(k, texDaSvg(c ? D().carta(c) : D().dorso('siciliane')));
+    if (!cacheFacce.has(k)) cacheFacce.set(k, c ? (!D().carteVere ? texDaSvg(D().cartaDisegnata(c)) : texDaFoto(D().urlSiciliana(c.seme, c.valore), D().cartaDisegnata(c))) : texDaSvg(D().dorso('siciliane')));
     return cacheFacce.get(k);
 }
 

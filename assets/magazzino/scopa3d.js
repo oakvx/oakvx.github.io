@@ -1,8 +1,33 @@
-/* Scopa 3D del Magazzino: un tavolo d'osteria, l'avversario di cartoncino con la coppola, carte siciliane.
+/* Scopa 3D del Magazzino: un'osteria con modelli veri (Poly Haven, CC0, in osteria/: tavolo, sedia, botte,
+   lampadario, bottiglie, caraffa, calici) e l'avversario seduto, un personaggio Kenney (CC0) — in due è l'avatar dell'amico.
+   Finché i modelli non arrivano (o se non arrivano) restano il tavolo disegnato qui e il pupazzo di cartoncino.
    Le regole restano in scopa.js: qui si mette in scena lo stato che arriva, una mossa alla volta.
    Coordinate: y in alto, chi gioca sta verso +z e guarda verso -z; l'avversario siede dietro il bordo lontano. */
 import * as THREE from 'three';
+import { GLTFLoader } from '../../gioco/vendor/three/addons/loaders/GLTFLoader.js';
+import * as SkeletonUtils from '../../gioco/vendor/three/addons/utils/SkeletonUtils.js';
 import { tela, grana, creaMazziere } from './blackjack3d.js';
+
+const OSTERIA = new URL('osteria/', import.meta.url).href;
+const PERSONAGGIO_PC = new URL('personaggi/male-b.glb', import.meta.url).href;
+const caricatore = new GLTFLoader();
+const caricaGlb = url => caricatore.loadAsync(url).catch(() => null);
+/* mette un modello in scala: dimensioni [x, y, z] volute (null = segue le altre), base appoggiata a y = 0, centrato */
+function inScala(obj, [w, h, d]) {
+    const b = new THREE.Box3().setFromObject(obj), s = b.getSize(new THREE.Vector3());
+    const k = h ? h / s.y : w ? w / s.x : d / s.z;
+    obj.scale.set(w ? w / s.x : k, h ? h / s.y : k, d ? d / s.z : k);
+    b.setFromObject(obj);
+    obj.position.x -= (b.min.x + b.max.x) / 2; obj.position.y -= b.min.y; obj.position.z -= (b.min.z + b.max.z) / 2;
+    obj.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    const g = new THREE.Group(); g.add(obj); return g;
+}
+const BRACCIA = ['arm-left', 'arm-right', 'head'];
+const soloOssa = (clip, ossa, dentro = true) => {
+    const c = clip.clone();
+    c.tracks = c.tracks.filter(t => ossa.some(o => t.name.startsWith(o + '.')) === dentro);
+    return c;
+};
 
 const R = () => window.OAKVX.regia;
 const D = () => window.OAKVX.disegno;
@@ -158,9 +183,10 @@ export async function creaScena(contenitore, { onCarta, onTavolo } = {}) {
     const PW = 2.04, PD = 1.42;
     const panno = new THREE.Mesh(new THREE.PlaneGeometry(PW, PD), new THREE.MeshStandardMaterial({ map: texPanno(PW, PD), roughness: .96 }));
     panno.rotation.x = -Math.PI / 2; panno.position.set(0, .0008, TZ); panno.receiveShadow = true; scena.add(panno);
+    const gambe = [];
     for (const x of [-1, 1]) for (const z of [-1, 1]) {
         const gamba = new THREE.Mesh(new THREE.BoxGeometry(.09, .75, .09), legno);
-        gamba.position.set(x * (TW / 2 - .1), -.47, TZ + z * (TD / 2 - .1)); scena.add(gamba);
+        gamba.position.set(x * (TW / 2 - .1), -.47, TZ + z * (TD / 2 - .1)); scena.add(gamba); gambe.push(gamba);
     }
     // un bicchiere di rosso, dalla parte dell'avversario
     const bicchiere = new THREE.Group();
@@ -170,9 +196,72 @@ export async function creaScena(contenitore, { onCarta, onTavolo } = {}) {
     vino.position.y = .032;
     bicchiere.add(vetro, vino); bicchiere.position.set(-.7, 0, -.62); scena.add(bicchiere);
 
+    /* l'osteria vera: arriva dopo, senza fermare la partita */
+    const PAV = -.8;
+    Promise.all(['dining_table', 'painted_wooden_chair_02', 'wine_barrel_01', 'lantern_chandelier_01', 'Shelf_01', 'wine_bottles_01', 'jug_01', 'brass_goblets']
+        .map(n => caricaGlb(OSTERIA + n + '.glb'))).then(([tavoloM, sediaM, botteM, lampadarioM, mensolaM, bottiglieM, caraffaM, caliciM]) => {
+        if (tavoloM) {
+            const m = tavoloM.scene, b = new THREE.Box3().setFromObject(m).getSize(new THREE.Vector3());
+            if (b.z > b.x) m.rotation.y = Math.PI / 2;
+            const t = inScala(m, [TW, -PAV - .002, TD]); t.position.set(0, PAV, TZ); scena.add(t);
+            piano.visible = false; gambe.forEach(g => { g.visible = false; });
+        }
+        if (sediaM) { const c = inScala(sediaM.scene, [null, 1.05, null]); c.position.set(0, PAV, TZ - TD / 2 - .36); scena.add(c); sedia = c; }
+        if (botteM) { const c = inScala(botteM.scene, [null, 1.05, null]); c.rotation.y = .5; c.position.set(-2.1, PAV, -1.9); scena.add(c);
+            const c2 = c.clone(); c2.rotation.y = -.3; c2.position.set(-1.25, PAV, -2.2); scena.add(c2); }
+        if (mensolaM) {
+            const c = inScala(mensolaM.scene, [1.6, null, null]); c.position.set(1.7, .55, -2.55); scena.add(c);
+            if (bottiglieM) { const b2 = inScala(bottiglieM.scene, [null, .34, null]); const sopra = new THREE.Box3().setFromObject(c).max.y; b2.position.set(1.55, sopra, -2.5); scena.add(b2); }
+        }
+        if (lampadarioM) { const c = inScala(lampadarioM.scene, [.62, null, null]); c.position.set(0, 1.75, -.35); c.traverse(o => { o.castShadow = false; }); scena.add(c); paralume.visible = false; }
+        if (caraffaM) { const c = inScala(caraffaM.scene, [null, .2, null]); c.position.set(-.86, 0, -.66); scena.add(c); bicchiere.position.set(-.62, 0, -.7); }
+        if (caliciM) { const c = inScala(caliciM.scene, [null, .13, null]); c.position.set(-.62, 0, -.72); scena.add(c); bicchiere.visible = false; }
+        renderer.shadowMap.needsUpdate = true;
+    });
+    let sedia = null;
+
     // l'avversario: il pupazzo del blackjack, con la coppola
     const mz = creaMazziere({ gilet: '#2c2f36', papillon: CREMISI, targa: 'SCOPA', berretto: '#3a3128' });
     mz.radice.position.y = -.42; scena.add(mz.radice); mz.posa(R().posa('riposo', 0));
+
+    /* l'avversario vero: personaggio Kenney seduto. Le braccia hanno un'animazione a parte (BRACCIA), così quando gioca
+       la carta muove solo il braccio e resta seduto. */
+    let avversario = null, urlAvversario = null;
+    async function personaggio(url) {
+        url = url || PERSONAGGIO_PC;
+        if (url === urlAvversario) return;
+        urlAvversario = url;
+        const gltf = await caricaGlb(url);
+        if (!gltf || url !== urlAvversario) return;
+        const m = SkeletonUtils.clone(gltf.scene);
+        const mixer = new THREE.AnimationMixer(m);
+        const clip = n => gltf.animations.find(a => a.name === n);
+        const sit = clip('sit') || clip('idle');
+        if (!sit) return;
+        const corpo = mixer.clipAction(soloOssa(sit, BRACCIA, false)).play();
+        const azioni = { riposo: mixer.clipAction(soloOssa(sit, BRACCIA)).play() };
+        for (const [k, n] of [['gioca', 'interact-right'], ['raccoglie', 'pick-up'], ['si', 'emote-yes'], ['no', 'emote-no']]) {
+            if (clip(n)) { const a = mixer.clipAction(soloOssa(clip(n), BRACCIA)); a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = true; azioni[k] = a; }
+        }
+        mixer.update(.4);
+        // seduto: il sedere sulla sedia, la testa ben sopra il tavolo
+        const g = inScala(m, [null, .94, null]);
+        g.position.set(0, -.24, TZ - TD / 2 - .34);
+        const testa = m.getObjectByName('head') || m;
+        if (avversario) scena.remove(avversario.g); else { scena.remove(mz.radice); }
+        avversario = { g, mixer, azioni, corrente: 'riposo', testa, corpo };
+        scena.add(g);
+        renderer.shadowMap.needsUpdate = true;
+    }
+    function fa(nome) {
+        const a = avversario; if (!a || !a.azioni[nome] || calmo()) return;
+        const nuova = a.azioni[nome].reset().play();
+        a.azioni[a.corrente].crossFadeTo(nuova, .18, false);
+        a.corrente = nome;
+        const torna = () => { if (a.corrente !== nome) return; const r = a.azioni.riposo.reset().play(); nuova.crossFadeTo(r, .3, false); a.corrente = 'riposo'; };
+        setTimeout(torna, Math.min(1600, nuova.getClip().duration * 1000));
+    }
+    personaggio(null);
 
     // fumetto
     const fumetto = document.createElement('div'); fumetto.className = 'bj3d__fumetto'; fumetto.setAttribute('aria-hidden', 'true'); contenitore.append(fumetto);
@@ -217,8 +306,10 @@ export async function creaScena(contenitore, { onCarta, onTavolo } = {}) {
     let parlaFino = 0, parlaDa = 0, prossimoBattito = ora() + 2500, battito = 0, gestoInCorso = false;
     async function gesto(nome, durata, durante) {
         gestoInCorso = true;
-        await anima(durata, k => { mz.posa(R().posa(nome, k)); if (durante) durante(k); });
-        mz.posa(R().posa('riposo', 0)); gestoInCorso = false;
+        if (avversario) fa('gioca');
+        await anima(durata, k => { if (!avversario) mz.posa(R().posa(nome, k)); if (durante) durante(k); });
+        if (!avversario) mz.posa(R().posa('riposo', 0));
+        gestoInCorso = false;
     }
 
     // carte: un perno che vola (g) e dentro la carta (m), che si alza quando la indichi
@@ -391,8 +482,11 @@ export async function creaScena(contenitore, { onCarta, onTavolo } = {}) {
 
     let raf = 0, visibile = true;
     const io = new IntersectionObserver(([e]) => { visibile = e.isIntersecting; if (visibile && !raf) raf = requestAnimationFrame(ciclo); }); io.observe(contenitore);
+    let tPrima = 0;
     function ciclo(t) {
         raf = 0;
+        const dt = tPrima ? Math.min(.05, (t - tPrima) / 1000) : 0; tPrima = t;
+        if (avversario) avversario.mixer.update(calmo() ? 0 : dt);
         for (const a of [...vive]) if (a.f(t)) vive['delete'](a);
         // la carta indicata si alza lungo la sua faccia
         for (const x of carte.values()) x.m.position.y += (x.alto - x.m.position.y) * (calmo() ? 1 : .22);
@@ -401,7 +495,7 @@ export async function creaScena(contenitore, { onCarta, onTavolo } = {}) {
         const occhi = t < battito ? 'chiusi' : 'aperti';
         const bocca = t < parlaFino ? R().bocca(t - parlaDa) : 'chiusa';
         mz.cambiaFaccia(`${bocca}-${occhi}`);
-        const p = new THREE.Vector3(); mz.collo.getWorldPosition(p); p.y += .4; p.project(camera);
+        const p = new THREE.Vector3(); (avversario ? avversario.testa : mz.collo).getWorldPosition(p); p.y += avversario ? .42 : .4; p.project(camera);
         fumetto.style.transform = `translate(${(p.x + 1) / 2 * contenitore.clientWidth}px, ${(1 - p.y) / 2 * contenitore.clientHeight}px) translate(-50%, -100%)`;
         renderer.render(scena, camera);
         if (visibile && !document.hidden) raf = requestAnimationFrame(ciclo);
@@ -420,7 +514,8 @@ export async function creaScena(contenitore, { onCarta, onTavolo } = {}) {
     }
 
     return {
-        aggiorna, parla,
+        aggiorna, parla, personaggio,
+        reagisci(chi) { fa(chi === 1 ? 'si' : 'no'); },
         segna(opz) { scelta = opz.scelta ?? null; segnate = opz.segnate || []; attiva = !!opz.attiva; evidenzia(); },
         distruggi() { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); renderer.dispose(); renderer.domElement.remove(); fumetto.remove(); }
     };

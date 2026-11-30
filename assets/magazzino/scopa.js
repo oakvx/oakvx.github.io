@@ -333,6 +333,7 @@
         if (!k || k === ultimaScopa) return;
         ultimaScopa = k;
         festaScopa(s.ultimaMossa.chi === 0);
+        if (vista && vista.reagisci) vista.reagisci(s.ultimaMossa.chi);
     }
 
     /* --- tavolo 2D: senza WebGL, con ?tavolo=2d o se la scena 3D non parte --- */
@@ -395,7 +396,10 @@
             pausa: 700,
             annuncia() {},
             parla: t => { if (!online) scena.parla(t); },
+            reagisci: chi => scena.reagisci && scena.reagisci(chi),
             async mostra(opz = {}) {
+                // in due al tavolo siede l'avatar dell'amico
+                if (online && online.avversario && scena.personaggio && window.OAKVX.avatar) scena.personaggio(window.OAKVX.avatar.modello(window.OAKVX.avatar.normalizza(online.avversario.avatar)));
                 const segni = { scelta, segnate, attiva: attiva() };
                 bottoni();
                 if (s === mostrato && !opz.nuova) { scena.segna(segni); return; }    // cambia solo la scelta

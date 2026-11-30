@@ -17,13 +17,13 @@ di pzkko, non la sua firma (niente saracinesca gialla con graffiti, niente lumac
 1. **Saracinesca d'ingresso.** Al primo arrivo la pagina è coperta da una saracinesca chiusa che si apre stecca per stecca,
    arrotolandosi verso l'alto. Sul computer è in **three.js** (lamiera ondulata vera, luce che scorre sulle stecche);
    su telefono, senza WebGL o con risorse scarse è in **CSS/SVG**, più leggera, stessa idea.
-2. **Colonna profilo (sinistra)** con i dati dal vivo di Discord via **Lanyard** (ID `731520125093543998`), immagini dal CDN di Discord:
+2. **Colonna social (sinistra)**: Discord dal vivo e TikTok. Per Discord, con i dati dal vivo di Discord via **Lanyard** (ID `731520125093543998`), immagini dal CDN di Discord:
    avatar, nome visualizzato e username, tag del server (`primary_guild`), pallino di stato (online/inattivo/non disturbare/offline),
    attività in corso (gioco, Spotify con copertina e barra di avanzamento, stato personalizzato), «Su Discord da» ricavato dall'ID.
    Pulsante **Messaggio** che apre `https://discord.com/users/731520125093543998`.
 3. **Pannello a sezioni (destra)**, con schede in alto come su pzkko. Aggiungere una cosa = aggiungere un riquadro nell'HTML;
    aggiungere una sezione = aggiungere una scheda e il suo pannello.
-4. **Sezione Magazzino**: i giochi (Blackjack, Briscola, Scopa, Scala 40, il gioco 3D, il terminale, gli «in arrivo»)
+4. **Sezione Magazzino**: i giochi di carte (Blackjack, Briscola, Scopa, Scala 40, gli «in arrivo»)
    e dentro il **capannone 3D col magazziniere**, ridimensionato al riquadro.
 5. **Capannone migliore al tocco e alla luce**: si sfoglia con lo strisciamento, si apre una cassa col tocco, bottoni grandi;
    luce accesa più piena e leggibile, meno «tutto nero».
@@ -60,7 +60,7 @@ di pzkko, non la sua firma (niente saracinesca gialla con graffiti, niente lumac
 
 ## Come è fatto
 
-### Aspetto *(scelte mie, da approvare)*
+### Aspetto *(proposto da me, approvato da oakvx il 30-11)*
 - Sfondo della pagina: **cartone kraft** (texture generata) con strisce di nastro da imballo e qualche etichetta di spedizione stampata con dati veri (Sassuolo, oakvx).
 - Saracinesca: lamiera ondulata **cremisi** (#C81035, il colore del sito) con «MAGAZZINO» a stencil e un adesivo «oakvx.»; maniglia e serratura in basso.
 - Riquadri: carta color osso con angoli arrotondati, ombra morbida, qualche adesivo e pezzo di nastro sugli angoli; titoli in Archivo stretto pesante, testi in Archivo.
@@ -72,10 +72,12 @@ di pzkko, non la sua firma (niente saracinesca gialla con graffiti, niente lumac
 - Computer: colonna profilo fissa a sinistra (circa 340px, segue lo scorrimento), pannello a schede a destra.
 - Telefono: profilo compatto in alto (avatar, nome, stato, Messaggio; il resto si apre con «Altro»), poi le schede scorrevoli in orizzontale.
 
-### Sezioni iniziali *(scelta mia)*
-- **Bacheca**: le ultime cose aggiunte, una in evidenza grande (all'inizio: il capannone).
-- **Magazzino**: capannone 3D in alto, sotto tutte le casse (giochi pronti, in arrivo, già qui).
-- **Social**: TikTok @oakvx.sh con follower (da `social.json`), GitHub, Discord.
+### Colonna social e sezioni (decise da oakvx il 30-11)
+- **Sinistra = i social**: profilo Discord dal vivo (sopra) e TikTok @oakvx.sh con i follower da `social.json` (sotto).
+  Instagram arriverà dopo: la colonna è una pila di schede-social, se ne aggiunge una copiando un blocco.
+- **Destra = le sezioni**: per ora una sola, **Magazzino**, con il capannone del magazziniere e i giochi di carte
+  (Blackjack, Briscola, Scopa, Scala 40) più gli «in arrivo». La barra delle schede c'è già, con una scheda sola, pronta per le prossime.
+  Il gioco 3D e il terminale escono dal Magazzino (restano raggiungibili da Indice e home).
 
 ### Saracinesca
 - Una volta per sessione (`sessionStorage`), poi la pagina arriva già aperta. `?saracinesca=1` la forza, come `?ingresso=1`.
@@ -104,5 +106,5 @@ di pzkko, non la sua firma (niente saracinesca gialla con graffiti, niente lumac
 Durate esatte, numero di stecche, materiali three.js, testi brevi dei riquadri (tono del sito, niente battute sulle etichette),
 disposizione fine dei riquadri, quali etichette e adesivi generare.
 
-## Domande aperte per oakvx
-Vedi messaggio in chat: sezioni iniziali, aspetto, briscola con le stesse carte.
+## Decisioni del 30-11
+Aspetto approvato; social a sinistra (Discord + TikTok, Instagram dopo); a destra solo la sezione Magazzino con i giochi di carte; carte vere anche nella Briscola.

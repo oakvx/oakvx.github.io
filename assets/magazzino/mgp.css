@@ -497,3 +497,18 @@ a.dc__attivita-titolo:hover { text-decoration: underline; }
 :root.calm .mgp-sezione, :root.calm .conto *, :root.calm .mgp-avviso, :root.calm .mg3d__menu { animation: none !important; transition: none !important; }
 :root.calm .mgp-schede::before, :root.calm .conto__modi::before { transition: none !important; }
 .dc__attivita[data-tipo="spotify"] .dc__barra i { background: #1db954; }
+
+/* Steam nella colonna social: copertina del gioco, avatar, rich presence */
+.dc__steam[hidden] { display: none; }
+.dc__steam .dc__titoletto { display: flex; align-items: center; gap: 6px; }
+.dc__steam-logo { width: 14px; height: 14px; fill: currentColor; }
+.dc__steam[data-stato="gioco"] .dc__titoletto { color: #4c7a2a; }
+.dc__steam[data-stato="online"] .dc__titoletto { color: #1a6fa3; }
+.dc__steam-corpo { display: grid; gap: 10px; color: inherit; text-decoration: none; }
+a.dc__steam-corpo:hover .dc__attivita-titolo { text-decoration: underline; }
+.dc__steam-copertina { width: 100%; height: auto; aspect-ratio: 460 / 215; border-radius: 8px; object-fit: cover; }
+.dc__steam-riga { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; }
+.dc__steam-riga:not(:has(.dc__steam-avatar)) { grid-template-columns: 1fr; }
+.dc__steam-avatar { width: 40px; height: 40px; border-radius: 6px; }
+.dc__steam-presenza { white-space: normal; }
+.dc__steam { animation: mgp-sfuma .4s cubic-bezier(.22, 1, .36, 1) both; }

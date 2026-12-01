@@ -172,5 +172,21 @@
     }
 
     window.OAKVX = window.OAKVX || {};
-    window.OAKVX.discord = { dataDaId, avatarUrl, badgeUrl, immagineAttivita, attivitaTutte, durata, vista, avanzamento, bannerUrl, decorazioneUrl, colore, tema, collegamenti, badge, profilo };
+    /* --- Steam (funzione Supabase "steam"): cosa mostrare, o null se non c'è niente da far vedere --- */
+    function steam(d, lingua = 'it') {
+        if (!d || d.errore || !d.id) return null;
+        const en = lingua === 'en';
+        const stato = d.gioco ? 'gioco' : d.stato === 'online' ? 'online' : 'offline';
+        const etichetta = { gioco: en ? 'Playing on Steam' : 'Sta giocando su Steam', online: en ? 'Online on Steam' : 'Online su Steam', offline: en ? 'Steam · offline' : 'Steam · offline' }[stato];
+        return {
+            stato, etichetta,
+            nome: d.nome || '',
+            avatar: d.avatar || null,
+            profilo: /^https:\/\/steamcommunity\.com\/profiles\/\d{17}$/.test(d.profilo || '') ? d.profilo : null,
+            gioco: d.gioco ? { nome: d.gioco.nome || '', copertina: d.gioco.copertina || null, link: d.gioco.link || null } : null,
+            riga: d.gioco ? (d.presenza || '') : (stato === 'offline' ? (d.messaggio || '') : '')
+        };
+    }
+
+    window.OAKVX.discord = { steam, dataDaId, avatarUrl, badgeUrl, immagineAttivita, attivitaTutte, durata, vista, avanzamento, bannerUrl, decorazioneUrl, colore, tema, collegamenti, badge, profilo };
 })();

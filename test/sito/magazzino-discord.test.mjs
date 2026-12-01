@@ -164,3 +164,13 @@ test('durata: minuti e ore', () => {
     assert.equal(D.durata(3723000), '1:02:03');
     assert.equal(D.durata(-5), '0:00');
 });
+
+test('steam: in gioco con rich presence, offline, errore', () => {
+    const g = j(D.steam({ id: '76561198000000000', profilo: 'https://steamcommunity.com/profiles/76561198000000000', nome: 'oakvx', stato: 'in-game',
+        gioco: { nome: 'Counter-Strike 2', copertina: 'https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg' }, presenza: 'Competitiva - Dust II' }));
+    assert.equal(g.stato, 'gioco'); assert.equal(g.gioco.nome, 'Counter-Strike 2'); assert.equal(g.riga, 'Competitiva - Dust II');
+    assert.equal(g.profilo, 'https://steamcommunity.com/profiles/76561198000000000');
+    const o = j(D.steam({ id: '1', profilo: 'https://steamcommunity.com/id/altro', stato: 'offline', messaggio: 'Online 3 ore fa' }, 'en'));
+    assert.equal(o.stato, 'offline'); assert.equal(o.riga, 'Online 3 ore fa'); assert.equal(o.profilo, null, 'solo link /profiles/<id numerico>');
+    assert.equal(D.steam({ errore: 'profilo non configurato' }), null);
+});

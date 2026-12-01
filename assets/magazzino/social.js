@@ -224,6 +224,43 @@
         .catch(() => {});
 
     /* ---------- TikTok ---------- */
+    /* ---------- Steam: la funzione Supabase "steam" legge il profilo pubblico (gioco e rich presence), ogni minuto ---------- */
+    const steamBox = $('[data-steam]');
+    const STEAM = 'https://zxqmjliflfwvddaburfw.supabase.co/functions/v1/steam';
+    let steamFirma = '';
+    function mostraSteam(d) {
+        const v = D.steam(d, lingua);
+        steamBox.hidden = !v;
+        if (!v) return;
+        const firma = JSON.stringify(v);
+        if (firma === steamFirma) return;
+        steamFirma = firma;
+        const el = (tag, cls, testo) => { const e = doc.createElement(tag); if (cls) e.className = cls; if (testo) e.textContent = testo; return e; };
+        steamBox.dataset.stato = v.stato;
+        const testa = el('h3', 'dc__titoletto');
+        const logo = doc.createElementNS('http://www.w3.org/2000/svg', 'svg'); logo.setAttribute('class', 'dc__steam-logo'); logo.setAttribute('aria-hidden', 'true');
+        const uso = doc.createElementNS('http://www.w3.org/2000/svg', 'use'); uso.setAttribute('href', sprite + '#si-steam'); logo.append(uso);
+        testa.append(logo, doc.createTextNode(v.etichetta));
+        const corpo = el(v.profilo ? 'a' : 'div', 'dc__steam-corpo');
+        if (v.profilo) { corpo.href = v.profilo; corpo.target = '_blank'; corpo.rel = 'noopener noreferrer'; corpo.dataset.noVelo = ''; }
+        if (v.gioco && v.gioco.copertina) { const img = el('img', 'dc__steam-copertina'); img.alt = ''; img.width = 460; img.height = 215; img.loading = 'lazy'; img.onerror = () => img.remove(); img.src = v.gioco.copertina; corpo.append(img); }
+        const riga = el('div', 'dc__steam-riga');
+        if (v.avatar) { const a = el('img', 'dc__steam-avatar'); a.alt = ''; a.width = 40; a.height = 40; a.loading = 'lazy'; a.onerror = () => a.remove(); a.src = v.avatar; riga.append(a); }
+        const t = el('div', 'dc__attivita-testo');
+        t.append(el('p', 'dc__attivita-titolo', v.gioco ? v.gioco.nome : v.nome));
+        if (v.gioco && v.nome) t.append(el('p', 'dc__attivita-sotto', v.nome));
+        if (v.riga) t.append(el('p', 'dc__attivita-sotto dc__steam-presenza', v.riga));
+        riga.append(t); corpo.append(riga);
+        steamBox.replaceChildren(testa, corpo);
+    }
+    function chiediSteam() {
+        if (!steamBox || doc.hidden) return;
+        fetch(STEAM, { cache: 'no-store' }).then(r => r.json()).then(mostraSteam).catch(() => {});
+    }
+    chiediSteam();
+    setInterval(chiediSteam, 60000);
+    doc.addEventListener('visibilitychange', () => { if (!doc.hidden) chiediSteam(); });
+
     const tk = doc.querySelector('[data-tiktok-follower]');
     if (tk) {
         fetch(new URL('../social/social.json', qui), { cache: 'no-cache' })

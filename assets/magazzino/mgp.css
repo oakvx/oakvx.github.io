@@ -260,43 +260,94 @@ a.dc__attivita-titolo:hover { text-decoration: underline; }
 }
 
 /* -------------------------------------------------------- saracinesca
-   Versione CSS/SVG: 14 stecche di lamiera ondulata cremisi, ognuna con la sua fetta della grafica
-   (arte/saracinesca.svg). Si aprono dalla più bassa; saracinesca.js decide quando, e la toglie alla fine.
-   Se lo script non parte, dopo 4 s sparisce comunque. */
+   Versione CSS: 14 stecche di lamiera ondulata cremisi, ognuna con la sua fetta della grafica
+   (arte/saracinesca.svg, in verticale arte/saracinesca-verticale.svg). La tenda sale tutta insieme
+   (--sale, da saracinesca.js) e sparisce sotto il cassonetto, tra le due guide laterali.
+   Se lo script non parte, dopo 9 s sparisce comunque. */
 .saracinesca { display: none; }
 .js .saracinesca {
-    --n: 14; --h: calc(100dvh / var(--n));
-    display: block; position: fixed; inset: 0; z-index: 950; overflow: hidden;
-    cursor: pointer; touch-action: none;
-    animation: saracinesca-sicurezza 0s 4s forwards;
+    --n: 14; --h: calc(100dvh / var(--n)); --sale: 0px; --gioco: 0px;
+    --cassonetto: clamp(30px, 5.5dvh, 54px); --guida: clamp(8px, 1.8vw, 16px);
+    --arte: url("arte/saracinesca.svg");
+    display: block; position: fixed; inset: 0; z-index: 1100; overflow: hidden;
+    cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent;
+    animation: saracinesca-sicurezza 0s 9s forwards;
 }
+@media (orientation: portrait) { .js .saracinesca { --arte: url("arte/saracinesca-verticale.svg"); } }
 .js .saracinesca[hidden] { display: none; }
+/* la saracinesca sta dentro <main>, che ha il suo z-index: finché è chiusa, main passa sopra la testata */
+.saracinesca-chiusa .pagina--magazzino { z-index: 1100; }
 @keyframes saracinesca-sicurezza { to { visibility: hidden; pointer-events: none; } }
+
+/* il cassonetto: la scatola di lamiera in alto dove la tenda si arrotola */
 .saracinesca__rullo {
-    position: absolute; left: 0; right: 0; top: 0; z-index: 40; height: 10px;
-    background: linear-gradient(#1a0207, #5a0a1c 60%, #12020a); box-shadow: 0 4px 10px rgb(0 0 0 / .45);
+    position: absolute; left: 0; right: 0; top: 0; z-index: 40; height: var(--cassonetto);
+    background:
+        linear-gradient(180deg, rgb(255 255 255 / .10), rgb(255 255 255 / 0) 30%, rgb(0 0 0 / .35) 88%, rgb(0 0 0 / .7)),
+        repeating-linear-gradient(90deg, rgb(0 0 0 / 0) 0 22%, rgb(0 0 0 / .18) 22% 22.3%),
+        url("arte/lamiera.webp") 0 0 / auto 200% repeat-x,
+        #3c0714;
+    background-blend-mode: normal, normal, multiply, normal;
+    box-shadow: 0 6px 14px rgb(0 0 0 / .55), inset 0 -3px 0 rgb(0 0 0 / .55);
+    transition: transform .25s cubic-bezier(.5, 0, .75, 0);
 }
+/* l'ombra che il cassonetto fa sulla lamiera appena sotto */
+.saracinesca__rullo::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 100%; height: calc(var(--h) * .9);
+    background: linear-gradient(rgb(0 0 0 / .5), rgb(0 0 0 / 0)); pointer-events: none;
+}
+/* le guide laterali, ferme, dentro cui scorre la tenda */
+.saracinesca::before, .saracinesca::after {
+    content: ""; position: absolute; top: 0; bottom: 0; z-index: 39; width: var(--guida);
+    background: linear-gradient(90deg, #12020a, #4a0a18 35%, #2a040e 60%, #0c0105);
+    box-shadow: 0 0 10px rgb(0 0 0 / .5);
+    transition: transform .25s cubic-bezier(.5, 0, .75, 0);
+}
+.saracinesca::before { left: 0; }
+.saracinesca::after { right: 0; transform: scaleX(-1); }
+.saracinesca--via .saracinesca__rullo { transform: translateY(-110%); }
+.saracinesca--via::before { transform: translateX(-110%); }
+.saracinesca--via::after { transform: translateX(110%) scaleX(-1); }
+
 .saracinesca__stecca {
     position: absolute; left: 0; right: 0; top: calc(var(--i) * var(--h)); height: calc(var(--h) + 1px);
     z-index: var(--i);
     /* lamiera vera (Poly Haven, Painted Metal Shutter) tinta di cremisi, con la grafica sopra */
     background-color: #f0244c;
     background-image:
-        url("arte/saracinesca.svg"),
-        linear-gradient(180deg, rgb(255 255 255 / .16) 0, rgb(0 0 0 / 0) 40%, rgb(0 0 0 / .18) 85%, rgb(0 0 0 / .42) 100%),
+        var(--arte),
+        linear-gradient(180deg, rgb(255 255 255 / .2) 0, rgb(255 255 255 / .04) 18%, rgb(0 0 0 / 0) 45%, rgb(0 0 0 / .16) 80%, rgb(0 0 0 / .5) 94%, rgb(0 0 0 / .2) 100%),
         url("arte/lamiera.webp");
     background-size: 100vw 100dvh, 100% 100%, auto calc(var(--h) * 2);
     background-position: center calc(var(--i) * var(--h) * -1), 0 0, 0 0;
     background-repeat: no-repeat, no-repeat, repeat;
     background-blend-mode: normal, normal, multiply;
-    box-shadow: 0 -1px 0 rgb(0 0 0 / .35) inset;
-    transition: transform .7s cubic-bezier(.62, 0, .32, 1) var(--ritardo, 0ms);
+    box-shadow: 0 -1px 0 rgb(0 0 0 / .45) inset, 0 1px 0 rgb(255 255 255 / .12) inset;
+    /* sale tutta insieme; con il gioco tra le stecche, le più basse restano un filo indietro in partenza */
+    transform: translate3d(0, calc(var(--sale) * -1 + var(--gioco) * var(--i) / 13), 0);
     will-change: transform;
 }
-.saracinesca--aperta .saracinesca__stecca { transform: translateY(calc(-100dvh - 12px)); }
-.saracinesca--subito .saracinesca__stecca { transition: none; }
-.saracinesca--3d .saracinesca__stecca, .saracinesca--3d .saracinesca__rullo { visibility: hidden; }
+/* il terminale: il profilo pesante in fondo alla tenda */
+.saracinesca__stecca[style*="--i:13"]::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(10px, 1.6dvh, 16px);
+    background: linear-gradient(#5a0a1c, #2a040e 55%, #0c0105);
+    box-shadow: 0 -2px 4px rgb(0 0 0 / .35);
+}
+.saracinesca--3d .saracinesca__stecca, .saracinesca--3d .saracinesca__rullo,
+.saracinesca--3d::before, .saracinesca--3d::after { visibility: hidden; }
 .saracinesca canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* "Tocca per aprire": quando il browser tiene l'audio bloccato fino al primo tocco */
+.saracinesca__invito {
+    position: absolute; left: 50%; bottom: calc(var(--h) * 4.4); z-index: 41; translate: -50% 0;
+    padding: .55rem 1rem; border-radius: 999px;
+    background: rgb(12 1 5 / .72); color: #f4f1ea; box-shadow: 0 4px 14px rgb(0 0 0 / .4);
+    font: 600 .78rem/1 "Cascadia Code", ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase;
+    white-space: nowrap; pointer-events: none;
+    opacity: 0; transition: opacity .3s;
+}
+.saracinesca__invito.visibile { opacity: 1; animation: saracinesca-invito 1.6s ease-in-out .3s infinite; }
+@keyframes saracinesca-invito { 50% { opacity: .55; } }
 
 /* Il bastone delle siciliane con la scritta, appoggiato in testa alla sezione Magazzino */
 .mgp-lisciu {

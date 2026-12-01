@@ -1,12 +1,16 @@
-/* Saracinesca d'ingresso del Magazzino. Una volta per sessione si apre stecca per stecca:
-   in three.js sul computer (saracinesca3d.js), in CSS/SVG sul telefono o senza WebGL.
-   Non blocca mai: si apre da sola, un clic, un tocco o Esc la completano, e con il movimento ridotto non c'è.
-   Le decisioni sono funzioni pure (test in test/sito/magazzino-saracinesca.test.mjs). */
+/* Saracinesca d'ingresso del Magazzino. Una volta per sessione si apre: in three.js sul computer
+   (saracinesca3d.js), in CSS sul telefono o senza WebGL. La tenda sale tutta insieme e sparisce nel cassonetto.
+   Il suono è una registrazione vera (suoni/saracinesca-apre.mp3) e l'animazione va a tempo con lei.
+   I browser non lasciano partire l'audio prima di un tocco: se l'audio è bloccato la saracinesca aspetta
+   un tocco (o un clic) per qualche secondo, poi si apre lo stesso, muta. Un secondo tocco o Esc la completano.
+   Con il movimento ridotto non c'è. Le decisioni sono funzioni pure (test in test/sito/magazzino-saracinesca.test.mjs). */
 (() => {
     'use strict';
 
     const CHIAVE = 'oakvx-saracinesca';
-    const DURATA_STECCA = 700, TOTALE = 1500, ATTESA_3D = 2000;
+    // tempi della registrazione: il colpo della serratura a 0, la lamiera che corre, il colpo contro il cassonetto
+    const STRATTONE = 140, ARRIVO = 2320, RIMBALZO = 200, DURATA = ARRIVO + RIMBALZO;
+    const ATTESA_TOCCO = 4000, ATTESA_3D = 2000;
 
     /** 'nessuna' | '3d' | 'css' */
     function modo({ calm, vista, forza, webgl, fine, larghezza }) {
@@ -15,22 +19,91 @@
         return webgl && fine && larghezza >= 900 ? '3d' : 'css';
     }
 
-    /** Ritardo della stecca i contando dal basso (0 = la più bassa, parte per prima). */
-    function ritardoStecca(i, n) {
-        if (n <= 1) return 0;
-        return Math.round(i * (TOTALE - DURATA_STECCA) / (n - 1));
+    /** Quanto è salita la tenda al tempo t (ms), da 0 (chiusa) a 1 (tutta nel cassonetto).
+        Prima uno strattone per sbloccarla, poi accelera, corre, rallenta e batte contro il cassonetto. */
+    function corsa(t) {
+        if (t <= 0) return 0;
+        if (t < STRATTONE) return .012 * Math.sin(Math.PI * t / STRATTONE);
+        if (t >= ARRIVO) {
+            const r = Math.min(1, (t - ARRIVO) / RIMBALZO);
+            return 1 - .008 * Math.sin(Math.PI * r) * (1 - r);
+        }
+        // velocità a trapezio: accelera nel primo 22%, frena nell'ultimo 18%
+        const u = (t - STRATTONE) / (ARRIVO - STRATTONE), a = .22, d = .18, v = 1 / (1 - (a + d) / 2);
+        if (u < a) return v * u * u / (2 * a);
+        if (u < 1 - d) return v * (a / 2 + (u - a));
+        return v * (a / 2 + (1 - d - a) + d / 2 - (1 - u) ** 2 / (2 * d));
     }
 
     window.OAKVX = window.OAKVX || {};
-    window.OAKVX.saracinesca = { modo, ritardoStecca, DURATA_STECCA, CHIAVE };
+    window.OAKVX.saracinesca = { modo, corsa, DURATA, ARRIVO, CHIAVE };
 
     const doc = window.document;
     const el = doc && doc.querySelector && doc.querySelector('[data-saracinesca]');
     if (!el || el.hidden) { window.OAKVX.saracinescaAperta = true; return; }
     const root = doc.documentElement;
     const qui = doc.currentScript && doc.currentScript.src;
+    const en = root.lang === 'en';
 
-    let finita = false, scena = null;
+
+    /* ------------------------------------------------------------ audio */
+    const AC = window.AudioContext || window.webkitAudioContext;
+    let ac = null, nastro = null, suonoInCorso = null;
+    // il file arriva subito, la decodifica aspetta il contesto audio
+    const file = qui ? fetch(new URL('suoni/saracinesca-apre.mp3', qui)).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null) : Promise.resolve(null);
+
+    function contesto() {
+        if (!ac && AC) { try { ac = new AC(); } catch { ac = null; } }
+        return ac;
+    }
+    function decodifica() {
+        if (nastro) return nastro;
+        nastro = file.then(b => b && contesto() ? new Promise(ok => ac.decodeAudioData(b.slice(0), ok, () => ok(null))) : null);
+        return nastro;
+    }
+    // ogni tocco, clic o tasto sblocca l'audio (anche quello sul menu d'ingresso, prima che la saracinesca parta).
+    // Safari vuole che resume() e un suono partano dentro il gesto: un campione muto basta.
+    function sblocca() {
+        const c = contesto();
+        if (!c || c.state === 'running') return;
+        try { c.resume().catch(() => {}); } catch {}
+        try { const s = c.createBufferSource(); s.buffer = c.createBuffer(1, 1, 22050); s.connect(c.destination); s.start(0); } catch {}
+    }
+    const GESTI = ['pointerdown', 'touchend', 'click', 'keydown'];
+    GESTI.forEach(g => addEventListener(g, sblocca, { capture: true, passive: true }));
+    const audioLibero = () => !!ac && ac.state === 'running';
+
+    /** Suona la registrazione come se fosse partita all'istante `inizio` (performance.now()).
+        Se il contesto si sblocca dopo, parte dal punto giusto; se ha perso il colpo finale, sta zitta. */
+    function suona(inizio) {
+        const c = contesto();
+        if (!c) return;
+        decodifica().then(buf => {
+            if (!buf || finita) return;
+            const via = () => {
+                if (finita || suonoInCorso) return;
+                const passato = (performance.now() - inizio) / 1000;
+                if (passato > ARRIVO / 1000 - .05) return;
+                const s = c.createBufferSource(); s.buffer = buf;
+                const g = c.createGain(); g.gain.value = .9;
+                s.connect(g).connect(c.destination);
+                s.start(c.currentTime, Math.max(0, passato));
+                suonoInCorso = { s, g };
+            };
+            if (c.state === 'running') via();
+            else c.addEventListener('statechange', () => { if (c.state === 'running') via(); }, { once: true });
+        });
+    }
+    function abbassa() {
+        if (!suonoInCorso || !ac) return;
+        const { s, g } = suonoInCorso, t = ac.currentTime;
+        try { g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + .25); s.stop(t + .3); } catch {}
+    }
+    function vibra(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch {} }
+
+
+    /* ------------------------------------------------------------ fine e salto */
+    let finita = false, scena = null, partita = false, attesa = null, veloce = null;
     function fine() {
         if (finita) return;
         finita = true;
@@ -39,90 +112,90 @@
         el.hidden = true;
         root.classList.remove('saracinesca-chiusa');
         removeEventListener('keydown', tasto);
+        GESTI.forEach(g => removeEventListener(g, sblocca, { capture: true }));
         window.OAKVX.saracinescaAperta = true;
         doc.dispatchEvent(new CustomEvent('mgp:saracinesca-aperta'));
     }
-    function tasto(e) { if (e.key === 'Escape') completa(); }
+    function tasto(e) { if (e.key === 'Escape') completa(); else if (attesa && (e.key === 'Enter' || e.key === ' ')) attesa(); }
     function completa() {
         if (finita) return;
-        if (audio) { audio.close().catch(() => {}); audio = null; }
-        if (scena) { scena.completa(); setTimeout(fine, 250); return; }
-        el.classList.add('saracinesca--subito');
-        fine();
+        if (attesa) { attesa(); return; }   // il primo tocco apre (con il suono), non salta
+        if (!partita) { fine(); return; }
+        abbassa();
+        if (scena) { scena.completa(); setTimeout(fine, 300); return; }
+        if (veloce) veloce();
     }
     el.addEventListener('pointerdown', completa);
     addEventListener('keydown', tasto);
     // dalla cache del browser (tasto Indietro) la pagina torna già aperta
     addEventListener('pageshow', e => { if (e.persisted) { finita = false; fine(); } });
 
-
-    /* Suono: il colpo della serratura (Kenney, CC0), poi il rombo della lamiera e un "tac" per ogni stecca
-       che entra nel rullo, generati con Web Audio. Se il browser non lascia partire l'audio, niente suono. */
-    let audio = null;
-    function suona(tempiStecche, durata) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        let ac;
-        try { ac = new AC(); } catch { return; }
-        audio = ac;
-        const via = () => {
-            if (ac.state !== 'running') { ac.close().catch(() => {}); audio = null; return; }
-            const t0 = ac.currentTime + .02, fine = t0 + durata / 1000;
-            const uscita = ac.createGain(); uscita.gain.value = .55; uscita.connect(ac.destination);
-            // rumore bianco riusabile
-            const buf = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate), d = buf.getChannelData(0);
-            let marrone = 0;
-            for (let i = 0; i < d.length; i++) { const b = Math.random() * 2 - 1; marrone = (marrone + .02 * b) / 1.02; d[i] = i % 2 ? b : marrone * 3.5; }
-            // il rombo: rumore scuro, sale e poi si spegne contro il rullo
-            const rombo = ac.createBufferSource(); rombo.buffer = buf; rombo.loop = true;
-            const passa = ac.createBiquadFilter(); passa.type = 'lowpass'; passa.frequency.setValueAtTime(260, t0); passa.frequency.linearRampToValueAtTime(520, fine);
-            const vol = ac.createGain(); vol.gain.setValueAtTime(0, t0); vol.gain.linearRampToValueAtTime(.7, t0 + .12); vol.gain.setValueAtTime(.7, fine - .25); vol.gain.linearRampToValueAtTime(0, fine + .05);
-            rombo.connect(passa).connect(vol).connect(uscita); rombo.start(t0); rombo.stop(fine + .1);
-            // il tintinnio delle stecche: un colpo metallico breve per ognuna
-            tempiStecche.forEach((ms, i) => {
-                const t = t0 + ms / 1000;
-                const c = ac.createBufferSource(); c.buffer = buf;
-                const banda = ac.createBiquadFilter(); banda.type = 'bandpass'; banda.Q.value = 9; banda.frequency.value = 1800 + (i % 3) * 420 + Math.random() * 300;
-                const g = ac.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.9, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + .09);
-                c.connect(banda).connect(g).connect(uscita); c.start(t, Math.random() * 1.5, .12);
-            });
-            // il colpo della serratura, all'inizio
-            fetch(new URL('suoni/saracinesca.ogg', qui)).then(r => r.arrayBuffer()).then(b => ac.decodeAudioData(b)).then(colpo => {
-                const s = ac.createBufferSource(); s.buffer = colpo;
-                const g = ac.createGain(); g.gain.value = .9;
-                s.connect(g).connect(uscita); s.start(Math.max(ac.currentTime, t0));
-            }).catch(() => {});
-            setTimeout(() => { ac.close().catch(() => {}); audio = null; }, durata + 1500);
+    /** Se l'audio è bloccato, aspetta un tocco (o ATTESA_TOCCO ms) mostrando l'invito; poi apri. */
+    function quandoPronta(apri) {
+        if (audioLibero()) { apri(); return; }
+        const invito = doc.createElement('span');
+        invito.className = 'saracinesca__invito';
+        invito.textContent = matchMedia('(pointer: fine)').matches ? (en ? 'Click to open' : 'Clicca per aprire') : (en ? 'Tap to open' : 'Tocca per aprire');
+        el.appendChild(invito);
+        requestAnimationFrame(() => invito.classList.add('visibile'));
+        const timer = setTimeout(() => attesa && attesa(), ATTESA_TOCCO);
+        attesa = () => {
+            attesa = null;
+            clearTimeout(timer);
+            sblocca();
+            invito.classList.remove('visibile');
+            setTimeout(() => invito.remove(), 300);
+            apri();
         };
-        if (ac.state === 'running') via();
-        else ac.resume().then(via, via);
     }
 
+
+    /* ------------------------------------------------------------ versione CSS */
     function apriCss() {
-        const stecche = [...el.querySelectorAll('.saracinesca__stecca')];
-        const n = stecche.length;
-        // la stecca più bassa è l'ultima nell'HTML
-        stecche.forEach((s, k) => s.style.setProperty('--ritardo', ritardoStecca(n - 1 - k, n) + 'ms'));
-        suona(Array.from({ length: n }, (_, i) => ritardoStecca(i, n) + DURATA_STECCA * .8), TOTALE);
-        requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('saracinesca--aperta')));
-        setTimeout(fine, TOTALE + 120);
+        const rullo = el.querySelector('.saracinesca__rullo');
+        const corsaPx = () => el.clientHeight - (rullo ? rullo.offsetHeight : 0) + 4;
+        let inizio = 0, raf = 0, salto = 0, colpo = false;
+        partita = true;
+        veloce = () => { if (!salto) salto = 1; };
+        inizio = performance.now();
+        suona(inizio);
+        vibra(12);
+        function ciclo(ora) {
+            let t = ora - inizio;
+            // il salto accelera il tempo: quello che manca passa in 250 ms
+            if (salto) { if (salto === 1) salto = { da: t, t0: t }; t = salto.t0 + (t - salto.da) * Math.max(1, (DURATA - salto.t0) / 250); }
+            const p = corsa(Math.min(t, DURATA));
+            // le stecche hanno gioco: in partenza le più basse restano un filo indietro, all'arrivo si chiudono
+            const tira = t > STRATTONE && t < STRATTONE + 450 ? Math.sin(Math.PI * (t - STRATTONE) / 450) : 0;
+            el.style.setProperty('--sale', (p * corsaPx()).toFixed(1) + 'px');
+            el.style.setProperty('--gioco', (tira * 3).toFixed(2) + 'px');
+            if (!colpo && t >= ARRIVO) { colpo = true; vibra(28); el.classList.add('saracinesca--arrivata'); }
+            if (t < DURATA) raf = requestAnimationFrame(ciclo);
+            else { el.classList.add('saracinesca--via'); setTimeout(fine, 260); }
+        }
+        raf = requestAnimationFrame(ciclo);
     }
 
+
+    /* ------------------------------------------------------------ versione 3D */
     async function apri3d() {
         const tempo = new Promise((_, no) => setTimeout(() => no(new Error('lenta')), ATTESA_3D));
         try {
             const { creaSaracinesca } = await Promise.race([import(new URL('saracinesca3d.js', qui).href), tempo]);
-            scena = await Promise.race([creaSaracinesca(el, { lingua: root.lang === 'en' ? 'en' : 'it' }), tempo]);
+            scena = await Promise.race([creaSaracinesca(el, { lingua: en ? 'en' : 'it', corsa, durata: DURATA }), tempo]);
             el.classList.add('saracinesca--3d');
-            // nel 3D le stecche entrano nel rullo dall'alto, una dopo l'altra, sempre più in fretta
-            suona(Array.from({ length: 14 }, (_, i) => 180 + 1250 * Math.sqrt((i + 1) / 14)), TOTALE);
-            await scena.apri();
-            fine();
         } catch (e) {
             if (scena) { try { scena.distruggi(); } catch {} scena = null; }
             el.classList.remove('saracinesca--3d');
-            apriCss();
+            quandoPronta(apriCss);
+            return;
         }
+        quandoPronta(async () => {
+            partita = true;
+            suona(performance.now());
+            await scena.apri();
+            fine();
+        });
     }
 
     function webgl() { try { const c = doc.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } }
@@ -133,7 +206,8 @@
             webgl: webgl(), fine: matchMedia('(pointer: fine)').matches, larghezza: innerWidth
         });
         if (m === 'nessuna') { fine(); return; }
-        if (m === '3d' && qui) apri3d(); else apriCss();
+        decodifica();
+        if (m === '3d' && qui) apri3d(); else quandoPronta(apriCss);
     }
 
     // si apre dopo il menu d'ingresso e dopo l'arrivo col fascio di luce

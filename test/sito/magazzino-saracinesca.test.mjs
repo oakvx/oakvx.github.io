@@ -16,11 +16,17 @@ test('modo: quando, e quale saracinesca', () => {
     assert.equal(S.modo({ ...base, webgl: false }), 'css');
 });
 
-test('ritardoStecca: dal basso verso l’alto, tutto entro 1500 ms', () => {
-    const n = 14;
-    const r = Array.from({ length: n }, (_, i) => S.ritardoStecca(i, n));
-    // la stecca 0 è quella in basso e parte per prima
-    assert.equal(r[0], 0);
-    for (let i = 1; i < n; i++) assert.ok(r[i] > r[i - 1]);
-    assert.ok(r[n - 1] + S.DURATA_STECCA <= 1500);
+test('corsa: strattone, salita continua, arrivo nel cassonetto a tempo con la registrazione', () => {
+    assert.equal(S.corsa(0), 0);
+    assert.ok(S.corsa(70) > 0 && S.corsa(70) < .02, 'lo strattone è piccolo');
+    let prima = S.corsa(140);
+    for (let t = 160; t <= S.ARRIVO; t += 20) {
+        const p = S.corsa(t);
+        assert.ok(p >= prima - 1e-9, `non torna indietro a ${t} ms`);
+        prima = p;
+    }
+    assert.ok(Math.abs(S.corsa(S.ARRIVO) - 1) < 1e-9, 'all’arrivo è tutta dentro');
+    assert.ok(S.corsa(S.ARRIVO + 60) < 1 && S.corsa(S.ARRIVO + 60) > .99, 'rimbalza appena');
+    assert.equal(S.corsa(S.DURATA), 1);
+    assert.equal(S.corsa(S.DURATA + 500), 1);
 });

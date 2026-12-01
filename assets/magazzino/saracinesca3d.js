@@ -3,7 +3,7 @@
    La grafica (stencil, adesivo, etichetta, maniglia) è arte/saracinesca.svg, la stessa della versione CSS. */
 import * as THREE from 'three';
 
-const N = 14, DURATA = 1500;
+const N = 14, DURATA = 2520;
 const facile = t => (t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
 function grafica(url, w, h) {
@@ -39,7 +39,9 @@ function geometriaStecca(larghezza, altezza, i) {
     return geo;
 }
 
-export async function creaSaracinesca(contenitore, { lingua = 'it' } = {}) {
+export async function creaSaracinesca(contenitore, { lingua = 'it', corsa = null, durata = DURATA } = {}) {
+    // corsa(t): quanto è salita la tenda al tempo t (ms), la stessa curva della versione CSS e del suono
+    const curva = corsa || (t => facile(Math.min(1, t / durata)));
     const w = innerWidth, h = innerHeight;
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
@@ -106,7 +108,6 @@ export async function creaSaracinesca(contenitore, { lingua = 'it' } = {}) {
 
     contenitore.appendChild(renderer.domElement);
 
-    let t0 = 0, raf = 0, fatto = null, veloce = false, inizio = 0;
     function posa(p) {
         // p: quanto è salita la tenda, da 0 a 1 (in altezze dello schermo, più il giro sul rullo)
         const sali = p * (H + Math.PI * raggio);
@@ -131,13 +132,15 @@ export async function creaSaracinesca(contenitore, { lingua = 'it' } = {}) {
     posa(0);
     renderer.render(scena, camera);
 
-    function ciclo(t) {
-        if (!inizio) inizio = t;
-        const durata = veloce ? 260 : DURATA;
-        const p = Math.min(1, (t - inizio) / durata);
-        posa(facile(t0 + (1 - t0) * p));
+    let raf = 0, fatto = null, inizio = 0, salto = null;
+    function ciclo(ora) {
+        if (!inizio) inizio = ora;
+        let t = ora - inizio;
+        // il salto accelera il tempo: quello che manca passa in 260 ms
+        if (salto) { if (salto.da === null) { salto.da = ora; salto.t0 = t; } t = salto.t0 + (ora - salto.da) * Math.max(1, (durata - salto.t0) / 260); }
+        posa(Math.max(0, curva(Math.min(t, durata))));
         renderer.render(scena, camera);
-        if (p < 1) raf = requestAnimationFrame(ciclo);
+        if (t < durata) raf = requestAnimationFrame(ciclo);
         else if (fatto) fatto();
     }
 
@@ -146,11 +149,7 @@ export async function creaSaracinesca(contenitore, { lingua = 'it' } = {}) {
             return new Promise(ok => { fatto = ok; inizio = 0; raf = requestAnimationFrame(ciclo); });
         },
         completa() {
-            if (veloce) return;
-            veloce = true;
-            const ora = performance.now();
-            t0 = inizio ? Math.min(.98, (ora - inizio) / DURATA) : 0;
-            inizio = 0;
+            if (!salto) salto = { da: null, t0: 0 };
         },
         distruggi() {
             cancelAnimationFrame(raf);

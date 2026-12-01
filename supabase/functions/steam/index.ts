@@ -1,7 +1,7 @@
 // Rich presence di Steam per la colonna social del Magazzino.
 // Il profilo si legge dalle pagine pubbliche di Steam (XML del profilo e miniprofilo), senza chiave API.
-// Quale profilo: il segreto STEAM_ID64, oppure STEAM_VANITY (l'URL personalizzato) che qui si converte nell'ID numerico.
-// L'URL personalizzato non esce mai da qui: al sito arriva solo l'ID numerico e il link /profiles/<ID>.
+// Quale profilo: il segreto STEAM_ID64, oppure STEAM_VANITY (l'URL personalizzato); se mancano, steamcommunity.com/id/oakvx.
+// Il nome si converte nell'ID numerico, e al sito arriva il link /profiles/<ID>.
 // Pubblica, senza login (verify_jwt: false); risposte in cache per 30 secondi.
 
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'content-type', 'Access-Control-Allow-Methods': 'GET, OPTIONS' };
@@ -20,8 +20,7 @@ const classe = (h: string, c: string) => { const m = h.match(new RegExp(`class="
 
 async function quale(): Promise<string | null> {
     if (id64) return id64;
-    const vanity = Deno.env.get('STEAM_VANITY');
-    if (!vanity) return null;
+    const vanity = Deno.env.get('STEAM_VANITY') || 'oakvx';
     const x = await (await fetch(`https://steamcommunity.com/id/${encodeURIComponent(vanity)}/?xml=1`, { headers: UA })).text();
     const id = tag(x, 'steamID64');
     if (/^\d{17}$/.test(id)) id64 = id;

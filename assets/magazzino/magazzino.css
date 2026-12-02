@@ -298,3 +298,46 @@ body:has(.pagina--magazzino) :is(.testata__magazzino, .testata__indice, .tavolo_
 .festa-scopa--3d .festa-scopa__tela { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .2s linear; }
 .festa-scopa__voce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .festa-scopa--3d.via { animation: fs-via .45s ease forwards; }
+
+/* ---------------------------------------------------------------- di chi è il turno (turno.js) */
+.turno {
+    grid-column: 1 / -1; justify-self: center; align-self: center;
+    display: inline-flex; align-items: center; gap: .65rem; margin: 0;
+    padding: .6rem 1.25rem; border-radius: 999px;
+    font: 700 clamp(1rem, 1.5vw, 1.2rem)/1 var(--sans); letter-spacing: .01em;
+    pointer-events: none; transition: background-color .3s, color .3s, box-shadow .3s;
+}
+.turno[hidden] { display: none; }
+.turno[data-chi="tu"] { background: var(--cremisi); color: #fff; box-shadow: 0 0 0 4px rgb(200 16 53 / .28), 0 10px 24px -8px rgb(200 16 53 / .7); animation: turno-respiro 1.8s ease-in-out infinite; }
+.turno[data-chi="altro"] { background: rgb(244 241 234 / .1); color: var(--bianco-80); box-shadow: inset 0 0 0 1px var(--bianco-40); }
+.turno__puntini { display: inline-flex; gap: .22rem; }
+.turno[data-chi="tu"] .turno__puntini { display: none; }
+.turno__puntini i { width: .36rem; height: .36rem; border-radius: 50%; background: currentColor; animation: turno-puntino 1.1s ease-in-out infinite; }
+.turno__puntini i:nth-child(2) { animation-delay: .15s; }
+.turno__puntini i:nth-child(3) { animation-delay: .3s; }
+@keyframes turno-respiro { 50% { box-shadow: 0 0 0 9px rgb(200 16 53 / 0), 0 10px 24px -8px rgb(200 16 53 / .7); } }
+@keyframes turno-puntino { 0%, 60%, 100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-.3rem); opacity: 1; } }
+
+/* il bordo della scena si accende quando giochi tu */
+[data-gioco][data-turno] { position: relative; }
+[data-gioco][data-turno]::after {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    box-shadow: inset 0 0 0 0 rgb(200 16 53 / 0); transition: box-shadow .45s;
+}
+[data-gioco][data-turno="tu"]::after { box-shadow: inset 0 0 0 3px rgb(200 16 53 / .8), inset 0 -7rem 7rem -5rem rgb(200 16 53 / .32); }
+
+/* "Tocca a te" al centro, per un attimo, quando il turno passa a te */
+.turno-lampo {
+    position: absolute; left: 50%; top: 44%; z-index: 4; pointer-events: none;
+    translate: -50% -50%; opacity: 0; white-space: nowrap;
+    font: italic 400 clamp(2.4rem, 7vw, 5.4rem)/1 var(--serif); letter-spacing: -.02em; color: #fff;
+    text-shadow: 0 .2rem 1.6rem rgb(0 0 0 / .85), 0 0 2.4rem rgb(200 16 53 / .7);
+}
+.turno-lampo.acceso { animation: turno-lampo 1.3s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes turno-lampo { 0% { opacity: 0; scale: .86; } 22% { opacity: 1; scale: 1; } 70% { opacity: 1; } 100% { opacity: 0; scale: 1.04; } }
+@media (prefers-reduced-motion: reduce) { .turno, .turno__puntini i { animation: none !important; } .turno-lampo { display: none; } }
+:root.calm .turno, :root.calm .turno__puntini i { animation: none !important; }
+:root.calm .turno-lampo { display: none; }
+@media (max-width: 760px) { .turno { padding: .5rem 1rem; font-size: .95rem; } }
+/* nelle scene 3D sta a sinistra sopra il messaggio, lontano dalle carte in mano */
+.bj3d__barra > .turno { justify-self: start; font-size: clamp(1.1rem, 1.7vw, 1.4rem); padding: .7rem 1.4rem; }

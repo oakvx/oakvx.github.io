@@ -346,6 +346,8 @@ export async function creaScena(contenitore, { onCarta, onTavolo } = {}) {
             const indicato = sopra === x && ((x.zona === 'mano' && attiva) || (x.zona === 'tavolo' && scelta != null));
             x.alto = scelto ? .07 : segnato ? .035 : indicato ? .035 : 0;
             x.fronte.emissiveIntensity = segnato || scelto ? .28 : 0;
+            // la tua mano si spegne un po' mentre gioca l'altro
+            if (x.zona === 'mano') x.fronte.color.setScalar(attiva ? 1 : .58);
         }
     }
     function disponi(st, subito) {

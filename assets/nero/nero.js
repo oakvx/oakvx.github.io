@@ -303,19 +303,104 @@
         walk(el);
     }
 
-    /* Chi sono: la rotella scorre di lato tra i pannelli quando il pannello non ha altro da scorrere in verticale. */
+    /* Chi sono: pannelli orizzontali con scorrimento a molla e parallasse.
+       La rotella scorre il pannello in verticale finché può, poi passa al successivo. */
     function initPannelli() {
         const track = document.querySelector('.pagina--chi');
         if (!track) return;
+        const pannelli = Array.from(track.children).filter(c => c.matches('section'));
+        const n = pannelli.length;
+        let corrente = track.scrollLeft, meta = corrente, inMoto = false, bloccoFino = 0;
+        const vert = new Map(); // obiettivo verticale per pannello
+        const larg = () => track.clientWidth;
+        const indice = () => Math.round(track.scrollLeft / larg());
+
+        const contatore = document.createElement('div');
+        contatore.className = 'pannelli-indice t-meta';
+        contatore.setAttribute('aria-hidden', 'true');
+        contatore.innerHTML = '<span data-n>01</span><i><b></b></i><span>' + String(n).padStart(2, '0') + '</span>';
+        document.body.append(contatore);
+        const numero = contatore.querySelector('[data-n]'), barra = contatore.querySelector('b');
+
+        function parallasse() {
+            const x = track.scrollLeft, w = larg();
+            pannelli.forEach((p, i) => {
+                const off = Math.max(-1.2, Math.min(1.2, (i * w - x) / w));
+                p.style.setProperty('--off', off.toFixed(4));
+                p.style.setProperty('--vis', (1 - Math.min(1, Math.abs(off))).toFixed(4));
+            });
+            const pos = x / Math.max(1, w * (n - 1));
+            barra.style.transform = 'scaleX(' + pos.toFixed(4) + ')';
+            numero.textContent = String(Math.min(n, indice() + 1)).padStart(2, '0');
+        }
+
+        let ultimo = performance.now();
+        function passo(ora) {
+            const dt = Math.min(.05, (ora - ultimo) / 1000); ultimo = ora;
+            const k = 1 - Math.exp(-dt * (calm() ? 40 : 7.5));
+            let attivo = false;
+            if (inMoto) {
+                corrente += (meta - corrente) * k;
+                if (Math.abs(meta - corrente) < .5) { corrente = meta; inMoto = false; track.style.scrollSnapType = ''; }
+                else attivo = true;
+                track.scrollLeft = corrente;
+            }
+            vert.forEach((obj, p) => {
+                const d = obj - p.scrollTop;
+                if (Math.abs(d) < .5) { p.scrollTop = obj; vert.delete(p); return; }
+                p.scrollTop += d * Math.min(1, k * 1.6); attivo = true;
+            });
+            parallasse();
+            if (attivo) requestAnimationFrame(passo); else motore = 0;
+        }
+        let motore = 0;
+        const sveglia = () => { if (!motore) { ultimo = performance.now(); motore = requestAnimationFrame(passo); } };
+
+        function vai(i) {
+            i = Math.max(0, Math.min(n - 1, i));
+            if (!inMoto) corrente = track.scrollLeft;
+            meta = i * larg();
+            inMoto = true;
+            track.style.scrollSnapType = 'none';
+            sveglia();
+        }
+
         window.addEventListener('wheel', e => {
-            if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+            if (e.ctrlKey || e.defaultPrevented) return;
             if (e.target.closest('.indice, .terminale, input, textarea, [role="dialog"]')) return;
-            const sez = Array.from(track.children).find(c => { const r = c.getBoundingClientRect(); return r.left <= e.clientX && e.clientX < r.right; });
-            const su = e.deltaY < 0;
-            if (sez && (su ? sez.scrollTop > 0 : sez.scrollTop + sez.clientHeight < sez.scrollHeight - 1)) { sez.scrollTop += e.deltaY; e.preventDefault(); return; }
+            const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+            if (!d) return;
             e.preventDefault();
-            track.scrollBy({ left: Math.sign(e.deltaY) * track.clientWidth, behavior: 'smooth' });
+            const corr = inMoto ? Math.round(meta / larg()) : indice();
+            const p = pannelli[corr];
+            if (p && Math.abs(e.deltaY) >= Math.abs(e.deltaX)) {
+                const obj = vert.has(p) ? vert.get(p) : p.scrollTop;
+                const max = p.scrollHeight - p.clientHeight;
+                const dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
+                if ((dy > 0 && obj < max - 1) || (dy < 0 && obj > 0)) {
+                    vert.set(p, Math.max(0, Math.min(max, obj + dy)));
+                    sveglia();
+                    return;
+                }
+            }
+            const ora = performance.now();
+            if (ora < bloccoFino) { bloccoFino = ora + 180; return; } // coda dell'inerzia del trackpad
+            bloccoFino = ora + 520;
+            vai(corr + Math.sign(d));
         }, { passive: false });
+
+        document.addEventListener('keydown', e => {
+            if (e.target.closest('input, textarea, [contenteditable], .terminale')) return;
+            const corr = inMoto ? Math.round(meta / larg()) : indice();
+            if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); vai(corr + 1); }
+            else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); vai(corr - 1); }
+            else if (e.key === 'Home') { e.preventDefault(); vai(0); }
+            else if (e.key === 'End') { e.preventDefault(); vai(n - 1); }
+        });
+
+        track.addEventListener('scroll', () => { if (!inMoto) requestAnimationFrame(parallasse); }, { passive: true });
+        addEventListener('resize', () => { inMoto = false; track.style.scrollSnapType = ''; parallasse(); });
+        parallasse();
     }
 
     function initRivela() {

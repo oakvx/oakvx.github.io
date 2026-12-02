@@ -51,6 +51,7 @@ PAGE_FILES = [
     "magazzino/solitario/index.html",
     "magazzino/campo-minato/index.html",
     "magazzino/sudoku/index.html",
+    "magazzino/roulette/index.html",
 ]
 SITEMAP_FILES = [
     "index.html",
@@ -80,6 +81,7 @@ SITEMAP_FILES = [
     "magazzino/solitario/index.html",
     "magazzino/campo-minato/index.html",
     "magazzino/sudoku/index.html",
+    "magazzino/roulette/index.html",
 ]
 VOID_ELEMENTS = {
     "area", "base", "br", "col", "embed", "hr", "img", "input", "link",

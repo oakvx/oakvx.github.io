@@ -141,6 +141,33 @@ export async function personaggioSeduto(url, { altezza = .94 } = {}) {
     };
 }
 
+/* ------------------------------------------------------------------ fiches */
+export const COLORI_FICHE = { 1: ['#e8e6e1', '#1d3f8f'], 5: ['#c81035', '#f4f1ea'], 10: ['#1f4fb8', '#f4f1ea'], 25: ['#1f7a3d', '#f4f1ea'], 100: ['#111', '#d8b45a'], 500: ['#5b2a86', '#f4f1ea'] };
+const matFiche = new Map();
+export function materialiFiche(valore) {
+    if (matFiche.has(valore)) return matFiche.get(valore);
+    const [base, righe] = COLORI_FICHE[valore];
+    const sopra = tela(256, 256, (g, W, H) => {
+        g.fillStyle = base; g.beginPath(); g.arc(W / 2, H / 2, W / 2, 0, 7); g.fill();
+        g.fillStyle = righe; for (let i = 0; i < 8; i++) { g.save(); g.translate(W / 2, H / 2); g.rotate(i * Math.PI / 4); g.fillRect(-10, -W / 2, 20, 34); g.restore(); }
+        g.strokeStyle = righe; g.lineWidth = 5; g.setLineDash([8, 8]); g.beginPath(); g.arc(W / 2, H / 2, W * .33, 0, 7); g.stroke(); g.setLineDash([]);
+        g.fillStyle = righe; g.font = `700 ${valore >= 100 ? 54 : 64}px "Magazzino", Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(valore), W / 2, H / 2 + 3);
+    });
+    const lato = tela(256, 32, (g, W, H) => { g.fillStyle = base; g.fillRect(0, 0, W, H); g.fillStyle = righe; for (let i = 0; i < 8; i++) g.fillRect(i * 32 + 6, 0, 14, H); });
+    const m = [new THREE.MeshStandardMaterial({ map: lato, roughness: .5 }), new THREE.MeshStandardMaterial({ map: sopra, roughness: .45 }), new THREE.MeshStandardMaterial({ map: sopra, roughness: .45 })];
+    matFiche.set(valore, m);
+    return m;
+}
+export const geoFiche = new THREE.CylinderGeometry(.038, .038, .011, 40);
+export function pilaFiches(valore, quante) {
+    const g = new THREE.Group();
+    for (let i = 0; i < quante; i++) {
+        const f = new THREE.Mesh(geoFiche, materialiFiche(valore));
+        f.position.y = .0055 + i * .0112; f.rotation.y = Math.random() * 6; f.position.x = (Math.random() - .5) * .003; f.castShadow = true; f.receiveShadow = true;
+        g.add(f);
+    }
+    return g;
+}
 /* ------------------------------------------------------------------ la base */
 /**
  * Crea renderer, scena, camera, luci e locale dentro `contenitore`.
@@ -237,25 +264,25 @@ export async function creaBase(contenitore, { inquadra, lampada: L = {}, muro = 
     dimensiona();
     raf = requestAnimationFrame(ciclo);
 
-    /* tocchi: bersagli() restituisce i mesh toccabili; su(mesh|null) quando il mouse ci passa sopra; tocca(mesh, evento) al clic.
-       lungo(mesh), se c'è: tasto destro o dito tenuto giù (450 ms), e il clic che segue non conta.
+    /* tocchi: bersagli() restituisce i mesh toccabili; su(mesh|null, punto) quando il mouse ci passa sopra; tocca(mesh, evento, punto) al clic.
+       seguire: su() anche quando il mouse si muove sulla stessa superficie.
+       lungo(mesh, punto), se c'è: tasto destro o dito tenuto giù (450 ms), e il clic che segue non conta.
        Un trascinamento (più di 8 px) non vale come tocco. */
     const raggio = new THREE.Raycaster(), punto = new THREE.Vector2();
-    function colpito(e, lista) {
+    function colpo(e, lista) {
         const r = renderer.domElement.getBoundingClientRect();
         punto.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
         raggio.setFromCamera(punto, camera);
-        const hit = raggio.intersectObjects(lista, false)[0];
-        return hit ? hit.object : null;
+        return raggio.intersectObjects(lista, false)[0] || null;
     }
-    function tocchi({ bersagli, su, tocca, lungo, puntatore = m => !!m }) {
+    function tocchi({ bersagli, su, tocca, lungo, puntatore = m => !!m, seguire = false }) {
         const el = renderer.domElement;
         let giu = null, sopra = null, timer = 0, usato = false;
         const ferma = () => { clearTimeout(timer); timer = 0; };
         el.addEventListener('pointerdown', e => {
             giu = { x: e.clientX, y: e.clientY }; usato = false; ferma();
             if (lungo && e.pointerType !== 'mouse') {
-                timer = setTimeout(() => { timer = 0; const m = colpito(giu, bersagli()); if (m) { usato = true; lungo(m); if (navigator.vibrate) navigator.vibrate(15); } }, 450);
+                timer = setTimeout(() => { timer = 0; const h = colpo(giu, bersagli()); if (h) { usato = true; lungo(h.object, h.point); if (navigator.vibrate) navigator.vibrate(15); } }, 450);
             }
         });
         el.addEventListener('pointerup', ferma);
@@ -263,21 +290,21 @@ export async function creaBase(contenitore, { inquadra, lampada: L = {}, muro = 
         el.addEventListener('click', e => {
             if (usato) { usato = false; return; }
             if (giu && Math.hypot(e.clientX - giu.x, e.clientY - giu.y) > 8) return;
-            const m = colpito(e, bersagli());
-            if (m) tocca(m, e);
+            const h = colpo(e, bersagli());
+            if (h) tocca(h.object, e, h.point);
         });
         if (lungo) el.addEventListener('contextmenu', e => {
             e.preventDefault(); ferma();
             if (usato) return;
-            const m = colpito(e, bersagli());
-            if (m) lungo(m);
+            const h = colpo(e, bersagli());
+            if (h) lungo(h.object, h.point);
         });
         el.addEventListener('pointermove', e => {
             if (giu && timer && Math.hypot(e.clientX - giu.x, e.clientY - giu.y) > 8) ferma();
             if (e.pointerType !== 'mouse') return;
-            const m = colpito(e, bersagli());
-            if (m !== sopra) { sopra = m; if (su) su(m); }
-            el.style.cursor = puntatore(m) ? 'pointer' : '';
+            const h = colpo(e, bersagli()), m = h ? h.object : null;
+            if (m !== sopra || (h && seguire)) { sopra = m; if (su) su(m, h ? h.point : null); }
+            el.style.cursor = puntatore(m, h ? h.point : null) ? 'pointer' : '';
         });
         el.addEventListener('pointerleave', () => { if (sopra) { sopra = null; if (su) su(null); } el.style.cursor = ''; });
     }

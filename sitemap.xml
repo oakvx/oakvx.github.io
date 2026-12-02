@@ -270,4 +270,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://oakvx.github.io/en/magazzino/sudoku/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://oakvx.github.io/magazzino/sudoku/"/>
   </url>
+  <url><loc>https://oakvx.github.io/magazzino/roulette/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://oakvx.github.io/magazzino/roulette/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oakvx.github.io/en/magazzino/roulette/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oakvx.github.io/magazzino/roulette/"/>
+  </url>
+  <url><loc>https://oakvx.github.io/en/magazzino/roulette/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://oakvx.github.io/magazzino/roulette/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oakvx.github.io/en/magazzino/roulette/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oakvx.github.io/magazzino/roulette/"/>
+  </url>
 </urlset>

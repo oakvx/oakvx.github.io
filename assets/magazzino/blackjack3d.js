@@ -1,7 +1,7 @@
 /* Blackjack 3D del Magazzino: tavolo vero, mazziere di carta a fermacampioni, carte e fiches animate.
    Tutte le texture sono disegnate qui su canvas (niente immagini esterne); le carte vengono da disegno.js.
    Pose e voli arrivano da regia.js (funzioni pure, testate). */
-import { THREE, tela, grana, texDaSvg, texLegno, creaBase, calmo, ora, liscia, aspetta, ORO } from './scena3d.js';
+import { THREE, tela, grana, texDaSvg, texLegno, creaBase, calmo, ora, liscia, aspetta, ORO, materialiFiche, geoFiche, pilaFiches } from './scena3d.js';
 export { tela, grana, ORO };
 
 const R = () => window.OAKVX.regia;
@@ -207,32 +207,6 @@ async function faccia(c) {
     return cacheFacce.get(k);
 }
 
-const COLORI_FICHE = { 1: ['#e8e6e1', '#1d3f8f'], 5: ['#c81035', '#f4f1ea'], 10: ['#1f4fb8', '#f4f1ea'], 25: ['#1f7a3d', '#f4f1ea'], 100: ['#111', '#d8b45a'], 500: ['#5b2a86', '#f4f1ea'] };
-const matFiche = new Map();
-function materialiFiche(valore) {
-    if (matFiche.has(valore)) return matFiche.get(valore);
-    const [base, righe] = COLORI_FICHE[valore];
-    const sopra = tela(256, 256, (g, W, H) => {
-        g.fillStyle = base; g.beginPath(); g.arc(W / 2, H / 2, W / 2, 0, 7); g.fill();
-        g.fillStyle = righe; for (let i = 0; i < 8; i++) { g.save(); g.translate(W / 2, H / 2); g.rotate(i * Math.PI / 4); g.fillRect(-10, -W / 2, 20, 34); g.restore(); }
-        g.strokeStyle = righe; g.lineWidth = 5; g.setLineDash([8, 8]); g.beginPath(); g.arc(W / 2, H / 2, W * .33, 0, 7); g.stroke(); g.setLineDash([]);
-        g.fillStyle = righe; g.font = `700 ${valore >= 100 ? 54 : 64}px "Magazzino", Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(valore), W / 2, H / 2 + 3);
-    });
-    const lato = tela(256, 32, (g, W, H) => { g.fillStyle = base; g.fillRect(0, 0, W, H); g.fillStyle = righe; for (let i = 0; i < 8; i++) g.fillRect(i * 32 + 6, 0, 14, H); });
-    const m = [new THREE.MeshStandardMaterial({ map: lato, roughness: .5 }), new THREE.MeshStandardMaterial({ map: sopra, roughness: .45 }), new THREE.MeshStandardMaterial({ map: sopra, roughness: .45 })];
-    matFiche.set(valore, m);
-    return m;
-}
-const geoFiche = new THREE.CylinderGeometry(.038, .038, .011, 40);
-function pilaFiches(valore, quante) {
-    const g = new THREE.Group();
-    for (let i = 0; i < quante; i++) {
-        const f = new THREE.Mesh(geoFiche, materialiFiche(valore));
-        f.position.y = .0055 + i * .0112; f.rotation.y = Math.random() * 6; f.position.x = (Math.random() - .5) * .003; f.castShadow = true; f.receiveShadow = true;
-        g.add(f);
-    }
-    return g;
-}
 function fichesPer(importo) {
     const g = new THREE.Group(); let i = 0;
     for (const p of R().pileFiches(importo)) { const pila = pilaFiches(p.valore, p.quante); pila.position.set((i % 3) * .085 - .085, 0, Math.floor(i / 3) * .085); g.add(pila); i++; }

@@ -15,7 +15,7 @@ HERE = SITE / 'scripts' / 'pagine'
 PAGES = [
     # file, corpo, R, route, numero, chiave titolo, titolo, campo, extra script
     ('index.html', 'index', './', '/', '01', 'nav.home', 'Ingresso', True, ''),
-    ('chi-sono/index.html', 'chi-sono', '../', '/chi-sono/', '03', 'nav.about', 'Chi sono', True, ''),
+    ('chi-sono/index.html', 'chi-sono', '../', '/chi-sono/', '03', 'nav.about', 'Chi sono', False, 'module:nero/fogli.js'),
     ('projects/brat-animator/index.html', 'brat', '../../', '/projects/brat-animator/', '02.1', 'seg.brat', 'Brat Animator', False, ''),
     ('projects/synk/index.html', 'synk', '../../', '/projects/synk/', '02.2', 'seg.synk', 'Synk', False, ''),
     ('projects/beautify/index.html', 'beautify', '../../', '/projects/beautify/', '02.3', 'seg.beautify', 'Beautify', False, ''),
@@ -61,6 +61,7 @@ PERSON = {
         'https://www.instagram.com/oakvx/',
     ],
     'jobTitle': 'Developer e graphic designer',
+    'worksFor': {'@type': 'Organization', 'name': 'Tecnoferrari'},
     'homeLocation': {'@type': 'Place', 'name': 'Sassuolo', 'address': {
         '@type': 'PostalAddress', 'addressLocality': 'Sassuolo', 'addressRegion': 'MO', 'addressCountry': 'IT'}},
     'affiliation': {'@type': 'CollegeOrUniversity', 'name': 'Università degli Studi di Modena e Reggio Emilia',
@@ -305,7 +306,9 @@ def main():
         if campo:
             scripts.append(f'<script src="{a}nero/campo.js" defer></script>')
         for x in extra.split():
-            if x.endswith('.css'):
+            if x.startswith('module:'):
+                scripts.append(f'<script type="module" src="{a}{x[7:]}"></script>')
+            elif x.endswith('.css'):
                 scripts.insert(0, f'<link rel="stylesheet" href="{a}{x}">')
             else:
                 scripts.append(f'<script src="{a}{x}" defer></script>')

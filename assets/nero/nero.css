@@ -1097,30 +1097,14 @@ html.calm .pagina--chi > section > * { translate: none; opacity: 1; }
     padding: clamp(3rem, calc(var(--u) * 8), 6.08rem) var(--bordo);
     align-items: center;
 }
-.ritratto__scena {
-    grid-column: 1 / span 7;
-    position: relative;
-    aspect-ratio: 1 / 1;
-    max-height: 88vh;
-    border: 1px solid var(--linea);
-    background:
-        linear-gradient(var(--linea), var(--linea)) 50% 0 / 1px 100% no-repeat,
-        linear-gradient(var(--linea), var(--linea)) 0 50% / 100% 1px no-repeat;
-}
-.ritratto__scena .campo { position: absolute; inset: 0; }
-.ritratto__angolo { position: absolute; z-index: 2; padding: .8rem 1rem; }
-.ritratto__angolo--a { left: 0; top: 0; }
-.ritratto__angolo--b { right: 0; top: 0; text-align: right; }
-/* Ogni angolo resta nella sua metà: la linea verticale del mirino non taglia le didascalie. */
-.ritratto__angolo--c { left: 0; bottom: 0; max-width: 50%; }
-.ritratto__angolo--d { right: 0; bottom: 0; text-align: right; max-width: 50%; }
-.ritratto__testo { grid-column: 9 / span 4; display: grid; gap: 1.4rem; align-content: center; }
+.ritratto__testo { grid-column: 3 / span 7; display: grid; gap: 1.6rem; align-content: center; min-height: 70vh; }
+.ritratto__testo p { font-size: clamp(1.15rem, 1rem + .5vw, 1.45rem); line-height: 1.55; max-width: 38em; }
 .ritratto__testo p { color: var(--bianco-80); }
 .ritratto__testo p:first-of-type::first-letter {
     float: left; font: 400 5.4rem/.78 var(--serif); margin: .3rem .6rem 0 0; color: var(--cremisi);
 }
 @media (max-width: 900px) {
-    .ritratto__scena, .ritratto__testo { grid-column: 1 / -1; }
+    .ritratto__testo { grid-column: 1 / -1; min-height: 0; }
 }
 
 .tre-lati {
@@ -1800,16 +1784,6 @@ html.calm .pagina--chi > section > * { translate: none; opacity: 1; }
     .caso-scheda dt { margin: 0; }
     .caso-apertura__intro { grid-column: 1 / span 6; }
 }
-
-/* Chi sono: il ritratto in punti dentro un cerchio di misura, come la scultura della home */
-.ritratto__scena::before, .ritratto__scena::after { content: ""; position: absolute; pointer-events: none; z-index: 1; border-radius: 50%; }
-.ritratto__scena::before { inset: 9%; border: 1px solid rgb(232 230 225 / .14); }
-.ritratto__scena::after { inset: 24%; border: 1px dashed rgb(232 230 225 / .08); }
-.ritratto__scena { background:
-    linear-gradient(rgb(200 16 53 / .7), rgb(200 16 53 / .7)) 50% 50% / 1px 22% no-repeat,
-    linear-gradient(rgb(200 16 53 / .7), rgb(200 16 53 / .7)) 50% 50% / 22% 1px no-repeat,
-    linear-gradient(var(--linea), var(--linea)) 50% 0 / 1px 100% no-repeat,
-    linear-gradient(var(--linea), var(--linea)) 0 50% / 100% 1px no-repeat; }
 
 /* Fuori orario: le console come oggetti appoggiati sul piano di lavoro */
 .oggetto__luce { border-bottom: 0; width: 100%; min-width: 0; overflow: hidden; }

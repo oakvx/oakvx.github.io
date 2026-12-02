@@ -52,6 +52,7 @@ PAGE_FILES = [
     "magazzino/campo-minato/index.html",
     "magazzino/sudoku/index.html",
     "magazzino/roulette/index.html",
+    "magazzino/texas-holdem/index.html",
 ]
 SITEMAP_FILES = [
     "index.html",
@@ -82,6 +83,7 @@ SITEMAP_FILES = [
     "magazzino/campo-minato/index.html",
     "magazzino/sudoku/index.html",
     "magazzino/roulette/index.html",
+    "magazzino/texas-holdem/index.html",
 ]
 VOID_ELEMENTS = {
     "area", "base", "br", "col", "embed", "hr", "img", "input", "link",

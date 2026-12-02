@@ -96,9 +96,9 @@ body:has(.pagina--magazzino) :is(.bj3d__msg, .tavolo__messaggio, .mgp-sezione__c
 .tavolo__carta--mano[disabled] { cursor: default; }
 .tavolo__carta:focus-visible { outline: 3px solid var(--cremisi); outline-offset: 3px; }
 .tavolo__azioni { display: flex; justify-content: center; flex-wrap: wrap; gap: .6rem; }
-:is(.tavolo, .soli2d, .mine2d, .sudoku2d, .roulette2d) .tavolo__azione { padding: .7rem 1.1rem; border: 1px solid var(--bianco-40); font: 400 .78rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
-:is(.tavolo, .soli2d, .mine2d, .sudoku2d, .roulette2d) .tavolo__azione:hover:not([disabled]) { background: var(--bianco); color: var(--nero); }
-:is(.tavolo, .soli2d, .mine2d, .sudoku2d, .roulette2d) .tavolo__azione[disabled] { opacity: .35; cursor: default; }
+:is(.tavolo, .soli2d, .mine2d, .sudoku2d, .roulette2d, .texas2d) .tavolo__azione { padding: .7rem 1.1rem; border: 1px solid var(--bianco-40); font: 400 .78rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+:is(.tavolo, .soli2d, .mine2d, .sudoku2d, .roulette2d, .texas2d) .tavolo__azione:hover:not([disabled]) { background: var(--bianco); color: var(--nero); }
+:is(.tavolo, .soli2d, .mine2d, .sudoku2d, .roulette2d, .texas2d) .tavolo__azione[disabled] { opacity: .35; cursor: default; }
 .tavolo__annuncio { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 @keyframes entra-carta { from { opacity: 0; transform: translateY(-1.2rem) rotate(-4deg); } }
 .tavolo .tavolo__carta { animation: entra-carta .28s ease-out both; }
@@ -388,7 +388,7 @@ body:has(.pagina--magazzino) :is(.testata__magazzino, .testata__indice, .tavolo_
 .mine2d__cella[data-n="4"] { color: #b28be0; } .mine2d__cella[data-n="5"] { color: #d8b45a; } .mine2d__cella[data-n="6"] { color: #5fc6c0; }
 .mine2d__cella[data-n="7"] { color: #e8e6e1; } .mine2d__cella[data-n="8"] { color: #9a958c; }
 .mine2d__info { color: var(--bianco-60, rgb(232 230 225 / .6)); }
-:is(.tavolo, .soli2d, .mine2d, .sudoku2d, .roulette2d) .tavolo__azione[aria-pressed="true"], .bj3d__azione[aria-pressed="true"] { background: var(--cremisi); border-color: var(--cremisi); color: #fff; }
+:is(.tavolo, .soli2d, .mine2d, .sudoku2d, .roulette2d, .texas2d) .tavolo__azione[aria-pressed="true"], .bj3d__azione[aria-pressed="true"] { background: var(--cremisi); border-color: var(--cremisi); color: #fff; }
 .mine3d__annuncio { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .bj3d__scena:focus-visible { outline: 3px solid var(--cremisi); outline-offset: -3px; }
 
@@ -463,4 +463,26 @@ body:has(.pagina--magazzino) :is(.testata__magazzino, .testata__indice, .tavolo_
     .roulette__gettone { width: 2.6rem; height: 2.6rem; border-width: 3px !important; }
     .roulette2d__tappeto { grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(14, 2.4rem); width: min(100%, 22rem); }
     .roulette2d__casella { grid-column: var(--v-col); grid-row: var(--v-riga); }
+}
+/* Texas hold'em, tavolo 2D: i quattro posti in griglia, le carte comuni in mezzo */
+.texas2d {
+    display: grid; gap: 1rem; align-content: start; justify-items: center;
+    padding: 9.5rem 1rem 2rem; min-height: 100dvh;
+    background: radial-gradient(120% 95% at 50% 42%, #17774c 0%, #0d4a33 55%, #072b1e 100%);
+}
+.texas2d__posti { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; width: min(100%, 48rem); }
+.texas2d__posto { display: grid; gap: .4rem; justify-items: center; padding: .7rem .5rem; border: 2px solid rgb(240 226 180 / .35); background: rgb(0 0 0 / .25); }
+.texas2d__posto:first-child { order: 4; }
+.texas2d__posto[data-turno] { border-color: var(--cremisi); background: rgb(200 16 53 / .28); box-shadow: 0 0 0 3px rgb(200 16 53 / .35); }
+.texas2d__posto[data-fuori] { opacity: .45; }
+.texas2d__nome { margin: 0; font: 700 1rem/1 var(--sans); color: #f4ecd6; }
+.texas2d__gettoni { margin: 0; color: var(--bianco-60); text-align: center; }
+.texas2d__mano, .texas2d__centro { display: flex; gap: .3rem; min-height: 5.6rem; align-items: center; justify-content: center; }
+.texas2d__carta { width: 3.75rem; height: auto; border-radius: 4px; box-shadow: 0 3px 8px rgb(0 0 0 / .4); }
+.texas2d__info { color: var(--bianco-60); }
+.texas__passo { min-width: 2.6rem; }
+@media (max-width: 760px) {
+    .texas2d__posti { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .texas2d__posto:first-child { grid-column: 1 / -1; }
+    .texas2d__carta { width: 2.9rem; }
 }

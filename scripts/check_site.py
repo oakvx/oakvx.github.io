@@ -149,6 +149,11 @@ ENTRY_PAGES = (
     "magazzino/briscola/index.html",
     "magazzino/scopa/index.html",
     "magazzino/scala-40/index.html",
+    "magazzino/texas-holdem/index.html",
+    "magazzino/roulette/index.html",
+    "magazzino/sudoku/index.html",
+    "magazzino/campo-minato/index.html",
+    "magazzino/solitario/index.html",
 )
 
 

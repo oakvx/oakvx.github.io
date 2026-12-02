@@ -1,29 +1,11 @@
 /* Blackjack 3D del Magazzino: tavolo vero, mazziere di carta a fermacampioni, carte e fiches animate.
    Tutte le texture sono disegnate qui su canvas (niente immagini esterne); le carte vengono da disegno.js.
    Pose e voli arrivano da regia.js (funzioni pure, testate). */
-import * as THREE from 'three';
+import { THREE, tela, grana, texDaSvg, texLegno, creaBase, calmo, ora, liscia, aspetta, ORO, materialiFiche, geoFiche, pilaFiches } from './scena3d.js';
+export { tela, grana, ORO };
 
 const R = () => window.OAKVX.regia;
-const calmo = () => document.documentElement.classList.contains('calm');
-const ora = () => performance.now();
-const liscia = t => t * t * (3 - 2 * t);
-const aspetta = ms => new Promise(r => setTimeout(r, ms));
-
-/* ------------------------------------------------------------------ texture disegnate */
-export function tela(w, h, disegna) {
-    const c = document.createElement('canvas'); c.width = w; c.height = h;
-    disegna(c.getContext('2d'), w, h);
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
-    return t;
-}
-export function grana(g, w, h, forza = 10, n = 9000) {
-    for (let i = 0; i < n; i++) {
-        const v = (Math.random() - .5) * forza;
-        g.fillStyle = v > 0 ? `rgba(255,255,255,${v / 100})` : `rgba(0,0,0,${-v / 100})`;
-        g.fillRect(Math.random() * w, Math.random() * h, 1.5, 1.5);
-    }
-}
-export const ORO = '#d8b45a', PANNO = '#0d5236';
+export const PANNO = '#0d5236';
 
 function textureFelt(raggio) {
     return tela(2048, 2048, (g, W, H) => {
@@ -58,35 +40,6 @@ function textureFelt(raggio) {
         g.lineWidth = 2; g.beginPath(); g.arc(bx, by, .105 * s, 0, Math.PI * 2); g.stroke();
     });
 }
-function textureLegno() {
-    return tela(1024, 256, (g, W, H) => {
-        g.fillStyle = '#4a2815'; g.fillRect(0, 0, W, H);
-        for (let i = 0; i < 90; i++) {
-            g.strokeStyle = `rgba(${20 + Math.random() * 40},${8 + Math.random() * 18},0,${.25 + Math.random() * .3})`;
-            g.lineWidth = 1 + Math.random() * 3; g.beginPath();
-            const y = Math.random() * H; g.moveTo(0, y);
-            for (let x = 0; x <= W; x += 32) g.lineTo(x, y + Math.sin(x / 90 + i) * 6 + (Math.random() - .5) * 3);
-            g.stroke();
-        }
-        grana(g, W, H, 12, 8000);
-    });
-}
-function textureSfondo() {
-    return tela(1024, 512, (g, W, H) => {
-        const gr = g.createLinearGradient(0, 0, 0, H);
-        gr.addColorStop(0, '#120a06'); gr.addColorStop(.6, '#2a1309'); gr.addColorStop(1, '#0a0503');
-        g.fillStyle = gr; g.fillRect(0, 0, W, H);
-        // luci sfocate del locale
-        for (let i = 0; i < 26; i++) {
-            const x = Math.random() * W, y = H * (.15 + Math.random() * .45), r = 8 + Math.random() * 26;
-            const b = g.createRadialGradient(x, y, 0, x, y, r);
-            const col = Math.random() < .3 ? '200,16,53' : '255,190,110';
-            b.addColorStop(0, `rgba(${col},.55)`); b.addColorStop(1, `rgba(${col},0)`);
-            g.fillStyle = b; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
-        }
-    });
-}
-
 /* ------------------------------------------------------------------ mazziere di carta */
 const PELLE = '#e9b98e', PELLE_OMBRA = '#c98f66', CAMICIA = '#f2efe8', GILET = '#16161a', CARTONE = '#c8ae7d';
 
@@ -248,47 +201,12 @@ export function creaMazziere(opz = {}) {
 /* ------------------------------------------------------------------ carte e fiches */
 const CARTA = { w: .17, h: .245, s: .0016 };
 const cacheFacce = new Map();
-function texDaSvg(svg) {
-    return new Promise(ok => {
-        const img = new Image();
-        img.onload = () => { const c = document.createElement('canvas'); c.width = 400; c.height = 600; c.getContext('2d').drawImage(img, 0, 0, 400, 600);
-            const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; ok(t); };
-        img.onerror = () => ok(null);
-        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-    });
-}
 async function faccia(c) {
     const k = c.coperta ? 'dorso' : `${c.seme}-${c.valore}`;
     if (!cacheFacce.has(k)) cacheFacce.set(k, texDaSvg(c.coperta ? window.OAKVX.disegno.dorso('francesi') : window.OAKVX.disegno.carta(c)));
     return cacheFacce.get(k);
 }
 
-const COLORI_FICHE = { 1: ['#e8e6e1', '#1d3f8f'], 5: ['#c81035', '#f4f1ea'], 10: ['#1f4fb8', '#f4f1ea'], 25: ['#1f7a3d', '#f4f1ea'], 100: ['#111', '#d8b45a'], 500: ['#5b2a86', '#f4f1ea'] };
-const matFiche = new Map();
-function materialiFiche(valore) {
-    if (matFiche.has(valore)) return matFiche.get(valore);
-    const [base, righe] = COLORI_FICHE[valore];
-    const sopra = tela(256, 256, (g, W, H) => {
-        g.fillStyle = base; g.beginPath(); g.arc(W / 2, H / 2, W / 2, 0, 7); g.fill();
-        g.fillStyle = righe; for (let i = 0; i < 8; i++) { g.save(); g.translate(W / 2, H / 2); g.rotate(i * Math.PI / 4); g.fillRect(-10, -W / 2, 20, 34); g.restore(); }
-        g.strokeStyle = righe; g.lineWidth = 5; g.setLineDash([8, 8]); g.beginPath(); g.arc(W / 2, H / 2, W * .33, 0, 7); g.stroke(); g.setLineDash([]);
-        g.fillStyle = righe; g.font = `700 ${valore >= 100 ? 54 : 64}px "Magazzino", Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(valore), W / 2, H / 2 + 3);
-    });
-    const lato = tela(256, 32, (g, W, H) => { g.fillStyle = base; g.fillRect(0, 0, W, H); g.fillStyle = righe; for (let i = 0; i < 8; i++) g.fillRect(i * 32 + 6, 0, 14, H); });
-    const m = [new THREE.MeshStandardMaterial({ map: lato, roughness: .5 }), new THREE.MeshStandardMaterial({ map: sopra, roughness: .45 }), new THREE.MeshStandardMaterial({ map: sopra, roughness: .45 })];
-    matFiche.set(valore, m);
-    return m;
-}
-const geoFiche = new THREE.CylinderGeometry(.038, .038, .011, 40);
-function pilaFiches(valore, quante) {
-    const g = new THREE.Group();
-    for (let i = 0; i < quante; i++) {
-        const f = new THREE.Mesh(geoFiche, materialiFiche(valore));
-        f.position.y = .0055 + i * .0112; f.rotation.y = Math.random() * 6; f.position.x = (Math.random() - .5) * .003; f.castShadow = true; f.receiveShadow = true;
-        g.add(f);
-    }
-    return g;
-}
 function fichesPer(importo) {
     const g = new THREE.Group(); let i = 0;
     for (const p of R().pileFiches(importo)) { const pila = pilaFiches(p.valore, p.quante); pila.position.set((i % 3) * .085 - .085, 0, Math.floor(i / 3) * .085); g.add(pila); i++; }
@@ -297,34 +215,15 @@ function fichesPer(importo) {
 
 /* ------------------------------------------------------------------ scena */
 export async function creaScena(contenitore) {
-    try { await document.fonts.load('600 64px "Magazzino"'); await document.fonts.load('700 40px "Magazzino"'); } catch {}
-    const telefono = matchMedia('(max-width: 760px)').matches;
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, telefono ? 1.5 : 2));
-    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    contenitore.prepend(renderer.domElement);
-    renderer.domElement.setAttribute('aria-hidden', 'true');
-
-    const scena = new THREE.Scene();
-    scena.background = new THREE.Color('#0a0503');
-    scena.fog = new THREE.Fog('#0a0503', 4, 9);
-    const camera = new THREE.PerspectiveCamera(40, 1, .05, 30);
-
-    // luci: lampada calda sopra il tavolo
-    scena.add(new THREE.HemisphereLight('#ffd9a8', '#1a0c06', .55));
-    const lampada = new THREE.SpotLight('#ffe2b8', 38, 9, .62, .55, 1.6);
-    lampada.position.set(0, 3.4, .1); lampada.target.position.set(0, 0, -.2);
-    lampada.castShadow = true; lampada.shadow.mapSize.set(telefono ? 1024 : 2048, telefono ? 1024 : 2048); lampada.shadow.bias = -.0004; lampada.shadow.radius = 4;
-    scena.add(lampada, lampada.target);
-    const riempi = new THREE.DirectionalLight('#9fb7ff', .25); riempi.position.set(-2, 2, 3); scena.add(riempi);
-
-    // sfondo del locale
-    const sfondo = new THREE.Mesh(new THREE.PlaneGeometry(14, 5), new THREE.MeshBasicMaterial({ map: textureSfondo(), fog: false }));
-    sfondo.position.set(0, 1.4, -2.7); scena.add(sfondo);
-    const pavimento = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.MeshStandardMaterial({ color: '#060302', roughness: 1 }));
-    pavimento.rotation.x = -Math.PI / 2; pavimento.position.y = -.8; pavimento.receiveShadow = true; scena.add(pavimento);
+    const base = await creaBase(contenitore, {
+        lampada: { y: 3.4, z: -.1, intensita: 38, angolo: .62 },
+        muro: { boiserie: false, luci: 26 },
+        inquadra(camera, stretto) {
+            if (stretto) { camera.fov = 64; camera.position.set(0, 1.62, 1.95); camera.lookAt(0, .2, -.32); }
+            else { camera.fov = 46; camera.position.set(0, 1.42, 2.3); camera.lookAt(0, .28, -.42); }
+        }
+    });
+    const { scena, camera, anima, ogniFotogramma } = base;
 
     // tavolo
     const RG = R().RAGGIO + .1, CZ = R().CENTRO_Z;
@@ -333,9 +232,9 @@ export async function creaScena(contenitore) {
     const pelle = new THREE.MeshStandardMaterial({ color: '#2a1410', roughness: .55, metalness: .05 });
     const bordo = new THREE.Mesh(new THREE.TorusGeometry(RG + .06, .075, 18, 120, Math.PI), pelle);
     bordo.rotation.x = Math.PI / 2; bordo.position.set(0, .035, CZ); bordo.castShadow = true; bordo.receiveShadow = true; scena.add(bordo);
-    const legnoMat = new THREE.MeshStandardMaterial({ map: textureLegno(), roughness: .6 });
-    const base = new THREE.Mesh(new THREE.CylinderGeometry(RG + .16, RG + .1, .16, 120, 1, false, Math.PI / 2, Math.PI), legnoMat);
-    base.position.set(0, -.085, CZ); base.receiveShadow = true; scena.add(base);
+    const legnoMat = new THREE.MeshStandardMaterial({ map: texLegno({ h: 256 }), roughness: .6 });
+    const basamento = new THREE.Mesh(new THREE.CylinderGeometry(RG + .16, RG + .1, .16, 120, 1, false, Math.PI / 2, Math.PI), legnoMat);
+    basamento.position.set(0, -.085, CZ); basamento.receiveShadow = true; scena.add(basamento);
     const fronte = new THREE.Mesh(new THREE.BoxGeometry((RG + .16) * 2, .17, .12), legnoMat);
     fronte.position.set(0, -.07, CZ - .05); scena.add(fronte);
     // sabot accanto al mazziere
@@ -354,48 +253,15 @@ export async function creaScena(contenitore) {
     // mazziere
     const mz = creaMazziere(); scena.add(mz.radice); mz.posa(R().posa('riposo', 0));
 
-    // fumetto
-    const fumetto = document.createElement('div'); fumetto.className = 'bj3d__fumetto'; fumetto.setAttribute('aria-hidden', 'true'); contenitore.append(fumetto);
-
-    // dimensioni e inquadratura
-    function dimensiona() {
-        const w = contenitore.clientWidth, h = contenitore.clientHeight;
-        renderer.setSize(w, h, false); camera.aspect = w / h;
-        if (camera.aspect < 1) { camera.fov = 64; camera.position.set(0, 1.62, 1.95); camera.lookAt(0, .2, -.32); }
-        else { camera.fov = 46; camera.position.set(0, 1.42, 2.3); camera.lookAt(0, .28, -.42); }
-        camera.updateProjectionMatrix();
-    }
-    dimensiona();
-    const ro = new ResizeObserver(dimensiona); ro.observe(contenitore);
-
-    // animazioni: una lista di passi con durata, il ciclo li avanza
-    const vive = new Set();
-    const anima = (durata, passo) => new Promise(fine => {
-        if (calmo() || durata <= 0) { passo(1); fine(); return; }
-        const inizio = ora();
-        vive.add({ f: t => { const k = Math.min(1, (t - inizio) / durata); passo(k); if (k >= 1) { fine(); return true; } return false; } });
-    });
-    let parlaFino = 0, parlaDa = 0, prossimoBattito = ora() + 2500, battito = 0, gestoInCorso = false;
-    let raf = 0, visibile = true;
-    const io = new IntersectionObserver(([e]) => { visibile = e.isIntersecting; if (visibile && !raf) raf = requestAnimationFrame(ciclo); }); io.observe(contenitore);
-    function ciclo(t) {
-        raf = 0;
-        for (const a of [...vive]) if (a.f(t)) vive['delete'](a);
+    base.fumettoSu(mz.collo, .4);
+    let prossimoBattito = ora() + 2500, battito = 0, gestoInCorso = false;
+    ogniFotogramma(t => {
         // dondolio da appeso e testa che segue
         if (!calmo()) { mz.radice.rotation.z = Math.sin(t / 1400) * .012; if (!gestoInCorso) mz.collo.rotation.z = Math.sin(t / 1900) * .04; }
-        // occhi e bocca
         if (t > prossimoBattito) { battito = t + 130; prossimoBattito = t + 2200 + Math.random() * 2600; }
-        const occhi = t < battito ? 'chiusi' : 'aperti';
-        const bocca = t < parlaFino ? R().bocca(t - parlaDa) : 'chiusa';
-        mz.cambiaFaccia(`${bocca}-${occhi}`);
-        // fumetto sopra la testa
-        const p = new THREE.Vector3(); mz.collo.getWorldPosition(p); p.y += .4; p.project(camera);
-        fumetto.style.transform = `translate(${(p.x + 1) / 2 * contenitore.clientWidth}px, ${(1 - p.y) / 2 * contenitore.clientHeight}px) translate(-50%, -100%)`;
-        renderer.render(scena, camera);
-        if (visibile && !document.hidden) raf = requestAnimationFrame(ciclo);
-    }
-    raf = requestAnimationFrame(ciclo);
-    document.addEventListener('visibilitychange', () => { if (!document.hidden && !raf) raf = requestAnimationFrame(ciclo); });
+        const da = base.parlando(t);
+        mz.cambiaFaccia(`${da != null ? R().bocca(da) : 'chiusa'}-${t < battito ? 'chiusi' : 'aperti'}`);
+    });
 
     // un gesto del mazziere sincronizzato con un'azione
     async function gesto(nome, durata, durante) {
@@ -510,16 +376,5 @@ export async function creaScena(contenitore) {
         if (esito) { if (!istantaneo) await chiudiPuntata(esito); else if (gruppoPuntata) { scena.remove(gruppoPuntata); gruppoPuntata = null; puntataMostrata = 0; } mostraPila(saldo); }
     }
 
-    async function parla(testo) {
-        fumetto.textContent = testo; fumetto.classList.add('acceso');
-        const durata = Math.min(1600, 380 + testo.length * 45);
-        parlaDa = ora(); parlaFino = parlaDa + durata;
-        await aspetta(calmo() ? 300 : durata + 200);
-        fumetto.classList.remove('acceso');
-    }
-
-    return {
-        aggiorna, parla,
-        distruggi() { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); renderer.dispose(); renderer.domElement.remove(); fumetto.remove(); }
-    };
+    return { aggiorna, parla: base.parla, distruggi: base.distruggi };
 }

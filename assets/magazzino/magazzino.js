@@ -16,7 +16,9 @@
         chiusa: 'That one’s still packed. Come back later.',
         casse: {
             blackjack: 'The dealer is in no hurry. Neither am I.', briscola: 'Briscola. Keep an eye on the trump.', scopa: 'Everyone wants the settebello.',
-            'scala-40': 'Forty to open. Always forty.'
+            'scala-40': 'Forty to open. Always forty.', solitario: 'Just you and the deck. Nobody to blame.',
+            'campo-minato': 'Count to eight. Then click.', sudoku: 'Nine numbers. Plenty of time.',
+            roulette: 'The ball doesn’t remember. You do.', texas: 'Three of them, and they don’t bluff well. Mostly.'
         }
     } : {
         luce: 'Eh. Finalmente la luce.',
@@ -24,7 +26,9 @@
         chiusa: 'Quella è ancora imballata. Torna dopo.',
         casse: {
             blackjack: 'Il banco non ha fretta. Io nemmeno.', briscola: 'Briscola. Occhio alla briscola.', scopa: 'Il settebello lo vogliono tutti.',
-            'scala-40': 'Quaranta per aprire. Sempre quaranta.'
+            'scala-40': 'Quaranta per aprire. Sempre quaranta.', solitario: 'Tu e il mazzo. Nessuno a cui dare la colpa.',
+            'campo-minato': 'Conta fino a otto. Poi clicca.', sudoku: 'Nove numeri. Tutto il tempo che vuoi.',
+            roulette: 'La pallina non si ricorda niente. Tu sì.', texas: 'Sono in tre e bluffano male. Quasi sempre.'
         }
     };
 

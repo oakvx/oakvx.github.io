@@ -96,9 +96,9 @@ body:has(.pagina--magazzino) :is(.bj3d__msg, .tavolo__messaggio, .mgp-sezione__c
 .tavolo__carta--mano[disabled] { cursor: default; }
 .tavolo__carta:focus-visible { outline: 3px solid var(--cremisi); outline-offset: 3px; }
 .tavolo__azioni { display: flex; justify-content: center; flex-wrap: wrap; gap: .6rem; }
-.tavolo .tavolo__azione { padding: .7rem 1.1rem; border: 1px solid var(--bianco-40); font: 400 .78rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
-.tavolo .tavolo__azione:hover:not([disabled]) { background: var(--bianco); color: var(--nero); }
-.tavolo .tavolo__azione[disabled] { opacity: .35; cursor: default; }
+:is(.tavolo, .soli2d, .mine2d, .sudoku2d, .roulette2d, .texas2d) .tavolo__azione { padding: .7rem 1.1rem; border: 1px solid var(--bianco-40); font: 400 .78rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+:is(.tavolo, .soli2d, .mine2d, .sudoku2d, .roulette2d, .texas2d) .tavolo__azione:hover:not([disabled]) { background: var(--bianco); color: var(--nero); }
+:is(.tavolo, .soli2d, .mine2d, .sudoku2d, .roulette2d, .texas2d) .tavolo__azione[disabled] { opacity: .35; cursor: default; }
 .tavolo__annuncio { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 @keyframes entra-carta { from { opacity: 0; transform: translateY(-1.2rem) rotate(-4deg); } }
 .tavolo .tavolo__carta { animation: entra-carta .28s ease-out both; }
@@ -278,18 +278,19 @@ body:has(.pagina--magazzino) .testata::before { opacity: 1; background: linear-g
     .pagina--magazzino .bj3d__msg { font-size: .98rem; line-height: 1.25; }
     .pagina--magazzino .bj3d__saldo { font-size: .8rem; }
     .pagina--magazzino .bj3d__azioni {
-        display: flex; flex-wrap: nowrap; gap: .4rem; overflow-x: auto; scrollbar-width: none;
-        margin: 0 -.8rem; padding: .1rem .8rem; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+        display: flex; flex-wrap: nowrap; justify-content: flex-start; gap: .4rem; overflow-x: auto; scrollbar-width: none;
+        margin: 0 -.8rem; padding: .1rem .8rem; scroll-padding-inline: .8rem; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
     }
     .pagina--magazzino .bj3d__azioni::-webkit-scrollbar { display: none; }
     .pagina--magazzino .bj3d__azioni > * { flex: 0 0 auto; min-height: 44px; padding: .5rem .9rem; font-size: .8rem; scroll-snap-align: start; border-radius: 10px; }
 }
-/* con il dito le carte si toccano sulla scena: i bottoni-carta escono dalla vista, non dalla tastiera */
-@media (max-width: 760px) and (pointer: coarse) {
-    .pagina--magazzino .bj3d__azioni > .bj3d__azione--carta:not(:focus-visible) {
-        position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; white-space: nowrap;
-    }
+/* le carte si toccano sulla scena: i bottoni-carta (che le ripeterebbero) escono dalla vista, non dalla tastiera;
+   tabulando ricompaiono uno alla volta */
+.pagina--magazzino .bj3d__azioni > .bj3d__azione--carta:not(:focus-visible) {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; white-space: nowrap;
 }
+/* nella scena 3D il saldo sta già nella barra in basso: in testa sarebbe doppio */
+.gioco:has(.bj3d) .gioco__testa .magazzino-saldo { display: none; }
 
 /* le etichette che nel resto del sito sono in monospazio piccolo qui sono in Bricolage: sotto i 13px non si leggono */
 body:has(.pagina--magazzino) :is(.testata__magazzino, .testata__indice, .tavolo__azione, .bj3d__azione, .codice-form label, .codice-form button) { font-size: max(13px, .82rem); }
@@ -298,3 +299,190 @@ body:has(.pagina--magazzino) :is(.testata__magazzino, .testata__indice, .tavolo_
 .festa-scopa--3d .festa-scopa__tela { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .2s linear; }
 .festa-scopa__voce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .festa-scopa--3d.via { animation: fs-via .45s ease forwards; }
+
+/* ---------------------------------------------------------------- di chi è il turno (turno.js) */
+.turno {
+    grid-column: 1 / -1; justify-self: center; align-self: center;
+    display: inline-flex; align-items: center; gap: .65rem; margin: 0;
+    padding: .6rem 1.25rem; border-radius: 999px;
+    font: 700 clamp(1rem, 1.5vw, 1.2rem)/1 var(--sans); letter-spacing: .01em;
+    pointer-events: none; transition: background-color .3s, color .3s, box-shadow .3s;
+}
+.turno[hidden] { display: none; }
+.turno[data-chi="tu"] { background: var(--cremisi); color: #fff; box-shadow: 0 0 0 4px rgb(200 16 53 / .28), 0 10px 24px -8px rgb(200 16 53 / .7); animation: turno-respiro 1.8s ease-in-out infinite; }
+.turno[data-chi="altro"] { background: rgb(244 241 234 / .1); color: var(--bianco-80); box-shadow: inset 0 0 0 1px var(--bianco-40); }
+.turno__puntini { display: inline-flex; gap: .22rem; }
+.turno[data-chi="tu"] .turno__puntini { display: none; }
+.turno__puntini i { width: .36rem; height: .36rem; border-radius: 50%; background: currentColor; animation: turno-puntino 1.1s ease-in-out infinite; }
+.turno__puntini i:nth-child(2) { animation-delay: .15s; }
+.turno__puntini i:nth-child(3) { animation-delay: .3s; }
+@keyframes turno-respiro { 50% { box-shadow: 0 0 0 9px rgb(200 16 53 / 0), 0 10px 24px -8px rgb(200 16 53 / .7); } }
+@keyframes turno-puntino { 0%, 60%, 100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-.3rem); opacity: 1; } }
+
+/* il bordo della scena si accende quando giochi tu */
+[data-gioco][data-turno] { position: relative; }
+[data-gioco][data-turno]::after {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    box-shadow: inset 0 0 0 0 rgb(200 16 53 / 0); transition: box-shadow .45s;
+}
+[data-gioco][data-turno="tu"]::after { box-shadow: inset 0 0 0 3px rgb(200 16 53 / .8), inset 0 -7rem 7rem -5rem rgb(200 16 53 / .32); }
+
+/* "Tocca a te" al centro, per un attimo, quando il turno passa a te */
+.turno-lampo {
+    position: absolute; left: 50%; top: 44%; z-index: 4; pointer-events: none;
+    translate: -50% -50%; opacity: 0; white-space: nowrap;
+    font: italic 400 clamp(2.4rem, 7vw, 5.4rem)/1 var(--serif); letter-spacing: -.02em; color: #fff;
+    text-shadow: 0 .2rem 1.6rem rgb(0 0 0 / .85), 0 0 2.4rem rgb(200 16 53 / .7);
+}
+.turno-lampo.acceso { animation: turno-lampo 1.3s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes turno-lampo { 0% { opacity: 0; scale: .86; } 22% { opacity: 1; scale: 1; } 70% { opacity: 1; } 100% { opacity: 0; scale: 1.04; } }
+@media (prefers-reduced-motion: reduce) { .turno, .turno__puntini i { animation: none !important; } .turno-lampo { display: none; } }
+:root.calm .turno, :root.calm .turno__puntini i { animation: none !important; }
+:root.calm .turno-lampo { display: none; }
+@media (max-width: 760px) { .turno { padding: .5rem 1rem; font-size: .95rem; } }
+/* nelle scene 3D sta a sinistra sopra il messaggio, lontano dalle carte in mano */
+.bj3d__barra > .turno { justify-self: start; font-size: clamp(1.1rem, 1.7vw, 1.4rem); padding: .7rem 1.4rem; }
+
+/* ---------------------------------------------------------------- solitario 2D (senza WebGL o con ?tavolo=2d) */
+.soli2d {
+    --c: clamp(2.6rem, min(11.5vw, 12vh), 6.2rem);
+    display: grid; grid-template-rows: auto; grid-auto-rows: auto; gap: 1rem; align-content: start; padding: 9.5rem clamp(.6rem, 3vw, 3rem) 2rem; min-height: 100dvh;
+    background: radial-gradient(120% 95% at 50% 42%, #167050 0%, #0d4a33 55%, #072b1e 100%);
+}
+.soli2d__alto, .soli2d__colonne { display: grid; grid-template-columns: repeat(7, var(--c)); gap: calc(var(--c) * .14); justify-content: center; align-items: start; }
+.soli2d__colonne { margin-top: calc(var(--c) * .2); }
+/* le carte di una colonna si sovrappongono: la riga è una fetta di carta, l'ultima sporge sotto */
+.soli2d__colonna { display: grid; grid-auto-rows: calc(var(--c) * .32); padding-bottom: calc(var(--c) * 1.2); }
+.soli2d__posto {
+    position: relative; width: var(--c); height: auto; aspect-ratio: 2 / 3; align-self: start; padding: 0; border: 0; border-radius: calc(var(--c) * .08);
+    background: none; cursor: pointer; touch-action: manipulation;
+}
+.soli2d__posto svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 .1rem .25rem rgb(0 0 0 / .45)); }
+.soli2d__posto--vuoto { outline: 2px dashed rgb(232 230 225 / .4); outline-offset: -4px; }
+.soli2d__posto--coperta { cursor: default; }
+.soli2d__posto--scelta { translate: 0 -.4rem; filter: drop-shadow(0 0 .5rem rgb(200 16 53 / .9)); }
+.soli2d__posto:focus-visible { outline: 3px solid var(--cremisi); outline-offset: 2px; }
+.soli2d .tavolo__azioni { justify-content: center; }
+.soli2d__vuoto { width: var(--c); }
+
+/* ---------------------------------------------------------------- campo minato 2D (senza WebGL o con ?tavolo=2d) */
+.mine2d {
+    --c: min(calc((100vw - 2rem) / var(--n, 9)), calc((100dvh - 19rem) / var(--n, 9)), 3.2rem);
+    display: grid; grid-template-rows: auto; grid-auto-rows: auto; gap: 1rem; align-content: start; justify-items: center;
+    padding: 9.5rem 1rem 2rem; min-height: 100dvh;
+    background: radial-gradient(120% 95% at 50% 42%, #3a2a1c 0%, #22170e 60%, #120b06 100%);
+}
+.mine2d__griglia { display: grid; gap: 2px; padding: 6px; background: #5a3a22; border-radius: 6px; box-shadow: 0 1rem 2rem rgb(0 0 0 / .5); }
+.mine2d__riga { display: grid; grid-template-columns: repeat(var(--n, 9), var(--c)); gap: 2px; }
+.mine2d__cella {
+    width: var(--c); aspect-ratio: 1; padding: 0; border: 0; border-radius: 3px; cursor: pointer; touch-action: manipulation;
+    background: #d6c29b; box-shadow: inset 0 -3px 0 rgb(0 0 0 / .25); color: #16120d;
+    font: 800 calc(var(--c) * .55)/1 var(--sans, Arial, sans-serif);
+}
+.mine2d__cella--aperta { background: #2a2018; box-shadow: none; cursor: default; }
+.mine2d__cella--bandiera { color: var(--cremisi); }
+.mine2d__cella--mina { background: #2a2018; color: #e8e6e1; }
+.mine2d__cella--scoppio { background: var(--cremisi); }
+.mine2d__cella:focus-visible { outline: 3px solid var(--cremisi); outline-offset: 1px; position: relative; z-index: 1; }
+.mine2d__cella[data-n="1"] { color: #7fb2e5; } .mine2d__cella[data-n="2"] { color: #79c27a; } .mine2d__cella[data-n="3"] { color: #e0405e; }
+.mine2d__cella[data-n="4"] { color: #b28be0; } .mine2d__cella[data-n="5"] { color: #d8b45a; } .mine2d__cella[data-n="6"] { color: #5fc6c0; }
+.mine2d__cella[data-n="7"] { color: #e8e6e1; } .mine2d__cella[data-n="8"] { color: #9a958c; }
+.mine2d__info { color: var(--bianco-60, rgb(232 230 225 / .6)); }
+:is(.tavolo, .soli2d, .mine2d, .sudoku2d, .roulette2d, .texas2d) .tavolo__azione[aria-pressed="true"], .bj3d__azione[aria-pressed="true"] { background: var(--cremisi); border-color: var(--cremisi); color: #fff; }
+.mine3d__annuncio { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.bj3d__scena:focus-visible { outline: 3px solid var(--cremisi); outline-offset: -3px; }
+
+/* ---------------------------------------------------------------- sudoku: tastierino (3D e 2D) e griglia 2D */
+.sudoku__tastierino { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(9, minmax(0, 3.4rem)); gap: .4rem; justify-content: start; pointer-events: auto; }
+.sudoku__numero {
+    aspect-ratio: 1; min-height: 44px; border: 1px solid rgb(216 180 90 / .5); border-radius: 8px; background: rgb(20 14 8 / .7); color: var(--bianco);
+    font: 700 clamp(1.1rem, 2.4vw, 1.5rem)/1 var(--sans); cursor: pointer; touch-action: manipulation;
+}
+.sudoku__numero:hover:not([disabled]) { background: var(--bianco); color: var(--nero); }
+.sudoku__numero[disabled] { opacity: .25; cursor: default; }
+.sudoku__numero--nota { background: rgb(216 180 90 / .3); }
+.sudoku__numero:focus-visible { outline: 3px solid var(--cremisi); outline-offset: 2px; }
+@media (max-width: 760px) { .sudoku__tastierino { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: .25rem; } .sudoku__numero { min-height: 40px; border-radius: 6px; } }
+.sudoku2d {
+    --c: min(calc((100vw - 2rem) / 9), calc((100dvh - 24rem) / 9), 3.6rem);
+    display: grid; grid-template-rows: auto; grid-auto-rows: auto; gap: 1rem; align-content: start; justify-items: center;
+    padding: 9.5rem 1rem 2rem; min-height: 100dvh;
+    background: radial-gradient(120% 95% at 50% 42%, #3a2a1c 0%, #22170e 60%, #120b06 100%);
+}
+.sudoku2d__griglia { display: grid; background: #3c220e; padding: 4px; gap: 0; border-radius: 4px; box-shadow: 0 1rem 2rem rgb(0 0 0 / .5); }
+.sudoku2d__riga { display: grid; grid-template-columns: repeat(9, var(--c)); }
+.sudoku2d__riga:nth-child(3n):not(:last-child) { border-bottom: 3px solid #3c220e; }
+.sudoku2d__cella {
+    width: var(--c); aspect-ratio: 1; padding: 0; border: 0; border-right: 1px solid rgb(60 34 14 / .4); border-bottom: 1px solid rgb(60 34 14 / .4);
+    background: #d9bf8f; color: #2a1a0c; font: 600 calc(var(--c) * .55)/1 var(--sans); cursor: pointer; touch-action: manipulation; position: relative;
+}
+.sudoku2d__cella:nth-child(3n):not(:last-child) { border-right: 3px solid #3c220e; }
+.sudoku2d__cella--data { color: #000; font-weight: 800; background: #cdb17d; }
+.sudoku2d__cella--vicina { background-image: linear-gradient(rgb(200 16 53 / .12), rgb(200 16 53 / .12)); }
+.sudoku2d__cella--uguale { background-image: linear-gradient(rgb(216 180 90 / .55), rgb(216 180 90 / .55)); }
+.sudoku2d__cella--scelta { background-image: linear-gradient(rgb(200 16 53 / .38), rgb(200 16 53 / .38)); }
+.sudoku2d__cella--errore { color: var(--cremisi); }
+.sudoku2d__cella:focus-visible { outline: 3px solid var(--cremisi); outline-offset: -3px; z-index: 1; }
+.sudoku2d__note { position: absolute; inset: 2px; display: grid; grid-template-columns: repeat(3, 1fr); font: 500 calc(var(--c) * .22)/1 var(--sans); color: #4a3826; place-items: center; }
+.sudoku2d__info { color: var(--bianco-60); }
+.sudoku2d .sudoku__tastierino { justify-content: center; }
+
+/* ---------------------------------------------------------------- roulette: gettoni nella barra e tappeto 2D */
+.roulette__gettone {
+    width: 3rem; height: 3rem; min-height: 0; padding: 0 !important; border-radius: 50% !important; border: 4px dashed rgb(244 241 234 / .85) !important;
+    font: 700 .85rem/1 var(--sans) !important; letter-spacing: 0 !important; color: #f4f1ea; flex: 0 0 auto;
+    box-shadow: 0 0 0 2px rgb(0 0 0 / .4), inset 0 0 0 3px rgb(0 0 0 / .15);
+}
+.roulette__gettone--5 { background: #c81035 !important; }
+.roulette__gettone--10 { background: #1f4fb8 !important; }
+.roulette__gettone--25 { background: #1f7a3d !important; }
+.roulette__gettone--100 { background: #111 !important; color: #d8b45a; border-color: rgb(216 180 90 / .9) !important; }
+.roulette__gettone[aria-pressed="true"] { transform: translateY(-4px); box-shadow: 0 0 0 3px var(--bianco), 0 6px 12px rgb(0 0 0 / .5); }
+.roulette__gettone[disabled] { opacity: .3; }
+.roulette2d {
+    display: grid; grid-template-rows: auto; grid-auto-rows: auto; gap: 1rem; align-content: start; justify-items: center;
+    padding: 9.5rem 1rem 2rem; min-height: 100dvh;
+    background: radial-gradient(120% 95% at 50% 42%, #17774c 0%, #0d4a33 55%, #072b1e 100%);
+}
+.roulette2d__ruota { width: 5rem; height: 5rem; border-radius: 50%; display: grid; place-items: center; font: 700 2rem/1 var(--sans); color: #f4f1ea; background: #0d6b3f; border: 6px solid #4a1f12; box-shadow: 0 0 0 3px #c9a24c; }
+.roulette2d__ruota[data-colore="rosso"] { background: #a3122c; } .roulette2d__ruota[data-colore="nero"] { background: #151515; }
+.roulette2d__ruota:empty::after { content: "0"; }
+.roulette2d__tappeto { display: grid; grid-template-columns: repeat(14, minmax(0, 3.2rem)); grid-template-rows: repeat(5, 3rem); gap: 3px; width: min(100%, 48rem); }
+.roulette2d__casella {
+    grid-column: var(--o-col); grid-row: var(--o-riga);
+    position: relative; border: 2px solid rgb(240 226 180 / .7); background: transparent; color: #f4ecd6; font: 700 clamp(.7rem, 2vw, 1rem)/1 var(--sans); cursor: pointer; padding: 0;
+}
+.roulette2d__casella--rosso { background: #a3122c; } .roulette2d__casella--nero { background: #151515; } .roulette2d__casella--verde { background: #0d6b3f; }
+.roulette2d__casella[data-puntata]:not([data-puntata=""])::after {
+    content: attr(data-puntata); position: absolute; right: -4px; top: -6px; min-width: 1.6rem; padding: .2rem .25rem; border-radius: 999px;
+    background: #d8b45a; color: #111; font: 700 .7rem/1 var(--sans); border: 2px dashed #fff; z-index: 1;
+}
+.roulette2d__casella:focus-visible { outline: 3px solid var(--cremisi); outline-offset: 1px; }
+.roulette2d__info { color: var(--bianco-60); }
+@media (max-width: 760px) {
+    .roulette__gettone { width: 2.6rem; height: 2.6rem; border-width: 3px !important; }
+    .roulette2d__tappeto { grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(14, 2.4rem); width: min(100%, 22rem); }
+    .roulette2d__casella { grid-column: var(--v-col); grid-row: var(--v-riga); }
+}
+/* Texas hold'em, tavolo 2D: i quattro posti in griglia, le carte comuni in mezzo */
+.texas2d {
+    display: grid; gap: 1rem; align-content: start; justify-items: center;
+    padding: 9.5rem 1rem 2rem; min-height: 100dvh;
+    background: radial-gradient(120% 95% at 50% 42%, #17774c 0%, #0d4a33 55%, #072b1e 100%);
+}
+.texas2d__posti { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; width: min(100%, 48rem); }
+.texas2d__posto { display: grid; gap: .4rem; justify-items: center; padding: .7rem .5rem; border: 2px solid rgb(240 226 180 / .35); background: rgb(0 0 0 / .25); }
+.texas2d__posto:first-child { order: 4; }
+.texas2d__posto[data-turno] { border-color: var(--cremisi); background: rgb(200 16 53 / .28); box-shadow: 0 0 0 3px rgb(200 16 53 / .35); }
+.texas2d__posto[data-fuori] { opacity: .45; }
+.texas2d__nome { margin: 0; font: 700 1rem/1 var(--sans); color: #f4ecd6; }
+.texas2d__gettoni { margin: 0; color: var(--bianco-60); text-align: center; }
+.texas2d__mano, .texas2d__centro { display: flex; gap: .3rem; min-height: 5.6rem; align-items: center; justify-content: center; }
+.texas2d__carta { width: 3.75rem; height: auto; border-radius: 4px; box-shadow: 0 3px 8px rgb(0 0 0 / .4); }
+.texas2d__info { color: var(--bianco-60); }
+.texas__passo { min-width: 2.6rem; }
+@media (max-width: 760px) {
+    .texas2d__posti { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .texas2d__posto:first-child { grid-column: 1 / -1; }
+    .texas2d__carta { width: 2.9rem; }
+}

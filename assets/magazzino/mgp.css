@@ -24,7 +24,7 @@ body:has(.mgp)::before { opacity: .03; }
     content: ""; position: absolute; z-index: -1; pointer-events: none;
 }
 /* nastro segnaletico vero (ambientCG Sticker001) attraverso il cartone */
-.mgp::before { left: -4%; right: -4%; height: 42px; bottom: 1.2rem; background: url("arte/nastro-segnaletico.webp") left center / auto 100% repeat-x; rotate: -3deg; box-shadow: 0 6px 12px rgb(40 22 6 / .35); opacity: .95; }
+.mgp::before { left: -4%; right: -4%; height: 42px; bottom: calc(.8rem + 2.8vw); /* ruotato di 3°: il capo sinistro scende di ~2.6vw, così resta sul cartone */ background: url("arte/nastro-segnaletico.webp") left center / auto 100% repeat-x; rotate: -3deg; box-shadow: 0 6px 12px rgb(40 22 6 / .35); opacity: .95; }
 .mgp::after { content: none; }
 
 .mgp-griglia {
@@ -207,15 +207,16 @@ a.dc__attivita-titolo:hover { text-decoration: underline; }
 }
 .mgp-saldo b { font-weight: 700; color: var(--inchiostro); margin: 0; }
 
-/* il capannone sta nel riquadro, non più a tutto schermo */
-.mgp .mg3d {
+/* il capannone sta nel riquadro, non più a tutto schermo
+   (.pagina--magazzino.mgp: deve battere le regole "a tutto schermo" di magazzino.css, che arriva dopo) */
+.pagina--magazzino.mgp .mg3d {
     position: relative; height: auto; min-height: 0; margin: 0 0 clamp(1.4rem, 3vw, 2.4rem);
     border: 0; border-radius: 16px; overflow: hidden; background: #050403;
     box-shadow: 0 0 0 3px var(--inchiostro), 0 12px 28px -10px rgb(40 22 6 / .6);
     color: var(--bianco);
 }
-.mgp .mg3d__scena { position: relative; inset: auto; height: min(62vh, 560px); min-height: 22rem; }
-.mgp .mg3d__barra { position: relative; padding: 1rem 1.2rem; background: #0d0a08; border-top: 1px solid var(--linea); }
+.pagina--magazzino.mgp .mg3d__scena { position: relative; inset: auto; height: min(62vh, 560px); min-height: 22rem; }
+.pagina--magazzino.mgp .mg3d__barra { position: relative; padding: 1rem 1.2rem; background: #0d0a08; border-top: 1px solid var(--linea); }
 .mgp .mg3d__nome { font-size: clamp(1.3rem, 2.4vw, 2rem); }
 .mgp .bj3d__azione { min-height: 48px; min-width: 48px; justify-content: center; }
 
@@ -241,7 +242,11 @@ a.dc__attivita-titolo:hover { text-decoration: underline; }
 @media (max-width: 600px) { .mgp-giochi__elenco { grid-template-columns: 1fr; } }
 :root.calm .gioco-card a { transition: none; }
 
-.mgp .prossimo { position: relative; max-width: 1360px; margin: clamp(2rem, 5vw, 4rem) auto 0; color: var(--inchiostro); }
+.mgp .prossimo {
+    position: relative; max-width: 1360px; margin: clamp(2rem, 5vw, 4rem) auto 0;
+    padding: clamp(2.4rem, 5vw, 4rem) 0 clamp(3.6rem, 7vw, 5.6rem);
+    border-top-color: rgb(22 18 14 / .22); color: var(--inchiostro);
+}
 .mgp .prossimo .t-meta { color: var(--inchiostro-60); }
 
 :root.calm .dc__messaggio, :root.calm .dc__barra i { transition: none; }
@@ -256,7 +261,7 @@ a.dc__attivita-titolo:hover { text-decoration: underline; }
     .mgp-sezione__testa { grid-template-columns: 1fr; }
     .mgp-saldo { grid-column: 1; grid-row: auto; justify-self: start; }
     .mgp::before, .mgp::after { display: none; }
-    .mgp .mg3d__scena { height: 58vh; min-height: 18rem; }
+    .pagina--magazzino.mgp .mg3d__scena { height: 58vh; min-height: 18rem; }
 }
 
 /* -------------------------------------------------------- saracinesca
@@ -512,3 +517,11 @@ a.dc__steam-corpo:hover .dc__attivita-titolo { text-decoration: underline; }
 .dc__steam-avatar { width: 40px; height: 40px; border-radius: 6px; }
 .dc__steam-presenza { white-space: normal; }
 .dc__steam { animation: mgp-sfuma .4s cubic-bezier(.22, 1, .36, 1) both; }
+
+/* Il cursore del sito è bianco, pensato per il nero: sulla carta del Magazzino sparirebbe.
+   In differenza resta leggibile sia sul beige sia dentro il capannone; le etichette piene restano normali. */
+@media (pointer: fine) and (hover: hover) {
+    .cursore { mix-blend-mode: difference; }
+    .cursore.con-etichetta, .cursore.tiene { mix-blend-mode: normal; }
+    .cursore__anello { border-color: var(--bianco-80); }
+}

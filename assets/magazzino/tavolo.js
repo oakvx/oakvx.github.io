@@ -23,6 +23,8 @@
         const annuncio = el('p', 'tavolo__annuncio', { 'aria-live': 'polite' });
         radice.classList.add('tavolo');
         radice.replaceChildren(avversari, centro, messaggio, mano, azioni, annuncio);
+        // di chi è il turno (turno.js), se il gioco lo dice
+        const turno = window.OAKVX.turno ? window.OAKVX.turno.monta(radice, { prima: messaggio }) : null;
 
         const bottoneCarta = (c, classe, etichetta) => {
             const b = el('button', classe, { type: 'button', 'aria-label': etichetta || D().nome(c, lingua()) });
@@ -88,6 +90,7 @@
             }
 
             messaggio.textContent = v.messaggio || '';
+            if (turno) turno.mostra(v.turno && v.turno.chi, (v.turno && v.turno.testo) || '');
 
             const scelte = v.selezionate || [];
             mano.replaceChildren(...(v.mano || []).map((c, i) => {
@@ -120,6 +123,12 @@
         return { mostra, annuncia };
     }
 
+    /** La scena 3D si può usare? WebGL c'è e nell'indirizzo non c'è ?tavolo=2d. */
+    function usa3D() {
+        if (/[?&]tavolo=2d/.test(window.location ? window.location.search : '')) return false;
+        try { const c = window.document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; }
+    }
+
     const OAKVX = window.OAKVX || (window.OAKVX = {});
-    OAKVX.tavolo = { monta };
+    OAKVX.tavolo = { monta, usa3D };
 })();

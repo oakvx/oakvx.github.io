@@ -81,12 +81,12 @@
     const en = doc.documentElement.lang === 'en';
     const D = window.OAKVX.disegno, lingua = en ? 'en' : 'it';
     const T = en ? {
-        tu: 'You', pc: 'Computer', nuova: 'New game', facile: 'Normal', difficile: 'Hard', tocca: 'Your turn: tap a card.',
-        aspetta: 'The computer is thinking.', gioca: c => `The computer plays the ${c}.`, prendi: n => `You take it (${n} points).`, prende: n => `The computer takes it (${n} points).`,
+        tu: 'You', pc: 'Computer', nuova: 'New game', facile: 'Normal', difficile: 'Hard', tocca: 'Tap a card.', turnoTu: 'Your turn', turnoPc: 'Computer’s turn',
+        gioca: c => `The computer plays the ${c}.`, prendi: n => `You take it (${n} points).`, prende: n => `The computer takes it (${n} points).`,
         briscola: c => `Trump: ${c}. Cards left: `, fine: (a, b) => a > 60 ? `You win, ${a} to ${b}.` : a === 60 ? 'Sixty each: a draw.' : `The computer wins, ${b} to ${a}.`
     } : {
-        tu: 'Tu', pc: 'Computer', nuova: 'Nuova partita', facile: 'Normale', difficile: 'Difficile', tocca: 'Tocca a te: tocca una carta.',
-        aspetta: 'Il computer ci pensa.', gioca: c => `Il computer gioca il ${c.toLowerCase()}.`, prendi: n => `Prendi tu (${n} punti).`, prende: n => `Prende il computer (${n} punti).`,
+        tu: 'Tu', pc: 'Computer', nuova: 'Nuova partita', facile: 'Normale', difficile: 'Difficile', tocca: 'Tocca una carta.', turnoTu: 'Tocca a te', turnoPc: 'Tocca al computer',
+        gioca: c => `Il computer gioca il ${c.toLowerCase()}.`, prendi: n => `Prendi tu (${n} punti).`, prende: n => `Prende il computer (${n} punti).`,
         briscola: c => `Briscola: ${c.toLowerCase()}. Nel mazzo: `, fine: (a, b) => a > 60 ? `Hai vinto, ${a} a ${b}.` : a === 60 ? 'Sessanta a testa: pari.' : `Vince il computer, ${b} a ${a}.`
     };
     const dep = window.OAKVX.deposito.crea();
@@ -132,7 +132,7 @@
     function disegna() {
         const fine = s.fase === 'finita';
         const a = punti(s.prese[0]), b = punti(s.prese[1]);
-        const messaggio = fine ? T.fine(a, b) : (nota ? nota + ' ' : '') + (s.turno === 0 ? T.tocca : T.aspetta);
+        const messaggio = fine ? T.fine(a, b) : ((nota ? nota + ' ' : '') + (s.turno === 0 ? T.tocca : '')).trim();
         tavolo.mostra({
             dorso: 'siciliane',
             avversari: [{ nome: `${T.pc} · ${b}`, carte: s.mani[1].length }],
@@ -140,7 +140,8 @@
             mazzo: s.mazzo.length ? T.briscola(D.nome(s.briscola, lingua)) + s.mazzo.length : null,
             mano: s.mani[0],
             manoAttiva: !fine && s.turno === 0,
-            messaggio: fine ? messaggio : `${T.tu} ${a} · ` + messaggio,
+            turno: fine ? null : s.turno === 0 ? { chi: 'tu', testo: T.turnoTu } : { chi: 'altro', testo: T.turnoPc },
+            messaggio: fine ? messaggio : [`${T.tu} ${a}`, messaggio].filter(Boolean).join(' · '),
             azioni: [{ nome: 'nuova', etichetta: T.nuova, attiva: true }, { nome: 'livello', etichetta: livello === 'difficile' ? T.difficile : T.facile, attiva: true }]
         });
     }

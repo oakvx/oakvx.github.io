@@ -144,22 +144,24 @@
     const D = window.OAKVX.disegno, lingua = en ? 'en' : 'it';
     const T = en ? {
         tu: 'You', pc: 'Computer', nuova: 'New game', prossima: 'Next hand', facile: 'Normal', difficile: 'Hard',
-        tocca: 'Your turn: tap a card.', scegli: 'More than one take: tap the cards on the table, then the card again.', aspetta: 'The computer is thinking.',
+        tocca: 'Tap a card.', scegli: 'More than one take: tap the cards on the table, then the card again.', aspetta: '',
+        turnoTu: 'Your turn', turnoPc: 'Computer’s turn', turnoDi: n => `${n}’s turn`,
         gioca: c => `The computer plays the ${c}`, prende: ' and takes', scopa: ' Scopa!', posa: '.',
         smazzata: (a, b) => `Hand over: you ${a}, computer ${b}.`, fine: (a, b) => a > b ? `You win, ${a} to ${b}.` : `The computer wins, ${b} to ${a}.`,
         mazzo: n => `${n} in the deck`,
         sfida: 'Challenge a friend', copia: 'Copy the link', copiato: 'Link copied: send it to your friend.', esci: 'Leave the room', entra: 'Sign in to play',
-        attesa: c => `Room code: ${c}. Give it to your friend: they type it in “Have a code?”.`, copiaCodice: 'Copy the code', codiceCopiato: 'Code copied.', serveLogin: 'To play with a friend you need a Warehouse account.', suoTurno: n => `${n} is thinking.`,
+        attesa: c => `Room code: ${c}. Give it to your friend: they type it in “Have a code?”.`, copiaCodice: 'Copy the code', codiceCopiato: 'Code copied.', serveLogin: 'To play with a friend you need a Warehouse account.',
         giocaAltro: (n, c) => `${n} plays the ${c}`, altro: 'Opponent',
         dice: { vai: 'Your lead. Go on.', inizio: 'I lead this one.', scopa: 'Scopa! Write it down.', brava: 'Nice sweep. Lucky.', conto: 'Let’s count.', vinco: 'Another glass on you.', perdo: 'The cards were marked.' }
     } : {
         tu: 'Tu', pc: 'Computer', nuova: 'Nuova partita', prossima: 'Prossima smazzata', facile: 'Normale', difficile: 'Difficile',
-        tocca: 'Tocca a te: tocca una carta.', scegli: 'Più prese possibili: tocca le carte in tavola, poi di nuovo la tua carta.', aspetta: 'Il computer ci pensa.',
+        tocca: 'Tocca una carta.', scegli: 'Più prese possibili: tocca le carte in tavola, poi di nuovo la tua carta.', aspetta: '',
+        turnoTu: 'Tocca a te', turnoPc: 'Tocca al computer', turnoDi: n => `Tocca a ${n}`,
         gioca: c => `Il computer gioca il ${c.toLowerCase()}`, prende: ' e prende', scopa: ' Scopa!', posa: '.',
         smazzata: (a, b) => `Smazzata finita: tu ${a}, computer ${b}.`, fine: (a, b) => a > b ? `Hai vinto, ${a} a ${b}.` : `Vince il computer, ${b} a ${a}.`,
         mazzo: n => `${n} nel mazzo`,
         sfida: 'Sfida un amico', copia: 'Copia il link', copiato: 'Link copiato: mandalo al tuo amico.', esci: 'Esci dalla stanza', entra: 'Entra per giocare',
-        attesa: c => `Codice della stanza: ${c}. Dallo al tuo amico: lo scrive in «Hai un codice?».`, copiaCodice: 'Copia il codice', codiceCopiato: 'Codice copiato.', serveLogin: 'Per giocare con un amico serve un conto del Magazzino.', suoTurno: n => `${n} ci pensa.`,
+        attesa: c => `Codice della stanza: ${c}. Dallo al tuo amico: lo scrive in «Hai un codice?».`, copiaCodice: 'Copia il codice', codiceCopiato: 'Codice copiato.', serveLogin: 'Per giocare con un amico serve un conto del Magazzino.',
         giocaAltro: (n, c) => `${n} gioca il ${c.toLowerCase()}`, altro: 'Avversario',
         dice: { vai: 'Comincia tu. Vai.', inizio: 'Questa la apro io.', scopa: 'Scopa! Segna.', brava: 'Bella scopa. Fortuna.', conto: 'Contiamo.', vinco: 'Un altro bicchiere, offri tu.', perdo: 'Le carte erano segnate.' }
     };
@@ -184,8 +186,11 @@
         if (s.fase === 'attesa') return T.attesa(online.codice);
         if (s.fase === 'finita') return online ? (a > b ? T.fine(a, b) : `${nomeAltro()}: ${b} – ${a}.`) : T.fine(a, b);
         if (s.fase === 'contata') return online ? T.smazzata(a, b).replace(T.pc.toLowerCase(), nomeAltro()).replace(T.pc, nomeAltro()) : T.smazzata(a, b);
-        return (nota ? nota + ' ' : '') + (s.turno === 0 ? (scelta == null ? T.tocca : '') : online ? T.suoTurno(nomeAltro()) : T.aspetta);
+        return ((nota ? nota + ' ' : '') + (s.turno === 0 && scelta == null ? T.tocca : '')).trim();
     }
+    // di chi è il turno, per il cartellino grande (turno.js)
+    const turno = () => s.fase !== 'gioco' || (online && !online.loggato) ? { chi: null }
+        : s.turno === 0 ? { chi: 'tu', testo: T.turnoTu } : { chi: 'altro', testo: online ? T.turnoDi(nomeAltro()) : T.turnoPc };
     function azioni() {
         if (online) {
             const o = [];
@@ -303,7 +308,7 @@
     // la festa vera è in 3D (nastro3d.js); senza WebGL, con la modalità calma o se il modulo non parte, il nastro CSS
     function festaScopa(mia) {
         const sotto = mia ? (en ? 'You swept the table' : 'Hai pulito il tavolo') : (en ? `${nomeAltro()} swept the table` : `${nomeAltro()} ha pulito il tavolo`);
-        if (calmo() || !qui || !webgl()) { festaCss(mia); return; }
+        if (calmo() || !qui || !window.OAKVX.tavolo.usa3D()) { festaCss(mia); return; }
         doc.querySelector('.festa-scopa')?.remove();
         fanfara();
         if (navigator.vibrate && mia) try { navigator.vibrate([30, 40, 60]); } catch {}
@@ -362,7 +367,8 @@
                     mano: s.mani[0],
                     selezionate: scelta == null ? [] : [scelta],
                     manoAttiva: attiva(),
-                    messaggio: s.fase === 'gioco' ? `${T.tu} ${a} · ${messaggio()}` : messaggio(),
+                    messaggio: s.fase === 'gioco' ? [`${T.tu} ${a}`, messaggio()].filter(Boolean).join(' · ') : messaggio(),
+                    turno: turno(),
                     azioni: azioni()
                 });
                 cartelloCodice(radice);
@@ -377,6 +383,7 @@
         radice.classList.add('bj3d');
         radice.innerHTML = '<div class="bj3d__scena"></div><div class="bj3d__barra"><p class="bj3d__msg" aria-live="polite"></p><p class="bj3d__saldo t-meta"></p><div class="bj3d__azioni"></div></div>';
         const contenitore = radice.querySelector('.bj3d__scena'), msg = radice.querySelector('.bj3d__msg'), punti = radice.querySelector('.bj3d__saldo'), azioniEl = radice.querySelector('.bj3d__azioni');
+        const cartellino = window.OAKVX.turno.monta(radice.querySelector('.bj3d__barra'), { prima: msg, cornice: radice });
         const modulo = await import(new URL('scopa3d.js', qui).href);
         const scena = await modulo.creaScena(contenitore, { onCarta: onGioca, onTavolo });
         let mostrato = null;
@@ -389,6 +396,8 @@
         };
         function bottoni() {
             msg.textContent = messaggio();
+            // il turno passa all'altro subito; a te solo quando le carte hanno smesso di volare
+            const t = turno(); if (!(occupato && t.chi === 'tu')) cartellino.mostra(t.chi, t.testo);
             const [a, b] = s.punteggi;
             punti.textContent = `${T.tu} ${a} · ${nomeAltro()} ${b}` + (s.fase === 'gioco' ? ' · ' + T.mazzo(s.mazzo.length) : '');
             const fuoco = doc.activeElement && azioniEl.contains(doc.activeElement) ? doc.activeElement.textContent : null;
@@ -426,7 +435,6 @@
         turnoComputer();
     }
 
-    function webgl() { try { const c = doc.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } }
     const qui = doc.currentScript && doc.currentScript.src;
     /* --- in due: server e tempo reale --- */
     const conto = () => window.OAKVX.conto && window.OAKVX.conto.sb;
@@ -464,7 +472,7 @@
         try { const r = await chiama({ azione: 'crea' }); location.href = location.pathname + '?stanza=' + r.codice; }
         catch (e) { nota = e.message; disegna(); }
     }
-    const usa3D = () => webgl() && qui && window.OAKVX.regia && !/[?&]tavolo=2d/.test(location.search);
+    const usa3D = () => qui && window.OAKVX.regia && window.OAKVX.tavolo.usa3D();
     async function avviaOnline() {
         if (usa3D()) await avvia3D().catch(e => { console.warn('scopa 3d non disponibile:', e); avvia2D(); });
         else avvia2D();

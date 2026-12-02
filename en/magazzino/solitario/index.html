@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" data-lang-en-url="/en/magazzino/solitario/" data-static-lang="en" data-lang-it-url="/magazzino/solitario/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script type="importmap">{"imports":{"three":"/gioco/vendor/three/three.module.js"}}</script>
+<script>/(^|[#&])(access_token|error_description)=/.test(location.hash.slice(1))&&!/^[/](en[/])?magazzino[/]/.test(location.pathname)&&location.replace('/magazzino/'+location.hash)</script>
+<script data-ingresso-bootstrap>(()=>{const r=document.documentElement;let seen=false;try{seen=sessionStorage.getItem('oakvx-ingresso')==='1'}catch{}const v=new URLSearchParams(location.search).get('ingresso'),bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);if(v==='1'||(v!=='0'&&!seen&&!bot)){r.classList.add('ingresso-attivo');setTimeout(()=>{if(!window.__oakvxIngresso)r.classList.remove('ingresso-attivo')},1500)}})();</script>
+<link rel="stylesheet" href="/assets/ingresso/ingresso.css">
+<script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,paused=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);try{lang=localStorage.getItem('lang');paused=localStorage.getItem('motion')==='paused'}catch{}const q=new URLSearchParams(location.search).get('lang');if(q==='it'||q==='en'){lang=q;try{localStorage.setItem('lang',q)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.dataset.staticLang!=='en'&&r.dataset.langEnUrl&&!bot){location.replace(r.dataset.langEnUrl+location.hash);return}const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||paused)r.classList.add('calm');if(paused)r.classList.add('paused');try{const e=Date.now()-Number(sessionStorage.getItem('nero-sparo'));if(!reduce&&!paused&&e>=0&&e<3000)r.classList.add('sparo-arrivo')}catch{}})();</script>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/magazzino/font/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/nero/nero.css">
+<link rel="stylesheet" href="/assets/magazzino/magazzino.css">
+<script src="/assets/nero/proiettile.js" defer></script>
+<script src="/assets/nero/gelatina.js" defer></script>
+<script src="/assets/nero/nero.js" defer></script>
+<script src="/assets/magazzino/carte.js" defer></script>
+<script src="/assets/magazzino/disegno.js" defer></script>
+<script src="/assets/magazzino/deposito.js" defer></script>
+<script src="/assets/magazzino/turno.js" defer></script>
+<script src="/assets/magazzino/tavolo.js" defer></script>
+<script src="/assets/magazzino/regia.js" defer></script>
+<script src="/assets/magazzino/solitario.js" defer></script>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Free online Solitaire (Klondike) in 3D | oakvx</title>
+<meta name="description" content="Free Klondike solitaire in the browser, in 3D: seven columns, four foundations, draw one or three. Tap a card and it moves by itself. No sign-up.">
+<meta name="author" content="Gabriele Lucia">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://oakvx.github.io/en/magazzino/solitario/">
+<link rel="alternate" hreflang="it" href="https://oakvx.github.io/magazzino/solitario/">
+<link rel="alternate" hreflang="en" href="https://oakvx.github.io/en/magazzino/solitario/">
+<link rel="alternate" hreflang="x-default" href="https://oakvx.github.io/magazzino/solitario/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gabriele Lucia / oakvx">
+<meta property="og:title" content="Free online Solitaire (Klondike) in 3D | oakvx">
+<meta property="og:description" content="Free Klondike solitaire in the browser, in 3D: seven columns, four foundations, draw one or three. Tap a card and it moves by itself. No sign-up.">
+<meta property="og:url" content="https://oakvx.github.io/en/magazzino/solitario/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:image" content="https://oakvx.github.io/assets/social-solitario-en.png">
+<meta property="og:image:secure_url" content="https://oakvx.github.io/assets/social-solitario-en.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free online Solitaire (Klondike) in 3D — Gabriele Lucia / oakvx">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free online Solitaire (Klondike) in 3D | oakvx">
+<meta name="twitter:description" content="Free Klondike solitaire in the browser, in 3D: seven columns, four foundations, draw one or three. Tap a card and it moves by itself. No sign-up.">
+<meta name="twitter:image" content="https://oakvx.github.io/assets/social-solitario-en.png">
+<meta name="twitter:image:alt" content="Free online Solitaire (Klondike) in 3D — Gabriele Lucia / oakvx">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://oakvx.github.io/#person","name":"Gabriele Lucia","alternateName":"oakvx","url":"https://oakvx.github.io/en/chi-sono/","image":"https://oakvx.github.io/assets/avatars/showingoff-still.webp","sameAs":["https://github.com/oakvx","https://github.com/oakvxish","https://www.tiktok.com/@oakvx.sh","https://www.tiktok.com/@uvst.oakvx","https://www.instagram.com/oakvx/"],"jobTitle":"Developer and graphic designer","worksFor":{"@type":"Organization","name":"TecnoFerrari","address":{"@type":"PostalAddress","addressLocality":"Fiorano Modenese","addressRegion":"MO","addressCountry":"IT"}},"homeLocation":{"@type":"Place","name":"Sassuolo","address":{"@type":"PostalAddress","addressLocality":"Sassuolo","addressRegion":"MO","addressCountry":"IT"}},"affiliation":{"@type":"CollegeOrUniversity","name":"Università degli Studi di Modena e Reggio Emilia","alternateName":"UNIMORE","url":"https://www.unimore.it/"},"knowsLanguage":["it","en","es","el","zh"]},{"@type":"WebSite","@id":"https://oakvx.github.io/#website","url":"https://oakvx.github.io/en/","name":"Gabriele Lucia / oakvx","alternateName":"oakvx","inLanguage":["it","en"],"publisher":{"@id":"https://oakvx.github.io/#person"}},{"@type":"WebPage","@id":"https://oakvx.github.io/en/magazzino/solitario#webpage","url":"https://oakvx.github.io/en/magazzino/solitario/","name":"Free online Solitaire (Klondike) in 3D | oakvx","description":"Free Klondike solitaire in the browser, in 3D: seven columns, four foundations, draw one or three. Tap a card and it moves by itself. No sign-up.","inLanguage":"en","isPartOf":{"@id":"https://oakvx.github.io/#website"},"author":{"@id":"https://oakvx.github.io/#person"},"primaryImageOfPage":{"@id":"https://oakvx.github.io/en/magazzino/solitario#primaryimage"},"breadcrumb":{"@id":"https://oakvx.github.io/en/magazzino/solitario#breadcrumb"},"mainEntity":{"@id":"https://oakvx.github.io/en/magazzino/solitario#game"}},{"@type":"ImageObject","@id":"https://oakvx.github.io/en/magazzino/solitario#primaryimage","url":"https://oakvx.github.io/assets/social-solitario-en.png","contentUrl":"https://oakvx.github.io/assets/social-solitario-en.png","width":1200,"height":630,"caption":"Free online Solitaire (Klondike) in 3D — Gabriele Lucia / oakvx","inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://oakvx.github.io/en/magazzino/solitario#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oakvx.github.io/en/"},{"@type":"ListItem","position":2,"name":"Warehouse","item":"https://oakvx.github.io/en/magazzino/"},{"@type":"ListItem","position":3,"name":"Solitario","item":"https://oakvx.github.io/en/magazzino/solitario/"}]},{"@type":"VideoGame","@id":"https://oakvx.github.io/en/magazzino/solitario#game","name":"Solitario","description":"Free Klondike solitaire in the browser, in 3D: seven columns, four foundations, draw one or three. Tap a card and it moves by itself. No sign-up.","url":"https://oakvx.github.io/en/magazzino/solitario/","genre":"Card game","gamePlatform":"Web browser","applicationCategory":"GameApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"en","author":{"@id":"https://oakvx.github.io/#person"}}]}</script>
+<script type="application/json" id="seo-translations">{"it":{"title":"Solitario online gratis (Klondike) in 3D | oakvx","description":"Solitario Klondike gratis nel browser, in 3D: sette colonne, quattro basi, si gira una carta o tre. Tocchi una carta e va da sola. Senza registrarsi.","canonical":"https://oakvx.github.io/magazzino/solitario/","image":"https://oakvx.github.io/assets/social-solitario-it.png","image_alt":"Solitario online gratis (Klondike) in 3D — Gabriele Lucia / oakvx"},"en":{"title":"Free online Solitaire (Klondike) in 3D | oakvx","description":"Free Klondike solitaire in the browser, in 3D: seven columns, four foundations, draw one or three. Tap a card and it moves by itself. No sign-up.","canonical":"https://oakvx.github.io/en/magazzino/solitario/","image":"https://oakvx.github.io/assets/social-solitario-en.png","image_alt":"Free online Solitaire (Klondike) in 3D — Gabriele Lucia / oakvx"}}</script>
+</head>
+<body data-pagina="magazzino-solitario">
+<a class="salta" href="#main" data-i18n="ui.skip">Skip to content</a>
+<header class="testata" data-testata>
+    <a class="testata__marchio" href="/en/" aria-label="oakvx, back to the entrance" data-i18n-aria="ui.homeAria">
+        <span class="testata__nome">oak<b>v</b>x</span>
+        <span class="testata__ruolo t-meta" data-i18n="ui.role">Gabriele Lucia — development and design</span>
+    </a>
+    <div class="testata__azioni">
+        <p class="testata__ora t-meta"><span data-i18n="ui.place">Sassuolo</span> <time data-ora>--:--</time> <span data-meteo></span></p>
+        <a class="testata__magazzino" href="/en/magazzino/" data-velo-n="M"><span data-velo-nome data-i18n="nav.warehouse">Warehouse</span></a>
+        <nav class="lingue t-meta" aria-label="Language" data-i18n-aria="ui.langAria">
+            <a href="https://oakvx.github.io/magazzino/solitario/" data-lang-switch="it" hreflang="it" lang="it" data-no-velo>IT</a><span aria-hidden="true">/</span><a href="/en/magazzino/solitario/" data-lang-switch="en" hreflang="en" lang="en" data-no-velo>EN</a>
+        </nav>
+        <button class="testata__indice" type="button" aria-expanded="false" aria-controls="indice" data-apri-indice><span data-burger-label>Index</span><span class="testata__indice-segno" aria-hidden="true"></span></button>
+    </div>
+</header>
+<div class="indice" id="indice" role="dialog" aria-modal="true" aria-label="Site index" data-i18n-aria="nav.dialog" data-indice hidden>
+    <div class="indice__griglia">
+        <nav class="indice__voci" aria-label="Pages" data-i18n-aria="nav.aria">
+            <ol>
+                <li><a href="/en/" data-velo-n="01"><span class="indice__n t-meta">01</span><span class="indice__nome" data-velo-nome data-i18n="nav.home">Entrance</span></a></li>
+                <li><a href="/en/#lavori" data-velo-n="02"><span class="indice__n t-meta">02</span><span class="indice__nome" data-velo-nome data-i18n="nav.work">Work</span></a></li>
+                <li><a href="/en/chi-sono/" data-velo-n="03"><span class="indice__n t-meta">03</span><span class="indice__nome" data-velo-nome data-i18n="nav.about">About</span></a></li>
+                <li><a href="/en/fuori-orario/" data-velo-n="04"><span class="indice__n t-meta">04</span><span class="indice__nome" data-velo-nome data-i18n="nav.after">After hours</span></a></li>
+                <li><a href="/en/metodo/" data-velo-n="05"><span class="indice__n t-meta">05</span><span class="indice__nome" data-velo-nome data-i18n="nav.method">Method</span></a></li>
+                <li><a href="/en/servizi/" data-velo-n="06"><span class="indice__n t-meta">06</span><span class="indice__nome" data-velo-nome data-i18n="nav.services">Services</span></a></li>
+                <li><a href="/en/sicurezza/" data-velo-n="07"><span class="indice__n t-meta">07</span><span class="indice__nome" data-velo-nome data-i18n="nav.security">Security</span></a></li>
+                <li><a href="/en/stile/" data-velo-n="08"><span class="indice__n t-meta">08</span><span class="indice__nome" data-velo-nome data-i18n="nav.style">Style</span></a></li>
+                <li><a href="/en/contatti/" data-velo-n="09"><span class="indice__n t-meta">09</span><span class="indice__nome" data-velo-nome data-i18n="nav.contact">Contact</span></a></li>
+            </ol>
+        </nav>
+        <div class="indice__lato">
+            <div>
+                <p class="t-meta" data-i18n="nav.cases">Case studies</p>
+                <ul>
+                    <li><a class="filo" href="/en/projects/brat-animator/" data-velo-n="02.1"><span data-velo-nome>Brat Animator</span></a></li>
+                    <li><a class="filo" href="/en/projects/synk/" data-velo-n="02.2"><span data-velo-nome>Synk</span></a></li>
+                    <li><a class="filo" href="/en/projects/beautify/" data-velo-n="02.3"><span data-velo-nome>Beautify</span></a></li>
+                    <li><a class="filo" href="/en/projects/autoofficina/" data-velo-n="02.4"><span data-velo-nome>Spinotto Felice</span></a></li>
+                    <li><a class="filo" href="/en/projects/piko/" data-velo-n="02.5"><span data-velo-nome>piko</span></a></li>
+                    <li><a class="filo" href="/en/projects/yag/" data-velo-n="02.6"><span data-velo-nome>yag</span></a></li>
+                    <li><a class="filo" href="/en/projects/middleman/" data-velo-n="02.7"><span data-velo-nome>middleManPS4</span></a></li>
+                    <li><a class="filo" href="/en/lavori/" data-velo-n="02"><span data-velo-nome data-i18n="nav.archive">All work</span></a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="t-meta" data-i18n="nav.elsewhere">Elsewhere</p>
+                <ul>
+                    <li><a class="filo" href="/gioco/" data-velo-n="3D"><span data-velo-nome data-i18n="nav.game">The 3D game, if you've got time</span></a></li>
+                    <li><a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                    <li><a class="filo" href="mailto:gabrielelucia07@gmail.com">Email</a></li>
+                </ul>
+            </div>
+            <button class="indice__animazioni t-meta" type="button" data-motion-toggle aria-pressed="false"><span data-motion-label>Pause animations</span></button>
+        </div>
+    </div>
+</div>
+
+<main id="main" class="pagina pagina--magazzino">
+
+<section class="gioco" aria-labelledby="gioco-titolo">
+    <div class="gioco__testa">
+        <h1 class="gioco__titolo" id="gioco-titolo" data-i18n-html="so.title">Solitaire. <em>Nobody rushing you.</em></h1>
+    <a class="gioco__regole t-meta" href="#regole-titolo" data-i18n="gm.rulesLink">How to play ↓</a>
+    </div>
+    <div data-gioco="solitario"></div>
+</section>
+
+<section class="regole" aria-labelledby="regole-titolo">
+    <h2 id="regole-titolo" data-i18n="gm.rules">How to play</h2>
+    <ul>
+        <li data-i18n="so.r1">One French deck in seven columns: the first has one card, the last seven, and only the top one is face up.</li>
+        <li data-i18n="so.r2">In the columns you go down one at a time, alternating red and black. A face-up pile moves all together; only a king goes into an empty column.</li>
+        <li data-i18n="so.r3">The four foundations at the top fill up by suit, from ace to king. You win when all 52 are there.</li>
+        <li data-i18n="so.r4">Tap a card and it goes where it can by itself. If it can go to more than one place, tap it and then tap where you want it.</li>
+        <li data-i18n="so.r5">From the deck you draw one card, or three if you like suffering. When the deck runs out, you can turn the waste over as many times as you want.</li>
+    </ul>
+</section>
+
+<a class="prossimo" href="/en/magazzino/" data-velo-n="M" data-cursore="Avanti">
+    <span class="t-meta"><span data-i18n="gm.back">Back to the shelves</span><span>M</span></span>
+    <span class="prossimo__nome" data-velo-nome data-i18n="nav.warehouse">Warehouse</span>
+</a>
+
+</main>
+
+<footer class="colophon" id="contatti">
+    <div class="colophon__testa">
+        <p class="t-meta"><span data-i18n="foot.label">Contact</span></p>
+        <h2 class="colophon__titolo" data-split data-i18n-html="foot.title">Write to <em>me.</em></h2>
+    </div>
+    <div class="colophon__corpo">
+        <p class="colophon__sotto" data-i18n="foot.sub">For a job, a project, or to tell me you don't like the site. I reply. Not right away, but I reply.</p>
+        <div class="colophon__contatto">
+            <a class="colophon__email filo" href="mailto:gabrielelucia07@gmail.com" data-cursore="Email">gabrielelucia07<span>@</span>gmail.com</a>
+            <div class="colophon__azioni t-meta">
+                <button type="button" data-copia-email data-i18n="foot.copy">Copy the address (it's quicker)</button>
+                <a href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub / oakvx <span class="freccia" aria-hidden="true"></span></a>
+            </div>
+        </div>
+    </div>
+    <div class="colophon__griglia">
+        <div>
+            <h3 class="t-meta" data-i18n="foot.index">Index</h3>
+            <ul>
+                <li><a class="filo" href="/en/" data-velo-n="01"><span data-velo-nome data-i18n="nav.home">Entrance</span></a></li>
+                <li><a class="filo" href="/en/#lavori" data-velo-n="02"><span data-velo-nome data-i18n="nav.work">Work</span></a></li>
+                <li><a class="filo" href="/en/chi-sono/" data-velo-n="03"><span data-velo-nome data-i18n="nav.about">About</span></a></li>
+                <li><a class="filo" href="/en/fuori-orario/" data-velo-n="04"><span data-velo-nome data-i18n="nav.after">After hours</span></a></li>
+                <li><a class="filo" href="/en/metodo/" data-velo-n="05"><span data-velo-nome data-i18n="nav.method">Method</span></a></li>
+                <li><a class="filo" href="/en/lavori/" data-velo-n="02"><span data-velo-nome data-i18n="nav.archive">All work</span></a></li>
+                <li><a class="filo" href="/en/servizi/" data-velo-n="06"><span data-velo-nome data-i18n="nav.services">Services</span></a></li>
+                <li><a class="filo" href="/en/sicurezza/" data-velo-n="07"><span data-velo-nome data-i18n="nav.security">Security</span></a></li>
+                <li><a class="filo" href="/en/stile/" data-velo-n="08"><span data-velo-nome data-i18n="nav.style">Style</span></a></li>
+                <li><a class="filo" href="/en/contatti/" data-velo-n="09"><span data-velo-nome data-i18n="nav.contact">Contact</span></a></li>
+            </ul>
+        </div>
+        <div>
+            <h3 class="t-meta" data-i18n="nav.elsewhere">Elsewhere</h3>
+            <ul>
+                <li><a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">github.com/oakvx</a></li>
+                <li><a class="filo" href="https://github.com/oakvxish" target="_blank" rel="noopener noreferrer">github.com/oakvxish</a></li>
+                <li><a class="filo" href="/gioco/" data-velo-n="3D"><span data-velo-nome data-i18n="nav.game">The 3D game, if you've got time</span></a></li>
+            </ul>
+        </div>
+        <div>
+            <h3 class="t-meta" data-i18n="foot.where">Where</h3>
+            <p data-i18n="foot.whereText">Sassuolo. Yes, the tiles one.</p>
+            <p class="t-meta">44.53° N — 10.78° E · <time data-ora>--:--</time></p>
+        </div>
+        <div>
+            <h3 class="t-meta" data-i18n="foot.notes">Notes</h3>
+            <ul>
+                <li><a class="filo" href="/en/crediti/" data-velo-n="N.2"><span data-velo-nome data-i18n="foot.credits">Material credits</span></a></li>
+                <li><a class="filo" href="/en/privacy/" data-velo-n="N.1"><span data-velo-nome data-i18n="foot.privacy">Privacy, i.e. almost nothing</span></a></li>
+                <li><a class="filo" href="/en/com-era/" data-velo-n="N.3"><span data-velo-nome data-i18n="foot.before">How it looked before the black</span></a></li>
+                <li><button class="filo" type="button" data-motion-toggle aria-pressed="false"><span data-motion-label>Pause animations</span></button></li>
+                <li><a class="filo" href="#main" data-i18n="foot.top">Back to top</a></li>
+            </ul>
+        </div>
+    </div>
+    <p class="colophon__firma" aria-hidden="true">oak<b>v</b>x</p>
+    <p class="colophon__fondo t-meta"><span>© 2026 Gabriele Lucia</span><span data-i18n="foot.made">Written by hand. No templates were harmed.</span></p>
+</footer>
+
+<script src="/assets/ingresso/ingresso.js" defer></script>
+</body>
+</html>

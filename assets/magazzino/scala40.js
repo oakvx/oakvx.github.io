@@ -258,15 +258,15 @@
     const T = en ? {
         tu: 'You', pc: i => `Computer ${i}`, mazzo: 'Draw from the deck', scarto: 'Take the discard', gruppo: 'Make a group', cala: 'Lay down', annulla: 'Undo groups',
         scarta: 'Discard', nuova: 'New game', prossima: 'Next hand', giocatori: n => `Players: ${n}`,
-        pesca: 'Your turn: draw a card.', gioca: 'Pick cards: group them and lay them down, tap a group on the table to add one, or discard one to end your turn.',
-        apri: n => `To open you need 40 points: you have ${n} in the groups ready.`, aspetta: 'The computers are playing.',
+        pesca: 'Draw a card.', turnoTu: 'Your turn', turnoPc: i => `Computer ${i}’s turn`, gioca: 'Pick cards: group them and lay them down, tap a group on the table to add one, or discard one to end your turn.',
+        apri: n => `To open you need 40 points: you have ${n} in the groups ready.`, aspetta: '',
         chiusa: (i, p) => `${i === 0 ? 'You close' : 'Computer ' + i + ' closes'} the hand. Penalties: ${p}.`, fine: v => v === 0 ? 'You win the game.' : `Computer ${v} wins the game.`,
         no: 'Not allowed.'
     } : {
         tu: 'Tu', pc: i => `Computer ${i}`, mazzo: 'Pesca dal mazzo', scarto: 'Prendi lo scarto', gruppo: 'Forma un gruppo', cala: 'Cala', annulla: 'Annulla gruppi',
         scarta: 'Scarta', nuova: 'Nuova partita', prossima: 'Prossima smazzata', giocatori: n => `Giocatori: ${n}`,
-        pesca: 'Tocca a te: pesca una carta.', gioca: 'Scegli le carte: formale in gruppi e calale, tocca un gruppo in tavola per attaccarne una, o scartane una per chiudere il turno.',
-        apri: n => `Per aprire servono 40 punti: nei gruppi pronti ne hai ${n}.`, aspetta: 'Giocano i computer.',
+        pesca: 'Pesca una carta.', turnoTu: 'Tocca a te', turnoPc: i => `Tocca al computer ${i}`, gioca: 'Scegli le carte: formale in gruppi e calale, tocca un gruppo in tavola per attaccarne una, o scartane una per chiudere il turno.',
+        apri: n => `Per aprire servono 40 punti: nei gruppi pronti ne hai ${n}.`, aspetta: '',
         chiusa: (i, p) => `${i === 0 ? 'Chiudi tu' : 'Chiude il computer ' + i}. Penalità: ${p}.`, fine: v => v === 0 ? 'Hai vinto la partita.' : `Vince il computer ${v}.`,
         no: 'Non si può.'
     };
@@ -349,7 +349,8 @@
             mano: s.mani[0].filter(c => !inPronti.has(c.id)),
             selezionate: indiciScelti,
             manoAttiva: mio && s.fase === 'gioca',
-            messaggio: `${T.tu} ${s.punteggi[0]} · ${nota ? nota + ' ' : ''}${messaggio}`,
+            turno: s.fase !== 'pesca' && s.fase !== 'gioca' ? null : mio ? { chi: 'tu', testo: T.turnoTu } : { chi: 'altro', testo: T.turnoPc(s.turno) },
+            messaggio: [`${T.tu} ${s.punteggi[0]}`, `${nota ? nota + ' ' : ''}${messaggio}`.trim()].filter(Boolean).join(' · '),
             azioni
         });
     }

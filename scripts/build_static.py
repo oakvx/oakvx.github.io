@@ -50,6 +50,7 @@ PAGE_FILES = [
     "magazzino/blackjack/index.html",
     "magazzino/solitario/index.html",
     "magazzino/campo-minato/index.html",
+    "magazzino/sudoku/index.html",
 ]
 SITEMAP_FILES = [
     "index.html",
@@ -78,6 +79,7 @@ SITEMAP_FILES = [
     "magazzino/blackjack/index.html",
     "magazzino/solitario/index.html",
     "magazzino/campo-minato/index.html",
+    "magazzino/sudoku/index.html",
 ]
 VOID_ELEMENTS = {
     "area", "base", "br", "col", "embed", "hr", "img", "input", "link",

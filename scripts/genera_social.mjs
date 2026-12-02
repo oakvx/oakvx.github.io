@@ -29,6 +29,7 @@ const PAGINE = {
     briscola: ['(M.2) MAGAZZINO', '(M.2) WAREHOUSE', 'Bris<em>cola.</em>', 'Bris<em>cola.</em>', 'Carte siciliane, uno contro uno', 'Sicilian cards, one on one'],
     scopa: ['(M.3) MAGAZZINO', '(M.3) WAREHOUSE', 'Sco<em>pa.</em>', 'Sco<em>pa.</em>', 'Settebello, primiera, fino a 11', 'Settebello, primiera, first to 11'],
     'scala-40': ['(M.4) MAGAZZINO', '(M.4) WAREHOUSE', 'Scala <em>40.</em>', 'Scala <em>40.</em>', 'Due mazzi, quattro jolly', 'Two decks, four jokers'],
+    'sudoku': ['(M.7) MAGAZZINO', '(M.7) WAREHOUSE', 'Su<em>doku.</em>', 'Su<em>doku.</em>', 'Una soluzione sola, la matita c’è', 'One solution, pencil included'],
     'campo-minato': ['(M.6) MAGAZZINO', '(M.6) WAREHOUSE', 'Campo <em>minato.</em>', 'Mine<em>sweeper.</em>', 'Tre livelli, il primo tocco è gratis', 'Three levels, the first tap is free'],
     'solitario': ['(M.5) MAGAZZINO', '(M.5) WAREHOUSE', 'Soli<em>tario.</em>', 'Soli<em>taire.</em>', 'Klondike, sette colonne, con calma', 'Klondike, seven columns, no rush'],
     middleman: ['(02.7) PROGETTO', '(02.7) PROJECT', 'middleMan<em>PS4</em>', 'middleMan<em>PS4</em>', 'Ricerca su PS4, ogni affermazione con la sua etichetta', 'PS4 research, every claim tagged'],

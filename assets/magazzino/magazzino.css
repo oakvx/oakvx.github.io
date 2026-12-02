@@ -96,9 +96,9 @@ body:has(.pagina--magazzino) :is(.bj3d__msg, .tavolo__messaggio, .mgp-sezione__c
 .tavolo__carta--mano[disabled] { cursor: default; }
 .tavolo__carta:focus-visible { outline: 3px solid var(--cremisi); outline-offset: 3px; }
 .tavolo__azioni { display: flex; justify-content: center; flex-wrap: wrap; gap: .6rem; }
-:is(.tavolo, .soli2d, .mine2d) .tavolo__azione { padding: .7rem 1.1rem; border: 1px solid var(--bianco-40); font: 400 .78rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
-:is(.tavolo, .soli2d, .mine2d) .tavolo__azione:hover:not([disabled]) { background: var(--bianco); color: var(--nero); }
-:is(.tavolo, .soli2d, .mine2d) .tavolo__azione[disabled] { opacity: .35; cursor: default; }
+:is(.tavolo, .soli2d, .mine2d, .sudoku2d) .tavolo__azione { padding: .7rem 1.1rem; border: 1px solid var(--bianco-40); font: 400 .78rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+:is(.tavolo, .soli2d, .mine2d, .sudoku2d) .tavolo__azione:hover:not([disabled]) { background: var(--bianco); color: var(--nero); }
+:is(.tavolo, .soli2d, .mine2d, .sudoku2d) .tavolo__azione[disabled] { opacity: .35; cursor: default; }
 .tavolo__annuncio { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 @keyframes entra-carta { from { opacity: 0; transform: translateY(-1.2rem) rotate(-4deg); } }
 .tavolo .tavolo__carta { animation: entra-carta .28s ease-out both; }
@@ -388,6 +388,41 @@ body:has(.pagina--magazzino) :is(.testata__magazzino, .testata__indice, .tavolo_
 .mine2d__cella[data-n="4"] { color: #b28be0; } .mine2d__cella[data-n="5"] { color: #d8b45a; } .mine2d__cella[data-n="6"] { color: #5fc6c0; }
 .mine2d__cella[data-n="7"] { color: #e8e6e1; } .mine2d__cella[data-n="8"] { color: #9a958c; }
 .mine2d__info { color: var(--bianco-60, rgb(232 230 225 / .6)); }
-:is(.tavolo, .soli2d, .mine2d) .tavolo__azione[aria-pressed="true"], .bj3d__azione[aria-pressed="true"] { background: var(--cremisi); border-color: var(--cremisi); color: #fff; }
+:is(.tavolo, .soli2d, .mine2d, .sudoku2d) .tavolo__azione[aria-pressed="true"], .bj3d__azione[aria-pressed="true"] { background: var(--cremisi); border-color: var(--cremisi); color: #fff; }
 .mine3d__annuncio { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .bj3d__scena:focus-visible { outline: 3px solid var(--cremisi); outline-offset: -3px; }
+
+/* ---------------------------------------------------------------- sudoku: tastierino (3D e 2D) e griglia 2D */
+.sudoku__tastierino { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(9, minmax(0, 3.4rem)); gap: .4rem; justify-content: start; pointer-events: auto; }
+.sudoku__numero {
+    aspect-ratio: 1; min-height: 44px; border: 1px solid rgb(216 180 90 / .5); border-radius: 8px; background: rgb(20 14 8 / .7); color: var(--bianco);
+    font: 700 clamp(1.1rem, 2.4vw, 1.5rem)/1 var(--sans); cursor: pointer; touch-action: manipulation;
+}
+.sudoku__numero:hover:not([disabled]) { background: var(--bianco); color: var(--nero); }
+.sudoku__numero[disabled] { opacity: .25; cursor: default; }
+.sudoku__numero--nota { background: rgb(216 180 90 / .3); }
+.sudoku__numero:focus-visible { outline: 3px solid var(--cremisi); outline-offset: 2px; }
+@media (max-width: 760px) { .sudoku__tastierino { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: .25rem; } .sudoku__numero { min-height: 40px; border-radius: 6px; } }
+.sudoku2d {
+    --c: min(calc((100vw - 2rem) / 9), calc((100dvh - 24rem) / 9), 3.6rem);
+    display: grid; grid-template-rows: auto; grid-auto-rows: auto; gap: 1rem; align-content: start; justify-items: center;
+    padding: 9.5rem 1rem 2rem; min-height: 100dvh;
+    background: radial-gradient(120% 95% at 50% 42%, #3a2a1c 0%, #22170e 60%, #120b06 100%);
+}
+.sudoku2d__griglia { display: grid; background: #3c220e; padding: 4px; gap: 0; border-radius: 4px; box-shadow: 0 1rem 2rem rgb(0 0 0 / .5); }
+.sudoku2d__riga { display: grid; grid-template-columns: repeat(9, var(--c)); }
+.sudoku2d__riga:nth-child(3n):not(:last-child) { border-bottom: 3px solid #3c220e; }
+.sudoku2d__cella {
+    width: var(--c); aspect-ratio: 1; padding: 0; border: 0; border-right: 1px solid rgb(60 34 14 / .4); border-bottom: 1px solid rgb(60 34 14 / .4);
+    background: #d9bf8f; color: #2a1a0c; font: 600 calc(var(--c) * .55)/1 var(--sans); cursor: pointer; touch-action: manipulation; position: relative;
+}
+.sudoku2d__cella:nth-child(3n):not(:last-child) { border-right: 3px solid #3c220e; }
+.sudoku2d__cella--data { color: #000; font-weight: 800; background: #cdb17d; }
+.sudoku2d__cella--vicina { background-image: linear-gradient(rgb(200 16 53 / .12), rgb(200 16 53 / .12)); }
+.sudoku2d__cella--uguale { background-image: linear-gradient(rgb(216 180 90 / .55), rgb(216 180 90 / .55)); }
+.sudoku2d__cella--scelta { background-image: linear-gradient(rgb(200 16 53 / .38), rgb(200 16 53 / .38)); }
+.sudoku2d__cella--errore { color: var(--cremisi); }
+.sudoku2d__cella:focus-visible { outline: 3px solid var(--cremisi); outline-offset: -3px; z-index: 1; }
+.sudoku2d__note { position: absolute; inset: 2px; display: grid; grid-template-columns: repeat(3, 1fr); font: 500 calc(var(--c) * .22)/1 var(--sans); color: #4a3826; place-items: center; }
+.sudoku2d__info { color: var(--bianco-60); }
+.sudoku2d .sudoku__tastierino { justify-content: center; }

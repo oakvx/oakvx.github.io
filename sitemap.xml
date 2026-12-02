@@ -260,4 +260,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://oakvx.github.io/en/magazzino/campo-minato/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://oakvx.github.io/magazzino/campo-minato/"/>
   </url>
+  <url><loc>https://oakvx.github.io/magazzino/sudoku/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://oakvx.github.io/magazzino/sudoku/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oakvx.github.io/en/magazzino/sudoku/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oakvx.github.io/magazzino/sudoku/"/>
+  </url>
+  <url><loc>https://oakvx.github.io/en/magazzino/sudoku/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://oakvx.github.io/magazzino/sudoku/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oakvx.github.io/en/magazzino/sudoku/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oakvx.github.io/magazzino/sudoku/"/>
+  </url>
 </urlset>

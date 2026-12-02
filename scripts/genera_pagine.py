@@ -61,7 +61,8 @@ PERSON = {
         'https://www.instagram.com/oakvx/',
     ],
     'jobTitle': 'Developer e graphic designer',
-    'worksFor': {'@type': 'Organization', 'name': 'Tecnoferrari'},
+    'worksFor': {'@type': 'Organization', 'name': 'TecnoFerrari', 'address': {
+        '@type': 'PostalAddress', 'addressLocality': 'Fiorano Modenese', 'addressRegion': 'MO', 'addressCountry': 'IT'}},
     'homeLocation': {'@type': 'Place', 'name': 'Sassuolo', 'address': {
         '@type': 'PostalAddress', 'addressLocality': 'Sassuolo', 'addressRegion': 'MO', 'addressCountry': 'IT'}},
     'affiliation': {'@type': 'CollegeOrUniversity', 'name': 'Università degli Studi di Modena e Reggio Emilia',

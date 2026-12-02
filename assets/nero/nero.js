@@ -303,6 +303,21 @@
         walk(el);
     }
 
+    /* Chi sono: la rotella scorre di lato tra i pannelli quando il pannello non ha altro da scorrere in verticale. */
+    function initPannelli() {
+        const track = document.querySelector('.pagina--chi');
+        if (!track) return;
+        window.addEventListener('wheel', e => {
+            if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+            if (e.target.closest('.indice, .terminale, input, textarea, [role="dialog"]')) return;
+            const sez = Array.from(track.children).find(c => { const r = c.getBoundingClientRect(); return r.left <= e.clientX && e.clientX < r.right; });
+            const su = e.deltaY < 0;
+            if (sez && (su ? sez.scrollTop > 0 : sez.scrollTop + sez.clientHeight < sez.scrollHeight - 1)) { sez.scrollTop += e.deltaY; e.preventDefault(); return; }
+            e.preventDefault();
+            track.scrollBy({ left: Math.sign(e.deltaY) * track.clientWidth, behavior: 'smooth' });
+        }, { passive: false });
+    }
+
     function initRivela() {
         $$('[data-split]').forEach(splitWords);
         const targets = $$('[data-split], .rivela, .rivela-maschera, .linea-entra');
@@ -2091,6 +2106,7 @@
         initCursore();
         initApertura();
         initRivela();
+        initPannelli();
         initParoleScorrevoli();
         initCopia();
         initDecifra();

@@ -1051,6 +1051,23 @@ html.sparo-arrivo::after {
     .scheda { grid-template-columns: 1fr 1fr; row-gap: 1.4rem; }
 }
 
+/* Chi sono: pagina a slide, ogni sezione e' un pannello a tutto schermo (scorrimento orizzontale). */
+.pagina--chi {
+    display: flex; height: 100vh; height: 100svh;
+    overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    scrollbar-width: none;
+}
+.pagina--chi::-webkit-scrollbar { display: none; }
+.pagina--chi > section {
+    flex: 0 0 100%; width: 100%; min-width: 0; height: 100%;
+    overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
+    scroll-snap-align: start; scroll-snap-stop: always;
+    scrollbar-width: thin;
+}
+.pagina--chi > section:not(.chi-apertura) { padding-top: calc(var(--testata) + 2rem); }
+.pagina--chi > .sezione { padding-bottom: 4rem; }
+
 .ritratto {
     display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gola); row-gap: 2.5rem;
     padding: clamp(3rem, calc(var(--u) * 8), 6.08rem) var(--bordo);

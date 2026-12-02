@@ -284,12 +284,13 @@ body:has(.pagina--magazzino) .testata::before { opacity: 1; background: linear-g
     .pagina--magazzino .bj3d__azioni::-webkit-scrollbar { display: none; }
     .pagina--magazzino .bj3d__azioni > * { flex: 0 0 auto; min-height: 44px; padding: .5rem .9rem; font-size: .8rem; scroll-snap-align: start; border-radius: 10px; }
 }
-/* con il dito le carte si toccano sulla scena: i bottoni-carta escono dalla vista, non dalla tastiera */
-@media (max-width: 760px) and (pointer: coarse) {
-    .pagina--magazzino .bj3d__azioni > .bj3d__azione--carta:not(:focus-visible) {
-        position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; white-space: nowrap;
-    }
+/* le carte si toccano sulla scena: i bottoni-carta (che le ripeterebbero) escono dalla vista, non dalla tastiera;
+   tabulando ricompaiono uno alla volta */
+.pagina--magazzino .bj3d__azioni > .bj3d__azione--carta:not(:focus-visible) {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; white-space: nowrap;
 }
+/* nella scena 3D il saldo sta già nella barra in basso: in testa sarebbe doppio */
+.gioco:has(.bj3d) .gioco__testa .magazzino-saldo { display: none; }
 
 /* le etichette che nel resto del sito sono in monospazio piccolo qui sono in Bricolage: sotto i 13px non si leggono */
 body:has(.pagina--magazzino) :is(.testata__magazzino, .testata__indice, .tavolo__azione, .bj3d__azione, .codice-form label, .codice-form button) { font-size: max(13px, .82rem); }

@@ -308,7 +308,7 @@
     // la festa vera è in 3D (nastro3d.js); senza WebGL, con la modalità calma o se il modulo non parte, il nastro CSS
     function festaScopa(mia) {
         const sotto = mia ? (en ? 'You swept the table' : 'Hai pulito il tavolo') : (en ? `${nomeAltro()} swept the table` : `${nomeAltro()} ha pulito il tavolo`);
-        if (calmo() || !qui || !webgl()) { festaCss(mia); return; }
+        if (calmo() || !qui || !window.OAKVX.tavolo.usa3D()) { festaCss(mia); return; }
         doc.querySelector('.festa-scopa')?.remove();
         fanfara();
         if (navigator.vibrate && mia) try { navigator.vibrate([30, 40, 60]); } catch {}
@@ -435,7 +435,6 @@
         turnoComputer();
     }
 
-    function webgl() { try { const c = doc.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } }
     const qui = doc.currentScript && doc.currentScript.src;
     /* --- in due: server e tempo reale --- */
     const conto = () => window.OAKVX.conto && window.OAKVX.conto.sb;
@@ -473,7 +472,7 @@
         try { const r = await chiama({ azione: 'crea' }); location.href = location.pathname + '?stanza=' + r.codice; }
         catch (e) { nota = e.message; disegna(); }
     }
-    const usa3D = () => webgl() && qui && window.OAKVX.regia && !/[?&]tavolo=2d/.test(location.search);
+    const usa3D = () => qui && window.OAKVX.regia && window.OAKVX.tavolo.usa3D();
     async function avviaOnline() {
         if (usa3D()) await avvia3D().catch(e => { console.warn('scopa 3d non disponibile:', e); avvia2D(); });
         else avvia2D();

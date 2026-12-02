@@ -123,6 +123,12 @@
         return { mostra, annuncia };
     }
 
+    /** La scena 3D si può usare? WebGL c'è e nell'indirizzo non c'è ?tavolo=2d. */
+    function usa3D() {
+        if (/[?&]tavolo=2d/.test(window.location ? window.location.search : '')) return false;
+        try { const c = window.document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; }
+    }
+
     const OAKVX = window.OAKVX || (window.OAKVX = {});
-    OAKVX.tavolo = { monta };
+    OAKVX.tavolo = { monta, usa3D };
 })();

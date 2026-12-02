@@ -177,7 +177,6 @@
         battute.push(esitoUltimo === 'vinto' ? T.dice.vinto : esitoUltimo === 'pari' ? T.dice.pari : T.dice.perso);
     }
 
-    function webgl() { try { const c = doc.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } }
     const qui = doc.currentScript && doc.currentScript.src;
 
     /* --- tavolo 2D: senza WebGL o se la scena 3D non parte --- */
@@ -233,6 +232,6 @@
         scena.parla(s && s.fase === 'giocatore' ? T.dice.carta : T.dice.benvenuto);
     }
 
-    if (webgl() && qui && !/[?&]tavolo=2d/.test(location.search)) avvia3D().catch(e => { console.warn('blackjack 3d non disponibile:', e); avvia2D(); });
+    if (qui && window.OAKVX.tavolo.usa3D()) avvia3D().catch(e => { console.warn('blackjack 3d non disponibile:', e); avvia2D(); });
     else avvia2D();
 })();

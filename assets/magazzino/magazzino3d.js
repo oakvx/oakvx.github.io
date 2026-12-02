@@ -6,7 +6,8 @@ import * as THREE from 'three';
 import { GLTFLoader } from '../../gioco/vendor/three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from '../../gioco/vendor/three/addons/utils/SkeletonUtils.js';
 import { mergeGeometries } from '../../gioco/vendor/three/addons/utils/BufferGeometryUtils.js';
-import { tela, grana, creaMazziere } from './blackjack3d.js';
+import { tela, grana } from './scena3d.js';
+import { creaMazziere } from './blackjack3d.js';
 
 const K = () => window.OAKVX.corsia;
 const calmo = () => document.documentElement.classList.contains('calm');

@@ -48,6 +48,7 @@ PAGE_FILES = [
     "magazzino/scopa/index.html",
     "magazzino/briscola/index.html",
     "magazzino/blackjack/index.html",
+    "magazzino/solitario/index.html",
 ]
 SITEMAP_FILES = [
     "index.html",
@@ -74,6 +75,7 @@ SITEMAP_FILES = [
     "magazzino/scopa/index.html",
     "magazzino/briscola/index.html",
     "magazzino/blackjack/index.html",
+    "magazzino/solitario/index.html",
 ]
 VOID_ELEMENTS = {
     "area", "base", "br", "col", "embed", "hr", "img", "input", "link",

@@ -257,7 +257,9 @@ export async function creaMagazzino(contenitore, { acceso = false, lingua = 'it'
     const ripianoM = mat('#6b4a2a', { roughness: .85 });
     const acciaio = mat('#2b3a4a', { roughness: .45, metalness: .5 }), trave = mat('#c2561c', { roughness: .5, metalness: .3 });
     const PASSO = corsia.PASSO, YA = corsia.Y_RIPIANO_ALTO;
-    const x0 = -.42, unita = PASSO * 4, nUnita = 2, xFine = x0 + unita * nUnita;
+    // le unità di scaffale (quattro casse l'una) crescono con il ripiano più pieno
+    const perLivello = [0, 1].map(l => CASSE.filter(c => c.livello === l).length);
+    const x0 = -.42, unita = PASSO * 4, nUnita = Math.max(2, Math.ceil(Math.max(...perLivello) / 4));
     const quote = [0, YA];                                                         // piani su cui poggiano le casse
     for (let u = 0; u <= nUnita; u++) for (const dz of [-.22, .22]) { const m = scatola(.06, 2.5, .06, acciaio); m.position.set(x0 + u * unita, PAV + 1.25, dz); scena.add(m); }
     for (let u = 0; u < nUnita; u++) {

@@ -240,4 +240,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://oakvx.github.io/en/magazzino/blackjack/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://oakvx.github.io/magazzino/blackjack/"/>
   </url>
+  <url><loc>https://oakvx.github.io/magazzino/solitario/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://oakvx.github.io/magazzino/solitario/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oakvx.github.io/en/magazzino/solitario/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oakvx.github.io/magazzino/solitario/"/>
+  </url>
+  <url><loc>https://oakvx.github.io/en/magazzino/solitario/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://oakvx.github.io/magazzino/solitario/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oakvx.github.io/en/magazzino/solitario/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oakvx.github.io/magazzino/solitario/"/>
+  </url>
 </urlset>

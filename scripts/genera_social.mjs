@@ -29,6 +29,7 @@ const PAGINE = {
     briscola: ['(M.2) MAGAZZINO', '(M.2) WAREHOUSE', 'Bris<em>cola.</em>', 'Bris<em>cola.</em>', 'Carte siciliane, uno contro uno', 'Sicilian cards, one on one'],
     scopa: ['(M.3) MAGAZZINO', '(M.3) WAREHOUSE', 'Sco<em>pa.</em>', 'Sco<em>pa.</em>', 'Settebello, primiera, fino a 11', 'Settebello, primiera, first to 11'],
     'scala-40': ['(M.4) MAGAZZINO', '(M.4) WAREHOUSE', 'Scala <em>40.</em>', 'Scala <em>40.</em>', 'Due mazzi, quattro jolly', 'Two decks, four jokers'],
+    'solitario': ['(M.5) MAGAZZINO', '(M.5) WAREHOUSE', 'Soli<em>tario.</em>', 'Soli<em>taire.</em>', 'Klondike, sette colonne, con calma', 'Klondike, seven columns, no rush'],
     middleman: ['(02.7) PROGETTO', '(02.7) PROJECT', 'middleMan<em>PS4</em>', 'middleMan<em>PS4</em>', 'Ricerca su PS4, ogni affermazione con la sua etichetta', 'PS4 research, every claim tagged'],
     piko: ['(02.5) PROGETTO', '(02.5) PROJECT', 'piko<em>.</em>', 'piko<em>.</em>', 'Un agente locale che chiede il permesso', 'A local agent that asks first'],
     yag: ['(02.6) PROGETTO', '(02.6) PROJECT', 'yag<em>.</em>', 'yag<em>.</em>', 'Un gateway AI in C17', 'An AI gateway in C17'],

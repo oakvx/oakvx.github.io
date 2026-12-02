@@ -40,6 +40,7 @@ PAGES = [
     ('magazzino/scopa/index.html', 'magazzino-scopa', '../../', '/magazzino/scopa/', 'M.3', 'gm.scopa', 'Scopa', False, 'magazzino/magazzino.css magazzino/carte.js magazzino/disegno.js magazzino/deposito.js magazzino/turno.js magazzino/tavolo.js magazzino/regia.js vendor/supabase/supabase.js magazzino/avatar.js magazzino/conto.js magazzino/scopa.js'),
     ('magazzino/briscola/index.html', 'magazzino-briscola', '../../', '/magazzino/briscola/', 'M.2', 'gm.briscola', 'Briscola', False, 'magazzino/magazzino.css magazzino/carte.js magazzino/disegno.js magazzino/deposito.js magazzino/turno.js magazzino/tavolo.js magazzino/briscola.js'),
     ('magazzino/blackjack/index.html', 'magazzino-blackjack', '../../', '/magazzino/blackjack/', 'M.1', 'gm.blackjack', 'Blackjack', False, 'magazzino/magazzino.css magazzino/carte.js magazzino/disegno.js magazzino/deposito.js magazzino/turno.js magazzino/tavolo.js magazzino/regia.js magazzino/blackjack.js vendor/supabase/supabase.js magazzino/avatar.js magazzino/conto.js'),
+    ('magazzino/campo-minato/index.html', 'magazzino-campo-minato', '../../', '/magazzino/campo-minato/', 'M.6', 'gm.campominato', 'Campo minato', False, 'magazzino/magazzino.css magazzino/carte.js magazzino/deposito.js magazzino/tavolo.js magazzino/campominato.js'),
     ('magazzino/solitario/index.html', 'magazzino-solitario', '../../', '/magazzino/solitario/', 'M.5', 'gm.solitario', 'Solitario', False, 'magazzino/magazzino.css magazzino/carte.js magazzino/disegno.js magazzino/deposito.js magazzino/turno.js magazzino/tavolo.js magazzino/regia.js magazzino/solitario.js'),
 ]
 
@@ -103,6 +104,8 @@ SEO_NUOVE = {
                     'Free online Scopa against the computer | oakvx', 'Play Scopa online for free with Sicilian cards: settebello, primiera and sweeps, first to 11 against the computer. No sign-up.', 'scopa'),
     '/magazzino/scala-40/': ('Scala 40 online gratis contro il computer | oakvx', 'Scala 40 gratis nel browser contro il computer: due mazzi, quattro jolly, si apre con 40 punti. Senza registrarsi.',
                     'Free online Scala 40 against the computer | oakvx', 'Free Scala 40 in the browser against the computer: two decks, four jokers, open with 40 points. No sign-up.', 'scala-40'),
+    '/magazzino/campo-minato/': ('Campo minato online gratis in 3D | oakvx', 'Campo minato gratis nel browser, in 3D: tre livelli, il primo tocco non scoppia mai, bandierine con un tocco lungo e record salvato. Senza registrarsi.',
+                    'Free online Minesweeper in 3D | oakvx', 'Free Minesweeper in the browser, in 3D: three levels, the first tap never blows up, long-press flags and a saved record. No sign-up.', 'campo-minato'),
     '/magazzino/solitario/': ('Solitario online gratis (Klondike) in 3D | oakvx', 'Solitario Klondike gratis nel browser, in 3D: sette colonne, quattro basi, si gira una carta o tre. Tocchi una carta e va da sola. Senza registrarsi.',
                     'Free online Solitaire (Klondike) in 3D | oakvx', 'Free Klondike solitaire in the browser, in 3D: seven columns, four foundations, draw one or three. Tap a card and it moves by itself. No sign-up.', 'solitario'),
     '/magazzino/': ('Giochi di carte gratis nel browser | Magazzino di oakvx', 'Il Magazzino di oakvx: carte siciliane, blackjack con gettoni finti e classici da giocare nel browser. Gratis, senza registrarsi.',
@@ -141,6 +144,8 @@ SCHEMA_NUOVE = {
                           'gioco': ('Scopa', 'Gioco di carte')},
     '/magazzino/scala-40/': {'tipo': 'WebPage', 'briciole': [('Magazzino', '/magazzino/'), ('Scala 40', '/magazzino/scala-40/')],
                              'gioco': ('Scala 40', 'Gioco di carte')},
+    '/magazzino/campo-minato/': {'tipo': 'WebPage', 'briciole': [('Magazzino', '/magazzino/'), ('Campo minato', '/magazzino/campo-minato/')],
+                                'gioco': ('Campo minato', 'Rompicapo')},
     '/magazzino/solitario/': {'tipo': 'WebPage', 'briciole': [('Magazzino', '/magazzino/'), ('Solitario', '/magazzino/solitario/')],
                              'gioco': ('Solitario', 'Gioco di carte')},
 }

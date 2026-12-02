@@ -14,10 +14,10 @@
         { id: 'scopa', codice: 'A-03', nome: 'Scopa', nomeEn: 'Scopa', emblema: 'scopa', aperta: true, href: 'scopa/', livello: 0 },
         { id: 'scala-40', codice: 'A-04', nome: 'Scala 40', nomeEn: 'Scala 40', emblema: 'scala', aperta: true, href: 'scala-40/', livello: 0 },
         { id: 'solitario', codice: 'A-05', nome: 'Solitario', nomeEn: 'Solitaire', emblema: 'carta-sola', aperta: true, href: 'solitario/', livello: 0 },
+        { id: 'campo-minato', codice: 'A-06', nome: 'Campo minato', nomeEn: 'Minesweeper', emblema: 'mina', aperta: true, href: 'campo-minato/', livello: 0 },
         { id: 'roulette', codice: 'B-01', nome: 'Roulette', nomeEn: 'Roulette', emblema: 'ruota', aperta: false, href: null, livello: 1 },
         { id: 'texas', codice: 'B-02', nome: 'Texas hold’em', nomeEn: 'Texas hold’em', emblema: 'cappello', aperta: false, href: null, livello: 1 },
         { id: 'sudoku', codice: 'B-04', nome: 'Sudoku', nomeEn: 'Sudoku', emblema: 'blocco-sudoku', aperta: false, href: null, livello: 1 },
-        { id: 'campo-minato', codice: 'B-05', nome: 'Campo minato', nomeEn: 'Minesweeper', emblema: 'mina', aperta: false, href: null, livello: 1 },
         { id: 'dama', codice: 'B-06', nome: 'Dama', nomeEn: 'Draughts', emblema: 'pedina', aperta: false, href: null, livello: 1 },
         { id: 'forza-4', codice: 'B-07', nome: 'Forza 4', nomeEn: 'Four in a row', emblema: 'disco-forza-4', aperta: false, href: null, livello: 1 }
     ];

@@ -238,6 +238,7 @@ export async function creaBase(contenitore, { inquadra, lampada: L = {}, muro = 
     raf = requestAnimationFrame(ciclo);
 
     /* tocchi: bersagli() restituisce i mesh toccabili; su(mesh|null) quando il mouse ci passa sopra; tocca(mesh, evento) al clic.
+       lungo(mesh), se c'è: tasto destro o dito tenuto giù (450 ms), e il clic che segue non conta.
        Un trascinamento (più di 8 px) non vale come tocco. */
     const raggio = new THREE.Raycaster(), punto = new THREE.Vector2();
     function colpito(e, lista) {
@@ -247,16 +248,32 @@ export async function creaBase(contenitore, { inquadra, lampada: L = {}, muro = 
         const hit = raggio.intersectObjects(lista, false)[0];
         return hit ? hit.object : null;
     }
-    function tocchi({ bersagli, su, tocca, puntatore = m => !!m }) {
+    function tocchi({ bersagli, su, tocca, lungo, puntatore = m => !!m }) {
         const el = renderer.domElement;
-        let giu = null, sopra = null;
-        el.addEventListener('pointerdown', e => { giu = { x: e.clientX, y: e.clientY }; });
+        let giu = null, sopra = null, timer = 0, usato = false;
+        const ferma = () => { clearTimeout(timer); timer = 0; };
+        el.addEventListener('pointerdown', e => {
+            giu = { x: e.clientX, y: e.clientY }; usato = false; ferma();
+            if (lungo && e.pointerType !== 'mouse') {
+                timer = setTimeout(() => { timer = 0; const m = colpito(giu, bersagli()); if (m) { usato = true; lungo(m); if (navigator.vibrate) navigator.vibrate(15); } }, 450);
+            }
+        });
+        el.addEventListener('pointerup', ferma);
+        el.addEventListener('pointercancel', ferma);
         el.addEventListener('click', e => {
+            if (usato) { usato = false; return; }
             if (giu && Math.hypot(e.clientX - giu.x, e.clientY - giu.y) > 8) return;
             const m = colpito(e, bersagli());
             if (m) tocca(m, e);
         });
+        if (lungo) el.addEventListener('contextmenu', e => {
+            e.preventDefault(); ferma();
+            if (usato) return;
+            const m = colpito(e, bersagli());
+            if (m) lungo(m);
+        });
         el.addEventListener('pointermove', e => {
+            if (giu && timer && Math.hypot(e.clientX - giu.x, e.clientY - giu.y) > 8) ferma();
             if (e.pointerType !== 'mouse') return;
             const m = colpito(e, bersagli());
             if (m !== sopra) { sopra = m; if (su) su(m); }

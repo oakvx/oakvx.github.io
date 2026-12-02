@@ -66,7 +66,8 @@ def aggiungi(g):
     # build inglese, sitemap, controlli
     t = leggi('scripts/build_static.py')
     if f'"{pagina}"' not in t:
-        t = t.replace('    "magazzino/blackjack/index.html",\n]', f'    "magazzino/blackjack/index.html",\n    "{pagina}",\n]')
+        # in fondo a ognuna delle due liste, dopo l'ultima pagina del Magazzino
+        t = re.sub(r'(    "magazzino/[^"]+/index\.html",\n)(\])', lambda m: m.group(1) + f'    "{pagina}",\n' + m.group(2), t)
         scrivi('scripts/build_static.py', t)
     dopo('scripts/check_site.py', '    "magazzino/scala-40/index.html",', f'    "{pagina}",\n', f'"{pagina}"')
 

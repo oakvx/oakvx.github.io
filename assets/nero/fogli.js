@@ -129,7 +129,8 @@ function avvia() {
     fogli.forEach(f => { const [mx, my] = meta(f.p.z); f.p.x = r(-mx, mx) * 1.1; f.p.y = r(-my, my) * 1.1; });
 
     /* ---------- vento dallo scorrimento ---------- */
-    let ultimoX = track.scrollLeft, vento = 0, raffica = 0, mouseX = 0, mouseY = 0;
+    const posizione = () => (window.__chiX ?? scrollY);
+    let ultimoX = posizione(), vento = 0, raffica = 0, mouseX = 0, mouseY = 0;
     addEventListener('pointermove', e => { mouseX = e.clientX / W * 2 - 1; mouseY = e.clientY / H * 2 - 1; }, { passive: true });
 
     const m4 = new THREE.Matrix4(), qq = new THREE.Quaternion(), sc = new THREE.Vector3();
@@ -145,7 +146,7 @@ function avvia() {
         const fermo = calm();
         const t = tempo;
 
-        const x = track.scrollLeft;
+        const x = posizione();
         const vel = (x - ultimoX) / Math.max(dt, 1e-3) / Math.max(W, 1); // larghezze schermo al secondo
         ultimoX = x;
         // il vento insegue la velocità, la raffica decade più lenta: i fogli continuano a volare dopo lo stop

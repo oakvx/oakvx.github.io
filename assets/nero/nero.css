@@ -1051,31 +1051,73 @@ html.sparo-arrivo::after {
     .scheda { grid-template-columns: 1fr 1fr; row-gap: 1.4rem; }
 }
 
-/* Chi sono: pagina a slide, ogni sezione e' un pannello a tutto schermo (scorrimento orizzontale). */
-.pagina--chi {
-    display: flex; height: 100vh; height: 100svh;
-    overflow-x: auto; overflow-y: hidden;
-    scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
-    scrollbar-width: none;
+/* Chi sono: nastro orizzontale continuo. Senza JavaScript, o sotto gli 821px, la pagina resta verticale. */
+.pagina--chi:not(.orizzontale) .chi-pista,
+.pagina--chi:not(.orizzontale) .chi-nastro { display: contents; }
+.pagina--chi.orizzontale .chi-pista {
+    position: sticky; top: 0;
+    height: 100vh; height: 100svh;
+    overflow: hidden;
 }
-.pagina--chi::-webkit-scrollbar { display: none; }
-.pagina--chi > section {
-    flex: 0 0 100%; width: 100%; min-width: 0; height: 100%;
-    overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
-    scroll-snap-align: start; scroll-snap-stop: always;
-    scrollbar-width: thin;
+.pagina--chi.orizzontale .chi-nastro {
+    display: flex; align-items: stretch;
+    width: max-content; height: 100%;
+    will-change: transform;
 }
-.pagina--chi > section:not(.chi-apertura) { padding-top: calc(var(--testata) + 2rem); }
-.pagina--chi > .sezione { padding-bottom: 4rem; }
-.pagina--chi > section > * {
-    --k: .14;
-    translate: calc(var(--off, 0) * var(--k) * 100vw) 0;
-    opacity: calc(.15 + var(--vis, 1) * .85);
-    will-change: translate, opacity;
+.pagina--chi.orizzontale .chi-nastro > * {
+    flex: none; width: 100vw; height: 100%;
+    padding-top: calc(var(--testata) + clamp(.5rem, 2.2vh, 1.5rem));
+    padding-bottom: clamp(3rem, 7vh, 4.5rem);
+    align-content: center;
+    overflow: clip;
 }
-.pagina--chi > section > *:nth-child(2n) { --k: .26; }
-.pagina--chi > section > *:nth-child(3n) { --k: .38; }
-html.calm .pagina--chi > section > * { translate: none; opacity: 1; }
+.pagina--chi.orizzontale .chi-nastro > .sezione:not(.terminale) {
+    display: flex; flex-direction: column; justify-content: center;
+}
+.pagina--chi.orizzontale .sezione-testa { margin-bottom: clamp(1.5rem, 4.5vh, 3.2rem); }
+.pagina--chi.orizzontale .lato:nth-child(2) { margin-top: clamp(2rem, 8vh, 8rem); }
+.pagina--chi.orizzontale .lato:nth-child(3) { margin-top: clamp(4rem, 16vh, 16rem); }
+.pagina--chi.orizzontale .idiomi { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gola); }
+.pagina--chi.orizzontale .chi-nastro > .ritratto { width: 86vw; }
+.pagina--chi.orizzontale .chi-nastro > .prossimo {
+    width: 72vw;
+    display: flex; flex-direction: column; justify-content: center; gap: 1rem;
+    border-top: 0; border-left: 1px solid var(--linea);
+}
+
+/* Il percorso: i sei capitoli in fila, uno dopo l'altro. */
+.pagina--chi.orizzontale .chi-nastro > .sezione:has(.capitoli) {
+    width: auto;
+    flex-direction: row; align-items: center; gap: 6vw;
+    padding-right: 8vw;
+}
+.pagina--chi.orizzontale section:has(.capitoli) > .sezione-testa {
+    flex: 0 0 min(32rem, 38vw);
+    display: grid; grid-template-columns: 1fr; margin: 0;
+}
+.pagina--chi.orizzontale section:has(.capitoli) > .sezione-testa > * { grid-column: 1 / -1; }
+.pagina--chi.orizzontale .capitoli { flex: none; display: flex; align-items: center; gap: 4vw; }
+.pagina--chi.orizzontale .capitolo {
+    flex: 0 0 min(30rem, 34vw);
+    grid-template-columns: 1fr; row-gap: 1.1rem;
+    padding: 0 0 0 2rem;
+    border-top: 0; border-left: 1px solid var(--linea);
+}
+.pagina--chi.orizzontale .capitolo > *,
+.pagina--chi.orizzontale .capitolo:nth-child(even) > * { grid-column: 1 / -1; grid-row: auto; text-align: left; }
+.pagina--chi.orizzontale .capitolo:nth-child(even) .capitolo__citazione {
+    border-right: 0; border-left: 1px solid var(--cremisi); padding: 0 0 0 1.2rem;
+}
+.pagina--chi.orizzontale .capitolo__num { font-size: clamp(2.6rem, 6vh, 4.2rem); }
+.pagina--chi.orizzontale .capitolo__corpo { font-size: .95em; }
+.pagina--chi.orizzontale .capitolo__citazione { font-size: clamp(1.05rem, 2.4vh, 1.35rem); }
+.pagina--chi.orizzontale .capitolo__testa h3 { font-size: clamp(1.8rem, 4.4vh, 2.8rem); }
+
+/* Parallasse leggera: i blocchi scorrono a velocità un po' diverse. */
+.pagina--chi.orizzontale .chi-nastro > section > *:not(.capitoli),
+.pagina--chi.orizzontale .capitolo { translate: calc(var(--off, 0) * 100vw) 0; }
+.pagina--chi.orizzontale.misura .chi-nastro > section > *,
+.pagina--chi.orizzontale.misura .capitolo { translate: none; }
 
 /* Fogli di carta in three.js, dietro il contenuto. */
 .fogli {
@@ -1091,6 +1133,9 @@ html.calm .pagina--chi > section > * { translate: none; opacity: 1; }
 .pannelli-indice i { display: block; width: clamp(5rem, 14vw, 11rem); height: 1px; background: var(--linea); }
 .pannelli-indice b { display: block; height: 100%; background: var(--cremisi); transform-origin: 0 50%; transform: scaleX(0); }
 .pannelli-indice [data-n] { color: var(--bianco); }
+.pannelli-indice { transition: opacity .3s; }
+.pannelli-indice.nascosto { opacity: 0; }
+.pagina--chi:not(.orizzontale) ~ .pannelli-indice { display: none; }
 
 .ritratto {
     display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gola); row-gap: 2.5rem;

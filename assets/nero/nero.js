@@ -303,104 +303,114 @@
         walk(el);
     }
 
-    /* Chi sono: pannelli orizzontali con scorrimento a molla e parallasse.
-       La rotella scorre il pannello in verticale finché può, poi passa al successivo. */
+    /* Chi sono: un nastro orizzontale continuo. La pagina scorre in verticale come sempre
+       (rotella, tastiera, barra, scroll morbido), una pista ferma sullo schermo traduce
+       quello scorrimento in movimento laterale. Sotto gli 821px resta tutto verticale. */
     function initPannelli() {
-        const track = document.querySelector('.pagina--chi');
-        if (!track) return;
-        const pannelli = Array.from(track.children).filter(c => c.matches('section'));
-        const n = pannelli.length;
-        let corrente = track.scrollLeft, meta = corrente, inMoto = false, bloccoFino = 0;
-        const vert = new Map(); // obiettivo verticale per pannello
-        const larg = () => track.clientWidth;
-        const indice = () => Math.round(track.scrollLeft / larg());
+        const main = $('.pagina--chi');
+        if (!main) return;
+        const largo = matchMedia('(min-width: 821px)');
+        const pista = document.createElement('div');
+        const nastro = document.createElement('div');
+        pista.className = 'chi-pista';
+        nastro.className = 'chi-nastro';
+        while (main.firstChild) nastro.append(main.firstChild);
+        pista.append(nastro);
+        main.append(pista);
 
+        const sezioni = $$(':scope > section, :scope > a', nastro);
+        const n = sezioni.length;
         const contatore = document.createElement('div');
         contatore.className = 'pannelli-indice t-meta';
         contatore.setAttribute('aria-hidden', 'true');
         contatore.innerHTML = '<span data-n>01</span><i><b></b></i><span>' + String(n).padStart(2, '0') + '</span>';
         document.body.append(contatore);
-        const numero = contatore.querySelector('[data-n]'), barra = contatore.querySelector('b');
+        const numero = $('[data-n]', contatore), barra = $('b', contatore);
 
-        function parallasse() {
-            const x = track.scrollLeft, w = larg();
-            pannelli.forEach((p, i) => {
-                const off = Math.max(-1.2, Math.min(1.2, (i * w - x) / w));
-                p.style.setProperty('--off', off.toFixed(4));
-                p.style.setProperty('--vis', (1 - Math.min(1, Math.abs(off))).toFixed(4));
+        let attivo = false, maxX = 0, x = 0, inizio = 0, pezzi = [], centri = [];
+        const obiettivo = () => Math.max(0, Math.min(maxX, scrollY - inizio));
+
+        function misura() {
+            attivo = largo.matches;
+            main.classList.toggle('orizzontale', attivo);
+            if (!attivo) {
+                main.style.height = ''; nastro.style.transform = ''; window.__chiX = null;
+                pezzi.forEach(p => p.el.style.setProperty('--off', '0')); pezzi = [];
+                return;
+            }
+            main.classList.add('misura');
+            nastro.style.transform = 'none';
+            maxX = Math.max(0, nastro.scrollWidth - innerWidth);
+            main.style.height = (maxX + innerHeight) + 'px';
+            inizio = main.getBoundingClientRect().top + scrollY;
+            // parallasse: ogni blocco interno scorre a una velocità un po' diversa
+            pezzi = $$(':scope > section > *:not(.capitoli), .capitolo', nastro).map((el, i) => {
+                const r = el.getBoundingClientRect();
+                return { el, c: r.left + r.width / 2, k: [.015, .035, .06][i % 3] };
             });
-            const pos = x / Math.max(1, w * (n - 1));
-            barra.style.transform = 'scaleX(' + pos.toFixed(4) + ')';
-            numero.textContent = String(Math.min(n, indice() + 1)).padStart(2, '0');
+            centri = sezioni.map(s => { const r = s.getBoundingClientRect(); return r.left + r.width / 2; });
+            main.classList.remove('misura');
+            x = obiettivo();
+            disegna();
+        }
+
+        function disegna() {
+            nastro.style.transform = 'translate3d(' + (-x).toFixed(2) + 'px,0,0)';
+            window.__chiX = x;
+            const fermo = calm(), w = innerWidth;
+            for (const p of pezzi) {
+                const off = Math.max(-1.5, Math.min(1.5, (p.c - x - w / 2) / w));
+                p.el.style.setProperty('--off', fermo ? '0' : (off * p.k).toFixed(4));
+            }
+            let vicino = 0, d = Infinity;
+            centri.forEach((c, i) => { const dd = Math.abs(c - x - w / 2); if (dd < d) { d = dd; vicino = i; } });
+            numero.textContent = String(vicino + 1).padStart(2, '0');
+            barra.style.transform = 'scaleX(' + (maxX ? x / maxX : 0).toFixed(4) + ')';
+            const fine = main.getBoundingClientRect().bottom;
+            contatore.classList.toggle('nascosto', fine < innerHeight * .9);
         }
 
         let ultimo = performance.now();
         function passo(ora) {
+            requestAnimationFrame(passo);
             const dt = Math.min(.05, (ora - ultimo) / 1000); ultimo = ora;
-            const k = 1 - Math.exp(-dt * (calm() ? 40 : 7.5));
-            let attivo = false;
-            if (inMoto) {
-                corrente += (meta - corrente) * k;
-                if (Math.abs(meta - corrente) < .5) { corrente = meta; inMoto = false; track.style.scrollSnapType = ''; }
-                else attivo = true;
-                track.scrollLeft = corrente;
-            }
-            vert.forEach((obj, p) => {
-                const d = obj - p.scrollTop;
-                if (Math.abs(d) < .5) { p.scrollTop = obj; vert.delete(p); return; }
-                p.scrollTop += d * Math.min(1, k * 1.6); attivo = true;
-            });
-            parallasse();
-            if (attivo) requestAnimationFrame(passo); else motore = 0;
-        }
-        let motore = 0;
-        const sveglia = () => { if (!motore) { ultimo = performance.now(); motore = requestAnimationFrame(passo); } };
-
-        function vai(i) {
-            i = Math.max(0, Math.min(n - 1, i));
-            if (!inMoto) corrente = track.scrollLeft;
-            meta = i * larg();
-            inMoto = true;
-            track.style.scrollSnapType = 'none';
-            sveglia();
+            if (!attivo) return;
+            const meta = obiettivo();
+            if (Math.abs(meta - x) < .1) { if (x !== meta) { x = meta; disegna(); } return; }
+            x += (meta - x) * (calm() ? 1 : 1 - Math.exp(-dt * 9));
+            disegna();
         }
 
-        window.addEventListener('wheel', e => {
-            if (e.ctrlKey || e.defaultPrevented) return;
-            if (e.target.closest('.indice, .terminale, input, textarea, [role="dialog"]')) return;
-            const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-            if (!d) return;
-            e.preventDefault();
-            const corr = inMoto ? Math.round(meta / larg()) : indice();
-            const p = pannelli[corr];
-            if (p && Math.abs(e.deltaY) >= Math.abs(e.deltaX)) {
-                const obj = vert.has(p) ? vert.get(p) : p.scrollTop;
-                const max = p.scrollHeight - p.clientHeight;
-                const dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
-                if ((dy > 0 && obj < max - 1) || (dy < 0 && obj > 0)) {
-                    vert.set(p, Math.max(0, Math.min(max, obj + dy)));
-                    sveglia();
-                    return;
-                }
-            }
-            const ora = performance.now();
-            if (ora < bloccoFino) { bloccoFino = ora + 180; return; } // coda dell'inerzia del trackpad
-            bloccoFino = ora + 520;
-            vai(corr + Math.sign(d));
-        }, { passive: false });
-
-        document.addEventListener('keydown', e => {
-            if (e.target.closest('input, textarea, [contenteditable], .terminale')) return;
-            const corr = inMoto ? Math.round(meta / larg()) : indice();
-            if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); vai(corr + 1); }
-            else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); vai(corr - 1); }
-            else if (e.key === 'Home') { e.preventDefault(); vai(0); }
-            else if (e.key === 'End') { e.preventDefault(); vai(n - 1); }
+        // ancore (#siti-web) e focus da tastiera: si scorre la pagina fino al punto giusto del nastro
+        function portaA(el, liscio) {
+            if (!attivo || !el || !nastro.contains(el)) return false;
+            pista.scrollLeft = 0;
+            const r = el.getBoundingClientRect();
+            const sx = Math.max(0, Math.min(maxX, x + r.left - innerWidth * .12));
+            scrollTo({ top: inizio + sx, behavior: liscio && !calm() ? 'smooth' : 'instant' });
+            return true;
+        }
+        const daHash = liscio => { try { portaA(document.getElementById(decodeURIComponent(location.hash.slice(1))), liscio); } catch {} };
+        document.addEventListener('click', e => {
+            const a = e.target.closest('a[href*="#"]');
+            if (!a || a.pathname !== location.pathname) return;
+            const el = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+            if (portaA(el, true)) { e.preventDefault(); history.pushState(null, '', a.hash); }
+        });
+        addEventListener('hashchange', () => daHash(true));
+        nastro.addEventListener('focusin', e => {
+            pista.scrollLeft = 0;
+            const r = e.target.getBoundingClientRect();
+            if (r.left < 0 || r.right > innerWidth) portaA(e.target, false);
         });
 
-        track.addEventListener('scroll', () => { if (!inMoto) requestAnimationFrame(parallasse); }, { passive: true });
-        addEventListener('resize', () => { inMoto = false; track.style.scrollSnapType = ''; parallasse(); });
-        parallasse();
+        let rt = 0;
+        addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(misura, 120); });
+        largo.addEventListener('change', misura);
+        document.fonts?.ready.then(misura);
+        addEventListener('load', () => { misura(); if (location.hash) daHash(false); });
+        misura();
+        requestAnimationFrame(passo);
     }
 
     function initRivela() {

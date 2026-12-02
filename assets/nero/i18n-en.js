@@ -672,7 +672,7 @@ window.OAKVX_EN = {
     'about.c5text': 'Software and automation apprentice: I supported PLC programming and the development of software for industrial systems.',
     'about.c5text2': 'I wrote T-SQL scripts on Microsoft SQL Server for data backup, management and archiving, and studied how PLC logic, application software and databases connect.',
     'about.c5quote': 'Code that moves real machines teaches you to take nothing for granted.',
-    'about.c6date': 'today · Fiorano Modenese',
+    'about.c6date': 'Dec 2026 — today · Fiorano Modenese',
     'about.c6': 'Today',
     'about.c6text': "I work as a developer at TecnoFerrari in Fiorano Modenese and study Computer Engineering at the University of Modena and Reggio Emilia. In my spare time I build my own things, and there's always spare time.",
     'about.c6quote': 'Not everything went smoothly the first time. But it went.',

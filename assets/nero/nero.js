@@ -95,6 +95,11 @@
 
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     const calm = () => reduce.matches || root.classList.contains('paused');
+    // Nastro orizzontale attivo: le posizioni "in vista" si leggono in larghezza invece che in altezza.
+    let nastroOrizz = false;
+    const inVista = r => nastroOrizz
+        ? { top: r.left, bottom: r.right, size: r.width, H: innerWidth }
+        : { top: r.top, bottom: r.bottom, size: r.height, H: innerHeight };
     const finePointer = matchMedia('(pointer: fine) and (hover: hover)');
 
     /* ----------------------------------------------------------------------
@@ -303,22 +308,25 @@
         walk(el);
     }
 
-    /* Chi sono: un nastro orizzontale continuo. La pagina scorre in verticale come sempre
-       (rotella, tastiera, barra, scroll morbido), una pista ferma sullo schermo traduce
-       quello scorrimento in movimento laterale. Sotto gli 821px resta tutto verticale. */
+    /* Nastro orizzontale continuo, su tutte le pagine tranne giochi, archivio e testi legali.
+       La pagina scorre in verticale come sempre (rotella, tastiera, barra, scroll morbido),
+       una pista ferma sullo schermo traduce quello scorrimento in movimento laterale.
+       Una sezione più alta dello schermo dispone il contenuto in colonne affiancate.
+       Sotto gli 821px resta tutto verticale. */
     function initPannelli() {
-        const main = $('.pagina--chi');
-        if (!main) return;
+        const main = $('main.pagina');
+        const pagina = document.body.dataset.pagina || '';
+        if (!main || /^(magazzino|com-era|classic|crediti|privacy|404)/.test(pagina)) return;
         const largo = matchMedia('(min-width: 821px)');
         const pista = document.createElement('div');
         const nastro = document.createElement('div');
-        pista.className = 'chi-pista';
-        nastro.className = 'chi-nastro';
+        pista.className = 'oriz-pista';
+        nastro.className = 'oriz-nastro';
         while (main.firstChild) nastro.append(main.firstChild);
         pista.append(nastro);
         main.append(pista);
 
-        const sezioni = $$(':scope > section, :scope > a', nastro);
+        const sezioni = Array.from(nastro.children);
         const n = sezioni.length;
         const contatore = document.createElement('div');
         contatore.className = 'pannelli-indice t-meta';
@@ -327,29 +335,91 @@
         document.body.append(contatore);
         const numero = $('[data-n]', contatore), barra = $('b', contatore);
 
-        let attivo = false, maxX = 0, x = 0, inizio = 0, pezzi = [], centri = [];
+        let maxX = 0, x = 0, inizio = 0, pezzi = [], centri = [], ultimaMisura = 0;
         const obiettivo = () => Math.max(0, Math.min(maxX, scrollY - inizio));
 
+        function azzera() {
+            sezioni.forEach(s => { s.classList.remove('nastro-colonne', 'nastro-blocco', 'nastro-riga', 'nastro-libera'); s.style.width = ''; });
+            $$('.nastro-una, .nastro-fila', nastro).forEach(el => el.classList.remove('nastro-una', 'nastro-fila'));
+            pezzi.forEach(p => p.el.style.setProperty('--off', '0'));
+            pezzi = [];
+        }
+
         function misura() {
-            attivo = largo.matches;
-            main.classList.toggle('orizzontale', attivo);
-            if (!attivo) {
+            azzera();
+            nastroOrizz = largo.matches;
+            main.classList.remove('orizzontale');
+            if (nastroOrizz) {
+                // solo le sezioni nate come blocchi semplici si centrano in verticale; le griglie restano griglie
+                const blocchi = sezioni.filter(s => getComputedStyle(s).display === 'block');
+                blocchi.forEach(s => s.classList.add('nastro-blocco'));
+            }
+            main.classList.toggle('orizzontale', nastroOrizz);
+            if (!nastroOrizz) {
                 main.style.height = ''; nastro.style.transform = ''; window.__chiX = null;
-                pezzi.forEach(p => p.el.style.setProperty('--off', '0')); pezzi = [];
                 return;
             }
             main.classList.add('misura');
             nastro.style.transform = 'none';
+            // sezioni troppo alte: prima più larghe, mantenendo il loro disegno; se non basta, colonne affiancate
+            const sta = s => s.scrollHeight <= s.clientHeight + 2;
+            const unaColonna = radice => [radice, ...radice.querySelectorAll('*')].forEach(el => {
+                const cs = getComputedStyle(el);
+                if (cs.display.endsWith('grid') && cs.gridTemplateColumns.split(' ').length > 2) el.classList.add('nastro-una');
+            });
+            sezioni.forEach(s => {
+                if (sta(s)) return;
+                for (const f of [1.35, 1.7, 2.1]) {
+                    s.style.width = Math.round(innerWidth * f) + 'px';
+                    if (sta(s)) return;
+                }
+                s.style.width = '';
+                if (s.tagName === 'FIGURE') return; // le figure si adattano all'altezza via CSS, non si spezzano
+                // intestazione a sinistra e schede in fila, come i capitoli di "Chi sono"
+                const fila = Array.from(s.children)
+                    .filter(c => !c.matches('.sezione-testa') && c.children.length >= 3)
+                    .sort((a, b) => b.offsetHeight - a.offsetHeight)[0];
+                if (fila) {
+                    s.classList.add('nastro-riga');
+                    fila.classList.add('nastro-fila');
+                    Array.from(s.children).forEach(c => { if (c !== fila) unaColonna(c); });
+                    Array.from(fila.children).forEach(unaColonna);
+                    if (sta(s)) return;
+                    s.classList.toggle('nastro-riga', false);
+                    fila.classList.toggle('nastro-fila', false);
+                    $$('.nastro-una', s).forEach(el => el.classList.toggle('nastro-una', false));
+                }
+                // intestazione a sinistra e il resto intero a destra (una scheda grande, non una serie)
+                if (s.querySelector(':scope > .sezione-testa')) {
+                    s.classList.add('nastro-riga', 'nastro-libera');
+                    unaColonna(s.querySelector(':scope > .sezione-testa'));
+                    if (sta(s)) return;
+                    s.classList.toggle('nastro-riga', false);
+                    s.classList.toggle('nastro-libera', false);
+                    $$('.nastro-una', s).forEach(el => el.classList.toggle('nastro-una', false));
+                }
+                s.classList.add('nastro-colonne');
+                unaColonna(s);
+                const bordo = parseFloat(getComputedStyle(s).paddingLeft) || 0;
+                const sx = s.getBoundingClientRect().left;
+                let destra = 0;
+                s.querySelectorAll('*').forEach(el => {
+                    const r = el.getBoundingClientRect();
+                    if (r.width && r.height && r.right > destra) destra = r.right;
+                });
+                s.style.width = Math.ceil(Math.max(innerWidth, destra - sx + bordo)) + 'px';
+            });
             maxX = Math.max(0, nastro.scrollWidth - innerWidth);
             main.style.height = (maxX + innerHeight) + 'px';
             inizio = main.getBoundingClientRect().top + scrollY;
             // parallasse: ogni blocco interno scorre a una velocità un po' diversa
-            pezzi = $$(':scope > section > *:not(.capitoli), .capitolo', nastro).map((el, i) => {
+            pezzi = $$(':scope > :not(.nastro-colonne) > *:not(.capitoli), .capitolo', nastro).map((el, i) => {
                 const r = el.getBoundingClientRect();
                 return { el, c: r.left + r.width / 2, k: [.015, .035, .06][i % 3] };
             });
             centri = sezioni.map(s => { const r = s.getBoundingClientRect(); return r.left + r.width / 2; });
             main.classList.remove('misura');
+            ultimaMisura = performance.now();
             x = obiettivo();
             disegna();
         }
@@ -368,22 +438,24 @@
             barra.style.transform = 'scaleX(' + (maxX ? x / maxX : 0).toFixed(4) + ')';
             const fine = main.getBoundingClientRect().bottom;
             contatore.classList.toggle('nascosto', fine < innerHeight * .9);
+            // gli effetti legati alla posizione (parole, figure, condensa) si ricalcolano col nastro
+            dispatchEvent(new CustomEvent('nero:nastro'));
         }
 
         let ultimo = performance.now();
         function passo(ora) {
             requestAnimationFrame(passo);
             const dt = Math.min(.05, (ora - ultimo) / 1000); ultimo = ora;
-            if (!attivo) return;
+            if (!nastroOrizz) return;
             const meta = obiettivo();
             if (Math.abs(meta - x) < .1) { if (x !== meta) { x = meta; disegna(); } return; }
             x += (meta - x) * (calm() ? 1 : 1 - Math.exp(-dt * 9));
             disegna();
         }
 
-        // ancore (#siti-web) e focus da tastiera: si scorre la pagina fino al punto giusto del nastro
+        // ancore e focus da tastiera: si scorre la pagina fino al punto giusto del nastro
         function portaA(el, liscio) {
-            if (!attivo || !el || !nastro.contains(el)) return false;
+            if (!nastroOrizz || !el || !nastro.contains(el)) return false;
             pista.scrollLeft = 0;
             const r = el.getBoundingClientRect();
             const sx = Math.max(0, Math.min(maxX, x + r.left - innerWidth * .12));
@@ -393,7 +465,7 @@
         const daHash = liscio => { try { portaA(document.getElementById(decodeURIComponent(location.hash.slice(1))), liscio); } catch {} };
         document.addEventListener('click', e => {
             const a = e.target.closest('a[href*="#"]');
-            if (!a || a.pathname !== location.pathname) return;
+            if (!a || a.pathname !== location.pathname || !a.hash) return;
             const el = document.getElementById(decodeURIComponent(a.hash.slice(1)));
             if (portaA(el, true)) { e.preventDefault(); history.pushState(null, '', a.hash); }
         });
@@ -403,9 +475,21 @@
             const r = e.target.getBoundingClientRect();
             if (r.left < 0 || r.right > innerWidth) portaA(e.target, false);
         });
+        pista.addEventListener('scroll', () => { pista.scrollLeft = 0; });
 
         let rt = 0;
         addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(misura, 120); });
+        // contenuti che arrivano dopo (statistiche di GitHub, immagini): si rimisura se una sezione non ci sta più
+        if ('ResizeObserver' in window) {
+            // le modifiche fatte da misura() stessa si ignorano; al massimo 8 nuove misure, per non entrare in un ciclo
+            let ro = 0, volte = 0;
+            const osserva = new ResizeObserver(() => {
+                if (!nastroOrizz || volte >= 8 || performance.now() - ultimaMisura < 450) return;
+                clearTimeout(ro);
+                ro = setTimeout(() => { volte++; misura(); }, 300);
+            });
+            sezioni.forEach(s => Array.from(s.children).forEach(c => osserva.observe(c)));
+        }
         largo.addEventListener('change', misura);
         document.fonts?.ready.then(misura);
         addEventListener('load', () => { misura(); if (location.hash) daHash(false); });
@@ -459,14 +543,14 @@
         let ticking = false;
         const update = () => {
             ticking = false;
-            const mid = innerHeight * .62;
             words.forEach(w => {
-                const r = w.getBoundingClientRect();
-                const d = (mid - r.top) / (innerHeight * .35);
+                const v = inVista(w.getBoundingClientRect());
+                const d = (v.H * .62 - v.top) / (v.H * .35);
                 w.style.setProperty('--luce', Math.max(.16, Math.min(1, d)).toFixed(3));
             });
         };
         addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+        addEventListener('nero:nastro', update);
         addEventListener('resize', update);
         update();
     }
@@ -582,11 +666,12 @@
             ticking = false;
             if (calm()) { figs.forEach(f => f.style.setProperty('--scala', 1)); return; }
             figs.forEach(f => {
-                const r = f.getBoundingClientRect();
-                const p = Math.max(0, Math.min(1, 1 - (r.top + r.height) / (innerHeight + r.height)));
+                const v = inVista(f.getBoundingClientRect());
+                const p = Math.max(0, Math.min(1, 1 - (v.top + v.size) / (v.H + v.size)));
                 f.style.setProperty('--scala', (1.12 - p * .12).toFixed(4));
             });
         };
+        addEventListener('nero:nastro', update);
         addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
         update();
     }
@@ -1546,8 +1631,8 @@
             g.setTransform(dpr, 0, 0, dpr, 0, 0);
         };
         const avanzamento = () => {
-            const r = h.getBoundingClientRect();
-            return Math.max(0, Math.min(1, (innerHeight * 1.02 - r.top) / (innerHeight * .62)));
+            const v = inVista(h.getBoundingClientRect());
+            return Math.max(0, Math.min(1, (v.H * 1.02 - v.top) / (v.H * .62)));
         };
         const spento = () => {
             canvas.style.opacity = '0';

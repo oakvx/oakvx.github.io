@@ -1051,42 +1051,96 @@ html.sparo-arrivo::after {
     .scheda { grid-template-columns: 1fr 1fr; row-gap: 1.4rem; }
 }
 
-/* Chi sono: nastro orizzontale continuo. Senza JavaScript, o sotto gli 821px, la pagina resta verticale. */
-.pagina--chi:not(.orizzontale) .chi-pista,
-.pagina--chi:not(.orizzontale) .chi-nastro { display: contents; }
-.pagina--chi.orizzontale .chi-pista {
+/* Nastro orizzontale continuo. Senza JavaScript, o sotto gli 821px, le pagine restano verticali. */
+.pagina:not(.orizzontale) > .oriz-pista,
+.pagina:not(.orizzontale) .oriz-nastro { display: contents; }
+.pagina.orizzontale .oriz-pista {
     position: sticky; top: 0;
     height: 100vh; height: 100svh;
     overflow: hidden;
 }
-.pagina--chi.orizzontale .chi-nastro {
+.pagina.orizzontale .oriz-nastro {
     display: flex; align-items: stretch;
     width: max-content; height: 100%;
     will-change: transform;
 }
-.pagina--chi.orizzontale .chi-nastro > * {
-    flex: none; width: 100vw; height: 100%;
+.pagina.orizzontale .oriz-nastro > * {
+    flex: none; width: 100vw; height: 100%; margin: 0;
     padding-top: calc(var(--testata) + clamp(.5rem, 2.2vh, 1.5rem));
     padding-bottom: clamp(3rem, 7vh, 4.5rem);
     align-content: center;
     overflow: clip;
 }
-.pagina--chi.orizzontale .chi-nastro > .sezione:not(.terminale) {
+.pagina.orizzontale .oriz-nastro > .nastro-blocco {
     display: flex; flex-direction: column; justify-content: center;
 }
-.pagina--chi.orizzontale .sezione-testa { margin-bottom: clamp(1.5rem, 4.5vh, 3.2rem); }
-.pagina--chi.orizzontale .lato:nth-child(2) { margin-top: clamp(2rem, 8vh, 8rem); }
-.pagina--chi.orizzontale .lato:nth-child(3) { margin-top: clamp(4rem, 16vh, 16rem); }
-.pagina--chi.orizzontale .idiomi { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gola); }
-.pagina--chi.orizzontale .chi-nastro > .ritratto { width: 86vw; }
-.pagina--chi.orizzontale .chi-nastro > .prossimo {
+.pagina.orizzontale .oriz-nastro > .nastro-blocco > * { flex: none; }
+.pagina.orizzontale .sezione-testa { margin-bottom: clamp(1.5rem, 4.5vh, 3.2rem); }
+.pagina.orizzontale .oriz-nastro > .prossimo {
     width: 72vw;
     display: flex; flex-direction: column; justify-content: center; gap: 1rem;
     border-top: 0; border-left: 1px solid var(--linea);
 }
 
+/* Sezioni più alte dello schermo, primo rimedio: intestazione a sinistra, schede in fila. */
+.pagina.orizzontale .oriz-nastro > .nastro-riga {
+    display: flex !important; flex-direction: row; align-items: center;
+    gap: clamp(3rem, 5vw, 6rem);
+    width: auto !important;
+    padding-right: 8vw;
+}
+.pagina.orizzontale .oriz-nastro > .nastro-riga > * { flex: none; width: min(30rem, 34vw); margin: 0; }
+.pagina.orizzontale .oriz-nastro > .nastro-riga > .nastro-fila {
+    display: flex !important; flex-direction: row; align-items: flex-start;
+    gap: clamp(2rem, 3.5vw, 4rem);
+    width: max-content;
+}
+.pagina.orizzontale .nastro-fila > * {
+    flex: 0 0 min(24rem, 27vw); width: auto;
+    grid-column: auto; grid-row: auto; margin-top: 0;
+}
+.pagina.orizzontale .nastro-riga .nastro-una { grid-template-columns: minmax(0, 1fr) !important; }
+.pagina.orizzontale .nastro-riga .nastro-una > * { grid-column: 1 / -1 !important; grid-row: auto !important; margin-left: 0; text-align: left; }
+.pagina.orizzontale .nastro-riga img { max-height: 46vh; width: auto; max-width: 100%; }
+.pagina.orizzontale .oriz-nastro > .nastro-libera > :not(.sezione-testa) { width: min(96vw, 96rem); }
+
+/* Secondo rimedio: il contenuto scorre in colonne, una dopo l'altra. */
+.pagina.orizzontale .oriz-nastro > .nastro-colonne {
+    display: block !important;
+    column-width: min(26rem, 80vw);
+    column-gap: clamp(2.5rem, 5vw, 5rem);
+    column-fill: auto;
+    column-rule: 1px solid var(--linea);
+}
+.pagina.orizzontale .nastro-colonne :is(li, article, figure, blockquote, h2, h3, h4, p, dl > div, tr, .voce, .lato, .capitolo, .metodo__passo) {
+    break-inside: avoid;
+}
+.pagina.orizzontale .nastro-colonne .sezione-testa { margin-top: 0; column-span: all; max-width: 72rem; }
+.pagina.orizzontale .nastro-colonne .nastro-una { grid-template-columns: minmax(0, 1fr) !important; }
+.pagina.orizzontale .nastro-colonne .nastro-una > * { grid-column: 1 / -1 !important; grid-row: auto !important; margin-left: 0; }
+.pagina.orizzontale .nastro-colonne img,
+.pagina.orizzontale .nastro-colonne video,
+.pagina.orizzontale .nastro-colonne canvas { max-height: 62vh; width: auto; max-width: 100%; }
+
+/* Figure dei casi studio: l'immagine si adatta all'altezza dello schermo. */
+.pagina.orizzontale .oriz-nastro > figure { width: auto; display: flex; flex-direction: column; justify-content: center; align-items: center; padding-inline: var(--bordo); }
+.pagina.orizzontale .oriz-nastro > figure .luce { width: min(72vw, calc((100svh - var(--testata) - 10rem) * 1.6)); }
+.pagina.orizzontale .oriz-nastro > figure img { width: auto; max-width: 88vw; max-height: calc(100svh - var(--testata) - 9rem); object-fit: contain; }
+
+/* Parallasse leggera: i blocchi scorrono a velocità un po' diverse. */
+.pagina.orizzontale .oriz-nastro > :not(.nastro-colonne) > *:not(.capitoli),
+.pagina.orizzontale .capitolo { translate: calc(var(--off, 0) * 100vw) 0; }
+.pagina.orizzontale.misura .oriz-nastro > * > *,
+.pagina.orizzontale.misura .capitolo { translate: none; }
+
+/* Chi sono */
+.pagina--chi.orizzontale .oriz-nastro > .ritratto { width: 86vw; }
+.pagina--chi.orizzontale .lato:nth-child(2) { margin-top: clamp(2rem, 8vh, 8rem); }
+.pagina--chi.orizzontale .lato:nth-child(3) { margin-top: clamp(4rem, 16vh, 16rem); }
+.pagina--chi.orizzontale .idiomi { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gola); }
+
 /* Il percorso: i sei capitoli in fila, uno dopo l'altro. */
-.pagina--chi.orizzontale .chi-nastro > .sezione:has(.capitoli) {
+.pagina--chi.orizzontale .oriz-nastro > .nastro-blocco:has(.capitoli) {
     width: auto;
     flex-direction: row; align-items: center; gap: 6vw;
     padding-right: 8vw;
@@ -1113,12 +1167,6 @@ html.sparo-arrivo::after {
 .pagina--chi.orizzontale .capitolo__citazione { font-size: clamp(1.05rem, 2.4vh, 1.35rem); }
 .pagina--chi.orizzontale .capitolo__testa h3 { font-size: clamp(1.8rem, 4.4vh, 2.8rem); }
 
-/* Parallasse leggera: i blocchi scorrono a velocità un po' diverse. */
-.pagina--chi.orizzontale .chi-nastro > section > *:not(.capitoli),
-.pagina--chi.orizzontale .capitolo { translate: calc(var(--off, 0) * 100vw) 0; }
-.pagina--chi.orizzontale.misura .chi-nastro > section > *,
-.pagina--chi.orizzontale.misura .capitolo { translate: none; }
-
 /* Fogli di carta in three.js, dietro il contenuto. */
 .fogli {
     position: fixed; inset: 0; z-index: 0;
@@ -1135,7 +1183,7 @@ html.sparo-arrivo::after {
 .pannelli-indice [data-n] { color: var(--bianco); }
 .pannelli-indice { transition: opacity .3s; }
 .pannelli-indice.nascosto { opacity: 0; }
-.pagina--chi:not(.orizzontale) ~ .pannelli-indice { display: none; }
+.pagina:not(.orizzontale) ~ .pannelli-indice { display: none; }
 
 .ritratto {
     display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gola); row-gap: 2.5rem;

@@ -248,17 +248,21 @@
         document.body.append(c);
         root.classList.add('cursore-attivo');
         const ring = $('.cursore__anello', c), dot = $('.cursore__punto', c), label = $('.cursore__etichetta', c);
-        let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y, raf = 0;
-        const loop = () => {
-            const k = calm() ? 1 : .18;
+        let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y, raf = 0, prima = 0;
+        // l'anello insegue il punto a tempo, non a fotogrammi: con una scena 3D pesante non resta indietro
+        const loop = ora => {
+            const dt = prima ? Math.min(.1, (ora - prima) / 1000) : 1 / 60;
+            prima = ora;
+            const k = calm() ? 1 : 1 - Math.exp(-dt * 12);
             rx += (x - rx) * k; ry += (y - ry) * k;
+            if (Math.abs(x - rx) + Math.abs(y - ry) < .3) { rx = x; ry = y; }
             ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
-            dot.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
-            raf = Math.abs(x - rx) + Math.abs(y - ry) > .1 ? requestAnimationFrame(loop) : 0;
+            raf = rx !== x || ry !== y ? requestAnimationFrame(loop) : (prima = 0);
         };
         addEventListener('pointermove', e => {
             if (e.pointerType !== 'mouse') return;
             x = e.clientX; y = e.clientY;
+            dot.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
             c.classList.add('visibile');
             if (!raf) raf = requestAnimationFrame(loop);
         }, { passive: true });

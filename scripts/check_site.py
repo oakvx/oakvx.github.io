@@ -162,8 +162,8 @@ def audit_entry_menu(relative: str) -> None:
     if "wii-boot" in text:
         raise AssertionError(f"{relative}: the Wii boot was removed, drop its references")
     for needle in ("data-ingresso-bootstrap", "ingresso/ingresso.css", "ingresso/ingresso.js"):
-        if needle not in text:
-            raise AssertionError(f"{relative}: entry menu is missing {needle!r}")
+        if needle in text:
+            raise AssertionError(f"{relative}: the entry menu was removed, drop {needle!r}")
 
 
 def main() -> int:

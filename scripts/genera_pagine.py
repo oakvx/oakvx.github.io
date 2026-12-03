@@ -14,7 +14,7 @@ HERE = SITE / 'scripts' / 'pagine'
 
 PAGES = [
     # file, corpo, R, route, numero, chiave titolo, titolo, campo, extra script
-    ('index.html', 'index', './', '/', '01', 'nav.home', 'Ingresso', True, ''),
+    ('index.html', 'index', './', '/', '01', 'nav.home', 'Ingresso', False, 'muro/muro.css module:muro/home.js'),
     ('chi-sono/index.html', 'chi-sono', '../', '/chi-sono/', '03', 'nav.about', 'Chi sono', False, 'module:nero/fogli.js'),
     ('projects/brat-animator/index.html', 'brat', '../../', '/projects/brat-animator/', '02.1', 'seg.brat', 'Brat Animator', False, ''),
     ('projects/synk/index.html', 'synk', '../../', '/projects/synk/', '02.2', 'seg.synk', 'Synk', False, ''),
@@ -253,15 +253,13 @@ def seo_nuova(route: str) -> str:
     ])
 
 def font_preload(a, route):
-    """Il Magazzino ha la sua famiglia (Bricolage Grotesque, magazzino.css); il resto del sito Fraunces e Archivo."""
+    """Il Magazzino ha la sua famiglia (Bricolage Grotesque, magazzino.css); il resto del sito Archivo."""
     if route.startswith('/magazzino'):
         return f'<link rel="preload" href="{a}magazzino/font/bricolage.woff2" as="font" type="font/woff2" crossorigin>'
-    return (f'<link rel="preload" href="{a}nero/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>\n'
-            f'<link rel="preload" href="{a}nero/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>')
+    return f'<link rel="preload" href="{a}nero/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>'
 
 
-BOOT = """<script>/(^|[#&])(access_token|error_description)=/.test(location.hash.slice(1))&&!/^[/](en[/])?magazzino[/]/.test(location.pathname)&&location.replace('/magazzino/'+location.hash)</script>
-<script data-ingresso-bootstrap>(()=>{const r=document.documentElement;let seen=false;try{seen=sessionStorage.getItem('oakvx-ingresso')==='1'}catch{}const v=new URLSearchParams(location.search).get('ingresso'),bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);if(v==='1'||(v!=='0'&&!seen&&!bot)){r.classList.add('ingresso-attivo');setTimeout(()=>{if(!window.__oakvxIngresso)r.classList.remove('ingresso-attivo')},1500)}})();</script>"""
+BOOT = """<script>/(^|[#&])(access_token|error_description)=/.test(location.hash.slice(1))&&!/^[/](en[/])?magazzino[/]/.test(location.pathname)&&location.replace('/magazzino/'+location.hash)</script>"""
 
 PREPAINT = """<script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,paused=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);try{lang=localStorage.getItem('lang');paused=localStorage.getItem('motion')==='paused'}catch{}const q=new URLSearchParams(location.search).get('lang');if(q==='it'||q==='en'){lang=q;try{localStorage.setItem('lang',q)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.dataset.staticLang!=='en'&&r.dataset.langEnUrl&&!bot){location.replace(r.dataset.langEnUrl+location.hash);return}const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||paused)r.classList.add('calm');if(paused)r.classList.add('paused');try{const e=Date.now()-Number(sessionStorage.getItem('nero-sparo'));if(!reduce&&!paused&&e>=0&&e<3000)r.classList.add('sparo-arrivo')}catch{}})();</script>"""
 
@@ -345,7 +343,6 @@ def main():
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script type="importmap">{{"imports":{{"three":"/gioco/vendor/three/three.module.min.js"}}}}</script>
 {BOOT}
-<link rel="stylesheet" href="{a}ingresso/ingresso.css">
 {PREPAINT}
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#050505">
@@ -367,7 +364,7 @@ def main():
         if file.startswith('assets/'):
             content = content  # i link dei crediti sono già relativi a /assets/
         html = head + f'<body data-pagina="{body}">\n' + part(testata) + '\n' + part(content) + '\n' + part(colophon) + \
-            f'\n<script src="{a}ingresso/ingresso.js" defer></script>\n</body>\n</html>\n'
+            '\n</body>\n</html>\n'
         target.write_text(html, encoding='utf-8', newline='\n')
         print('wrote', file)
 

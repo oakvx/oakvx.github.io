@@ -15,7 +15,7 @@ Sito portfolio statico di Gabriele Lucia, pubblicato su GitHub Pages: <https://o
 
 - [Stack](#stack)
 - [Struttura del repository](#struttura-del-repository)
-- [Menu d'ingresso](#menu-dingresso)
+- [Home: caricamento e muro](#home-caricamento-e-muro)
 - [Sistema di pagine](#sistema-di-pagine)
 - [Internazionalizzazione](#internazionalizzazione)
 - [Sculture di punti e movimento ridotto](#sculture-di-punti-e-movimento-ridotto)
@@ -28,9 +28,9 @@ Sito portfolio statico di Gabriele Lucia, pubblicato su GitHub Pages: <https://o
 
 | Area | Scelta |
 | --- | --- |
-| Markup, stile, script | HTML5, CSS3, JavaScript ES (vanilla), WebGL 1 senza librerie |
+| Markup, stile, script | HTML5, CSS3, JavaScript ES (vanilla), WebGL 1 senza librerie; three.js (vendorizzato in `gioco/vendor/`) per il muro della home, la pistola e il gioco |
 | Hosting | GitHub Pages (`.nojekyll`, nessuna build Jekyll) |
-| Font | Fraunces (display), Archivo variabile con asse di larghezza (testo), Cascadia Code (metadati), self-hosted in `.woff2` con licenze OFL |
+| Font | Archivo variabile con asse di larghezza (titoli a 900, larghezza 125%, e testo), Permanent Marker (scritte sul muro), Cascadia Code (metadati), self-hosted in `.woff2` |
 | Strumenti | Python 3 (generazione e controlli, solo libreria standard), Node.js 22 in CI |
 | Accessibilità | `prefers-reduced-motion`, comando "Ferma animazioni", focus visibile, menu con focus intrappolato, ripieghi senza WebGL |
 | SEO | Metadati Person, anteprime social per pagina e lingua, `sitemap.xml`, `robots.txt` |
@@ -48,7 +48,7 @@ en/                        pagine inglesi GENERATE: non modificare a mano
 assets/
   nero/                    sistema "Nero": nero.css, nero.js, campo.js (WebGL),
                            i18n-en.js (dizionario inglese), fonts/
-  ingresso/                menu d'ingresso Sito/Gioco
+  muro/                    home: caricamento, muro di mattoni (three.js), bacheca dei progetti
   avatars/                 primi fotogrammi del Mii (-still.webp)
   work/, fuori-orario/     immagini dei progetti e di Fuori orario
   github-stats.js          contatore di commit pubblici
@@ -63,13 +63,15 @@ scripts/
 .github/workflows/site-check.yml
 ```
 
-## Menu d'ingresso
+## Home: caricamento e muro
 
-Alla prima pagina aperta in una sessione compare un menu a tutto schermo ("Ciao, sono oakvx.") con due scelte: **Sito** chiude il menu e lascia la pagina richiesta, **Gioco** apre `/gioco/`. Vive in `assets/ingresso/` (`ingresso.css`, `ingresso.js`), con un piccolo bootstrap in `<head>` in tutte le pagine pubbliche.
+La home non ha più il menu Sito/Gioco: il gioco si raggiunge dal Magazzino. Tutto sta in `assets/muro/`.
 
-- Una volta per sessione (`sessionStorage`, chiave `oakvx-ingresso`); mai ai crawler; senza JavaScript la pagina si vede subito.
-- Se lo script non parte entro 4 s la pagina viene sbloccata comunque.
-- Esc equivale a "Sito". Per provarlo: `?ingresso=1`; per saltarlo: `?ingresso=0`.
+- **Caricamento** (`home.js`): lettere a caso che si fermano una alla volta su "oakvx", con la percentuale e la bandiera di Porto Rico (`bandiera-pr.svg`). Dura almeno 1,8 s la prima volta nella sessione (0,7 s dopo, `sessionStorage` `oakvx-carica`) e al massimo 7 s.
+- **Muro** (`muro.js`, three.js): un muro di mattoni (texture Poly Haven CC0 in `gioco/asset/texture/mattoni/`) su cui una bomboletta scrive "oakvx" seguendo i tratti delle lettere. Scorrendo, il muro viene preso a martellate da dietro mattone per mattone finché crolla e resta l'apertura del sito, che si ricompone con l'effetto delle lettere rimescolate (`window.OAKVX.rimescola` in `nero.js`). Tornando su, i mattoni rientrano al loro posto.
+- I mattoni sono due `InstancedMesh` tagliati lungo i giunti della texture; l'ambiente usa `RoomEnvironment`, copiato in `gioco/vendor/three/addons/environments/`.
+- Senza WebGL, con movimento ridotto o per i crawler resta solo l'apertura, senza muro e senza caricamento.
+- Font delle scritte: Permanent Marker (`assets/muro/permanent-marker.woff2`, Apache 2.0, licenza accanto).
 
 ## Sistema di pagine
 
@@ -89,7 +91,7 @@ Tutte le pagine (home, chi-sono, casi studio, fuori-orario, 404, crediti) usano 
 - Le misure fluide usano l'unità `--u = min(1vw, 1.9vh)`: su un monitor largo e basso seguono l'altezza, così titoli e spazi restano in proporzione; oltre 1680px il contenuto resta centrato.
 - **Banco di lavoro**: griglia fissa a 1px sotto ogni pagina (`body::after`), croci agli angoli delle aperture, tacche d'angolo al posto dei riquadri pieni (`.term`, `.lyric`, `.flusso`, `.orari`, `.profilo`, `.tecnologie`, `.oggetto__luce`, `.gioco__copertina`). In home la scultura sta dentro un cerchio di misura con mirino cremisi, accanto a una colonna di numeri dal vivo (commit del sito, follower TikTok, ora, ultimo commit).
 - **Transizione tra le pagine**: `assets/nero/proiettile.js` intercetta i clic sui link interni (non con Ctrl/Cmd, nuove schede, download, ancore nella stessa pagina o movimento ridotto) e disegna lampo, proiettile e un fascio di luce con "oakvx." che copre la pagina; la successiva si apre dalla stessa banda. Su computer `assets/nero/pistola.js` carica dopo la pagina la pistola 3D (`assets/nero/pistola/pistola.glb`, Poly Haven, CC0) con three.js del gioco, tramite la import map `three` presente in ogni pagina. Regole e tempi hanno test in `test/sito/` (`node --test 'test/sito/*.test.mjs'`).
-- Esperienza in home: scroll morbido con inerzia (solo rotella), apertura che si scompone scorrendo (`--uscita`), nastro di testo legato alla velocità dello scroll; scegliendo "Sito" nel menu d'ingresso la scultura si ricompone e le lettere salgono. Tutto si spegne con movimento ridotto o "Ferma animazioni".
+- Esperienza in home: scroll morbido con inerzia (solo rotella), apertura che si scompone scorrendo (`--uscita`), nastro di testo legato alla velocità dello scroll. Tutto si spegne con movimento ridotto o "Ferma animazioni".
 
 ## Internazionalizzazione
 
@@ -143,6 +145,6 @@ La CI ([`site-check.yml`](.github/workflows/site-check.yml), su push, pull reque
 
 ## Crediti
 
-Provenienza e descrizione dei materiali: [`assets/CREDITS.html`](assets/CREDITS.html). Font con licenza OFL (`assets/nero/fonts/Fraunces-OFL.txt`, `assets/nero/fonts/Archivo-OFL.txt`, `assets/CascadiaCode-OFL.txt`). Grafiche, avatar e sculture di punti sono opera dell'autore.
+Provenienza e descrizione dei materiali: [`assets/CREDITS.html`](assets/CREDITS.html). Font con licenza OFL (`assets/nero/fonts/Archivo-OFL.txt`, `assets/nero/fonts/Fraunces-OFL.txt`, `assets/CascadiaCode-OFL.txt`) e Apache 2.0 (`assets/muro/PermanentMarker-Apache.txt`). Grafiche, avatar e sculture di punti sono opera dell'autore.
 
 Chiamate di rete a runtime: `api.github.com` (commit e repository) e `api.open-meteo.com` (meteo nel menu, senza chiavi né cookie).

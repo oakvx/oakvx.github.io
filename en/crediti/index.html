@@ -5,15 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script type="importmap">{"imports":{"three":"/gioco/vendor/three/three.module.min.js"}}</script>
 <script>/(^|[#&])(access_token|error_description)=/.test(location.hash.slice(1))&&!/^[/](en[/])?magazzino[/]/.test(location.pathname)&&location.replace('/magazzino/'+location.hash)</script>
-<script data-ingresso-bootstrap>(()=>{const r=document.documentElement;let seen=false;try{seen=sessionStorage.getItem('oakvx-ingresso')==='1'}catch{}const v=new URLSearchParams(location.search).get('ingresso'),bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);if(v==='1'||(v!=='0'&&!seen&&!bot)){r.classList.add('ingresso-attivo');setTimeout(()=>{if(!window.__oakvxIngresso)r.classList.remove('ingresso-attivo')},1500)}})();</script>
-<link rel="stylesheet" href="/assets/ingresso/ingresso.css">
 <script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,paused=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);try{lang=localStorage.getItem('lang');paused=localStorage.getItem('motion')==='paused'}catch{}const q=new URLSearchParams(location.search).get('lang');if(q==='it'||q==='en'){lang=q;try{localStorage.setItem('lang',q)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.dataset.staticLang!=='en'&&r.dataset.langEnUrl&&!bot){location.replace(r.dataset.langEnUrl+location.hash);return}const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||paused)r.classList.add('calm');if(paused)r.classList.add('paused');try{const e=Date.now()-Number(sessionStorage.getItem('nero-sparo'));if(!reduce&&!paused&&e>=0&&e<3000)r.classList.add('sparo-arrivo')}catch{}})();</script>
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#050505">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preload" href="/assets/nero/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/nero/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/nero/nero.css">
 <script src="/assets/nero/proiettile.js" defer></script>
@@ -84,20 +81,17 @@
             <div>
                 <p class="t-meta" data-i18n="nav.cases">Case studies</p>
                 <ul>
-                    <li><a class="filo" href="/en/projects/brat-animator/" data-velo-n="02.1"><span data-velo-nome>Brat Animator</span></a></li>
-                    <li><a class="filo" href="/en/projects/synk/" data-velo-n="02.2"><span data-velo-nome>Synk</span></a></li>
-                    <li><a class="filo" href="/en/projects/beautify/" data-velo-n="02.3"><span data-velo-nome>Beautify</span></a></li>
-                    <li><a class="filo" href="/en/projects/autoofficina/" data-velo-n="02.4"><span data-velo-nome>Spinotto Felice</span></a></li>
-                    <li><a class="filo" href="/en/projects/piko/" data-velo-n="02.5"><span data-velo-nome>piko</span></a></li>
-                    <li><a class="filo" href="/en/projects/yag/" data-velo-n="02.6"><span data-velo-nome>yag</span></a></li>
+                    <li><a class="filo" href="/en/projects/yag/" data-velo-n="02.6"><span data-velo-nome>YAG</span></a></li>
+                    <li><a class="filo" href="/en/projects/piko/" data-velo-n="02.5"><span data-velo-nome>Piko</span></a></li>
+                    <li><a class="filo" href="/en/projects/synk/" data-velo-n="02.2"><span data-velo-nome>synk</span></a></li>
                     <li><a class="filo" href="/en/projects/middleman/" data-velo-n="02.7"><span data-velo-nome>middleManPS4</span></a></li>
+                    <li><a class="filo" href="/en/projects/brat-animator/" data-velo-n="02.1"><span data-velo-nome>Brat Animator</span></a></li>
                     <li><a class="filo" href="/en/lavori/" data-velo-n="02"><span data-velo-nome data-i18n="nav.archive">All work</span></a></li>
                 </ul>
             </div>
             <div>
                 <p class="t-meta" data-i18n="nav.elsewhere">Elsewhere</p>
                 <ul>
-                    <li><a class="filo" href="/gioco/" data-velo-n="3D"><span data-velo-nome data-i18n="nav.game">The 3D game, if you've got time</span></a></li>
                     <li><a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub</a></li>
                     <li><a class="filo" href="mailto:gabrielelucia07@gmail.com">Email</a></li>
                 </ul>
@@ -119,9 +113,10 @@
         <h2 data-i18n="cr.typeTitle">Typography</h2>
         <div class="voce-crediti__corpo">
             <ul>
-                <li data-i18n-html="cr.type1"><strong>Fraunces</strong>, The Fraunces Project Authors (Undercase Type), SIL Open Font License 1.1. Headings and display text; the local variable files keep the weight (100–900), optical size (9–144), softness and “wonk” axes. Licence: <a href="/assets/nero/fonts/Fraunces-OFL.txt">Fraunces-OFL.txt</a>. Source: <a href="https://github.com/undercasetype/Fraunces">github.com/undercasetype/Fraunces</a>.</li>
+                <li data-i18n-html="cr.type1"><strong>Fraunces</strong>, The Fraunces Project Authors (Undercase Type), SIL Open Font License 1.1. It was the heading typeface before the street redesign; the local variable files keep the weight (100–900), optical size (9–144), softness and “wonk” axes. Licence: <a href="/assets/nero/fonts/Fraunces-OFL.txt">Fraunces-OFL.txt</a>. Source: <a href="https://github.com/undercasetype/Fraunces">github.com/undercasetype/Fraunces</a>.</li>
                 <li data-i18n-html="cr.type2"><strong>Archivo</strong>, The Archivo Project Authors (Omnibus-Type), SIL Open Font License 1.1. Body text; the variable file keeps the weight (100–900) and width (62–125) axes, used for the condensed and expanded compositions. Licence: <a href="/assets/nero/fonts/Archivo-OFL.txt">Archivo-OFL.txt</a>.</li>
                 <li data-i18n-html="cr.type3"><strong>Cascadia Code</strong>, Microsoft, SIL Open Font License 1.1. Metadata, captions and terminal. The local subset keeps ASCII, Italian accents and punctuation, without changing shapes or metrics; the derivative’s internal name is <em>Oakvx Portfolio Mono</em>. Licence: <a href="/assets/CascadiaCode-OFL.txt">CascadiaCode-OFL.txt</a>.</li>
+                <li data-i18n-html="cr.type4"><strong>Permanent Marker</strong>, Font Diner, Apache License 2.0. The old tags on the home wall and the sample in Style. Licence: <a href="/assets/muro/PermanentMarker-Apache.txt">PermanentMarker-Apache.txt</a>.</li>
             </ul>
         </div>
     </section>
@@ -172,7 +167,8 @@
             <p data-i18n-html="cr.magazzinoProfilo">In the Warehouse, the social icons come from <a href="https://simpleicons.org/">Simple Icons</a> (CC0) and the trademarks belong to their owners; the live Discord profile comes from <a href="https://github.com/Phineas/lanyard">Lanyard</a> and the public profile on <a href="https://dcdn.dstn.to/">dstn.to</a>; the Steam game and rich presence come from the public Steam Community profile, read by a Supabase function (<code>supabase/functions/steam</code>). The shutter clunk is by <a href="https://www.kenney.nl/">Kenney</a> (CC0). The shutter metal is <a href="https://polyhaven.com/a/painted_metal_shutter">Painted Metal Shutter</a> from Poly Haven (photo by Charlotte Baglioni, CC0), tinted crimson; the cardboard of the crates and the hazard tape are <a href="https://ambientcg.com/a/Cardboard002">Cardboard002</a> and <a href="https://ambientcg.com/a/Sticker001">Sticker001</a> from ambientCG (CC0). The floor is the majolica of the Santa Maria del Monte staircase in Caltagirone, cropped, straightened and cleaned up from the photo <a href="https://commons.wikimedia.org/wiki/File:Steps_of_Caltagirone_(356515101).jpg">Steps of Caltagirone</a> by Andrew Malone (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, via Wikimedia Commons). The rumble of the metal, the stencil and the stickers are made in code for this site.</p>
             <p data-i18n="cr.carte">The Sicilian cards in Scopa and Briscola are scans of a traditional deck, cut out card by card.</p>
             <p data-i18n-html="cr.supabase">The Warehouse accounts use <a href="https://supabase.com/">Supabase</a> with the supabase-js library (MIT licence, bundled with the site). The warehouse characters are <a href="https://kenney.nl/assets/mini-characters">Mini Characters</a> by Kenney (CC0).</p>
-            <p data-i18n-html="cr.site3">The 3D game, reachable from the entrance menu, uses <a href="https://threejs.org/">three.js</a> (MIT licence, included in the game).</p>
+            <p data-i18n-html="cr.muro">The home wall is made of real bricks, one by one: the <a href="https://polyhaven.com/a/brick_wall_001">Brick Wall 001</a> texture from Poly Haven (CC0), the same as the game, assembled with <a href="https://threejs.org/">three.js</a> (MIT licence). Spray can, sledgehammer, dust and the Puerto Rico flag are drawn in code.</p>
+            <p data-i18n-html="cr.site3">The 3D game, reachable from the Warehouse, uses <a href="https://threejs.org/">three.js</a> (MIT licence, included in the game).</p>
         </div>
     </section>
 </div>
@@ -214,7 +210,6 @@
             <ul>
                 <li><a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">github.com/oakvx</a></li>
                 <li><a class="filo" href="https://github.com/oakvxish" target="_blank" rel="noopener noreferrer">github.com/oakvxish</a></li>
-                <li><a class="filo" href="/gioco/" data-velo-n="3D"><span data-velo-nome data-i18n="nav.game">The 3D game, if you've got time</span></a></li>
             </ul>
         </div>
         <div>
@@ -237,6 +232,5 @@
     <p class="colophon__fondo t-meta"><span>© 2026 Gabriele Lucia</span><span data-i18n="foot.made">Written by hand. No templates were harmed.</span></p>
 </footer>
 
-<script src="/assets/ingresso/ingresso.js" defer></script>
 </body>
 </html>

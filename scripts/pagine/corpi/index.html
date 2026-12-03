@@ -1,16 +1,29 @@
-<main id="main" class="pagina pagina--home">
+<div class="carica" data-carica aria-hidden="true">
+    <p class="carica__nome" data-carica-nome>oakvx</p>
+    <p class="carica__pct t-meta" data-carica-pct>00</p>
+    <span class="bandiera-pr carica__bandiera"></span>
+</div>
 
-<section class="apertura" aria-labelledby="apertura-titolo">
-    <div class="apertura__campo campo" id="campo-apertura" data-campo data-forme="scultura|immagine:/assets/avatars/showingoff-still.webp" data-nomi="scultura|il Mii di oakvx" data-nomi-en="sculpture|oakvx’s Mii" data-punti="26000" data-spostamento="0.12,0.1" data-scala="0.56" data-area=".apertura" data-luce="0.5">
-        <canvas></canvas>
-        <div class="campo__ripiego" aria-hidden="true"></div>
-    </div>
-    <h1 class="apertura__titolo" id="apertura-titolo"><span class="sr-only" data-i18n="home.h1Sr">Gabriele Lucia, in arte oakvx: sviluppatore e designer.</span><span data-lettere aria-hidden="true">oakvx.</span></h1>
-    <div class="apertura__piede">
-        <p class="apertura__intro" data-i18n-html="home.intro"><span class="apertura__frase">Faccio siti, software e grafica. Di solito funzionano al primo colpo. <em>Di solito.</em></span> Gabriele Lucia, Sassuolo. Studio Ingegneria Informatica a UNIMORE.</p>
-        <p class="stato apertura__stato t-meta" data-i18n="home.status">Sviluppatore in TecnoFerrari a Fiorano Modenese</p>
+<section class="muro" data-muro aria-labelledby="apertura-titolo">
+    <div class="muro__palco">
+        <div class="muro__dietro">
+            <p class="muro__sopra t-meta" data-scr data-i18n="home.kicker">Sviluppo · design · reverse engineering</p>
+            <h1 class="muro__titolo" id="apertura-titolo"><span class="sr-only" data-i18n="home.h1Sr">Gabriele Lucia, in arte oakvx: sviluppatore e designer.</span><span aria-hidden="true" data-scr>oakvx<span class="cremisi">.</span></span></h1>
+            <div class="muro__piede">
+                <p class="muro__frase" data-scr data-i18n-html="home.intro">Faccio siti, software e grafica. Di solito funzionano al primo colpo. <em>Di solito.</em></p>
+                <p class="muro__chi" data-i18n-html="home.who">Gabriele Lucia, Sassuolo.<br>Ingegneria Informatica a UNIMORE.<br>Sviluppatore in TecnoFerrari.</p>
+                <a class="muro__giu" href="#lavori" data-scr><span data-i18n="home.down">Cinque progetti</span> <span aria-hidden="true">↓</span></a>
+            </div>
+        </div>
+        <canvas class="muro__tela" data-muro-tela aria-hidden="true"></canvas>
+        <div class="muro__guida" data-muro-guida aria-hidden="true">
+            <span data-i18n="home.wallHint">Scorri per abbattere il muro</span>
+            <span class="muro__barra"><i data-muro-barra></i></span>
+        </div>
     </div>
 </section>
+
+<main id="main" class="pagina pagina--home">
 
 <section class="manifesto contenitore" aria-label="Metodo" data-i18n-aria="home.manifestoAria">
     <p class="t-meta">(i) <span data-i18n="home.manifestoLabel">Metodo</span></p>
@@ -19,51 +32,65 @@
     <div class="manifesto__azioni"><a class="manifesto__link" href="metodo/" data-velo-n="05"><span data-velo-nome data-i18n="home.methodLink">Come lavoro</span> <span class="freccia" aria-hidden="true"></span></a><a class="manifesto__link" href="chi-sono/" data-velo-n="03"><span data-velo-nome data-i18n="home.manifestoLink">La versione lunga</span> <span class="freccia" aria-hidden="true"></span></a></div>
 </section>
 
-<section class="sezione lavori" id="lavori" aria-labelledby="lavori-titolo">
+<section class="sezione bacheca" id="lavori" aria-labelledby="lavori-titolo">
     <header class="sezione-testa">
         <p class="t-meta">(ii) <span data-i18n="home.workLabel">Lavori</span></p>
-        <h2 class="sezione-titolo" id="lavori-titolo" data-split data-i18n-html="home.workTitle">Quattro progetti. <em>Ne avrei altri, ma questi reggono.</em></h2>
-        <p class="sezione-nota rivela" data-i18n="home.workNote">Un editor creativo, un assistente su WhatsApp, un gestionale e un sito vetrina. Problemi diversi, stessa testardaggine.</p>
+        <h2 class="sezione-titolo" id="lavori-titolo" data-split data-i18n-html="home.workTitle">Cinque progetti. <em>Ne avrei altri, ma questi reggono.</em></h2>
+        <p class="sezione-nota rivela" data-i18n="home.workNote">Un gateway AI, un agente locale, un sistema di prenotazioni, un po’ di reverse engineering e un editor di lyric video. Divisi come sul mio profilo GitHub.</p>
     </header>
-    <ol class="lavori__elenco">
-        <li class="lavoro">
-            <a class="lavoro__link" href="projects/brat-animator/" data-cursore="Apri" data-velo-n="02.1">
-                <span class="lavoro__n t-meta">01</span>
-                <span class="lavoro__nome" data-velo-nome>Brat Animator</span>
-                <span class="lavoro__tipo t-meta" data-i18n="home.w1type">Editor creativo · browser</span>
-                <span class="lavoro__desc" data-i18n="home.w1desc">Trasforma testi sincronizzati in lyric video, tutto nel browser. Siamo alla versione 5.</span>
-                <img class="lavoro__img" src="assets/work/brat-editor-small.webp" width="720" height="500" alt="" loading="lazy" decoding="async">
+    <ol class="bacheca__elenco">
+        <li class="poster poster--ciano">
+            <a class="poster__link" href="projects/yag/" data-cursore="Apri" data-velo-n="02.6">
+                <span class="poster__testa"><span class="poster__n t-meta">01</span><span class="poster__area" data-i18n="home.v1area">Infrastruttura AI</span></span>
+                <span class="poster__media" aria-hidden="true"><span class="schema"><span class="schema__titolo" data-i18n="home.v1m0">Flusso di una richiesta</span><span class="schema__riga"><b data-i18n="home.v1m1">chiave LAN</b><i>→</i><b>auth</b><i>→</i><b class="schema__forte" data-i18n="home.v1m2">adattatore OpenAI / Anthropic</b></span><span class="schema__piede"><span data-i18n="home.v1m3">instradamento per modello</span><span>backend 1 · backend 2</span></span></span></span>
+                <span class="poster__nome" data-scr data-velo-nome>YAG</span>
+                <span class="poster__desc" data-i18n="home.v1desc">Un gateway AI scritto in C17. Instrada le richieste su più backend, parla i protocolli compatibili OpenAI e Anthropic e ha una console React per chiavi, modelli e limiti.</span>
+                <span class="poster__stack"><i>C17</i><i>CMake</i><i>libcurl</i><i>React</i><i>TypeScript</i></span>
+                <span class="poster__piede"><span class="poster__ver">v0.1.0-rc.2</span><span class="poster__vai"><span data-i18n="home.case">Caso studio</span> <span class="freccia" aria-hidden="true"></span></span></span>
             </a>
         </li>
-        <li class="lavoro">
-            <a class="lavoro__link" href="projects/synk/" data-cursore="Apri" data-velo-n="02.2">
-                <span class="lavoro__n t-meta">02</span>
-                <span class="lavoro__nome" data-velo-nome>Synk</span>
-                <span class="lavoro__tipo t-meta" data-i18n="home.w2type">Automazione conversazionale</span>
-                <span class="lavoro__desc" data-i18n="home.w2desc">Le persone scrivono su WhatsApp come gli pare. Synk capisce cosa vogliono e lo mette in calendario.</span>
-                <img class="lavoro__img" src="assets/work/synk-cover-small.webp" width="720" height="366" alt="" loading="lazy" decoding="async">
+        <li class="poster poster--giallo">
+            <a class="poster__link" href="projects/piko/" data-cursore="Apri" data-velo-n="02.5">
+                <span class="poster__testa"><span class="poster__n t-meta">02</span><span class="poster__area" data-i18n="home.v2area">Infrastruttura AI</span></span>
+                <span class="poster__media" aria-hidden="true"><span class="piano"><span class="piano__titolo" data-i18n="home.v2m0">Piano · in attesa di approvazione</span><span class="piano__righe" data-i18n-html="home.v2m1">1. apri Blocco note<br>2. scrivi il testo indicato<br>3. salva come appunti.txt</span><span class="piano__tasti"><b data-i18n="home.v2m2">Approva</b><b data-i18n="home.v2m3">Rifiuta</b></span></span></span>
+                <span class="poster__nome" data-scr data-velo-nome>Piko</span>
+                <span class="poster__desc" data-i18n="home.v2desc">Guarda l’app che hai davanti, scrive un piano con un modello Ollama locale e aspetta che tu lo legga. Solo dopo clicca e scrive. Niente cloud, niente azioni senza il tuo sì.</span>
+                <span class="poster__stack"><i>Python</i><i>FastAPI</i><i>SQLite</i><i>Ollama</i><i>Tauri</i></span>
+                <span class="poster__piede"><span class="poster__ver">alpha</span><span class="poster__vai"><span data-i18n="home.case">Caso studio</span> <span class="freccia" aria-hidden="true"></span></span></span>
             </a>
         </li>
-        <li class="lavoro">
-            <a class="lavoro__link" href="projects/beautify/" data-cursore="Apri" data-velo-n="02.3">
-                <span class="lavoro__n t-meta">03</span>
-                <span class="lavoro__nome" data-velo-nome>Beautify</span>
-                <span class="lavoro__tipo t-meta" data-i18n="home.w3type">Gestionale · progetto di diploma</span>
-                <span class="lavoro__desc" data-i18n="home.w3desc">Il gestionale per più saloni del mio diploma. Database e backend li ho scritti io.</span>
-                <img class="lavoro__img contiene" src="assets/beautify-logo.svg" width="400" height="400" alt="" loading="lazy" decoding="async">
+        <li class="poster poster--bianco">
+            <a class="poster__link" href="projects/synk/" data-cursore="Apri" data-velo-n="02.2">
+                <span class="poster__testa"><span class="poster__n t-meta">03</span><span class="poster__area" data-i18n="home.v3area">Backend</span></span>
+                <span class="poster__media" aria-hidden="true"><img src="assets/work/synk-cover-small.webp" width="720" height="366" alt="" loading="lazy" decoding="async"></span>
+                <span class="poster__nome" data-scr data-velo-nome>synk</span>
+                <span class="poster__desc" data-i18n="home.v3desc">Le persone scrivono su WhatsApp come gli pare. synk capisce cosa vogliono e lo mette in calendario. Un vincolo GiST su PostgreSQL rende impossibile prenotare due volte la stessa ora.</span>
+                <span class="poster__stack"><i>Node.js</i><i>PHP</i><i>PostgreSQL 16</i><i>Docker</i><i>Google Calendar</i></span>
+                <span class="poster__piede"><span class="poster__ver">1.2.0-rc.6</span><span class="poster__vai"><span data-i18n="home.case">Caso studio</span> <span class="freccia" aria-hidden="true"></span></span></span>
             </a>
         </li>
-        <li class="lavoro">
-            <a class="lavoro__link" href="projects/autoofficina/" data-cursore="Apri" data-velo-n="02.4">
-                <span class="lavoro__n t-meta">04</span>
-                <span class="lavoro__nome" data-velo-nome>Spinotto Felice</span>
-                <span class="lavoro__tipo t-meta" data-i18n="home.w4type">Sito vetrina · demo</span>
-                <span class="lavoro__desc" data-i18n="home.w4desc">Un modello di sito vetrina pensato per essere riusato. Qui vende accessori a clienti immaginari.</span>
-                <img class="lavoro__img" src="assets/work/autoofficina-cover-small.webp" width="720" height="500" alt="" loading="lazy" decoding="async">
+        <li class="poster poster--rosso">
+            <a class="poster__link" href="projects/middleman/" data-cursore="Apri" data-velo-n="02.7">
+                <span class="poster__testa"><span class="poster__n t-meta">04</span><span class="poster__area" data-i18n="home.v4area">Reverse engineering</span></span>
+                <span class="poster__media" aria-hidden="true"><span class="esadecimale"><span class="esadecimale__cmd">$ readelf -h payload.elf</span><span>00000000  <b>7f 45 4c 46</b> 02 01 01 09</span><span>Class:    ELF64</span><span>OS/ABI:   FreeBSD</span><span>Machine:  x86-64</span><span class="esadecimale__motto">evidence or it didn’t happen</span></span></span>
+                <span class="poster__nome" data-scr data-velo-nome style="--lungo: 1">middleMan<wbr>PS4</span>
+                <span class="poster__desc" data-i18n="home.v4desc">Payload in C e strumenti Python attorno a tre domande: come si carica un payload, cosa c’è dentro i binari, cosa passa sulla rete. Ogni risultato ha la sua prova.</span>
+                <span class="poster__stack"><i>C</i><i>Python</i><i>ELF</i><i>Orbis</i><i>Ghidra</i></span>
+                <span class="poster__piede"><span class="poster__ver">v0.17</span><span class="poster__vai"><span data-i18n="home.case">Caso studio</span> <span class="freccia" aria-hidden="true"></span></span></span>
+            </a>
+        </li>
+        <li class="poster poster--verde">
+            <a class="poster__link" href="projects/brat-animator/" data-cursore="Apri" data-velo-n="02.1">
+                <span class="poster__testa"><span class="poster__n t-meta">05</span><span class="poster__area" data-i18n="home.v5area">Design e interfacce</span></span>
+                <span class="poster__media" aria-hidden="true"><img src="assets/work/brat-editor-small.webp" width="720" height="500" alt="" loading="lazy" decoding="async"></span>
+                <span class="poster__nome" data-scr data-velo-nome style="--lungo: 1">Brat Animator</span>
+                <span class="poster__desc" data-i18n="home.v5desc">Trasforma testi sincronizzati in lyric video, tutto nel browser. Anteprima ed esportazione MP4 escono uguali, e i progetti restano sul tuo computer.</span>
+                <span class="poster__stack"><i>JavaScript</i><i>Canvas 2D</i><i>WebCodecs</i><i>IndexedDB</i><i>7.css</i></span>
+                <span class="poster__piede"><span class="poster__ver" data-i18n="home.v5ver">online</span><span class="poster__vai"><span data-i18n="home.case">Caso studio</span> <span class="freccia" aria-hidden="true"></span></span></span>
             </a>
         </li>
     </ol>
-    <p class="archivio__piede t-meta"><a class="filo" href="lavori/" data-velo-n="02"><span data-velo-nome data-i18n="home.allWork">Tutti i lavori, compresi piko, yag e middleManPS4</span> <span class="freccia" aria-hidden="true"></span></a></p>
+    <p class="archivio__piede t-meta"><a class="filo" href="lavori/" data-velo-n="02"><span data-velo-nome data-i18n="home.allWork">Tutti i lavori, compresi Beautify e Spinotto Felice</span> <span class="freccia" aria-hidden="true"></span></a></p>
 </section>
 
 <section class="sezione tappe" id="percorso" aria-labelledby="tappe-titolo">
@@ -121,7 +148,7 @@
     <header class="sezione-testa">
         <p class="t-meta">(v) <span data-i18n="home.archiveLabel">Archivio aperto</span></p>
         <h2 class="sezione-titolo" id="archivio-titolo" data-split data-i18n-html="home.archiveTitle">Il codice è pubblico. <em>Giudicate pure.</em></h2>
-        <p class="sezione-nota rivela" data-i18n="home.archiveNote">Quattro repository fuori dai casi studio: un agente locale, un gateway AI, un po’ di reverse engineering e un Hackintosh.</p>
+        <p class="sezione-nota rivela" data-i18n="home.archiveNote">Il codice di tre dei cinque progetti, più un Hackintosh che non c’entra niente ma funziona.</p>
     </header>
     <ul class="archivio__elenco">
         <li class="repo"><a href="https://github.com/oakvx/piko" target="_blank" rel="noopener noreferrer"><span class="repo__nome"><b>oakvx/</b>piko</span><span class="repo__desc" data-i18n="home.r1">Un agente per Windows che lavora sul tuo PC e non sul cloud. Prima ti fa leggere il piano, poi clicca.</span><span class="repo__dati t-meta" data-i18n="home.r1d">Python — ★ 10 — alpha preview</span></a></li>
@@ -129,7 +156,7 @@
         <li class="repo"><a href="https://github.com/oakvx/middleManPS4" target="_blank" rel="noopener noreferrer"><span class="repo__nome"><b>oakvx/</b>middleManPS4</span><span class="repo__desc" data-i18n="home.r3">Reverse engineering su PS4: strumenti Python (solo libreria standard) e payload in C su come si carica un payload, cosa c’è nei binari e cosa passa sulla rete. Solo diagnostica e analisi offline.</span><span class="repo__dati t-meta" data-i18n="home.r3d">Python · C — ricerca, v0.17</span></a></li>
         <li class="repo"><a href="https://github.com/oakvxish/Lenovo-Ideapad-3-15ITL6-Hackintosh-EFI" target="_blank" rel="noopener noreferrer"><span class="repo__nome"><b>oakvxish/</b>Hackintosh-EFI</span><span class="repo__desc" data-i18n="home.r4">La EFI per far girare macOS Catalina 10.15.7 su un Lenovo IdeaPad 3 15ITL6.</span><span class="repo__dati t-meta" data-i18n="home.r4d">EFI · macOS 10.15.7 — ★ 4</span></a></li>
     </ul>
-    <p class="archivio__piede t-meta"><a class="filo" href="https://github.com/oakvx?tab=repositories" target="_blank" rel="noopener noreferrer" data-i18n="home.archiveAll">Tutti i repository su github.com/oakvx</a><span><span data-i18n="home.archiveGame">Hai tempo da perdere? C’è anche</span> <a class="filo" href="gioco/" data-velo-n="3D"><span data-velo-nome data-i18n="home.archiveGameLink">il gioco in 3D</span></a></span></p>
+    <p class="archivio__piede t-meta"><a class="filo" href="https://github.com/oakvx?tab=repositories" target="_blank" rel="noopener noreferrer" data-i18n="home.archiveAll">Tutti i repository su github.com/oakvx</a><span><span data-i18n="home.archiveGame">Il gioco in 3D adesso sta nel</span> <a class="filo" href="magazzino/" data-velo-n="M"><span data-velo-nome data-i18n="home.archiveGameLink">Magazzino</span></a></span></p>
 </section>
 
 <section class="sezione cantiere" id="commit-sito" aria-labelledby="cantiere-titolo" data-commit-sito>

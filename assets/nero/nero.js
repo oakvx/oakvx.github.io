@@ -621,13 +621,7 @@
             });
         }
         const via = () => requestAnimationFrame(() => requestAnimationFrame(() => sec.classList.add('pronta')));
-        // con il menu d'ingresso aperto le lettere aspettano: salgono mentre il menu si alza
-        if (root.classList.contains('ingresso-attivo')) {
-            let partito = false;
-            const parti = () => { if (!partito) { partito = true; setTimeout(via, calm() ? 0 : 420); } };
-            addEventListener('ingresso:esce', parti, { once: true });
-            addEventListener('ingresso:chiuso', parti, { once: true });
-        } else via();
+        via();
         if (!finePointer.matches) return;
         const letters = $$('.apertura__lettera', sec);
         let raf = 0, mx = 0, my = 0;
@@ -1152,7 +1146,7 @@
         };
         addEventListener('wheel', e => {
             if (calm() || e.ctrlKey || e.defaultPrevented) return;
-            if (root.classList.contains('indice-aperto') || root.classList.contains('ingresso-attivo')) return;
+            if (root.classList.contains('indice-aperto') ) return;
             if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
             if (e.target.closest?.('.term__out, .profilo__scelte, dialog, textarea, select')) return;
             e.preventDefault();
@@ -1335,71 +1329,78 @@
     }
 
     /* ----------------------------------------------------------------------
-       Titoli in Fraunces che respirano vicino al cursore: peso e morbidezza
-       crescono lettera per lettera, come sotto una lente. Le larghezze delle
-       lettere vengono bloccate prima, così le righe non si spostano.
+       Lettere che girano a caso e si fermano una alla volta (come nel
+       caricamento della home). Le lettere di ricambio hanno più o meno la
+       stessa larghezza dell'originale, così le righe non saltano.
        ---------------------------------------------------------------------- */
-    function initRespiro() {
-        if (!finePointer.matches) return;
-        $$('.sezione-titolo[data-split], .colophon__titolo[data-split]').forEach(h => {
-            let lettere = null, centri = [], raf = 0, mx = 0, my = 0, attivo = false, timer = 0;
-            const prepara = () => {
-                if (lettere) return;
-                lettere = [];
-                $$('.parola > span', h).forEach(sp => {
-                    const testo = sp.textContent;
-                    sp.textContent = '';
-                    [...testo].forEach(ch => {
-                        const l = document.createElement('span');
-                        l.className = 'respiro__l';
-                        l.textContent = ch;
-                        sp.append(l);
-                        lettere.push(l);
-                    });
-                });
-            };
-            const misura = () => { centri = lettere.map(l => { const r = l.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }); };
-            const disegna = () => {
-                raf = 0;
-                if (!attivo) return;
-                const raggio = parseFloat(getComputedStyle(h).fontSize) * 1.6;
-                lettere.forEach((l, i) => {
-                    const f = Math.max(0, 1 - Math.hypot(mx - centri[i][0], my - centri[i][1]) / raggio);
-                    const e = f * f * (3 - 2 * f);
-                    l.style.fontVariationSettings = e > .01 ? `"opsz" 144, "SOFT" ${(50 + e * 50).toFixed(0)}, "WONK" ${e > .55 ? 1 : 0}, "wght" ${(400 + e * 260).toFixed(0)}` : '';
-                });
-            };
-            const entra = () => {
-                if (calm() || !h.classList.contains('visto')) return;
-                clearTimeout(timer);
-                prepara();
-                if (!attivo) {
-                    // larghezze a riposo, prima di toccare qualsiasi asse
-                    lettere.forEach(l => { l.style.width = ''; });
-                    const larghe = lettere.map(l => l.getBoundingClientRect().width);
-                    lettere.forEach((l, i) => { l.style.width = larghe[i] + 'px'; });
-                    h.classList.add('respira');
-                    attivo = true;
-                }
-                misura();
-            };
-            const spegni = () => {
-                attivo = false;
-                if (!lettere) return;
-                lettere.forEach(l => { l.style.fontVariationSettings = ''; });
-                timer = setTimeout(() => { if (attivo) return; h.classList.remove('respira'); lettere.forEach(l => { l.style.width = ''; }); }, 700);
-            };
-            h.addEventListener('pointerenter', entra);
-            h.addEventListener('pointermove', e => {
-                mx = e.clientX; my = e.clientY;
-                if (!attivo) entra();
-                if (attivo && !raf) raf = requestAnimationFrame(disegna);
-            });
-            h.addEventListener('pointerleave', spegni);
-            addEventListener('scroll', () => { if (attivo) misura(); }, { passive: true });
-            addEventListener('resize', () => { if (attivo) spegni(); });
-            addEventListener('nero:movimento', () => { if (calm()) spegni(); });
+    const ricambi = new Map();
+    function lettereSimili(el) {
+        const cs = getComputedStyle(el);
+        const chiave = cs.fontWeight + cs.fontStretch + cs.fontFamily;
+        if (ricambi.has(chiave)) return ricambi.get(chiave);
+        const c = document.createElement('canvas').getContext('2d');
+        c.font = `${cs.fontWeight} 100px ${cs.fontFamily}`;
+        if ('fontStretch' in c) c.fontStretch = parseFloat(cs.fontStretch) >= 112 ? 'expanded' : parseFloat(cs.fontStretch) <= 75 ? 'condensed' : 'normal';
+        const tutte = 'abcdeghknopqrsuvxyzABCDEFGHKNOPRSTUVXYZ0123456789#%&';
+        const misure = [...tutte].map(ch => [ch, c.measureText(ch).width]);
+        const cerca = ch => {
+            const w = c.measureText(ch).width;
+            const vicine = misure.filter(([x, m]) => x !== ch && Math.abs(m - w) <= w * .12).map(([x]) => x);
+            return vicine.length >= 3 ? vicine : misure.map(([x]) => x);
+        };
+        const cache = new Map(), f = ch => { if (!cache.has(ch)) cache.set(ch, cerca(ch)); return cache.get(ch); };
+        ricambi.set(chiave, f);
+        return f;
+    }
+    function rimescola(el, ritardo = 0) {
+        if (!el || calm()) return;
+        const nodi = [];
+        const walk = n => n.childNodes.forEach(c => {
+            if (c.nodeType === 3) { if (c.__orig == null) c.__orig = c.data; if (c.__orig.trim()) nodi.push(c); }
+            else if (c.nodeType === 1 && !c.matches('.sr-only')) walk(c);
         });
+        walk(el);
+        if (!nodi.length) return;
+        const simili = lettereSimili(el);
+        const totale = nodi.reduce((a, n) => a + n.__orig.length, 0);
+        const passo = Math.max(10, Math.min(42, 1000 / Math.max(1, totale)));
+        const giro = (el.__giro || 0) + 1;
+        el.__giro = giro;
+        const t0 = performance.now() + ritardo;
+        const step = now => {
+            if (el.__giro !== giro) return;
+            if (calm()) { nodi.forEach(n => { n.data = n.__orig; }); return; }
+            const dt = now - t0;
+            let k = 0, finito = true;
+            nodi.forEach(n => {
+                const o = n.__orig;
+                let s = '';
+                for (let i = 0; i < o.length; i++, k++) {
+                    const ch = o[i];
+                    if (/\s/.test(ch) || dt > k * passo + 180) s += ch;
+                    else { finito = false; const v = simili(ch); s += v[(Math.random() * v.length) | 0]; }
+                }
+                n.data = s;
+            });
+            if (!finito) requestAnimationFrame(step);
+            else nodi.forEach(n => { n.data = n.__orig; });
+        };
+        requestAnimationFrame(step);
+    }
+    window.OAKVX = window.OAKVX || {};
+    window.OAKVX.rimescola = rimescola;
+
+    function initRimescola() {
+        if (!('IntersectionObserver' in window)) return;
+        const voci = $$('.sezione-titolo, .colophon__titolo, main h1, .caso-capo h2, [data-scr]').filter(el => !el.closest('[data-muro]'));
+        const io = new IntersectionObserver(entries => entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            io.unobserve(entry.target);
+            rimescola(entry.target, 120);
+        }), { rootMargin: '0px 0px -10% 0px' });
+        voci.forEach(el => io.observe(el));
+        // i nomi dei progetti si rimescolano anche al passaggio del cursore
+        $$('.poster__link').forEach(a => a.addEventListener('pointerenter', () => rimescola(a.querySelector('.poster__nome'))));
     }
 
     /* ----------------------------------------------------------------------
@@ -1548,7 +1549,7 @@
         const vivo = el => [el, ...el.querySelectorAll('*')].some(n => n.matches('button, [aria-live], [role="status"], time') ||
             [...n.attributes].some(a => a.name.startsWith('data-') && !a.name.startsWith('data-i18n') && a.name !== 'data-split'));
         const voci = $$('main .t-meta, .colophon .t-meta').filter(el => {
-            if (el.closest('.testata, .indice, .ingresso, [aria-hidden="true"]')) return false;
+            if (el.closest('.testata, .indice, [aria-hidden="true"]')) return false;
             const testo = el.textContent.trim();
             return testo.length > 1 && testo.length <= 72 && !vivo(el);
         });
@@ -1612,129 +1613,6 @@
     }
 
     /* ----------------------------------------------------------------------
-       La scultura che diventa testo: scorrendo verso i lavori, una pioggia di
-       punti (gli stessi della scultura: bianco caldo, qualche cremisi) cade
-       dall'alto e si posa sulle lettere di "Quattro progetti.". Legato allo
-       scorrimento, quindi reversibile.
-       ---------------------------------------------------------------------- */
-    function initCondensa() {
-        const h = $('.lavori #lavori-titolo, #lavori > header #lavori-titolo') || $('#lavori-titolo');
-        if (!h || !h.matches('[data-split]')) return;
-        const canvas = document.createElement('canvas');
-        canvas.className = 'condensa';
-        canvas.setAttribute('aria-hidden', 'true');
-        document.body.append(canvas);
-        const g = canvas.getContext('2d');
-        if (!g) { canvas.remove(); return; }
-        let punti = null, campW = 0, raf = 0, visibile = false, t = 0, ultimo = 0, dpr = 1;
-
-        const campiona = () => {
-            const rh = h.getBoundingClientRect();
-            if (!rh.width) return false;
-            const W = Math.ceil(rh.width), H = Math.ceil(rh.height);
-            const off = document.createElement('canvas');
-            off.width = W; off.height = H;
-            const og = off.getContext('2d', { willReadFrequently: true });
-            og.fillStyle = '#fff';
-            og.textBaseline = 'alphabetic';
-            $$('.parola > span', h).forEach(sp => {
-                const cs = getComputedStyle(sp);
-                const size = parseFloat(cs.fontSize);
-                og.font = `${cs.fontStyle} ${cs.fontWeight} ${size}px ${cs.fontFamily}`;
-                const r = sp.getBoundingClientRect();
-                const m = og.measureText(sp.textContent);
-                const asc = m.fontBoundingBoxAscent ?? size * .95, desc = m.fontBoundingBoxDescent ?? size * .25;
-                const lh = parseFloat(cs.lineHeight) || size;
-                // la riga di base, come la mette il browser: mezza interlinea sopra
-                const base = r.top - rh.top + (lh - (asc + desc)) / 2 + asc;
-                og.fillText(sp.textContent, r.left - rh.left, base);
-            });
-            const px = og.getImageData(0, 0, W, H).data;
-            const pieni = [];
-            const passo = innerWidth < 700 ? 2 : 3;
-            for (let y = 0; y < H; y += passo) for (let x = 0; x < W; x += passo) if (px[(y * W + x) * 4 + 3] > 120) pieni.push([x, y]);
-            const quanti = Math.min(pieni.length, innerWidth < 700 ? 1600 : 3200);
-            const r = rng(31);
-            punti = [];
-            for (let i = 0; i < quanti; i++) {
-                const p = pieni[(r() * pieni.length) | 0];
-                punti.push({
-                    tx: p[0] + r() * passo, ty: p[1] + r() * passo,
-                    // partenza: in alto, sparsi, come pulviscolo che si stacca dalla scultura
-                    sx: (r() - .5) * innerWidth * 1.1 + innerWidth / 2, sy: -innerHeight * (.05 + r() * .7),
-                    d: r(), a: r() * Math.PI * 2, rosso: r() > .962, l: .55 + r() * .45, z: .7 + r() * .9,
-                });
-            }
-            campW = innerWidth;
-            return true;
-        };
-        // stesso generatore deterministico della scultura: ogni visita, la stessa pioggia
-        function rng(seme) {
-            let s = seme >>> 0;
-            return () => { s = (s + 0x6D2B79F5) >>> 0; let x = s; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
-        }
-        const misura = () => {
-            dpr = Math.min(2, devicePixelRatio || 1);
-            canvas.width = Math.round(innerWidth * dpr); canvas.height = Math.round(innerHeight * dpr);
-            g.setTransform(dpr, 0, 0, dpr, 0, 0);
-        };
-        const avanzamento = () => {
-            const v = inVista(h.getBoundingClientRect());
-            return Math.max(0, Math.min(1, (v.H * 1.02 - v.top) / (v.H * .62)));
-        };
-        const spento = () => {
-            canvas.style.opacity = '0';
-            h.classList.remove('condensa-attivo');
-            h.style.removeProperty('--condensa');
-        };
-        const disegna = now => {
-            raf = 0;
-            if (calm() || !visibile) { spento(); return; }
-            t += Math.min(.05, (now - (ultimo || now)) / 1000); ultimo = now;
-            if (!punti || campW !== innerWidth) { if (!campiona()) return; }
-            const p = avanzamento();
-            const rh = h.getBoundingClientRect();
-            g.clearRect(0, 0, innerWidth, innerHeight);
-            if (p <= 0 || p >= 1) {
-                // a fine corsa resta il testo vero; prima di cominciare, niente
-                canvas.style.opacity = '0';
-                h.classList.toggle('condensa-attivo', p <= 0);
-                h.style.setProperty('--condensa', p >= 1 ? '1' : '0');
-                return;
-            }
-            h.classList.add('condensa-attivo');
-            // il testo vero compare solo negli ultimi istanti, sotto ai punti che si posano
-            const vero = Math.max(0, Math.min(1, (p - .86) / .14));
-            h.style.setProperty('--condensa', (vero * vero).toFixed(3));
-            canvas.style.opacity = '1';
-            const sbiadisci = 1 - vero;
-            for (const q of punti) {
-                const k0 = Math.max(0, Math.min(1, (p - q.d * .35) / .65));
-                const k = 1 - Math.pow(1 - k0, 3);
-                const arco = Math.sin(Math.PI * k);
-                const x = q.sx + (rh.left + q.tx - q.sx) * k + Math.sin(t * .9 + q.a) * arco * 26 * q.z;
-                const y = q.sy + (rh.top + q.ty - q.sy) * k + Math.cos(t * .7 + q.a * 1.3) * arco * 18 * q.z;
-                const al = Math.min(1, k0 * 6) * sbiadisci * q.l;
-                if (al < .02) continue;
-                g.fillStyle = q.rosso ? `rgba(200,16,53,${al})` : `rgba(232,230,225,${al})`;
-                const lato = (1.1 + arco * 1.2) * q.z;
-                g.fillRect(x - lato / 2, y - lato / 2, lato, lato);
-            }
-            raf = requestAnimationFrame(disegna);
-        };
-        const chiedi = () => { if (!raf && visibile && !calm()) raf = requestAnimationFrame(disegna); };
-        misura();
-        if ('IntersectionObserver' in window) {
-            new IntersectionObserver(([en]) => { visibile = en.isIntersecting; if (visibile) chiedi(); else if (!calm()) { const fatto = avanzamento() >= 1; h.classList.toggle('condensa-attivo', !fatto); h.style.setProperty('--condensa', fatto ? '1' : '0'); canvas.style.opacity = '0'; } },
-                { rootMargin: '0px 0px 25% 0px' }).observe(h);
-        } else return;
-        addEventListener('scroll', chiedi, { passive: true });
-        addEventListener('resize', () => { misura(); punti = null; chiedi(); });
-        document.fonts?.ready.then(() => { punti = null; chiedi(); });
-        addEventListener('nero:movimento', () => { if (calm()) spento(); else chiedi(); });
-    }
-
-    /* ----------------------------------------------------------------------
        Inchiostro cremisi al clic: una goccia si allarga e per un attimo
        deforma quello che c'è sotto (backdrop-filter con una mappa di
        spostamento ad anello), poi si richiude.
@@ -1793,7 +1671,7 @@
         };
         addEventListener('pointerdown', e => {
             if (calm() || e.button !== 0 || !e.isPrimary) return;
-            if (e.target.closest('input, textarea, select, [contenteditable], .sparo, .ingresso, [data-tieni], .apertura')) return;
+            if (e.target.closest('input, textarea, select, [contenteditable], .sparo, [data-tieni], .apertura')) return;
             const goccia = document.createElement('div');
             goccia.className = 'inchiostro';
             goccia.setAttribute('aria-hidden', 'true');
@@ -2352,12 +2230,11 @@
         initScorriMorbido();
         initUscita();
         initNastro();
-        initRespiro();
         initStira();
+        initRimescola();
         initSciogli();
         initDecodifica();
         initRiempi();
-        initCondensa();
         initInchiostro();
         initTorcia();
         initMagneti();

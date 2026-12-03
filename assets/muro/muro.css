@@ -1,0 +1,208 @@
+/* ==========================================================================
+   Home: caricamento, muro di mattoni e bacheca dei progetti.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Caricamento: lettere a caso che si fermano su "oakvx"
+   -------------------------------------------------------------------------- */
+.carica {
+    position: fixed; inset: 0; z-index: 2600;
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    background: var(--nero); color: var(--bianco);
+    transition: opacity .7s var(--morbido), visibility 0s linear .7s;
+}
+.js .carica { display: flex; }
+.calm .carica { display: none; }
+.carica.via { opacity: 0; visibility: hidden; }
+.carica__nome {
+    font: 900 expanded clamp(4.2rem, 19vw, 15rem)/1 var(--sans);
+    font-stretch: 125%;
+    letter-spacing: -.04em;
+    font-variant-numeric: tabular-nums;
+}
+.carica__pct { margin-top: 1.4rem; letter-spacing: .2em; }
+.carica__bandiera { position: absolute; right: var(--bordo); bottom: 1.6rem; width: 2.6rem; }
+
+.bandiera-pr {
+    display: inline-block; aspect-ratio: 3 / 2;
+    background: url('bandiera-pr.svg') center / cover no-repeat;
+}
+
+/* --------------------------------------------------------------------------
+   Muro
+   -------------------------------------------------------------------------- */
+.muro {
+    --carta: #F2EEE4;
+    --inchiostro: #111;
+    position: relative; z-index: 2;
+    height: 100vh; height: 100svh;
+    background: var(--carta); color: var(--inchiostro);
+}
+.muro--vivo { height: 340vh; }
+.muro__palco {
+    position: sticky; top: 0;
+    height: 100vh; height: 100svh;
+    overflow: hidden;
+}
+.muro__tela {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    display: none;
+}
+.muro--vivo .muro__tela { display: block; }
+
+.muro__dietro {
+    position: absolute; inset: 0;
+    display: grid; grid-template-rows: auto 1fr auto;
+    padding: calc(var(--testata) + 3vh) var(--bordo) clamp(1.5rem, 6vh, 3.5rem);
+}
+.muro__sopra { color: var(--inchiostro); font-weight: 700; letter-spacing: .14em; }
+.muro__titolo {
+    align-self: center;
+    margin-left: -.05em;
+    font: 900 expanded min(22.5vw, 42vh)/.86 var(--sans);
+    font-stretch: 125%;
+    letter-spacing: -.055em;
+    white-space: nowrap;
+}
+.muro__titolo .cremisi { color: var(--cremisi); }
+.muro__piede {
+    display: grid; grid-template-columns: 1.3fr 1fr auto;
+    gap: clamp(1.2rem, 4vw, 3rem);
+    align-items: end;
+}
+.muro__frase {
+    max-width: 34rem;
+    font: 500 clamp(1.2rem, 1rem + .9vw, 1.75rem)/1.3 var(--sans);
+}
+.muro__frase em { font-style: normal; background: var(--inchiostro); color: var(--carta); padding: 0 .3em; }
+.muro__chi { font-size: 1rem; line-height: 1.5; color: #3b3833; }
+.muro__giu {
+    display: inline-flex; align-items: center; gap: .6rem;
+    font: 900 .9rem/1 var(--sans); font-stretch: 125%;
+    letter-spacing: .08em; text-transform: uppercase;
+}
+.muro__giu:hover { color: var(--cremisi); }
+.muro a:focus-visible { outline-color: var(--inchiostro); }
+@media (max-width: 820px) {
+    .muro__piede { grid-template-columns: 1fr; gap: 1rem; }
+    .muro__titolo { font-size: 22vw; }
+}
+
+.muro__guida {
+    position: absolute; left: var(--bordo); bottom: clamp(1.2rem, 4vh, 2rem);
+    display: grid; gap: .6rem; width: min(16rem, 60vw);
+    font: 700 .75rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase;
+    color: var(--bianco); text-shadow: 0 1px 3px rgb(0 0 0 / .85);
+    opacity: 0; transition: opacity .6s;
+    pointer-events: none;
+}
+.muro--vivo .muro__guida.vista { opacity: 1; }
+.muro--vivo .muro__guida.via { opacity: 0; }
+.muro__barra { display: block; height: 3px; background: rgb(232 230 225 / .3); }
+.muro__barra i { display: block; height: 100%; background: var(--cremisi); transform: scaleX(0); transform-origin: left; }
+
+/* testata leggibile sulla carta quando il muro è giù */
+.su-chiaro .testata {
+    --bianco: #111;
+    --bianco-60: rgb(17 17 17 / .7);
+    --bianco-40: rgb(17 17 17 / .6);
+    --linea: rgb(17 17 17 / .2);
+    color: #111;
+}
+.su-chiaro .testata::before { opacity: 0 !important; }
+.su-chiaro .pannelli-indice { opacity: 0; }
+
+/* --------------------------------------------------------------------------
+   Vetrina: cinque manifesti, divisi per area
+   -------------------------------------------------------------------------- */
+.bacheca__elenco {
+    display: grid; gap: var(--gola);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+}
+.poster { min-width: 0; }
+.poster__link {
+    position: relative;
+    display: flex; flex-direction: column; gap: .9rem;
+    height: 100%;
+    padding: 1.1rem 1.1rem 1.4rem;
+    background: var(--superficie);
+    border: 1px solid var(--linea);
+    transition: border-color .4s, transform .6s var(--entra);
+}
+.poster__link:hover, .poster__link:focus-visible { border-color: var(--linea-forte); transform: translateY(-.25rem); }
+.poster__testa { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.poster__area {
+    font: 900 .72rem/1 var(--sans); font-stretch: 125%;
+    letter-spacing: .06em; text-transform: uppercase;
+    background: var(--cremisi); color: #fff;
+    padding: .45rem .55rem;
+    transform: rotate(-2deg);
+}
+.poster__media {
+    position: relative; display: block;
+    aspect-ratio: 16 / 10; overflow: hidden;
+    background: #1b1b1b;
+}
+.poster__media img { width: 100%; height: 100%; object-fit: cover; object-position: top left; filter: grayscale(.6) contrast(1.05); transition: filter .6s, transform 1.2s var(--entra); }
+.poster__link:hover .poster__media img { filter: none; transform: scale(1.03); }
+.poster__nome {
+    font: 900 expanded clamp(2.4rem, calc(var(--u) * 4.6), 4.2rem)/.88 var(--sans);
+    font-stretch: 125%;
+    letter-spacing: -.045em;
+    font-size: calc(clamp(2.4rem, calc(var(--u) * 4.6), 4.2rem) * (1 - var(--lungo, 0) * .3));
+    transition: color .3s;
+}
+.poster__link:hover .poster__nome, .poster__link:focus-visible .poster__nome { color: var(--cremisi-testo); }
+.poster__desc { color: var(--bianco-80); font-size: .95rem; line-height: 1.5; flex: 1; }
+.poster__stack { display: flex; flex-wrap: wrap; gap: .35rem; }
+.poster__stack i { font: 500 .72rem/1 var(--mono); font-style: normal; border: 1px solid var(--linea-forte); padding: .35rem .45rem; }
+.poster__piede { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: .2rem; }
+.poster__ver { font: 700 .78rem/1 var(--mono); padding: .45rem .55rem; color: #111; background: var(--tono, var(--bianco)); }
+.poster--ciano { --tono: #16BAD8; }
+.poster--giallo { --tono: #FFD400; }
+.poster--bianco { --tono: #F2EEE4; }
+.poster--rosso { --tono: var(--cremisi); }
+.poster--rosso .poster__ver { color: #fff; }
+.poster--verde { --tono: #8ACE00; }
+.poster__vai { font: 900 .8rem/1 var(--sans); font-stretch: 112%; letter-spacing: .04em; text-transform: uppercase; display: inline-flex; gap: .5rem; align-items: center; }
+
+/* disegni al posto delle schermate */
+.schema, .piano, .esadecimale { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 7% 7%; font: 500 clamp(.62rem, .5rem + .3vw, .82rem)/1.5 var(--mono); }
+.schema { justify-content: space-between; color: var(--bianco); }
+.schema__titolo, .piano__titolo { font: 900 .66rem/1.2 var(--sans); font-stretch: 125%; letter-spacing: .1em; text-transform: uppercase; opacity: .6; }
+.schema__riga { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; }
+.schema__riga b { font-weight: 500; border: 1px solid var(--bianco-60); padding: .4em .6em; }
+.schema__riga b.schema__forte { background: #16BAD8; color: #111; border-color: #16BAD8; font-weight: 700; }
+.schema__riga i { font-style: normal; }
+.schema__piede { display: flex; justify-content: space-between; gap: 1rem; color: var(--bianco-60); }
+.piano { background: #F2EEE4; color: #111; gap: .8rem; }
+.piano__titolo { color: #6b665e; opacity: 1; }
+.piano__righe { line-height: 1.9; }
+.piano__tasti { margin-top: auto; display: flex; gap: .5rem; }
+.piano__tasti b { font: 900 .72rem/1 var(--sans); font-stretch: 125%; padding: .6rem .8rem; border: 2px solid #111; }
+.piano__tasti b:first-child { background: #111; color: #F2EEE4; }
+.esadecimale { background: #0B0B0B; color: #8FD18F; justify-content: center; gap: .1rem; }
+.esadecimale b { font-weight: 500; color: var(--bianco); }
+.esadecimale__cmd { color: var(--bianco-60); margin-bottom: .3rem; }
+.esadecimale__motto { margin-top: .5rem; color: #FFD400; }
+
+/* nel nastro orizzontale i manifesti stanno in fila, alti quanto lo schermo */
+.pagina.orizzontale .oriz-nastro > .bacheca {
+    width: auto;
+    display: flex; align-items: stretch; gap: clamp(2rem, 4vw, 4rem);
+    padding-inline: var(--bordo) clamp(3rem, 8vw, 8rem);
+}
+.pagina.orizzontale .bacheca > .sezione-testa {
+    display: flex; flex-direction: column; justify-content: center; gap: 1.4rem;
+    width: min(30rem, 34vw); margin: 0; flex: none;
+}
+.pagina.orizzontale .bacheca > .sezione-testa > * { grid-column: auto; }
+.pagina.orizzontale .bacheca__elenco {
+    display: flex; gap: var(--gola); flex: none;
+}
+.pagina.orizzontale .poster { width: clamp(19rem, min(26vw, 52vh), 27rem); flex: none; }
+.pagina.orizzontale .poster__desc { font-size: clamp(.82rem, 1.6vh, .95rem); }
+.pagina.orizzontale .bacheca > .archivio__piede { align-self: flex-end; flex: none; width: 14rem; margin: 0; }
+.pagina.orizzontale .poster__media { aspect-ratio: auto; flex: 1 1 0; min-height: 9rem; }
+.pagina.orizzontale .poster__desc { flex: none; }

@@ -1127,6 +1127,34 @@ html.sparo-arrivo::after {
 .pagina.orizzontale .oriz-nastro > figure .luce { width: min(72vw, calc((100svh - var(--testata) - 10rem) * 1.6)); }
 .pagina.orizzontale .oriz-nastro > figure img { width: auto; max-width: 88vw; max-height: calc(100svh - var(--testata) - 9rem); object-fit: contain; }
 
+/* Apertura dei casi studio su uno schermo basso, dove titolo e scheda impilati non ci stanno:
+   titolo a sinistra, scheda a destra (nero.js aggiunge .nastro-lato).
+   Il titolo non va mai a capo dentro una parola; la scheda tiene la sua griglia. */
+.pagina--caso.orizzontale .oriz-nastro > .caso-apertura.nastro-lato {
+    display: grid !important;
+    grid-template-columns: max-content minmax(0, min(46rem, 60vw));
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(3rem, 6vw, 7rem); row-gap: 0;
+    align-content: stretch; align-items: center;
+    width: auto !important; min-width: 100vw;
+    padding-right: max(var(--bordo), 6vw);
+}
+.pagina--caso.orizzontale .oriz-nastro > .caso-apertura.nastro-lato > * { width: auto; flex: none; margin: 0; }
+.pagina--caso.orizzontale .nastro-lato .caso-apertura__meta { grid-column: 1 / -1; grid-row: 1; align-self: start; }
+.pagina--caso.orizzontale .nastro-lato .caso-apertura__titolo {
+    grid-column: 1; grid-row: 2;
+    overflow-wrap: normal; white-space: nowrap;
+    max-width: none;
+}
+.pagina--caso.orizzontale .nastro-lato .caso-apertura__piede { grid-column: 2; grid-row: 2; align-self: center; }
+.pagina--caso.orizzontale .nastro-lato .caso-apertura__piede.nastro-una { grid-template-columns: repeat(12, 1fr) !important; }
+.pagina--caso.orizzontale .nastro-lato .caso-apertura__intro { grid-column: 1 / -1; max-width: 40rem; }
+.pagina--caso.orizzontale .nastro-lato .caso-scheda { grid-column: 1 / span 8; }
+.pagina--caso.orizzontale .nastro-lato .caso-link { grid-column: 9 / -1; align-self: start; }
+.pagina--caso.orizzontale .nastro-lato .caso-repo { grid-column: 1 / -1; margin-top: 0; }
+
+.pagina--caso.orizzontale .caso-apertura__titolo { overflow-wrap: normal; }
+
 /* Il logo di Beautify è un SVG senza misure proprie: nel nastro gli serve una larghezza vera. */
 .pagina.orizzontale .oriz-nastro > figure .beautify-logo { width: min(34rem, 46vw); }
 .pagina.orizzontale .oriz-nastro > figure .beautify-logo img { width: 72%; max-width: none; max-height: none; }

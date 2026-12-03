@@ -343,7 +343,7 @@
         const obiettivo = () => Math.max(0, Math.min(maxX, scrollY - inizio));
 
         function azzera() {
-            sezioni.forEach(s => { s.classList.remove('nastro-colonne', 'nastro-blocco', 'nastro-riga', 'nastro-libera'); s.style.width = ''; });
+            sezioni.forEach(s => { s.classList.remove('nastro-colonne', 'nastro-blocco', 'nastro-riga', 'nastro-libera', 'nastro-lato'); s.style.width = ''; });
             $$('.nastro-una, .nastro-fila', nastro).forEach(el => el.classList.remove('nastro-una', 'nastro-fila'));
             pezzi.forEach(p => p.el.style.setProperty('--off', '0'));
             pezzi = [];
@@ -374,6 +374,8 @@
             sezioni.forEach(s => {
                 if (sta(s)) return;
                 for (const f of [1.35, 1.7, 2.1]) {
+                // l'apertura dei casi ha già il suo disegno orizzontale (nero.css): niente rimedi
+                if (s.classList.contains('caso-apertura')) { s.classList.add('nastro-lato'); return; }
                     s.style.width = Math.round(innerWidth * f) + 'px';
                     if (sta(s)) return;
                 }

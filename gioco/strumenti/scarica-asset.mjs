@@ -1,5 +1,5 @@
 // Scarica gli asset CC0 del gioco da Poly Haven (texture PBR 1K, panorami HDR 1K, modelli glTF 1K),
-// converte i modelli in .glb con @gltf-transform/cli e scrive gioco/asset/elenco.json.
+// converte i modelli in .glb con @gltf-transform/cli (mesh quantizzate, texture WebP 1024 px) e scrive gioco/asset/elenco.json.
 // Uso (dalla radice del repo): node gioco/strumenti/scarica-asset.mjs
 // Serve rete verso api.polyhaven.com e dl.polyhaven.org; @gltf-transform/cli si scarica con npx.
 import fs from 'node:fs';
@@ -82,7 +82,7 @@ for (const id of MODELLI) {
   const glb = path.join(ASSET, 'modelli', `${id}.glb`);
   fs.mkdirSync(path.dirname(glb), { recursive: true });
   if (!fs.existsSync(glb)) {
-    execFileSync('npx', ['--yes', '@gltf-transform/cli', 'optimize', gltf, glb, '--compress', 'false', '--texture-compress', 'webp', '--texture-size', '1024'], { stdio: 'inherit' });
+    execFileSync('npx', ['--yes', '@gltf-transform/cli', 'optimize', gltf, glb, '--compress', 'quantize', '--texture-compress', 'webp', '--texture-size', '1024'], { stdio: 'inherit' });
   }
   const altezza = info.dimensions ? Math.max(...info.dimensions) / 1000 : null;
   elenco.modelli[id] = { fonte: 'Poly Haven', idFonte: id, licenza: 'CC0', file: rel(glb), altezza };

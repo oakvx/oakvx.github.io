@@ -340,10 +340,11 @@
         const numero = $('[data-n]', contatore), barra = $('b', contatore);
 
         let maxX = 0, x = 0, inizio = 0, pezzi = [], centri = [], ultimaMisura = 0;
+        let fermate = [];
         const obiettivo = () => Math.max(0, Math.min(maxX, scrollY - inizio));
 
         function azzera() {
-            sezioni.forEach(s => { s.classList.remove('nastro-colonne', 'nastro-blocco', 'nastro-riga', 'nastro-libera'); s.style.width = ''; });
+            sezioni.forEach(s => { s.classList.remove('nastro-colonne', 'nastro-blocco', 'nastro-riga', 'nastro-libera', 'nastro-lato'); s.style.width = ''; });
             $$('.nastro-una, .nastro-fila', nastro).forEach(el => el.classList.remove('nastro-una', 'nastro-fila'));
             pezzi.forEach(p => p.el.style.setProperty('--off', '0'));
             pezzi = [];
@@ -373,6 +374,10 @@
             });
             sezioni.forEach(s => {
                 if (sta(s)) return;
+                // l'apertura dei casi ha già il suo disegno orizzontale (nero.css): niente rimedi
+                if (s.classList.contains('caso-apertura')) { s.classList.add('nastro-lato'); return; }
+                // anche i capitoli di "Chi sono" sono già in fila: le colonne li spezzerebbero a metà
+                if (s.querySelector(':scope > .capitoli, :scope > .capitolo, :scope > .giochi, :scope > .social__griglia')) return;
                 for (const f of [1.35, 1.7, 2.1]) {
                     s.style.width = Math.round(innerWidth * f) + 'px';
                     if (sta(s)) return;
@@ -419,9 +424,26 @@
             // parallasse: ogni blocco interno scorre a una velocità un po' diversa
             pezzi = $$(':scope > :not(.nastro-colonne) > *:not(.capitoli), .capitolo', nastro).map((el, i) => {
                 const r = el.getBoundingClientRect();
-                return { el, c: r.left + r.width / 2, k: [.015, .035, .06][i % 3] };
+                // i capitoli si muovono insieme: con velocità diverse finirebbero uno sopra l'altro
+                return { el, c: r.left + r.width / 2, k: el.classList.contains('capitolo') ? .035 : [.015, .035, .06][i % 3] };
             });
             centri = sezioni.map(s => { const r = s.getBoundingClientRect(); return r.left + r.width / 2; });
+            // punti di sosta: l'inizio di ogni sezione e, nelle sezioni più larghe dello schermo,
+            // l'inizio di ogni blocco o colonna. Quando ci si ferma lì, niente resta tagliato a metà.
+            const xs = [0, maxX];
+            sezioni.forEach(s => {
+                const r = s.getBoundingClientRect();
+                xs.push(r.left);
+                if (r.width <= innerWidth * 1.05) return;
+                const bordo = parseFloat(getComputedStyle(s).paddingLeft) || 0;
+                s.querySelectorAll(':scope > *, :scope > * > *').forEach(el => {
+                    const b = el.getBoundingClientRect();
+                    if (b.width > 40 && b.height > 20 && b.left > r.left + innerWidth * .3) xs.push(b.left - bordo);
+                });
+            });
+            fermate = xs.map(v => Math.round(Math.max(0, Math.min(maxX, v)))).sort((a, b) => a - b)
+                .filter((v, i, arr) => i === 0 || v - arr[i - 1] > 80);
+            window.__fermate = fermate.map(f => Math.round(inizio + f));
             main.classList.remove('misura');
             ultimaMisura = performance.now();
             x = obiettivo();
@@ -480,6 +502,28 @@
             if (r.left < 0 || r.right > innerWidth) portaA(e.target, false);
         });
         pista.addEventListener('scroll', () => { pista.scrollLeft = 0; });
+
+        // sosta: finita una spinta di rotella o un tocco, il nastro si assesta sul blocco più vicino.
+        // Con la tastiera, la barra o «riduci movimento» non si tocca niente.
+        let gesto = false, sostaT = 0;
+        addEventListener('wheel', () => { gesto = true; }, { passive: true });
+        addEventListener('touchend', () => { gesto = true; }, { passive: true });
+        addEventListener('keydown', () => { gesto = false; });
+        addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') gesto = false; });
+        addEventListener('scroll', () => {
+            clearTimeout(sostaT);
+            if (!nastroOrizz || !gesto || calm()) return;
+            sostaT = setTimeout(() => {
+                if (!gesto || root.classList.contains('indice-aperto')) return;
+                const qui = scrollY - inizio;
+                if (qui < 0 || qui > maxX) return;
+                let meglio = null, d = Infinity;
+                fermate.forEach(f => { const dd = Math.abs(f - qui); if (dd < d) { d = dd; meglio = f; } });
+                gesto = false;
+                if (meglio === null || d < 4 || d > innerWidth * .2) return;
+                scrollTo({ top: inizio + meglio, behavior: 'smooth' });
+            }, 220);
+        }, { passive: true });
 
         let rt = 0;
         addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(misura, 120); });

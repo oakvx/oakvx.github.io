@@ -27,6 +27,7 @@
 <script src="/assets/magazzino/schede.js" defer></script>
 <script src="/assets/magazzino/saracinesca.js" defer></script>
 <script src="/assets/magazzino/binario.js" defer></script>
+<script src="/assets/magazzino/invito.js" defer></script>
 <script src="/assets/magazzino/magazzino.js" defer></script>
 <script src="/assets/vendor/supabase/supabase.js" defer></script>
 <script src="/assets/magazzino/avatar.js" defer></script>
@@ -410,6 +411,28 @@
 </div>
 
 </div>
+
+<dialog class="mgv-invito" data-invito aria-labelledby="invito-titolo">
+    <div class="mgv-invito__carta">
+        <button class="mgv-invito__chiudi" type="button" data-invito-chiudi aria-label="Close" data-i18n-aria="inv.close"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
+        <figure class="mgv-invito__foto"><img src="/assets/magazzino/profilo/avatar.webp" width="200" height="200" alt="oakvx"></figure>
+        <p class="mgv-invito__mano" data-i18n="inv.keys">oakvx left you the keys</p>
+        <h2 class="mgv-invito__titolo" id="invito-titolo" data-i18n="inv.title">The warehouse</h2>
+        <p class="mgv-invito__timbri"><span data-i18n="mgv.t2">9 crates open</span><span data-i18n="mgv.t4">Fake chips</span></p>
+        <p class="mgv-invito__testo" data-i18n="inv.text">One account for every table: balance, leaderboard and friends stay yours, on any device.</p>
+        <ul class="mgv-invito__punti">
+            <li><img src="/assets/magazzino/arte/fiche-1000.svg" width="40" height="40" alt=""><span data-i18n-html="inv.p1"><b>1,000 chips</b> as soon as you're in</span></li>
+            <li><img src="/assets/magazzino/arte/fiche-100.svg" width="40" height="40" alt=""><span data-i18n-html="inv.p2"><b>Blackjack, scopa, roulette</b> and the other tables</span></li>
+            <li><img src="/assets/magazzino/arte/fiche-25.svg" width="40" height="40" alt=""><span data-i18n-html="inv.p3"><b>Email or Discord:</b> you're in in a moment</span></li>
+            <li><img src="/assets/magazzino/arte/fiche-5.svg" width="40" height="40" alt=""><span data-i18n-html="inv.p4"><b>Leaderboard and friends</b> to challenge people you know</span></li>
+        </ul>
+        <p class="mgv-invito__mano mgv-invito__mano--piccola" data-i18n="inv.try">try them now, even as a guest</p>
+        <ul class="mgv-invito__prove"><li><a class="mgv-invito__prova" href="/en/magazzino/blackjack/" style="--giro: -4deg"><img src="/assets/magazzino/copertine/blackjack.webp" width="800" height="413" alt="" loading="lazy"><span>Blackjack</span></a></li><li><a class="mgv-invito__prova" href="/en/magazzino/scopa/" style="--giro: 3deg"><img src="/assets/magazzino/copertine/scopa.webp" width="800" height="413" alt="" loading="lazy"><span>Scopa</span></a></li><li><a class="mgv-invito__prova" href="/en/magazzino/roulette/" style="--giro: -2deg"><img src="/assets/magazzino/copertine/roulette.webp" width="800" height="413" alt="" loading="lazy"><span>Roulette</span></a></li><li><a class="mgv-invito__prova" href="/en/magazzino/sudoku/" style="--giro: 4deg"><img src="/assets/magazzino/copertine/sudoku.webp" width="800" height="413" alt="" loading="lazy"><span>Sudoku</span></a></li></ul>
+        <button class="mgv-invito__chiavi" type="button" data-invito-conto data-i18n="inv.take">Take the keys</button>
+        <button class="mgv-invito__ospite" type="button" data-invito-chiudi data-i18n="inv.guest">Continue as a guest</button>
+        <p class="mgv-invito__nota" data-i18n="inv.note">Guests can play too, but the chips stay in this browser.</p>
+    </div>
+</dialog>
 
 <a class="prossimo" href="/en/" data-velo-n="01" data-cursore="Avanti">
     <span class="t-meta"><span data-i18n="mg.next">Back to the serious part</span><span>01</span></span>

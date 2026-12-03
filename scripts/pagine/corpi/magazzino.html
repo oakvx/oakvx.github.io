@@ -289,6 +289,28 @@
 
 </div>
 
+<dialog class="mgv-invito" data-invito aria-labelledby="invito-titolo">
+    <div class="mgv-invito__carta">
+        <button class="mgv-invito__chiudi" type="button" data-invito-chiudi aria-label="Chiudi" data-i18n-aria="inv.close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+        <figure class="mgv-invito__foto"><img src="%R%assets/magazzino/profilo/avatar.webp" width="200" height="200" alt="oakvx"></figure>
+        <p class="mgv-invito__mano" data-i18n="inv.keys">oakvx ti ha lasciato le chiavi</p>
+        <h2 class="mgv-invito__titolo" id="invito-titolo" data-i18n="inv.title">Il magazzino</h2>
+        <p class="mgv-invito__timbri"><span data-i18n="mgv.t2">9 casse aperte</span><span data-i18n="mgv.t4">Gettoni finti</span></p>
+        <p class="mgv-invito__testo" data-i18n="inv.text">Un conto solo per tutti i tavoli: saldo, classifica e amici restano tuoi, su ogni dispositivo.</p>
+        <ul class="mgv-invito__punti">
+            <li><img src="%R%assets/magazzino/arte/fiche-1000.svg" width="40" height="40" alt=""><span data-i18n-html="inv.p1"><b>1.000 gettoni</b> appena entri</span></li>
+            <li><img src="%R%assets/magazzino/arte/fiche-100.svg" width="40" height="40" alt=""><span data-i18n-html="inv.p2"><b>Blackjack, scopa, roulette</b> e gli altri tavoli</span></li>
+            <li><img src="%R%assets/magazzino/arte/fiche-25.svg" width="40" height="40" alt=""><span data-i18n-html="inv.p3"><b>Email o Discord:</b> entri in un attimo</span></li>
+            <li><img src="%R%assets/magazzino/arte/fiche-5.svg" width="40" height="40" alt=""><span data-i18n-html="inv.p4"><b>Classifica e amici</b> per sfidare chi conosci</span></li>
+        </ul>
+        <p class="mgv-invito__mano mgv-invito__mano--piccola" data-i18n="inv.try">provali subito, anche da ospite</p>
+        <ul class="mgv-invito__prove"><li><a class="mgv-invito__prova" href="blackjack/" style="--giro: -4deg"><img src="%R%assets/magazzino/copertine/blackjack.webp" width="800" height="413" alt="" loading="lazy"><span>Blackjack</span></a></li><li><a class="mgv-invito__prova" href="scopa/" style="--giro: 3deg"><img src="%R%assets/magazzino/copertine/scopa.webp" width="800" height="413" alt="" loading="lazy"><span>Scopa</span></a></li><li><a class="mgv-invito__prova" href="roulette/" style="--giro: -2deg"><img src="%R%assets/magazzino/copertine/roulette.webp" width="800" height="413" alt="" loading="lazy"><span>Roulette</span></a></li><li><a class="mgv-invito__prova" href="sudoku/" style="--giro: 4deg"><img src="%R%assets/magazzino/copertine/sudoku.webp" width="800" height="413" alt="" loading="lazy"><span>Sudoku</span></a></li></ul>
+        <button class="mgv-invito__chiavi" type="button" data-invito-conto data-i18n="inv.take">Prendi le chiavi</button>
+        <button class="mgv-invito__ospite" type="button" data-invito-chiudi data-i18n="inv.guest">Continua come ospite</button>
+        <p class="mgv-invito__nota" data-i18n="inv.note">Da ospite si gioca lo stesso, ma i gettoni restano su questo browser.</p>
+    </div>
+</dialog>
+
 <a class="prossimo" href="../" data-velo-n="01" data-cursore="Avanti">
     <span class="t-meta"><span data-i18n="mg.next">Torna alla parte seria</span><span>01</span></span>
     <span class="prossimo__nome" data-velo-nome data-i18n="nav.home">Ingresso</span>

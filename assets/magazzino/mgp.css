@@ -790,3 +790,78 @@ html:not(.js) .mgv-frecce { display: none; }
 :root.calm .mgv-apertura *, :root.calm .mgv-collage > *, :root.calm .cassa3d, :root.calm .cassa3d__ombra,
 :root.calm .mgv-nastro__testo, :root.calm .mgv-entra, :root.calm .mgv-binario .gioco-card { animation: none !important; }
 :root.calm .cassa3d, :root.calm .mgv-polaroid, :root.calm .mgv-bottone svg, :root.calm .mgv-binario .gioco-card__gioca { transition: none !important; }
+
+/* ---------------------------------------------------------------- l'invito
+   Un biglietto di carta fermato col nastro, sopra il Magazzino oscurato. */
+.mgv-invito {
+    width: min(30rem, calc(100vw - 2rem)); max-height: calc(100dvh - 1rem); padding: 0 .4rem 1rem; border: 0;
+    overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+    background: none; color: var(--inchiostro, #16120e);
+}
+.mgv-invito::backdrop { background: rgb(22 18 14 / .72); }
+.mgv-invito[open] { animation: mgv-invito-entra .6s cubic-bezier(.22, 1, .36, 1) both; }
+.mgv-invito[open]::backdrop { animation: mgv-sfuma .4s ease both; }
+@keyframes mgv-invito-entra { from { opacity: 0; transform: translateY(40px) rotate(-3deg) scale(.96); } }
+@keyframes mgv-sfuma { from { opacity: 0; } }
+.mgv-invito__carta {
+    --carta: #f4f1ea; --inchiostro: #16120e; --cremisi: #c81035;
+    position: relative; margin-top: 3.6rem; padding: 4.2rem clamp(1.2rem, 4vw, 2.2rem) 1.4rem; border-radius: 6px;
+    display: flex; flex-direction: column; align-items: center; gap: .75rem; text-align: center;
+    background: var(--carta) radial-gradient(rgb(22 18 14 / .05) 1px, transparent 1px) 0 0 / 5px 5px;
+    box-shadow: 0 40px 70px -20px rgb(0 0 0 / .7);
+    rotate: -.6deg;
+    font-family: var(--sans);
+}
+.mgv-invito__chiudi {
+    position: absolute; top: .6rem; right: .6rem; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+    display: grid; place-items: center; background: none; color: var(--inchiostro); cursor: pointer;
+}
+.mgv-invito__chiudi:hover { background: rgb(22 18 14 / .07); }
+.mgv-invito__chiudi svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+.mgv-invito__foto {
+    position: absolute; top: -3.2rem; left: 50%; width: 7.5rem; margin: 0 0 0 -3.75rem; padding: .5rem .5rem 1.4rem;
+    background: #fff; box-shadow: 0 14px 24px -8px rgb(0 0 0 / .45); rotate: -5deg;
+}
+.mgv-invito__foto img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.mgv-invito__mano { margin: 0; font: 700 1.7rem/1 var(--mano); color: var(--cremisi); rotate: -2deg; }
+.mgv-invito__mano--piccola { margin-top: .3rem; font-size: 1.45rem; }
+.mgv-invito__titolo { margin: -.3rem 0 0; font: 800 clamp(2.8rem, 10vw, 3.8rem)/.9 var(--sans); font-stretch: 75%; letter-spacing: -.045em; }
+.mgv-invito__timbri { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin: 0; }
+.mgv-invito__timbri span { padding: .25rem .6rem; border: 2px solid #1d6b43; color: #1d6b43; font: 400 .8rem/1.2 var(--macchina); letter-spacing: .08em; text-transform: uppercase; rotate: -2deg; }
+.mgv-invito__timbri span + span { border-color: #5d554b; color: #5d554b; rotate: 1.5deg; }
+.mgv-invito__testo { margin: 0; max-width: 24rem; font-size: 1.02rem; line-height: 1.45; color: #3b342d; }
+.mgv-invito__punti {
+    list-style: none; margin: .2rem 0 0; padding: .9rem 0; width: 100%; display: grid; gap: .7rem; text-align: left;
+    border-block: 2px dashed rgb(22 18 14 / .25);
+}
+.mgv-invito__punti li { display: flex; align-items: center; gap: .8rem; font-size: .98rem; line-height: 1.35; }
+.mgv-invito__punti img { flex: none; width: 40px; height: 40px; filter: drop-shadow(0 2px 2px rgb(0 0 0 / .3)); }
+.mgv-invito__punti b { font-weight: 700; background: linear-gradient(transparent 62%, rgb(242 194 48 / .7) 62%); }
+.mgv-invito__prove { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; gap: .6rem; }
+.mgv-invito__prova {
+    display: block; padding: .35rem .35rem .45rem; background: #fff; color: var(--inchiostro); text-decoration: none;
+    box-shadow: 0 8px 14px -6px rgb(40 22 6 / .5); rotate: var(--giro, 0deg);
+    transition: rotate .3s cubic-bezier(.22, 1, .36, 1), scale .3s cubic-bezier(.22, 1, .36, 1);
+}
+.mgv-invito__prova:hover, .mgv-invito__prova:focus-visible { rotate: 0deg; scale: 1.08; color: var(--inchiostro); }
+.mgv-invito__prova img { display: block; width: clamp(3.6rem, 15vw, 5.2rem); height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.mgv-invito__prova span { display: block; padding-top: .3rem; font: 700 .78rem/1 var(--sans); }
+.mgv-invito__chiavi {
+    width: 100%; min-height: 60px; margin-top: .4rem; border-radius: 14px; cursor: pointer;
+    border: 3px solid var(--giallo, #f2c230); outline: 3px solid var(--inchiostro); outline-offset: -6px;
+    background: var(--inchiostro); color: var(--carta); font: 800 1.5rem/1 var(--sans); font-stretch: 85%; letter-spacing: -.02em;
+}
+.mgv-invito__chiavi:hover { background: var(--cremisi); }
+.mgv-invito__chiavi:focus-visible { outline-color: var(--cremisi); }
+.mgv-invito__ospite {
+    min-height: 44px; padding: 0 .5rem; border: 0; background: none; cursor: pointer; color: #1f3a8a;
+    font: 400 .98rem/1 var(--macchina); letter-spacing: .04em; text-decoration: underline; text-underline-offset: 4px;
+}
+.mgv-invito__ospite:hover { color: var(--cremisi); }
+.mgv-invito__nota { margin: 0; font-size: .82rem; color: #5d554b; }
+@media (prefers-reduced-motion: reduce) {
+    .mgv-invito[open], .mgv-invito[open]::backdrop { animation: none; }
+    .mgv-invito__prova { transition: none; }
+}
+:root.calm .mgv-invito[open], :root.calm .mgv-invito[open]::backdrop { animation: none; }
+:root.calm .mgv-invito__prova { transition: none; }

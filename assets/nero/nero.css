@@ -1235,6 +1235,22 @@ html.sparo-arrivo::after {
 .pagina.orizzontale .gioco { flex: 0 0 max(14rem, 36vh); margin-top: 0 !important; gap: .7rem; }
 .pagina.orizzontale .gioco:nth-child(2) { translate: 0 4vh; }
 
+/* Fuori orario, i profili social: due schede intere una accanto all'altra, misurate sull'altezza. */
+.pagina.orizzontale .oriz-nastro > section:has(> .social__griglia) {
+    display: flex !important; flex-direction: row; align-items: center; gap: 5vw;
+    width: auto; padding-right: 8vw;
+}
+.pagina.orizzontale .oriz-nastro > section:has(> .social__griglia) > .sezione-testa {
+    flex: 0 0 min(30rem, 34vw); display: grid; grid-template-columns: 1fr; margin: 0;
+}
+.pagina.orizzontale .oriz-nastro > section:has(> .social__griglia) > .sezione-testa > * { grid-column: 1 / -1; }
+.pagina.orizzontale .social__griglia { flex: none; display: flex; align-items: center; gap: 4vw; }
+.pagina.orizzontale .profilo { flex: 0 0 min(56rem, 72vw); min-height: 0; }
+.pagina.orizzontale .profilo__numero { margin-top: 3vh; font-size: clamp(3.4rem, 13vh, 7.6rem); }
+.pagina.orizzontale .profilo__scelta-contenuto { width: min(11rem, 22vh); }
+.pagina.orizzontale .profilo__apri { margin-top: 3vh; }
+.pagina.orizzontale .profilo__piede { margin-top: 3vh; }
+
 /* Fogli di carta in three.js, dietro il contenuto. */
 .fogli {
     position: fixed; inset: 0; z-index: 0;

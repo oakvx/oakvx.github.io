@@ -20,6 +20,7 @@
             menuOpen: 'Indice',
             menuClose: 'Chiudi',
             copied: 'Indirizzo copiato',
+            copiedShort: 'Copiato',
             copyFail: 'Copia non riuscita: gabrielelucia07@gmail.com',
             open: 'Apri',
             hold: 'Tieni',
@@ -58,6 +59,7 @@
             menuOpen: 'Index',
             menuClose: 'Close',
             copied: 'Address copied',
+            copiedShort: 'Copied',
             copyFail: 'Copy failed: gabrielelucia07@gmail.com',
             open: 'Open',
             hold: 'Hold',
@@ -664,11 +666,20 @@
         clearTimeout(avvisoTimer);
         avvisoTimer = setTimeout(() => el.classList.remove('visibile'), 2600);
     }
+    // Il bottone conferma da sé per un attimo: segno che si disegna e testo "Copiato".
+    function confermaCopia(b) {
+        if (b._originale === undefined) b._originale = b.innerHTML;
+        clearTimeout(b._ripristina);
+        b.classList.add('copiato');
+        b.innerHTML = '<svg class="copiato__segno" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6.5l3 3 6-7"/></svg>' + t('copiedShort');
+        b._ripristina = setTimeout(() => { b.classList.remove('copiato'); b.innerHTML = b._originale; b._originale = undefined; }, 1800);
+    }
     function initCopia() {
         $$('[data-copia-email]').forEach(b => b.addEventListener('click', async () => {
             try {
                 await navigator.clipboard.writeText(EMAIL);
                 avviso(t('copied'));
+                confermaCopia(b);
             } catch {
                 avviso(t('copyFail'));
             }
@@ -1215,14 +1226,32 @@
     /* ----------------------------------------------------------------------
        Follower TikTok nella sezione "Questo sito" (da social.json).
        ---------------------------------------------------------------------- */
+    // Conta da 0 al valore quando la cifra entra in vista (subito, con movimento ridotto o in pausa).
+    function contaInVista(el, n) {
+        const fmt = v => Math.round(v).toLocaleString(t('locale'));
+        const finale = typeof n === 'number' ? n : null;
+        if (finale === null || calm() || !('IntersectionObserver' in window)) { el.textContent = typeof n === 'number' ? fmt(n) : n; return; }
+        const io = new IntersectionObserver(([e]) => {
+            if (!e.isIntersecting) return;
+            io.disconnect();
+            const t0 = performance.now(), dur = 700;
+            const passo = now => {
+                const k = Math.min(1, (now - t0) / dur);
+                el.textContent = fmt(finale * (1 - Math.pow(1 - k, 3)));
+                if (k < 1) requestAnimationFrame(passo);
+            };
+            requestAnimationFrame(passo);
+        }, { threshold: .6 });
+        io.observe(el);
+    }
     function initVivi() {
         const box = $('#commit-sito');
         if (!box || !$('[data-vivo="tiktok"]', box)) return;
-        const set = (k, v) => { const el = $(`[data-vivo="${k}"]`, box); if (el && v != null) el.textContent = v; };
+        const set = (k, v) => { const el = $(`[data-vivo="${k}"]`, box); if (el && v != null) contaInVista(el, v); };
         const base = new URL('assets/social/', new URL($('script[src*="nero/nero.js"]').src, location.href).href.replace(/assets\/nero\/nero\.js.*$/, ''));
         fetch(new URL('social.json', base), { cache: 'no-cache' })
             .then(r => r.json())
-            .then(d => { const n = d.account?.['tiktok:oakvx.sh']?.follower; if (n != null) set('tiktok', n.toLocaleString(t('locale'))); })
+            .then(d => { const n = d.account?.['tiktok:oakvx.sh']?.follower; if (n != null) set('tiktok', Number(n)); })
             .catch(() => {});
     }
 

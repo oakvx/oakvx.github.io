@@ -2327,3 +2327,46 @@ p em, li em, dd em { font-weight: 650; }
 .sezione-testa > .t-meta b, .sezione-testa > .t-meta strong { color: #fff; }
 ::selection { background: var(--cremisi); color: #fff; }
 .stile__marker { font-family: "Muro Marker", cursive; font-weight: 400; font-stretch: 100%; letter-spacing: 0; }
+
+/* --------------------------------------------------------------------------
+   Pressione: ciò che si clicca risponde subito (scale, così non tocca translate
+   dei bottoni magnetici). Con movimento ridotto cambia solo l'opacità.
+   -------------------------------------------------------------------------- */
+:root { --premi: cubic-bezier(.23, 1, .32, 1); }
+.lavoro__link { transition: scale .16s var(--premi); }
+.term__suggerimenti button, .orari__durate button { transition: border-color .3s, color .3s, background .3s, scale .16s var(--premi); }
+.tavola__barra button { transition: border-color .2s, color .2s, background .2s, scale .16s var(--premi); }
+.colophon__email, .colophon__azioni > a, .colophon__azioni > button, .testata__magazzino, .scrivimi__elenco a, .lingue a {
+    transition: translate .7s cubic-bezier(.34, 1.56, .64, 1), scale .16s var(--premi);
+}
+.magnete { transition: translate .18s ease-out, scale .16s var(--premi) !important; }
+.lavoro__link:active { scale: .985; }
+.term__suggerimenti button:active, .orari__durate button:active, .tavola__barra button:active,
+.colophon__azioni > button:active, .colophon__azioni > a:active, .testata__magazzino:active,
+.scrivimi__elenco a:active, .lingue a:active { scale: .97; }
+@media (prefers-reduced-motion: reduce) {
+    .lavoro__link:active, .term__suggerimenti button:active, .orari__durate button:active, .tavola__barra button:active,
+    .colophon__azioni > button:active, .colophon__azioni > a:active, .testata__magazzino:active,
+    .scrivimi__elenco a:active, .lingue a:active { scale: none; opacity: .6; }
+}
+
+/* --------------------------------------------------------------------------
+   Passaggio tra pagine: dissolvenza breve, l'uscita più rapida dell'ingresso.
+   Dove View Transitions non esiste resta il taglio netto di prima.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root) { animation: pagina-esce .14s ease-in both; }
+    ::view-transition-new(root) { animation: pagina-entra .28s var(--entra) both; }
+}
+@keyframes pagina-esce { to { opacity: 0; } }
+@keyframes pagina-entra { from { opacity: 0; } }
+
+/* --------------------------------------------------------------------------
+   Conferma di copia nel bottone stesso e cifre che non ballano.
+   -------------------------------------------------------------------------- */
+.copiato__segno { display: inline-block; width: .9em; height: .9em; margin-right: .5em; vertical-align: -.1em; }
+.copiato__segno path { fill: none; stroke: currentColor; stroke-width: 2; stroke-dasharray: 14; stroke-dashoffset: 14; animation: segno-disegna .3s var(--entra) .05s forwards; }
+.copiato { animation: pagina-entra .15s ease-out both; }
+@keyframes segno-disegna { to { stroke-dashoffset: 0; } }
+[data-vivo] { font-variant-numeric: tabular-nums; }

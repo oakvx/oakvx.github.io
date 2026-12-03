@@ -1,3 +1,5 @@
 gioco/test/out/
 .superpowers/
 __pycache__/
+.claude/settings.local.json
+.impeccable/config.local.json

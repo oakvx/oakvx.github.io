@@ -73,7 +73,7 @@ function apri() {
 /* nomi dei progetti: al passaggio ogni lettera scorre su e torna, una dopo l'altra.
    Solo trasformazioni: la larghezza della parola non cambia mai. */
 function rulli() {
-    document.querySelectorAll('.poster__nome').forEach(el => {
+    document.querySelectorAll('.progetto__nome').forEach(el => {
         if (el.dataset.rullo) return;
         el.dataset.rullo = '1';
         let i = 0;
@@ -99,6 +99,29 @@ function rulli() {
     });
 }
 
+/* l'anteprima del progetto segue il cursore, con un po' di ritardo */
+function anteprime() {
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    document.querySelectorAll('.progetto__link').forEach(link => {
+        let x = 0, y = 0, tx = 0, ty = 0, raf = 0;
+        const giro = () => {
+            x += (tx - x) * .18; y += (ty - y) * .18;
+            link.style.setProperty('--mx', x.toFixed(1) + 'px');
+            link.style.setProperty('--my', y.toFixed(1) + 'px');
+            raf = Math.abs(tx - x) + Math.abs(ty - y) > .5 ? requestAnimationFrame(giro) : 0;
+        };
+        link.addEventListener('pointerenter', e => {
+            const r = link.getBoundingClientRect();
+            x = tx = e.clientX - r.left; y = ty = e.clientY - r.top; giro();
+        });
+        link.addEventListener('pointermove', e => {
+            const r = link.getBoundingClientRect();
+            tx = e.clientX - r.left; ty = e.clientY - r.top;
+            if (!raf) raf = requestAnimationFrame(giro);
+        });
+    });
+}
+
 function semplice() {
     sec?.classList.add('muro--semplice');
     chiaro();
@@ -109,6 +132,7 @@ function semplice() {
 
 function avvia() {
     rulli();
+    anteprime();
     // arrivati da un link a una sezione, o già più in basso: niente muro
     const giaGiu = location.hash.length > 1 || scrollY > 40;
     if (!sec || calm() || bot || giaGiu || !webgl()) return semplice();

@@ -378,6 +378,8 @@
                 if (s.classList.contains('caso-apertura')) { s.classList.add('nastro-lato'); return; }
                 // anche i capitoli di "Chi sono" sono già in fila: le colonne li spezzerebbero a metà
                 if (s.querySelector(':scope > .capitoli, :scope > .capitolo, :scope > .giochi, :scope > .social__griglia')) return;
+                // l'indice dei progetti in home ha il suo disegno orizzontale (muro.css)
+                if (s.classList.contains('progetti')) return;
                 for (const f of [1.35, 1.7, 2.1]) {
                     s.style.width = Math.round(innerWidth * f) + 'px';
                     if (sta(s)) return;

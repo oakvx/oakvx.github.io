@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Home: caricamento, muro di mattoni e bacheca dei progetti.
+   Home: caricamento, muro di mattoni e indice dei progetti.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -141,58 +141,81 @@
 .su-chiaro .pannelli-indice { opacity: 0; }
 
 /* --------------------------------------------------------------------------
-   Vetrina: cinque manifesti, divisi per area
+   Progetti: un indice, come l'apertura. Nomi enormi in Archivo 900 larghissimo,
+   filetti al posto dei riquadri, una riga di descrizione e i loghi.
    -------------------------------------------------------------------------- */
-.bacheca__elenco {
-    display: grid; gap: var(--gola);
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-}
-.poster { min-width: 0; }
-.poster__link {
+.progetti__elenco { border-top: 1px solid var(--linea-forte); }
+.progetto { border-bottom: 1px solid var(--linea); }
+.progetto__link {
     position: relative;
-    display: flex; flex-direction: column; gap: .9rem;
-    height: 100%;
-    padding: 1.1rem 1.1rem 1.4rem;
-    background: var(--superficie);
-    border: 1px solid var(--linea);
-    transition: border-color .4s, transform .6s var(--entra);
+    display: grid; grid-template-columns: 3rem minmax(0, 1fr) minmax(16rem, 27rem) 2rem;
+    align-items: center; column-gap: clamp(1rem, 3vw, 3rem);
+    padding: clamp(1.1rem, 2.6vh, 2rem) 0;
 }
-.poster__link:hover, .poster__link:focus-visible { border-color: var(--linea-forte); transform: translateY(-.25rem); }
-.poster__testa { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-.poster__area {
-    font: 900 .72rem/1 var(--sans); font-stretch: 125%;
+.progetto__link::before {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+    background: var(--cremisi); transform: scaleX(0); transform-origin: right;
+    transition: transform .9s cubic-bezier(.16, 1, .3, 1);
+}
+.progetto__link:hover::before, .progetto__link:focus-visible::before { transform: scaleX(1); transform-origin: left; }
+.progetto__nome {
+    --taglia: clamp(2.8rem, 7.2vw, 7.6rem);
+    font: 900 expanded calc(var(--taglia) * (1 - var(--lungo, 0) * .45))/.9 var(--sans);
+    font-stretch: 125%;
+    letter-spacing: -.05em;
+    white-space: nowrap;
+}
+.progetto__info { display: grid; gap: .7rem; justify-items: start; }
+.progetto__area {
+    font: 900 .7rem/1 var(--sans); font-stretch: 125%;
     letter-spacing: .06em; text-transform: uppercase;
     background: var(--cremisi); color: #fff;
-    padding: .45rem .55rem;
-    transform: rotate(-2deg);
+    padding: .42rem .55rem; transform: rotate(-2deg);
 }
-.poster__media {
-    position: relative; display: block;
-    aspect-ratio: 16 / 10; overflow: hidden;
-    background: #1b1b1b;
+.progetto__desc { color: var(--bianco-60); font-size: .95rem; line-height: 1.45; transition: color .4s; }
+.progetto__link:hover .progetto__desc { color: var(--bianco); }
+.progetto__freccia { justify-self: end; width: 1.1rem; height: 1.1rem; transition: transform .6s cubic-bezier(.16, 1, .3, 1), color .3s; }
+.progetto__link:hover .progetto__freccia { transform: translate(.2rem, -.2rem); color: var(--cremisi-testo); }
+
+/* loghi: piccoli e bianchi, senza riquadri; prendono il colore del marchio al passaggio */
+.progetto__stack { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .8rem; margin-top: .15rem; }
+.progetto__stack .logo { display: inline-grid; place-items: center; color: var(--bianco-60); transition: color .3s; }
+.progetto__stack .logo svg { width: 1.05rem; height: 1.05rem; fill: currentColor; display: block; }
+.progetto__stack i:not(.logo) { font: 500 .68rem/1 var(--mono); font-style: normal; color: var(--bianco-40); letter-spacing: .04em; }
+.progetto__link:hover .logo { color: var(--bianco); }
+.progetto__stack .logo:hover { color: var(--c); }
+.logo__img {
+    display: block; width: 1.15rem; height: 1.15rem; background: currentColor;
+    -webkit-mask: url('ghidra.png') center / contain no-repeat; mask: url('ghidra.png') center / contain no-repeat;
 }
-.poster__media img { width: 100%; height: 100%; object-fit: cover; object-position: top left; filter: grayscale(.6) contrast(1.05); transition: filter .6s, transform 1.2s var(--entra); }
-.poster__link:hover .poster__media img { filter: none; transform: scale(1.03); }
-.poster__nome {
-    font: 900 expanded clamp(2.4rem, calc(var(--u) * 4.6), 4.2rem)/.88 var(--sans);
-    font-stretch: 125%;
-    letter-spacing: -.045em;
-    font-size: calc(clamp(2.4rem, calc(var(--u) * 4.6), 4.2rem) * (1 - var(--lungo, 0) * .3));
-    transition: color .3s;
+
+/* anteprima che segue il cursore (solo con il mouse) */
+.progetto__anteprima {
+    position: absolute; left: var(--mx, 70%); top: var(--my, 50%); z-index: 3;
+    width: clamp(16rem, 22vw, 22rem); aspect-ratio: 16 / 10; overflow: hidden;
+    background: #1b1b1b; pointer-events: none;
+    opacity: 0; transform: translate(-50%, -50%) scale(.86) rotate(-3deg);
+    clip-path: inset(50% 0 50% 0);
+    transition: opacity .3s, transform .7s cubic-bezier(.16, 1, .3, 1), clip-path .7s cubic-bezier(.16, 1, .3, 1);
+    box-shadow: 0 1.5rem 3rem rgb(0 0 0 / .5);
 }
-.calm .poster__link:hover .poster__nome, .poster__link:focus-visible .poster__nome { color: var(--cremisi-testo); }
-.poster__desc { color: var(--bianco-80); font-size: .95rem; line-height: 1.5; flex: 1; }
-.poster__stack { display: flex; flex-wrap: wrap; gap: .35rem; }
-.poster__stack i { font: 500 .72rem/1 var(--mono); font-style: normal; border: 1px solid var(--linea-forte); padding: .35rem .45rem; }
-.poster__piede { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: .2rem; }
-.poster__ver { font: 700 .78rem/1 var(--mono); padding: .45rem .55rem; color: #111; background: var(--tono, var(--bianco)); }
-.poster--ciano { --tono: #16BAD8; }
-.poster--giallo { --tono: #FFD400; }
-.poster--bianco { --tono: #F2EEE4; }
-.poster--rosso { --tono: var(--cremisi); }
-.poster--rosso .poster__ver { color: #fff; }
-.poster--verde { --tono: #8ACE00; }
-.poster__vai { font: 900 .8rem/1 var(--sans); font-stretch: 112%; letter-spacing: .04em; text-transform: uppercase; display: inline-flex; gap: .5rem; align-items: center; }
+.progetto__anteprima > img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+@media (hover: hover) and (pointer: fine) {
+    .progetto__link:hover .progetto__anteprima { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-3deg); clip-path: inset(0); }
+}
+@media (hover: none), (pointer: coarse) { .progetto__anteprima { display: none; } }
+.calm .progetto__anteprima { display: none; }
+
+@media (max-width: 900px) {
+    .progetto__link { grid-template-columns: auto 1fr auto; row-gap: .8rem; padding: 1.6rem 0 1.8rem; }
+    .progetto__n { grid-column: 1; grid-row: 1; }
+    .progetto__info { display: contents; }
+    .progetto__area { grid-column: 2; grid-row: 1; justify-self: start; }
+    .progetto__freccia { grid-column: 3; grid-row: 1; }
+    .progetto__nome { grid-column: 1 / -1; grid-row: 2; --taglia: clamp(2.6rem, 14vw, 5.5rem); }
+    .progetto__desc { grid-column: 1 / -1; grid-row: 3; font-size: 1rem; }
+    .progetto__stack { grid-column: 1 / -1; grid-row: 4; }
+}
 
 /* disegni al posto delle schermate */
 .schema, .piano, .esadecimale { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 7% 7%; font: 500 clamp(.62rem, .5rem + .3vw, .82rem)/1.5 var(--mono); }
@@ -214,46 +237,29 @@
 .esadecimale__cmd { color: var(--bianco-60); margin-bottom: .3rem; }
 .esadecimale__motto { margin-top: .5rem; color: #FFD400; }
 
-/* nel nastro orizzontale i manifesti stanno in fila, alti quanto lo schermo */
-.pagina.orizzontale .oriz-nastro > .bacheca {
+/* nel nastro orizzontale: titolo a sinistra, l'indice alto quanto lo schermo */
+.pagina.orizzontale .oriz-nastro > .progetti.sezione {
     width: auto;
-    display: flex; align-items: stretch; gap: clamp(2rem, 4vw, 4rem);
+    display: flex; flex-direction: row; justify-content: flex-start; align-items: center; gap: clamp(2.5rem, 5vw, 5rem);
     padding-inline: var(--bordo) clamp(3rem, 8vw, 8rem);
 }
-.pagina.orizzontale .bacheca > .sezione-testa {
+.pagina.orizzontale .progetti.sezione > .sezione-testa {
     display: flex; flex-direction: column; justify-content: center; gap: 1.4rem;
-    width: min(30rem, 34vw); margin: 0; flex: none;
+    width: min(28rem, 30vw); margin: 0; flex: none;
 }
-.pagina.orizzontale .bacheca > .sezione-testa > * { grid-column: auto; }
-.pagina.orizzontale .bacheca__elenco {
-    display: flex; gap: var(--gola); flex: none;
-}
-.pagina.orizzontale .poster { width: clamp(19rem, min(26vw, 52vh), 27rem); flex: none; }
-.pagina.orizzontale .poster__desc { font-size: clamp(.82rem, 1.6vh, .95rem); }
-.pagina.orizzontale .bacheca > .archivio__piede { align-self: flex-end; flex: none; width: 14rem; margin: 0; }
-.pagina.orizzontale .poster__media { aspect-ratio: auto; flex: 1 1 0; min-height: 9rem; }
-.pagina.orizzontale .poster__desc { flex: none; }
+.pagina.orizzontale .progetti.sezione > .sezione-testa > * { grid-column: auto; }
+.pagina.orizzontale .progetti__elenco { flex: none; width: min(82rem, 72vw); }
+.pagina.orizzontale .progetto__link { padding-block: clamp(.6rem, 1.6vh, 1.2rem); grid-template-columns: 2.5rem minmax(0, 1fr) minmax(14rem, 22rem) 1.5rem; }
+.pagina.orizzontale .progetto__nome { --taglia: min(6vw, 10.5vh); }
+.pagina.orizzontale .progetto__desc { font-size: clamp(.8rem, 1.55vh, .95rem); }
+.pagina.orizzontale .progetto__info { gap: .45rem; }
+.pagina.orizzontale .progetti.sezione > .archivio__piede { align-self: flex-end; flex: none; width: 14rem; margin: 0; }
 
 /* nomi dei progetti: ogni lettera scorre su e torna, una dopo l'altra */
 .rullo { display: inline-block; clip-path: inset(-.08em -.2em -.14em); vertical-align: top; }
 .rullo__in { display: inline-block; position: relative; transition: transform .55s cubic-bezier(.65, 0, .35, 1); transition-delay: calc(var(--i) * 28ms); }
 .rullo__in::after { content: attr(data-c); position: absolute; left: 0; top: 130%; color: var(--cremisi-testo); }
-.poster__link:hover .rullo__in, .poster__link:focus-visible .rullo__in { transform: translateY(-130%); }
+.progetto__link:hover .rullo__in, .progetto__link:focus-visible .rullo__in { transform: translateY(-130%); }
 .calm .rullo__in { transition: none; }
-.calm .poster__link:hover .rullo__in { transform: none; }
+.calm .progetto__link:hover .rullo__in { transform: none; }
 
-/* loghi delle tecnologie: bianchi, sul colore del marchio al passaggio */
-.poster__stack { align-items: center; }
-.poster__stack .logo {
-    display: inline-grid; place-items: center;
-    width: 2.1rem; height: 2.1rem; padding: 0;
-    border: 1px solid var(--linea-forte);
-    color: var(--bianco);
-    transition: color .3s, border-color .3s, background-color .3s;
-}
-.poster__stack .logo svg { width: 1.15rem; height: 1.15rem; fill: currentColor; }
-.logo__img {
-    display: block; width: 1.25rem; height: 1.25rem; background: currentColor;
-    -webkit-mask: url('ghidra.png') center / contain no-repeat; mask: url('ghidra.png') center / contain no-repeat;
-}
-.poster__link:hover .logo { color: var(--f); background-color: var(--c); border-color: var(--c); }

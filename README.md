@@ -48,7 +48,7 @@ en/                        pagine inglesi GENERATE: non modificare a mano
 assets/
   nero/                    sistema "Nero": nero.css, nero.js, campo.js (WebGL),
                            i18n-en.js (dizionario inglese), fonts/
-  muro/                    home: caricamento, muro di mattoni (three.js), bacheca dei progetti
+  muro/                    home: caricamento, muro di mattoni (three.js), indice dei progetti
   avatars/                 primi fotogrammi del Mii (-still.webp)
   work/, fuori-orario/     immagini dei progetti e di Fuori orario
   github-stats.js          contatore di commit pubblici
@@ -69,7 +69,7 @@ La home non ha più il menu Sito/Gioco: il gioco si raggiunge dal Magazzino. Tut
 
 - **Caricamento** (`home.js`): lettere a caso che si fermano una alla volta su "oakvx", con la percentuale e la bandiera di Porto Rico (`bandiera-pr.svg`). Dura almeno 1,8 s la prima volta nella sessione (0,7 s dopo, `sessionStorage` `oakvx-carica`) e al massimo 7 s.
 - **Muro** (`muro.js`, three.js): un muro di mattoni (texture Poly Haven CC0 in `gioco/asset/texture/mattoni/`) su cui una bomboletta scrive "oakvx" seguendo i tratti delle lettere; finito il pezzo, il nome resta chiaro con contorno e ombra neri, leggibile sul rosso dei mattoni. Al primo gesto verso il basso (rotella, dito, tastiera, "Cinque progetti") il muro viene preso a martellate da dietro e crolla da solo in circa tre secondi, con lo scorrimento fermo; poi la scena viene smontata e il muro non torna.
-- **Apertura**: si vede già dai buchi; quando il muro cade il nome si assesta (scala e spaziatura), il punto rosso cade al suo posto e le righe salgono da una maschera. Nella bacheca le lettere dei nomi scorrono su e tornano al passaggio del cursore. Sono tutte trasformazioni: nessuna riga cambia larghezza.
+- **Apertura**: si vede già dai buchi; quando il muro cade il nome si assesta (scala e spaziatura), il punto rosso cade al suo posto e le righe salgono da una maschera. Nell’indice dei progetti (nomi enormi, una riga di descrizione, loghi) le lettere dei nomi scorrono su e tornano al passaggio del cursore e un’anteprima segue il mouse. Sono tutte trasformazioni: nessuna riga cambia larghezza.
 - Arrivando con un'ancora (`#lavori`) o già scorsi in basso, il muro non compare.
 - I mattoni sono due `InstancedMesh` tagliati lungo i giunti della texture; l'ambiente usa `RoomEnvironment`, copiato in `gioco/vendor/three/addons/environments/`.
 - Senza WebGL, con movimento ridotto o per i crawler resta solo l'apertura, senza muro e senza caricamento.

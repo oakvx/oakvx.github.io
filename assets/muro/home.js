@@ -2,7 +2,8 @@
    La bomboletta scrive il nome seguendo i tratti delle lettere. Al primo gesto verso
    il basso (rotella, dito, tastiera, freccia) il muro viene preso a martellate da dietro
    e crolla da solo in meno di quattro secondi: niente da trascinare. Sotto resta il sito,
-   che entra con una rivelazione a maschera. Il muro non torna: risalendo c'è il sito.
+   che entra con una rivelazione a maschera. Il muro non torna: risalendo c'è il sito, e nemmeno ricaricando o tornando
+   dalle altre pagine nella stessa visita (sessionStorage).
    Senza WebGL, con il movimento ridotto o per i crawler resta solo l'apertura. */
 import { mount } from './muro.js';
 
@@ -134,7 +135,10 @@ function avvia() {
     rulli();
     anteprime();
     // arrivati da un link a una sezione, o già più in basso: niente muro
-    const giaGiu = location.hash.length > 1 || scrollY > 40;
+    // e se il muro è già stato abbattuto in questa visita (ricarica, torna indietro da un'altra pagina): niente muro
+    let rotto = false;
+    try { rotto = sessionStorage.getItem('oakvx-muro-rotto') === '1'; } catch {}
+    const giaGiu = location.hash.length > 1 || scrollY > 40 || rotto;
     if (!sec || calm() || bot || giaGiu || !webgl()) return semplice();
     const tela = sec.querySelector('[data-muro-tela]');
     const guida = sec.querySelector('[data-muro-guida]');
@@ -147,6 +151,7 @@ function avvia() {
     const rompi = () => {
         if (stato !== 'muro' || !ctl) return;
         stato = 'rompe';
+        try { sessionStorage.setItem('oakvx-muro-rotto', '1'); } catch {}
         guida?.classList.add('via');
         ctl.play(DURATA);
         // il sito si vede già dai buchi; quando crolla il resto, entra

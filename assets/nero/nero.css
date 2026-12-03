@@ -1201,6 +1201,27 @@ html.sparo-arrivo::after {
 .pagina--chi.orizzontale .capitolo__citazione { font-size: clamp(1.05rem, 2.4vh, 1.35rem); }
 .pagina--chi.orizzontale .capitolo__testa h3 { font-size: clamp(1.8rem, 4.4vh, 2.8rem); }
 
+/* Metodo e Sicurezza: le regole sono capitoli sciolti nella sezione. Anche loro in fila, una per volta,
+   invece di spezzarsi fra due colonne (titolo da una parte, testo dall'altra). */
+.pagina.orizzontale .oriz-nastro > section:has(> .capitolo) {
+    display: flex !important; flex-direction: row; align-items: center; gap: 4vw;
+    width: auto; padding-right: 8vw;
+}
+.pagina.orizzontale .oriz-nastro > section > .capitolo {
+    flex: 0 0 min(32rem, 36vw);
+    grid-template-columns: 1fr; row-gap: 1rem;
+    padding: 0 0 0 2rem; margin: 0;
+    border-top: 0; border-left: 1px solid var(--linea);
+}
+.pagina.orizzontale .oriz-nastro > section > .capitolo > * {
+    grid-column: 1 / -1 !important; grid-row: auto !important; text-align: left;
+}
+.pagina.orizzontale .oriz-nastro > section > .capitolo .capitolo__citazione {
+    border-right: 0; border-left: 1px solid var(--cremisi); padding: 0 0 0 1.2rem;
+}
+.pagina.orizzontale .oriz-nastro > section > .capitolo .capitolo__num { font-size: clamp(2.4rem, 6vh, 4rem); }
+.pagina.orizzontale .oriz-nastro > section > .capitolo .capitolo__testa :is(h2, h3) { font-size: clamp(1.6rem, 4.2vh, 2.6rem); }
+
 /* Fogli di carta in three.js, dietro il contenuto. */
 .fogli {
     position: fixed; inset: 0; z-index: 0;

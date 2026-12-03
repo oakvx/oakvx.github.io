@@ -1127,6 +1127,11 @@ html.sparo-arrivo::after {
 .pagina.orizzontale .oriz-nastro > figure .luce { width: min(72vw, calc((100svh - var(--testata) - 10rem) * 1.6)); }
 .pagina.orizzontale .oriz-nastro > figure img { width: auto; max-width: 88vw; max-height: calc(100svh - var(--testata) - 9rem); object-fit: contain; }
 
+/* Il logo di Beautify è un SVG senza misure proprie: nel nastro gli serve una larghezza vera. */
+.pagina.orizzontale .oriz-nastro > figure .beautify-logo { width: min(34rem, 46vw); }
+.pagina.orizzontale .oriz-nastro > figure .beautify-logo img { width: 72%; max-width: none; max-height: none; }
+.pagina.orizzontale .oriz-nastro > figure figcaption { align-self: stretch; }
+
 /* Parallasse leggera: i blocchi scorrono a velocità un po' diverse. */
 .pagina.orizzontale .oriz-nastro > :not(.nastro-colonne) > *:not(.capitoli),
 .pagina.orizzontale .capitolo { translate: calc(var(--off, 0) * 100vw) 0; }

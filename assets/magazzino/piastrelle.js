@@ -1,9 +1,9 @@
 /* Le piastrelle dietro il Magazzino: siamo a Sassuolo, il pavimento non poteva essere di cartone.
-   Maioliche siciliane, perché se si fanno le cose si fanno colorate.
-   - la trama (8×8 piastrelle dipinte, ognuna un po' diversa) si disegna una volta su un canvas e si ripete
+   Maioliche siciliane vere, di Caltagirone, perché se si fanno le cose si fanno colorate.
+   - la trama (8×8 piastrelle, ognuna girata e smaltata un po' diversa) si compone una volta su un canvas e si ripete
    - ogni tanto una piastrella in vista si crepa, o fa un giro su se stessa; dopo un po' quella crepata la cambiano
    - un clic su una piastrella scoperta la fa girare
-   Con «riduci movimento» (html.calm) stanno ferme. Senza script resta la griglia disegnata in CSS (mgp.css). */
+   Con «riduci movimento» (html.calm) stanno ferme. Senza script le stesse maioliche, in fila, dal CSS (mgp.css). */
 (() => {
     'use strict';
 
@@ -33,102 +33,51 @@
         };
     }
 
-    /* ------------------------------------------------ la trama: maioliche siciliane
-       Fondo bianco smaltato, decori dipinti a mano in blu cobalto, giallo, verde e arancio.
-       Gli angoli e i bordi sono uguali in ogni disegno: accostate, le piastrelle chiudono i cerchi fra loro. */
-    const C = { fondo: '#f2ead8', blu: '#1d4f96', blu2: '#5f86c4', giallo: '#e2a62e', verde: '#3f8758', arancio: '#cc5a2c' };
-    function disegna(px) {
+    /* ------------------------------------------------ la trama: maioliche vere
+       Due piastrelle della scalinata di Santa Maria del Monte a Caltagirone (foto di Andrew Malone,
+       CC BY 2.0: vedi /crediti/), posate a scacchiera. Ognuna girata a caso e con lo smalto un po' diverso,
+       come un pavimento vero: gli angoli si incontrano e chiudono il disegno fra vicine. */
+    const radiceArte = (doc.querySelector('script[src*="piastrelle.js"]') || {}).src || '';
+    const FOTO = ['a', 'b'].map(k => radiceArte.replace(/piastrelle\.js.*$/, `arte/maiolica-${k}.webp`));
+    let foto = null;
+    const carica = src => new Promise((ok, no) => { const i = new Image(); i.decoding = 'async'; i.onload = () => ok(i); i.onerror = no; i.src = src; });
+
+    async function disegna(px) {
+        if (!foto) foto = await Promise.all(FOTO.map(carica));
         const dpr = Math.min(2, window.devicePixelRatio || 1);
-        const t = Math.round(px * dpr), f = Math.max(2, Math.round(t * .025));
+        const t = Math.round(px * dpr), f = Math.max(2, Math.round(t * .022));
         const c = doc.createElement('canvas');
         c.width = c.height = t * N;
         const g = c.getContext('2d');
         const caso = seme(1983);
-        const tremo = v => v + (caso() - .5) * t * .012;      // la mano del pittore non è un compasso
-        g.fillStyle = '#c9bfae';                              // la fuga
+        g.fillStyle = '#b5ab9a';                              // la fuga
         g.fillRect(0, 0, c.width, c.height);
-        g.lineCap = g.lineJoin = 'round';
-
-        const cerchio = (x, y, r, riempi, traccia, spessore) => {
-            g.beginPath(); g.arc(tremo(x), tremo(y), r, 0, Math.PI * 2);
-            if (riempi) { g.fillStyle = riempi; g.fill(); }
-            if (traccia) { g.strokeStyle = traccia; g.lineWidth = spessore; g.stroke(); }
-        };
-        const petalo = (cx, cy, a, lung, larg, colore) => {
-            g.save(); g.translate(tremo(cx), tremo(cy)); g.rotate(a);
-            g.beginPath(); g.moveTo(0, 0);
-            g.quadraticCurveTo(lung * .5, -larg, lung, 0);
-            g.quadraticCurveTo(lung * .5, larg, 0, 0);
-            g.fillStyle = colore; g.fill(); g.restore();
-        };
-
         for (let r = 0; r < N; r++) for (let k = 0; k < N; k++) {
-            const x = k * t + f / 2, y = r * t + f / 2, l = t - f, m = l / 2;
-            const cx = x + m, cy = y + m, s = Math.max(1, l * .022);
+            const x = k * t + f / 2, y = r * t + f / 2, l = t - f;
             g.save();
-            g.beginPath(); g.rect(x, y, l, l); g.clip();
-            g.fillStyle = C.fondo; g.fillRect(x, y, l, l);
-
-            // angoli: quarto di cerchio arancio con l'anello blu (quattro piastrelle fanno un cerchio intero)
-            for (const [ax, ay] of [[x, y], [x + l, y], [x, y + l], [x + l, y + l]]) {
-                cerchio(ax, ay, l * .2, C.arancio);
-                cerchio(ax, ay, l * .26, null, C.blu, s * 1.6);
-                cerchio(ax, ay, l * .09, C.giallo);
-            }
-            // bordi: mezza foglia verde a metà di ogni lato (si chiude con la vicina)
-            for (const [bx, by, a] of [[cx, y, Math.PI / 2], [cx, y + l, -Math.PI / 2], [x, cy, 0], [x + l, cy, Math.PI]]) {
-                petalo(bx, by, a, l * .17, l * .07, C.verde);
-            }
-
-            // il centro: tre disegni, alternati a scacchiera, ogni tanto il rosone
-            const disegno = caso() < .12 ? 2 : (k + r) % 2;
-            if (disegno === 0) {            // fiore a otto petali
-                for (let p = 0; p < 8; p++) petalo(cx, cy, p * Math.PI / 4 + Math.PI / 8, l * .3, l * .085, p % 2 ? C.blu2 : C.blu);
-                cerchio(cx, cy, l * .08, C.giallo, C.arancio, s);
-            } else if (disegno === 1) {     // stella a otto punte
-                g.beginPath();
-                for (let p = 0; p < 16; p++) {
-                    const a = p * Math.PI / 8, rr = p % 2 ? l * .14 : l * .3;
-                    const px = tremo(cx + Math.cos(a) * rr), py = tremo(cy + Math.sin(a) * rr);
-                    p ? g.lineTo(px, py) : g.moveTo(px, py);
-                }
-                g.closePath();
-                g.fillStyle = C.giallo; g.fill();
-                g.strokeStyle = C.blu; g.lineWidth = s * 1.4; g.stroke();
-                cerchio(cx, cy, l * .07, C.blu);
-            } else {                        // rosone: cerchi concentrici e foglie verso gli angoli
-                for (let p = 0; p < 4; p++) petalo(cx, cy, p * Math.PI / 2 + Math.PI / 4, l * .33, l * .07, C.verde);
-                cerchio(cx, cy, l * .17, C.fondo, C.blu, s * 2);
-                cerchio(cx, cy, l * .11, C.arancio);
-                cerchio(cx, cy, l * .05, C.giallo);
-            }
-
-            // lo smalto: lucido in alto a sinistra, qualcuna più consumata
-            const luce = g.createLinearGradient(x, y, x + l, y + l);
-            luce.addColorStop(0, 'rgb(255 255 255 / .3)');
-            luce.addColorStop(.5, 'rgb(255 255 255 / 0)');
-            luce.addColorStop(1, 'rgb(60 40 20 / .08)');
-            g.fillStyle = luce; g.fillRect(x, y, l, l);
-            if (caso() < .25) { g.fillStyle = `rgb(242 234 216 / ${.15 + caso() * .2})`; g.fillRect(x, y, l, l); }
-            for (let i = 0; i < 10; i++) {
-                g.fillStyle = `rgb(70 50 30 / ${.05 + caso() * .07})`;
-                g.fillRect(x + caso() * l, y + caso() * l, dpr, dpr);
-            }
+            g.translate(x + l / 2, y + l / 2);
+            g.rotate(Math.floor(caso() * 4) * Math.PI / 2);
+            g.drawImage(foto[(k + r) % 2], -l / 2, -l / 2, l, l);
             g.restore();
-            g.strokeStyle = 'rgb(80 60 40 / .18)';
+            // smalto: chi più chiaro, chi più cotto
+            const v = caso();
+            if (v < .3) { g.fillStyle = `rgb(255 250 240 / ${.06 + caso() * .08})`; g.fillRect(x, y, l, l); }
+            else if (v > .75) { g.fillStyle = `rgb(90 60 30 / ${.04 + caso() * .06})`; g.fillRect(x, y, l, l); }
+            // il bordo della piastrella: un filo d'ombra in basso a destra, un filo di luce in alto a sinistra
             g.lineWidth = dpr;
-            g.beginPath();
-            g.moveTo(x + l - dpr / 2, y); g.lineTo(x + l - dpr / 2, y + l - dpr / 2); g.lineTo(x, y + l - dpr / 2);
-            g.stroke();
+            g.strokeStyle = 'rgb(60 40 20 / .22)';
+            g.beginPath(); g.moveTo(x + l - dpr / 2, y); g.lineTo(x + l - dpr / 2, y + l - dpr / 2); g.lineTo(x, y + l - dpr / 2); g.stroke();
+            g.strokeStyle = 'rgb(255 255 255 / .35)';
+            g.beginPath(); g.moveTo(x + dpr / 2, y + l); g.lineTo(x + dpr / 2, y + dpr / 2); g.lineTo(x + l, y + dpr / 2); g.stroke();
         }
         return new Promise(ok => {
-            if (c.toBlob) c.toBlob(b => ok(b ? URL.createObjectURL(b) : c.toDataURL()), 'image/webp', .9);
+            if (c.toBlob) c.toBlob(b => ok(b ? URL.createObjectURL(b) : c.toDataURL()), 'image/webp', .88);
             else ok(c.toDataURL());
         });
     }
 
     async function prepara() {
-        const nuovo = innerWidth < 720 ? 64 : 96;
+        const nuovo = innerWidth < 720 ? 116 : 96;
         if (nuovo === lato) return;
         lato = nuovo;
         occupate.forEach(el => el.remove());

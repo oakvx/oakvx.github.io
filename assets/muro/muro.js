@@ -462,14 +462,13 @@ export function mount(canvas, opts) {
         else b.v.set(V.x * (1.2 + Math.random() * 2.2), V.y * (1 + Math.random() * 1.6) + 1 + Math.random() * 2, 2.6 + Math.random() * 4.2 - d * .6);
         b.av.set((Math.random() - .5) * (b.collapse ? 3 : 9), (Math.random() - .5) * (b.collapse ? 2 : 7), (Math.random() - .5) * (b.collapse ? 2 : 6));
       }
-      if (b.st !== 0 && prog < b.t - .002) b.st = 2;
+      if (b.st !== 0 && b.st !== 2 && prog < b.t - .002) { if (b.st === 3) b.p.set(b.hx, b.hy - 2, 2); b.st = 2; }
       if (b.st === 1) {
         b.v.y -= 13 * s; b.p.addScaledVector(b.v, s);
         b.r.x += b.av.x * s; b.r.y += b.av.y * s; b.r.z += b.av.z * s;
-        if (b.p.y < -9 || b.p.z > 9.5) b.st = 3;
+        if (b.p.y < -9 || b.p.z > 9.5) b.st = 3; // caduto fuori campo: nascosto, torna solo se si risale (prog scende)
         writeBrick(i); moving = true;
-      } else if (b.st === 2 || b.st === 3) {
-        if (b.st === 3) { b.p.set(b.hx, b.hy - 2, 2); b.st = 2; }
+      } else if (b.st === 2) {
         const k = 1 - Math.exp(-dt / 70);
         b.p.x += (b.hx - b.p.x) * k; b.p.y += (b.hy - b.p.y) * k; b.p.z += (-DEPTH / 2 - b.p.z) * k;
         b.r.x *= 1 - k; b.r.y *= 1 - k; b.r.z *= 1 - k;

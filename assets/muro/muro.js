@@ -63,16 +63,16 @@ export function mount(canvas, opts) {
   const W = opts.width || 1280, H = opts.height || 800;
   const FD = opts.fontDisplay || 'Archivo', FT = opts.fontTag || '"Permanent Marker"';
   const CW = 2048, CH = Math.round(CW * WALL_H / WALL_W), PX = CW / WALL_W;
-  let color = opts.color || '#e5243b', spread = opts.spread || 34, drips = opts.drips !== false;
+  let color = opts.color || '#f4f0e6', spread = opts.spread || 34, drips = opts.drips !== false;
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, opts.maxDpr || 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, opts.maxDpr || 1.75));
   renderer.setSize(W, H, false);
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
-  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.enabled = !opts.lite;
   renderer.shadowMap.type = THREE.PCFShadowMap;
 
   const scene = new THREE.Scene();
@@ -86,7 +86,7 @@ export function mount(canvas, opts) {
   const sun = new THREE.DirectionalLight('#fff3e2', 2.6);
   sun.position.set(-5, 6, 7);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(opts.lite ? 1024 : 2048, opts.lite ? 1024 : 2048);
+  sun.shadow.mapSize.set(1024, 1024);
   Object.assign(sun.shadow.camera, { left: -11, right: 11, top: 8, bottom: -8, near: 1, far: 30 });
   sun.shadow.bias = -0.0006;
   scene.add(sun);
@@ -229,7 +229,7 @@ export function mount(canvas, opts) {
       const x = rnd() * CW, y = rnd() * CH, s = 30 + rnd() * 70;
       pc.save(); pc.translate(x, y); pc.rotate((rnd() - .6) * .5);
       pc.font = `${s}px ${FT}, cursive`;
-      const col = ['#111111', '#f2eee4', '#2a5bd7', '#7a1f2b', '#3c7d3a'][Math.floor(rnd() * 5)];
+      const col = ['#111111', '#1d3f9a', '#2a5bd7', '#3a1418', '#2f5f2d'][Math.floor(rnd() * 5)];
       pc.fillStyle = rgba(col, .5 + rnd() * .3); pc.shadowColor = col; pc.shadowBlur = s * .05;
       pc.fillText(OLD_TAGS[i % OLD_TAGS.length], 0, 0); pc.restore();
     }
@@ -298,6 +298,18 @@ export function mount(canvas, opts) {
     }
     return { keys, D: time + 120, r: t * .62 };
   })();
+  /* the finished piece: black block shadow and outline, then a clean fill on top, so it reads on red brick */
+  function piece() {
+    const ow = fs * .075, dx = fs * .05, dy = fs * .06;
+    tc.globalCompositeOperation = 'source-over'; tc.clearRect(0, 0, CW, CH);
+    if ('fontStretch' in tc) tc.fontStretch = 'ultra-expanded';
+    tc.font = mc.font; tc.lineJoin = 'round'; tc.miterLimit = 2;
+    tc.fillStyle = tc.strokeStyle = '#0d0d0d'; tc.lineWidth = ow * 2;
+    for (let k = 0; k <= 6; k++) { tc.strokeText('oakvx', tx + dx * k / 6, ty + dy * k / 6); }
+    tc.fillText('oakvx', tx + dx, ty + dy);
+    tc.fillStyle = color; tc.fillText('oakvx', tx, ty);
+    return tmp;
+  }
   function tinted() { tc.globalCompositeOperation = 'source-over'; tc.clearRect(0, 0, CW, CH); tc.fillStyle = color; tc.fillRect(0, 0, CW, CH); tc.globalCompositeOperation = 'destination-in'; tc.drawImage(mask, 0, 0); tc.globalCompositeOperation = 'source-over'; return tmp; }
 
   /* spray can */
@@ -348,7 +360,7 @@ export function mount(canvas, opts) {
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   const S = new THREE.Vector3(1.5, -0.2, 0), Sc = S.clone(), canPos = new THREE.Vector3();
   let lastNow = 0, fill = 0, down = false, last = null, demo = null, heat = {}, drops = [], tilt = 0, raf = 0, alive = true;
-  let paused = false, prog = 0, progT = 0, lastProg = 0, shake = 0, canFall = null;
+  let paused = false, auto = null, prog = 0, progT = 0, lastProg = 0, shake = 0, canFall = null;
   const planeWall = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
   function fromEvent(e) {
     const r = canvas.getBoundingClientRect();
@@ -413,7 +425,7 @@ export function mount(canvas, opts) {
   function frame() {
     if (!alive || paused) { raf = 0; return; }
     const now = performance.now(), dt = lastNow ? Math.min(64, now - lastNow) : 16, s = dt / 1000; lastNow = now;
-    if (fill) { const k = Math.min(1, (now - fill) / 350); pc.globalAlpha = .25; pc.drawImage(tinted(), 0, 0); pc.globalAlpha = 1; paintTex.needsUpdate = true; if (k >= 1) { pc.drawImage(tinted(), 0, 0); fill = 0; } }
+    if (fill) { const k = Math.min(1, (now - fill) / 350); pc.globalAlpha = .25; pc.drawImage(tinted(), 0, 0); pc.globalAlpha = 1; paintTex.needsUpdate = true; if (k >= 1) { pc.drawImage(piece(), 0, 0); fill = 0; } }
     if (demo) {
       const el = Math.max(0, now - demo.t0), K = strokePlan.keys;
       if (el >= strokePlan.D) {
@@ -431,7 +443,8 @@ export function mount(canvas, opts) {
       }
     }
 
-    prog += (progT - prog) * Math.min(1, dt / 140);
+    if (auto) { const u = Math.min(1, (now - auto.t0) / auto.ms); progT = Math.pow(u, 1.35); if (u >= 1) auto = null; }
+    prog += (progT - prog) * Math.min(1, dt / 90);
     if (Math.abs(progT - prog) < .0005) prog = progT;
     if (prog > lastProg) { let hit = -1; BLOWS.forEach((b, k) => { if (lastProg < b[3] && prog >= b[3]) hit = k; }); if (hit >= 0) blow(hit); }
     if (lastProg < COLLAPSE && prog >= COLLAPSE) { shake = .14; for (let k = 0; k < 6; k++) burst((Math.random() - .5) * 10, -3 + Math.random() * 2, 40, false); }
@@ -541,6 +554,7 @@ export function mount(canvas, opts) {
     setSpread(v) { spread = v; },
     setDrips(v) { drips = v; },
     go(p) { progT = Math.min(1, Math.max(0, p)); },
+    play(ms) { if (demo) { demo = null; down = false; last = null; fill = performance.now(); } auto = { t0: performance.now(), ms: ms || 2800 }; },
     resize(w, h) { renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); },
     pause(v) { paused = !!v; if (!paused && !raf && alive) { lastNow = 0; raf = requestAnimationFrame(frame); } },
     progress: () => progT,

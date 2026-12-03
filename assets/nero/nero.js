@@ -1329,81 +1329,6 @@
     }
 
     /* ----------------------------------------------------------------------
-       Lettere che girano a caso e si fermano una alla volta (come nel
-       caricamento della home). Le lettere di ricambio hanno più o meno la
-       stessa larghezza dell'originale, così le righe non saltano.
-       ---------------------------------------------------------------------- */
-    const ricambi = new Map();
-    function lettereSimili(el) {
-        const cs = getComputedStyle(el);
-        const chiave = cs.fontWeight + cs.fontStretch + cs.fontFamily;
-        if (ricambi.has(chiave)) return ricambi.get(chiave);
-        const c = document.createElement('canvas').getContext('2d');
-        c.font = `${cs.fontWeight} 100px ${cs.fontFamily}`;
-        if ('fontStretch' in c) c.fontStretch = parseFloat(cs.fontStretch) >= 112 ? 'expanded' : parseFloat(cs.fontStretch) <= 75 ? 'condensed' : 'normal';
-        const tutte = 'abcdeghknopqrsuvxyzABCDEFGHKNOPRSTUVXYZ0123456789#%&';
-        const misure = [...tutte].map(ch => [ch, c.measureText(ch).width]);
-        const cerca = ch => {
-            const w = c.measureText(ch).width;
-            const vicine = misure.filter(([x, m]) => x !== ch && Math.abs(m - w) <= w * .12).map(([x]) => x);
-            return vicine.length >= 3 ? vicine : misure.map(([x]) => x);
-        };
-        const cache = new Map(), f = ch => { if (!cache.has(ch)) cache.set(ch, cerca(ch)); return cache.get(ch); };
-        ricambi.set(chiave, f);
-        return f;
-    }
-    function rimescola(el, ritardo = 0) {
-        if (!el || calm()) return;
-        const nodi = [];
-        const walk = n => n.childNodes.forEach(c => {
-            if (c.nodeType === 3) { if (c.__orig == null) c.__orig = c.data; if (c.__orig.trim()) nodi.push(c); }
-            else if (c.nodeType === 1 && !c.matches('.sr-only')) walk(c);
-        });
-        walk(el);
-        if (!nodi.length) return;
-        const simili = lettereSimili(el);
-        const totale = nodi.reduce((a, n) => a + n.__orig.length, 0);
-        const passo = Math.max(10, Math.min(42, 1000 / Math.max(1, totale)));
-        const giro = (el.__giro || 0) + 1;
-        el.__giro = giro;
-        const t0 = performance.now() + ritardo;
-        const step = now => {
-            if (el.__giro !== giro) return;
-            if (calm()) { nodi.forEach(n => { n.data = n.__orig; }); return; }
-            const dt = now - t0;
-            let k = 0, finito = true;
-            nodi.forEach(n => {
-                const o = n.__orig;
-                let s = '';
-                for (let i = 0; i < o.length; i++, k++) {
-                    const ch = o[i];
-                    if (/\s/.test(ch) || dt > k * passo + 180) s += ch;
-                    else { finito = false; const v = simili(ch); s += v[(Math.random() * v.length) | 0]; }
-                }
-                n.data = s;
-            });
-            if (!finito) requestAnimationFrame(step);
-            else nodi.forEach(n => { n.data = n.__orig; });
-        };
-        requestAnimationFrame(step);
-    }
-    window.OAKVX = window.OAKVX || {};
-    window.OAKVX.rimescola = rimescola;
-
-    function initRimescola() {
-        if (!('IntersectionObserver' in window)) return;
-        const voci = $$('.sezione-titolo, .colophon__titolo, main h1, .caso-capo h2, [data-scr]').filter(el => !el.closest('[data-muro]'));
-        const io = new IntersectionObserver(entries => entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            io.unobserve(entry.target);
-            rimescola(entry.target, 120);
-        }), { rootMargin: '0px 0px -10% 0px' });
-        voci.forEach(el => io.observe(el));
-        // i nomi dei progetti si rimescolano anche al passaggio del cursore
-        $$('.poster__link').forEach(a => a.addEventListener('pointerenter', () => rimescola(a.querySelector('.poster__nome'))));
-    }
-
-    /* ----------------------------------------------------------------------
        Archivo che si stira con la velocità di scorrimento (asse wdth).
        Il titolo d'apertura compensa con scaleX: cambia il disegno, non l'ingombro.
        ---------------------------------------------------------------------- */
@@ -2231,7 +2156,6 @@
         initUscita();
         initNastro();
         initStira();
-        initRimescola();
         initSciogli();
         initDecodifica();
         initRiempi();

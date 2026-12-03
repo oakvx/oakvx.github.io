@@ -36,7 +36,7 @@ body:has(.mgp)::before { opacity: .03; }
 .mgp::after { content: none; }
 
 /* le piastrelle: sotto tutto, anche sotto il nastro */
-@media (max-width: 719px) { .mgp { --piastrella: 64px; } }
+@media (max-width: 719px) { .mgp { --piastrella: 116px; } }
 .mgp-piastrelle { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
 .mgp-piastrelle.pronta { background: #c9bfae var(--trama) 0 0 / var(--trama-lato) var(--trama-lato) repeat; }
 .piastrella {

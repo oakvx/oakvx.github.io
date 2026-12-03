@@ -128,7 +128,7 @@
     }
 
     async function prepara() {
-        const nuovo = innerWidth < 720 ? 64 : 96;
+        const nuovo = innerWidth < 720 ? 116 : 96;
         if (nuovo === lato) return;
         lato = nuovo;
         occupate.forEach(el => el.remove());

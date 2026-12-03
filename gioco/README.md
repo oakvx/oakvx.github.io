@@ -92,4 +92,4 @@ GIOCO_FPS=50 node gioco/test/browser.mjs giro-completo   # anche la soglia di FP
 `?debug` espone `window.__gioco` (`leggi`, `vai`, `vaiA`, `guarda`, `mira`, `spara`, `tasto`, `interagisci`, `evento`,
 `gioca`, `stanza(nome)`, `avanzaAiuti`, `salta`, …). `?avvia=gioco` salta il menu. Le foto dei test finiscono in `gioco/test/out/` (ignorata da git).
 
-Three.js r187 è in `vendor/three/` (licenza MIT). Nessun bundler: moduli ES, controllati in CI con `node --check`.
+Three.js r187 è in `vendor/three/` (licenza MIT); pagine e gioco caricano i `.min.js`, rigenerati con `scripts/minifica_three.sh`. Nessun bundler: moduli ES, controllati in CI con `node --check`.

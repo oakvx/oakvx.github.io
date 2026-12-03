@@ -13,15 +13,14 @@
     position: relative;
     min-height: 100vh;
     padding: calc(var(--testata) + clamp(1rem, 2.5vw, 2.2rem)) var(--bordo) clamp(3rem, 6vw, 5rem);
-    /* maioliche (piastrelle.js); senza script, una griglia di piastrelle bianche con i cerchi agli incroci */
+    /* maioliche di Caltagirone (piastrelle.js); senza script, una delle due piastrelle in fila, con la fuga */
     --piastrella: 96px;
-    background-color: #f2ead8;
+    background-color: #b5ab9a;
     background-image:
-        radial-gradient(circle at 0 0, #cc5a2c 0 18%, #f2ead8 18% 22%, #1d4f96 22% 25%, transparent 25%),
-        linear-gradient(to right, #c9bfae 2px, transparent 2px),
-        linear-gradient(to bottom, #c9bfae 2px, transparent 2px);
+        linear-gradient(to right, #b5ab9a 2px, transparent 2px),
+        linear-gradient(to bottom, #b5ab9a 2px, transparent 2px),
+        url("arte/maiolica-a.webp");
     background-size: var(--piastrella) var(--piastrella);
-    background-position: calc(var(--piastrella) / -2) calc(var(--piastrella) / -2), 0 0, 0 0;
     color: var(--inchiostro);
     isolation: isolate;
 }
@@ -38,7 +37,7 @@ body:has(.mgp)::before { opacity: .03; }
 /* le piastrelle: sotto tutto, anche sotto il nastro */
 @media (max-width: 719px) { .mgp { --piastrella: 116px; } }
 .mgp-piastrelle { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
-.mgp-piastrelle.pronta { background: #c9bfae var(--trama) 0 0 / var(--trama-lato) var(--trama-lato) repeat; }
+.mgp-piastrelle.pronta { background: #b5ab9a var(--trama) 0 0 / var(--trama-lato) var(--trama-lato) repeat; }
 .piastrella {
     position: absolute; pointer-events: none;
     background-image: var(--trama); background-size: var(--trama-lato) var(--trama-lato);

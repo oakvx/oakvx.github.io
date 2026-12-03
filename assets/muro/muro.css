@@ -241,3 +241,19 @@
 .poster__link:hover .rullo__in, .poster__link:focus-visible .rullo__in { transform: translateY(-130%); }
 .calm .rullo__in { transition: none; }
 .calm .poster__link:hover .rullo__in { transform: none; }
+
+/* loghi delle tecnologie: bianchi, sul colore del marchio al passaggio */
+.poster__stack { align-items: center; }
+.poster__stack .logo {
+    display: inline-grid; place-items: center;
+    width: 2.1rem; height: 2.1rem; padding: 0;
+    border: 1px solid var(--linea-forte);
+    color: var(--bianco);
+    transition: color .3s, border-color .3s, background-color .3s;
+}
+.poster__stack .logo svg { width: 1.15rem; height: 1.15rem; fill: currentColor; }
+.logo__img {
+    display: block; width: 1.25rem; height: 1.25rem; background: currentColor;
+    -webkit-mask: url('ghidra.png') center / contain no-repeat; mask: url('ghidra.png') center / contain no-repeat;
+}
+.poster__link:hover .logo { color: var(--f); background-color: var(--c); border-color: var(--c); }

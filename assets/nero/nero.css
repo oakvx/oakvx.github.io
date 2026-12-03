@@ -1222,6 +1222,19 @@ html.sparo-arrivo::after {
 .pagina.orizzontale .oriz-nastro > section > .capitolo .capitolo__num { font-size: clamp(2.4rem, 6vh, 4rem); }
 .pagina.orizzontale .oriz-nastro > section > .capitolo .capitolo__testa :is(h2, h3) { font-size: clamp(1.6rem, 4.2vh, 2.6rem); }
 
+/* Fuori orario, i giochi: copertina e didascalia restano insieme, i tre giochi in fila. */
+.pagina.orizzontale .oriz-nastro > section:has(> .giochi) {
+    display: flex !important; flex-direction: row; align-items: center; gap: 5vw;
+    width: auto; padding-right: 8vw;
+}
+.pagina.orizzontale .oriz-nastro > section:has(> .giochi) > .sezione-testa {
+    flex: 0 0 min(30rem, 34vw); display: grid; grid-template-columns: 1fr; margin: 0;
+}
+.pagina.orizzontale .oriz-nastro > section:has(> .giochi) > .sezione-testa > * { grid-column: 1 / -1; }
+.pagina.orizzontale .giochi { flex: none; display: flex; align-items: center; gap: 4vw; }
+.pagina.orizzontale .gioco { flex: 0 0 max(14rem, 36vh); margin-top: 0 !important; gap: .7rem; }
+.pagina.orizzontale .gioco:nth-child(2) { translate: 0 4vh; }
+
 /* Fogli di carta in three.js, dietro il contenuto. */
 .fogli {
     position: fixed; inset: 0; z-index: 0;

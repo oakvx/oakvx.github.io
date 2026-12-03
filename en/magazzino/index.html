@@ -26,6 +26,7 @@
 <script src="/assets/magazzino/social.js" defer></script>
 <script src="/assets/magazzino/schede.js" defer></script>
 <script src="/assets/magazzino/saracinesca.js" defer></script>
+<script src="/assets/magazzino/binario.js" defer></script>
 <script src="/assets/magazzino/magazzino.js" defer></script>
 <script src="/assets/vendor/supabase/supabase.js" defer></script>
 <script src="/assets/magazzino/avatar.js" defer></script>
@@ -202,16 +203,106 @@
     </div>
 
     <div class="mgp-sezione" role="tabpanel" id="pannello-magazzino" aria-labelledby="scheda-magazzino" tabindex="0">
-        <header class="mgp-sezione__testa">
-            <h1 class="mgp-sezione__titolo" id="magazzino-titolo" data-i18n-html="mg.title">The Warehouse. <em>Stuff to play, not to look at.</em></h1>
-            <p class="mgp-sezione__coda" data-i18n="mg.coda">Cards, a casino with fake chips and a few classics. Free, no sign-up, and your real money stays where it is.</p>
-            <p class="mgp-saldo t-meta"><span data-i18n="mg.chips">Chips</span> <b data-gettoni>1.000</b></p>
-            <figure class="mgp-lisciu">
-                <img src="/assets/magazzino/arte/bastone.webp" width="250" height="998" alt="Club from the Sicilian deck" data-i18n-alt="mgp.clubAlt">
-                <figcaption lang="scn">vacci lisciu!</figcaption>
-            </figure>
+        <header class="mgp-sezione__testa mgv-apertura">
+            <div class="mgv-apertura__testo">
+                <h1 class="mgp-sezione__titolo mgv-titolo" id="magazzino-titolo" data-i18n-html="mg.title">The warehouse</h1>
+                <p class="mgp-sezione__coda" data-i18n="mg.coda">Cards, casino and a few classics. Free to play, with chips that are worth nothing. The account is only there to remember you.</p>
+                <div class="mgv-azioni">
+                    <a class="mgv-bottone" href="#casse" data-no-velo><span data-i18n="mgv.scroll">Browse the crates</span> <svg viewbox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+                    <button class="mgv-collegamento" type="button" data-invito-apri data-i18n="mgv.account">Get an account</button>
+                </div>
+                <p class="mgp-saldo t-meta"><img class="mgp-saldo__fiche" src="/assets/magazzino/arte/fiche-1000.svg" width="28" height="28" alt=""> <span data-i18n="mg.chips">Chips</span> <b data-gettoni>1.000</b></p>
+            </div>
+            <div class="mgv-collage">
+                <div class="mgv-collage__piano" aria-hidden="true">
+                    <span class="mgv-timbro" data-i18n="mgv.open">OPEN</span>
+                </div>
+                <p class="mgv-biglietto"><span data-i18n-html="mgv.note">I put here the games I play when I should be working.<br>Grab a crate, I'm at the counter. (not true, please don't fire me)</span><span class="mgv-biglietto__firma">— oakvx</span></p>
+                <figure class="mgv-polaroid">
+                    <img src="/assets/magazzino/profilo/avatar.webp" width="200" height="200" alt="oakvx">
+                    <figcaption data-i18n="mgv.keeper">the warehouse keeper</figcaption>
+                </figure>
+                <span class="mgv-pila" aria-hidden="true"><img src="/assets/magazzino/arte/fiche-100.svg" alt="" width="64" height="64"><img src="/assets/magazzino/arte/fiche-100.svg" alt="" width="64" height="64"><img src="/assets/magazzino/arte/fiche-25.svg" alt="" width="64" height="64"><img src="/assets/magazzino/arte/fiche-5.svg" alt="" width="64" height="64"><img src="/assets/magazzino/arte/fiche-500.svg" alt="" width="64" height="64"></span>
+                <img class="mgv-fiche-volante" src="/assets/magazzino/arte/fiche-25.svg" alt="" aria-hidden="true" width="72" height="72">
+                <figure class="mgp-lisciu">
+                    <img src="/assets/magazzino/arte/bastone.webp" width="250" height="998" alt="Club from the Sicilian deck" data-i18n-alt="mgp.clubAlt">
+                    <figcaption lang="scn">vacci lisciu!</figcaption>
+                </figure>
+            </div>
         </header>
 
+        <div class="mgv-corridoio">
+        <div class="mgv-binario" data-binario tabindex="0" role="region" aria-label="The crates, scrolling sideways" data-i18n-aria="mgv.corridorAria">
+        <section class="mgp-giochi" id="casse" aria-labelledby="giochi-titolo">
+            <div class="mgv-cartello mgv-entra">
+                <p class="mgv-cartello__conta" data-i18n="mgv.count">9 open · 2 coming</p>
+                <h2 class="mgp-giochi__titolo" id="giochi-titolo" data-i18n-html="mg.shelfAName">The<br>crates</h2>
+                <p class="mgv-cartello__aiuto" data-i18n="mgv.hint">Hover a crate to turn it. Click to open it.</p>
+            </div>
+            <ul class="mgp-giochi__elenco">
+            <li class="gioco-card" data-cassa="blackjack"><a href="/en/magazzino/blackjack/" data-velo-n="M.1">
+                <span class="cassa3d" aria-hidden="true"><span class="cassa3d__f cassa3d__retro"></span><span class="cassa3d__f cassa3d__sotto"></span><span class="cassa3d__f cassa3d__sx"></span><span class="cassa3d__f cassa3d__dx"></span><span class="cassa3d__f cassa3d__sopra"></span><span class="cassa3d__f cassa3d__fronte"><img src="/assets/magazzino/copertine/blackjack.webp" width="800" height="413" alt="" loading="lazy"><span class="cassa3d__etichetta"><span>M.1</span><span>FRAGILE</span></span></span><span class="cassa3d__ombra"></span></span>
+                <span class="gioco-card__testo"><span class="gioco-card__nome" data-velo-nome>Blackjack</span><span class="gioco-card__riga" data-i18n="mg.bj">You against the dealer, with chips worth nothing.</span></span>
+                <span class="gioco-card__gioca" data-i18n="mg.play">Play</span>
+            </a></li>
+            <li class="gioco-card" data-cassa="briscola"><a href="/en/magazzino/briscola/" data-velo-n="M.2">
+                <span class="cassa3d" aria-hidden="true"><span class="cassa3d__f cassa3d__retro"></span><span class="cassa3d__f cassa3d__sotto"></span><span class="cassa3d__f cassa3d__sx"></span><span class="cassa3d__f cassa3d__dx"></span><span class="cassa3d__f cassa3d__sopra"></span><span class="cassa3d__f cassa3d__fronte"><img src="/assets/magazzino/copertine/briscola.webp" width="800" height="413" alt="" loading="lazy"><span class="cassa3d__etichetta"><span>M.2</span><span>FRAGILE</span></span></span><span class="cassa3d__ombra"></span></span>
+                <span class="gioco-card__testo"><span class="gioco-card__nome" data-velo-nome>Briscola</span><span class="gioco-card__riga" data-i18n="mg.br">Sicilian cards, one on one. The computer doesn't cheat. I think.</span></span>
+                <span class="gioco-card__gioca" data-i18n="mg.play">Play</span>
+            </a></li>
+            <li class="gioco-card" data-cassa="scopa"><a href="/en/magazzino/scopa/" data-velo-n="M.3">
+                <span class="cassa3d" aria-hidden="true"><span class="cassa3d__f cassa3d__retro"></span><span class="cassa3d__f cassa3d__sotto"></span><span class="cassa3d__f cassa3d__sx"></span><span class="cassa3d__f cassa3d__dx"></span><span class="cassa3d__f cassa3d__sopra"></span><span class="cassa3d__f cassa3d__fronte"><img src="/assets/magazzino/copertine/scopa.webp" width="800" height="413" alt="" loading="lazy"><span class="cassa3d__etichetta"><span>M.3</span><span>FRAGILE</span></span></span><span class="cassa3d__ombra"></span></span>
+                <span class="gioco-card__testo"><span class="gioco-card__nome" data-velo-nome>Scopa</span><span class="gioco-card__riga" data-i18n="mg.sc">Sicilian cards, settebello and primiera. The computer counts well.</span></span>
+                <span class="gioco-card__gioca" data-i18n="mg.play">Play</span>
+            </a></li>
+            <li class="gioco-card" data-cassa="scala-40"><a href="/en/magazzino/scala-40/" data-velo-n="M.4">
+                <span class="cassa3d" aria-hidden="true"><span class="cassa3d__f cassa3d__retro"></span><span class="cassa3d__f cassa3d__sotto"></span><span class="cassa3d__f cassa3d__sx"></span><span class="cassa3d__f cassa3d__dx"></span><span class="cassa3d__f cassa3d__sopra"></span><span class="cassa3d__f cassa3d__fronte"><img src="/assets/magazzino/copertine/scala-40.webp" width="800" height="413" alt="" loading="lazy"><span class="cassa3d__etichetta"><span>M.4</span><span>FRAGILE</span></span></span><span class="cassa3d__ombra"></span></span>
+                <span class="gioco-card__testo"><span class="gioco-card__nome" data-velo-nome>Scala 40</span><span class="gioco-card__riga" data-i18n="mg.s40">Two decks, four jokers, open with 40.</span></span>
+                <span class="gioco-card__gioca" data-i18n="mg.play">Play</span>
+            </a></li>
+            <li class="gioco-card" data-cassa="solitario"><a href="/en/magazzino/solitario/" data-velo-n="M.5">
+                <span class="cassa3d" aria-hidden="true"><span class="cassa3d__f cassa3d__retro"></span><span class="cassa3d__f cassa3d__sotto"></span><span class="cassa3d__f cassa3d__sx"></span><span class="cassa3d__f cassa3d__dx"></span><span class="cassa3d__f cassa3d__sopra"></span><span class="cassa3d__f cassa3d__fronte"><img src="/assets/magazzino/copertine/solitario.webp" width="800" height="413" alt="" loading="lazy"><span class="cassa3d__etichetta"><span>M.5</span><span>FRAGILE</span></span></span><span class="cassa3d__ombra"></span></span>
+                <span class="gioco-card__testo"><span class="gioco-card__nome" data-velo-nome>Solitario</span><span class="gioco-card__riga" data-i18n="mg.so">Klondike with French cards. Tap a card and it moves by itself.</span></span>
+                <span class="gioco-card__gioca" data-i18n="mg.play">Play</span>
+            </a></li>
+            <li class="gioco-card" data-cassa="campo-minato"><a href="/en/magazzino/campo-minato/" data-velo-n="M.6">
+                <span class="cassa3d" aria-hidden="true"><span class="cassa3d__f cassa3d__retro"></span><span class="cassa3d__f cassa3d__sotto"></span><span class="cassa3d__f cassa3d__sx"></span><span class="cassa3d__f cassa3d__dx"></span><span class="cassa3d__f cassa3d__sopra"></span><span class="cassa3d__f cassa3d__fronte"><img src="/assets/magazzino/copertine/campo-minato.webp" width="800" height="413" alt="" loading="lazy"><span class="cassa3d__etichetta"><span>M.6</span><span>FRAGILE</span></span></span><span class="cassa3d__ombra"></span></span>
+                <span class="gioco-card__testo"><span class="gioco-card__nome" data-velo-nome>Campo minato</span><span class="gioco-card__riga" data-i18n="mg.cm">Cardboard tiles and a few mines. The first tap is free.</span></span>
+                <span class="gioco-card__gioca" data-i18n="mg.play">Play</span>
+            </a></li>
+            <li class="gioco-card" data-cassa="sudoku"><a href="/en/magazzino/sudoku/" data-velo-n="M.7">
+                <span class="cassa3d" aria-hidden="true"><span class="cassa3d__f cassa3d__retro"></span><span class="cassa3d__f cassa3d__sotto"></span><span class="cassa3d__f cassa3d__sx"></span><span class="cassa3d__f cassa3d__dx"></span><span class="cassa3d__f cassa3d__sopra"></span><span class="cassa3d__f cassa3d__fronte"><img src="/assets/magazzino/copertine/sudoku.webp" width="800" height="413" alt="" loading="lazy"><span class="cassa3d__etichetta"><span>M.7</span><span>FRAGILE</span></span></span><span class="cassa3d__ombra"></span></span>
+                <span class="gioco-card__testo"><span class="gioco-card__nome" data-velo-nome>Sudoku</span><span class="gioco-card__riga" data-i18n="mg.sd">Wooden tiles on a maple board. One solution only.</span></span>
+                <span class="gioco-card__gioca" data-i18n="mg.play">Play</span>
+            </a></li>
+            <li class="gioco-card" data-cassa="roulette"><a href="/en/magazzino/roulette/" data-velo-n="M.8">
+                <span class="cassa3d" aria-hidden="true"><span class="cassa3d__f cassa3d__retro"></span><span class="cassa3d__f cassa3d__sotto"></span><span class="cassa3d__f cassa3d__sx"></span><span class="cassa3d__f cassa3d__dx"></span><span class="cassa3d__f cassa3d__sopra"></span><span class="cassa3d__f cassa3d__fronte"><img src="/assets/magazzino/copertine/roulette.webp" width="800" height="413" alt="" loading="lazy"><span class="cassa3d__etichetta"><span>M.8</span><span>FRAGILE</span></span></span><span class="cassa3d__ombra"></span></span>
+                <span class="gioco-card__testo"><span class="gioco-card__nome" data-velo-nome>Roulette</span><span class="gioco-card__riga" data-i18n="mg.ro">Mahogany wheel, ivory ball, fake chips. The house still wins.</span></span>
+                <span class="gioco-card__gioca" data-i18n="mg.play">Play</span>
+            </a></li>
+            <li class="gioco-card" data-cassa="texas"><a href="/en/magazzino/texas-holdem/" data-velo-n="M.9">
+                <span class="cassa3d" aria-hidden="true"><span class="cassa3d__f cassa3d__retro"></span><span class="cassa3d__f cassa3d__sotto"></span><span class="cassa3d__f cassa3d__sx"></span><span class="cassa3d__f cassa3d__dx"></span><span class="cassa3d__f cassa3d__sopra"></span><span class="cassa3d__f cassa3d__fronte"><img src="/assets/magazzino/copertine/texas-holdem.webp" width="800" height="413" alt="" loading="lazy"><span class="cassa3d__etichetta"><span>M.9</span><span>FRAGILE</span></span></span><span class="cassa3d__ombra"></span></span>
+                <span class="gioco-card__testo"><span class="gioco-card__nome" data-velo-nome>Texas hold’em</span><span class="gioco-card__riga" data-i18n="mg.tx">There are three of them and they bluff badly. Mostly.</span></span>
+                <span class="gioco-card__gioca" data-i18n="mg.play">Play</span>
+            </a></li>
+            <li class="gioco-card gioco-card--chiusa" aria-disabled="true"><span class="gioco-card__vuota">
+                <span class="cassa3d" aria-hidden="true"><span class="cassa3d__f cassa3d__retro"></span><span class="cassa3d__f cassa3d__sotto"></span><span class="cassa3d__f cassa3d__sx"></span><span class="cassa3d__f cassa3d__dx"></span><span class="cassa3d__f cassa3d__sopra"></span><span class="cassa3d__f cassa3d__fronte"><span class="cassa3d__timbro" data-i18n="mgv.soon">COMING</span></span><span class="cassa3d__ombra"></span></span>
+                <span class="gioco-card__testo"><span class="gioco-card__nome" data-i18n="mgv.dama">Draughts</span><span class="gioco-card__riga" data-i18n="mgv.packed">Still in the boxes.</span></span>
+            </span></li>
+            <li class="gioco-card gioco-card--chiusa" aria-disabled="true"><span class="gioco-card__vuota">
+                <span class="cassa3d" aria-hidden="true"><span class="cassa3d__f cassa3d__retro"></span><span class="cassa3d__f cassa3d__sotto"></span><span class="cassa3d__f cassa3d__sx"></span><span class="cassa3d__f cassa3d__dx"></span><span class="cassa3d__f cassa3d__sopra"></span><span class="cassa3d__f cassa3d__fronte"><span class="cassa3d__timbro" data-i18n="mgv.soon">COMING</span></span><span class="cassa3d__ombra"></span></span>
+                <span class="gioco-card__testo"><span class="gioco-card__nome" data-i18n="mgv.forza4">Connect 4</span><span class="gioco-card__riga" data-i18n="mgv.packed">Still in the boxes.</span></span>
+            </span></li>
+            </ul>
+        </section>
+        <section class="mgv-sosta mgv-sosta--codice mgv-entra" aria-label="Table with friends" data-i18n-aria="mgv.friendsAria">
+            <form class="codice-form codice-form--chiaro" data-codice-form action="scopa/">
+                <label for="codice-mg" data-i18n="gm.codeScopa">Got a code for a Scopa game?</label>
+                <input id="codice-mg" name="codice" type="text" autocomplete="off" autocapitalize="characters" maxlength="5" pattern="[A-Za-z0-9]{5}" placeholder="AB3CD" required>
+                <button type="submit" data-i18n="gm.codeGo">Join</button>
+            </form>
+        </section>
+        <section class="mgv-sosta mgv-sosta--bancone">
         <section class="mg3d" data-magazzino-3d hidden aria-labelledby="mg3d-titolo">
             <h2 class="mg3d__titolo" id="mg3d-titolo" data-i18n="mg.hall">The hall</h2>
             <div class="mg3d__scena"></div>
@@ -225,62 +316,17 @@
                 </div>
             </div>
         </section>
-
-        <section class="mgp-giochi" aria-labelledby="giochi-titolo">
-            <h2 class="mgp-giochi__titolo" id="giochi-titolo" data-i18n="mg.shelfAName">Ready to play</h2>
-            <form class="codice-form codice-form--chiaro" data-codice-form action="scopa/">
-                <label for="codice-mg" data-i18n="gm.codeScopa">Got a code for a Scopa game?</label>
-                <input id="codice-mg" name="codice" type="text" autocomplete="off" autocapitalize="characters" maxlength="5" pattern="[A-Za-z0-9]{5}" placeholder="AB3CD" required>
-                <button type="submit" data-i18n="gm.codeGo">Join</button>
-            </form>
-            <ul class="mgp-giochi__elenco">
-            <li class="gioco-card" data-cassa="blackjack"><a href="/en/magazzino/blackjack/" data-velo-n="M.1">
-                <img src="/assets/magazzino/copertine/blackjack.webp" width="800" height="413" alt="" loading="lazy">
-                <span class="gioco-card__testo"><span class="gioco-card__nome" data-velo-nome>Blackjack</span><span class="gioco-card__riga" data-i18n="mg.bj">You against the dealer, with chips worth nothing.</span></span>
-                <span class="gioco-card__gioca" data-i18n="mg.play">Play</span>
-            </a></li>
-            <li class="gioco-card" data-cassa="briscola"><a href="/en/magazzino/briscola/" data-velo-n="M.2">
-                <img src="/assets/magazzino/copertine/briscola.webp" width="800" height="413" alt="" loading="lazy">
-                <span class="gioco-card__testo"><span class="gioco-card__nome" data-velo-nome>Briscola</span><span class="gioco-card__riga" data-i18n="mg.br">Sicilian cards, one on one. The computer doesn't cheat. I think.</span></span>
-                <span class="gioco-card__gioca" data-i18n="mg.play">Play</span>
-            </a></li>
-            <li class="gioco-card" data-cassa="scopa"><a href="/en/magazzino/scopa/" data-velo-n="M.3">
-                <img src="/assets/magazzino/copertine/scopa.webp" width="800" height="413" alt="" loading="lazy">
-                <span class="gioco-card__testo"><span class="gioco-card__nome" data-velo-nome>Scopa</span><span class="gioco-card__riga" data-i18n="mg.sc">Sicilian cards, settebello and primiera. The computer counts well.</span></span>
-                <span class="gioco-card__gioca" data-i18n="mg.play">Play</span>
-            </a></li>
-            <li class="gioco-card" data-cassa="scala-40"><a href="/en/magazzino/scala-40/" data-velo-n="M.4">
-                <img src="/assets/magazzino/copertine/scala-40.webp" width="800" height="413" alt="" loading="lazy">
-                <span class="gioco-card__testo"><span class="gioco-card__nome" data-velo-nome>Scala 40</span><span class="gioco-card__riga" data-i18n="mg.s40">Two decks, four jokers, open with 40.</span></span>
-                <span class="gioco-card__gioca" data-i18n="mg.play">Play</span>
-            </a></li>
-            <li class="gioco-card" data-cassa="solitario"><a href="/en/magazzino/solitario/" data-velo-n="M.5">
-                <img src="/assets/magazzino/copertine/solitario.webp" width="800" height="413" alt="" loading="lazy">
-                <span class="gioco-card__testo"><span class="gioco-card__nome" data-velo-nome>Solitario</span><span class="gioco-card__riga" data-i18n="mg.so">Klondike with French cards. Tap a card and it moves by itself.</span></span>
-                <span class="gioco-card__gioca" data-i18n="mg.play">Play</span>
-            </a></li>
-            <li class="gioco-card" data-cassa="campo-minato"><a href="/en/magazzino/campo-minato/" data-velo-n="M.6">
-                <img src="/assets/magazzino/copertine/campo-minato.webp" width="800" height="413" alt="" loading="lazy">
-                <span class="gioco-card__testo"><span class="gioco-card__nome" data-velo-nome>Campo minato</span><span class="gioco-card__riga" data-i18n="mg.cm">Cardboard tiles and a few mines. The first tap is free.</span></span>
-                <span class="gioco-card__gioca" data-i18n="mg.play">Play</span>
-            </a></li>
-            <li class="gioco-card" data-cassa="sudoku"><a href="/en/magazzino/sudoku/" data-velo-n="M.7">
-                <img src="/assets/magazzino/copertine/sudoku.webp" width="800" height="413" alt="" loading="lazy">
-                <span class="gioco-card__testo"><span class="gioco-card__nome" data-velo-nome>Sudoku</span><span class="gioco-card__riga" data-i18n="mg.sd">Wooden tiles on a maple board. One solution only.</span></span>
-                <span class="gioco-card__gioca" data-i18n="mg.play">Play</span>
-            </a></li>
-            <li class="gioco-card" data-cassa="roulette"><a href="/en/magazzino/roulette/" data-velo-n="M.8">
-                <img src="/assets/magazzino/copertine/roulette.webp" width="800" height="413" alt="" loading="lazy">
-                <span class="gioco-card__testo"><span class="gioco-card__nome" data-velo-nome>Roulette</span><span class="gioco-card__riga" data-i18n="mg.ro">Mahogany wheel, ivory ball, fake chips. The house still wins.</span></span>
-                <span class="gioco-card__gioca" data-i18n="mg.play">Play</span>
-            </a></li>
-            <li class="gioco-card" data-cassa="texas"><a href="/en/magazzino/texas-holdem/" data-velo-n="M.9">
-                <img src="/assets/magazzino/copertine/texas-holdem.webp" width="800" height="413" alt="" loading="lazy">
-                <span class="gioco-card__testo"><span class="gioco-card__nome" data-velo-nome>Texas hold’em</span><span class="gioco-card__riga" data-i18n="mg.tx">There are three of them and they bluff badly. Mostly.</span></span>
-                <span class="gioco-card__gioca" data-i18n="mg.play">Play</span>
-            </a></li>
-            </ul>
         </section>
+        </div>
+        <div class="mgv-nastro" aria-hidden="true">
+            <div class="mgv-nastro__striscia"><div class="mgv-nastro__testo"><span data-i18n="mgv.t1">Open</span><span data-i18n="mgv.t2">9 crates open</span><span data-i18n="mgv.t3">2 coming</span><span data-i18n="mgv.t4">Fake chips</span><span data-i18n="mgv.t5">No real money</span><span data-i18n="mgv.t1">Open</span><span data-i18n="mgv.t2">9 crates open</span><span data-i18n="mgv.t3">2 coming</span><span data-i18n="mgv.t4">Fake chips</span><span data-i18n="mgv.t5">No real money</span></div></div>
+            <div class="mgv-nastro__barra"><span data-binario-barra></span></div>
+        </div>
+        <div class="mgv-frecce">
+            <button type="button" class="mgv-freccia" data-binario-prec aria-label="Back" data-i18n-aria="mgv.back"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button>
+            <button type="button" class="mgv-freccia" data-binario-succ aria-label="Forward" data-i18n-aria="mgv.fwd"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+        </div>
+        </div>
     </div>
 
     <div class="mgp-sezione conto" role="tabpanel" id="pannello-conto" aria-labelledby="scheda-conto" tabindex="0" hidden data-conto>

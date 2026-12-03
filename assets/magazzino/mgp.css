@@ -525,3 +525,268 @@ a.dc__steam-corpo:hover .dc__attivita-titolo { text-decoration: underline; }
     .cursore.con-etichetta, .cursore.tiene { mix-blend-mode: normal; }
     .cursore__anello { border-color: var(--bianco-80); }
 }
+
+/* ==========================================================================
+   Il magazzino nuovo: un'apertura a collage, poi un corridoio che scorre in orizzontale
+   con le casse di cartone in 3D (CSS), il tavolo con gli amici e in fondo il capannone.
+   Le casse restano i soliti li.gioco-card[data-cassa]: cambiano solo vestito e postura.
+   ========================================================================== */
+@font-face { font-family: "Mano"; src: url("font/caveat-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Macchina"; src: url("font/special-elite.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+.mgp { --mano: "Mano", "Comic Sans MS", cursive; --macchina: "Macchina", "Courier New", monospace; --cartone: url("arte/cartone.webp"); }
+#pannello-magazzino { --pad: clamp(1.2rem, 2.6vw, 2.2rem); overflow: hidden; }
+
+/* ---------------------------------------------------------------- apertura */
+.mgv-apertura { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: clamp(1rem, 3vw, 2.5rem); }
+.mgv-apertura__testo { display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; }
+.mgv-titolo { font: 800 clamp(3.2rem, 7.4vw, 6.6rem)/.86 var(--sans); font-stretch: 75%; letter-spacing: -.045em; text-transform: none; max-width: none; }
+.mgv-apertura .mgp-saldo { rotate: -2deg; }
+.mgp-saldo__fiche { width: 28px; height: 28px; margin: -6px 0 -6px -4px; filter: drop-shadow(0 2px 2px rgb(0 0 0 / .3)); }
+.mgv-azioni { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; }
+.mgv-bottone {
+    display: inline-flex; align-items: center; gap: .6rem; min-height: 52px; padding: .7rem 1.3rem; border-radius: 14px;
+    background: var(--inchiostro); color: var(--carta); text-decoration: none;
+    font: 800 1.05rem/1 var(--sans); font-stretch: 90%;
+    box-shadow: 0 0 0 3px var(--giallo) inset, 0 0 0 6px var(--inchiostro) inset;
+}
+.mgv-bottone svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: translate .3s var(--molla); }
+.mgv-bottone:hover { color: var(--carta); background: var(--cremisi); }
+.mgv-bottone:hover svg { translate: 4px 0; }
+.mgv-collegamento {
+    min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; color: #1f3a8a;
+    font: 400 1rem/1 var(--macchina); letter-spacing: .03em; text-decoration: underline; text-underline-offset: 5px;
+}
+.mgv-collegamento:hover { color: var(--cremisi); }
+
+/* il collage: un pezzo di cartone col timbro, il biglietto, la polaroid, le fiche */
+.mgv-collage { position: relative; min-height: clamp(19rem, 30vw, 25rem); perspective: 900px; }
+.mgv-collage__piano {
+    position: absolute; inset: 6% 8% 10% 4%; border-radius: 6px;
+    background: #b98a57 var(--cartone) center / 300px;
+    box-shadow: inset 0 0 0 2px rgb(58 42 23 / .3), inset 0 0 50px rgb(58 42 23 / .3), 0 18px 30px -16px rgb(40 22 6 / .7);
+    rotate: 2deg;
+}
+.mgv-timbro {
+    position: absolute; left: 34%; bottom: 10%; padding: .3rem .8rem; border: 4px solid #1d6b43; border-radius: 6px;
+    color: #1d6b43; font: 400 clamp(1.4rem, 2.4vw, 2rem)/1 var(--macchina); letter-spacing: .14em;
+    rotate: -12deg; mix-blend-mode: multiply; opacity: .85;
+}
+.mgv-biglietto {
+    position: absolute; left: 0; top: 0; z-index: 2; width: min(17rem, 62%); margin: 0;
+    padding: 1.2rem 1.1rem 1rem; background: #fffdf6; box-shadow: 0 12px 22px -10px rgb(40 22 6 / .55);
+    font: 700 clamp(1.2rem, 1.8vw, 1.45rem)/1.15 var(--mano); color: #2a2520;
+    rotate: -4deg;
+}
+.mgv-biglietto::before {
+    content: ""; position: absolute; top: -12px; left: 50%; width: 84px; height: 24px; margin-left: -42px;
+    background: rgb(242 194 48 / .75); rotate: 3deg;
+}
+.mgv-biglietto__firma { display: block; margin-top: .4rem; text-align: right; color: var(--cremisi); }
+.mgv-polaroid {
+    position: absolute; right: 2%; top: 4%; z-index: 3; width: clamp(7.5rem, 12vw, 9.5rem); margin: 0;
+    padding: .5rem .5rem 1.6rem; background: #fff; box-shadow: 0 14px 24px -8px rgb(0 0 0 / .45);
+    rotate: 6deg; transition: rotate .4s var(--molla), scale .4s var(--molla);
+}
+.mgv-polaroid:hover { rotate: 0deg; scale: 1.06; }
+.mgv-polaroid img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.mgv-polaroid figcaption { position: absolute; left: 0; right: 0; bottom: .25rem; text-align: center; font: 700 1.15rem/1 var(--mano); color: #2a2520; }
+.mgv-pila { position: absolute; left: 9%; bottom: 6%; z-index: 2; display: grid; width: 64px; }
+.mgv-pila img { grid-area: 1 / 1; width: 64px; height: 64px; filter: drop-shadow(0 3px 2px rgb(0 0 0 / .35)); }
+.mgv-pila img:nth-child(2) { translate: 2px -7px; }
+.mgv-pila img:nth-child(3) { translate: -1px -14px; }
+.mgv-pila img:nth-child(4) { translate: 3px -21px; }
+.mgv-pila img:nth-child(5) { translate: 0 -28px; rotate: 18deg; }
+.mgv-fiche-volante {
+    position: absolute; left: 44%; top: 38%; z-index: 4; width: 72px; height: 72px;
+    filter: drop-shadow(0 14px 10px rgb(0 0 0 / .3));
+    animation: mgv-gira 6s ease-in-out infinite;
+}
+@keyframes mgv-gira {
+    0%, 100% { transform: translate3d(0, 0, 0) rotateX(18deg) rotateY(-28deg) rotateZ(-8deg); }
+    50% { transform: translate3d(0, -16px, 40px) rotateX(-10deg) rotateY(30deg) rotateZ(14deg); }
+}
+.mgv-collage .mgp-lisciu { position: absolute; right: 3%; bottom: -4%; z-index: 1; grid-column: auto; grid-row: auto; margin: 0; }
+.mgv-collage .mgp-lisciu img { height: clamp(6.5rem, 11vw, 9rem); }
+
+/* entrata della prima schermata */
+.mgv-titolo, .mgv-apertura .mgp-sezione__coda, .mgv-azioni, .mgv-apertura .mgp-saldo { animation: mgv-sale .9s var(--molla) both; }
+.mgv-apertura .mgp-sezione__coda { animation-delay: .08s; }
+.mgv-azioni { animation-delay: .16s; }
+.mgv-apertura .mgp-saldo { animation-delay: .24s; }
+.mgv-collage > * { animation: mgv-cade .8s var(--molla) both; }
+.mgv-collage > :nth-child(2) { animation-delay: .25s; }
+.mgv-collage > :nth-child(3) { animation-delay: .38s; }
+.mgv-collage > :nth-child(4) { animation-delay: .5s; }
+.mgv-collage > :nth-child(6) { animation-delay: .6s; }
+.mgv-timbro { animation: mgv-timbra .6s 1s cubic-bezier(.3, 1.6, .5, 1) both; }
+.mgv-collage > .mgv-fiche-volante { animation: mgv-cade .8s .45s var(--molla) both, mgv-gira 6s 1.3s ease-in-out infinite; }
+@keyframes mgv-sale { from { opacity: 0; transform: translateY(40px) rotate(-2deg); } }
+@keyframes mgv-cade { from { opacity: 0; transform: translateY(-30px) scale(1.08); } }
+@keyframes mgv-timbra { from { opacity: 0; transform: scale(2.4) rotate(-30deg); } }
+
+/* ---------------------------------------------------------------- corridoio */
+.mgv-corridoio { position: relative; margin: clamp(1rem, 2vw, 1.6rem) calc(var(--pad) * -1) calc(var(--pad) * -1); }
+.mgv-binario {
+    display: flex; align-items: center; gap: clamp(.5rem, 1.5vw, 1.2rem);
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+    padding: 2.5rem var(--pad) 3rem; scroll-padding-inline: var(--pad);
+    scroll-snap-type: x proximity; scrollbar-width: none;
+}
+.mgv-binario::-webkit-scrollbar { display: none; }
+.mgv-binario:focus-visible { outline: 3px solid var(--cremisi); outline-offset: -3px; }
+.mgv-binario.trascina { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+.mgv-binario .mgp-giochi { display: flex; align-items: center; gap: inherit; flex: none; }
+.mgv-binario .mgp-giochi__elenco { display: flex; gap: inherit; flex: none; perspective: 1400px; }
+
+/* il cartello che apre il corridoio */
+.mgv-cartello {
+    flex: none; width: 15rem; padding: 1.3rem 1.2rem; border-radius: 6px; scroll-snap-align: start;
+    background: var(--carta); box-shadow: var(--ombra); rotate: -2deg;
+}
+.mgv-cartello__conta { margin: 0 0 .6rem; font: 400 .9rem/1.2 var(--macchina); letter-spacing: .06em; color: #1d6b43; text-transform: uppercase; }
+.mgv-binario .mgp-giochi__titolo { margin: 0 0 .8rem; font: 800 clamp(3rem, 5vw, 4.2rem)/.86 var(--sans); font-stretch: 75%; letter-spacing: -.04em; text-transform: none; }
+.mgv-cartello__aiuto { margin: 0; color: var(--inchiostro-60); font-size: .95rem; line-height: 1.4; }
+
+/* una cassa per gioco */
+.mgv-binario .gioco-card { flex: none; width: 17.5rem; scroll-snap-align: center; }
+.mgv-binario .gioco-card a, .mgv-binario .gioco-card__vuota {
+    display: flex; flex-direction: column; align-items: center; gap: 3rem; height: auto; padding: 1.6rem .5rem 1rem;
+    background: none; box-shadow: none; overflow: visible; border-radius: 14px; color: var(--inchiostro); text-decoration: none;
+    perspective: 1000px; transform: none;
+}
+.mgv-binario .gioco-card a:hover, .mgv-binario .gioco-card a:focus-visible { transform: none; box-shadow: none; }
+.mgv-binario .gioco-card a:focus-visible { outline: 3px solid var(--cremisi); outline-offset: 2px; }
+.mgv-binario .gioco-card__testo { justify-items: center; padding: 0; text-align: center; max-width: 15rem; }
+.mgv-binario .gioco-card__nome { font: 800 1.7rem/1 var(--sans); font-stretch: 80%; letter-spacing: -.02em; }
+.mgv-binario .gioco-card__gioca {
+    position: static; margin-top: -2.4rem; opacity: 0; translate: 0 6px;
+    transition: opacity .3s ease, translate .3s var(--molla);
+}
+.mgv-binario .gioco-card a:hover .gioco-card__gioca, .mgv-binario .gioco-card a:focus-visible .gioco-card__gioca { opacity: 1; translate: 0 0; }
+.mgv-binario .gioco-card--chiusa { opacity: .8; }
+.mgv-binario .gioco-card--chiusa .gioco-card__vuota { cursor: default; }
+
+.cassa3d {
+    --w: 13.5rem; --h: 10.5rem; --d: 9.5rem;
+    --rx: -14deg; --ry: -26deg;
+    position: relative; display: block; width: var(--w); height: var(--h);
+    transform-style: preserve-3d;
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform .6s var(--molla), scale .6s var(--molla);
+    animation: mgv-galleggia 6s ease-in-out infinite;
+}
+.gioco-card:nth-child(3n+2) .cassa3d { --ry: -18deg; animation-delay: -2s; }
+.gioco-card:nth-child(3n) .cassa3d { --ry: -32deg; animation-delay: -4s; }
+@keyframes mgv-galleggia { 50% { translate: 0 -10px; } }
+.mgv-binario .gioco-card a:hover .cassa3d, .mgv-binario .gioco-card a:focus-visible .cassa3d { --rx: -6deg; --ry: 0deg; scale: 1.05; }
+.mgv-binario .gioco-card .cassa3d.segue { transition-duration: .15s; }
+.cassa3d__f {
+    position: absolute; left: 0; top: 0; box-sizing: border-box;
+    background: #b98a57 var(--cartone) 0 0 / 300px;
+    box-shadow: inset 0 0 0 2px rgb(58 42 23 / .35), inset 0 0 40px rgb(58 42 23 / .25);
+    backface-visibility: hidden;
+}
+.cassa3d__fronte, .cassa3d__retro { width: var(--w); height: var(--h); }
+.cassa3d__fronte { transform: translateZ(calc(var(--d) / 2)); display: flex; flex-direction: column; gap: .5rem; padding: .8rem; }
+.cassa3d__retro { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
+.cassa3d__sx, .cassa3d__dx { width: var(--d); height: var(--h); left: calc((var(--w) - var(--d)) / 2); filter: brightness(.8); }
+.cassa3d__dx { transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); }
+.cassa3d__sx { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
+.cassa3d__sopra, .cassa3d__sotto { width: var(--w); height: var(--d); top: calc((var(--h) - var(--d)) / 2); }
+.cassa3d__sopra {
+    transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); filter: brightness(1.08);
+    background-image: linear-gradient(90deg, transparent 45%, rgb(196 160 92 / .92) 45% 55%, transparent 55%), var(--cartone);
+    background-size: auto, 300px;
+}
+.cassa3d__sotto { transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); filter: brightness(.55); }
+.mgv-binario .cassa3d img {
+    display: block; width: 100%; height: auto; aspect-ratio: 800 / 413; object-fit: cover;
+    border: 3px solid #fff; box-shadow: 0 4px 10px rgb(40 22 6 / .4); rotate: -1.5deg; background: #0d0a08;
+}
+.cassa3d__etichetta { display: flex; justify-content: space-between; font: 400 .82rem/1 var(--macchina); letter-spacing: .08em; color: #3a2a17; }
+.cassa3d__etichetta span:last-child { padding: .1rem .3rem; border: 1.5px solid var(--cremisi); color: var(--cremisi); rotate: -3deg; }
+.cassa3d__timbro {
+    margin: auto; padding: .4rem .8rem; border: 4px solid #3a2a17;
+    font: 400 1.15rem/1 var(--macchina); letter-spacing: .12em; color: #3a2a17; rotate: -6deg;
+}
+.cassa3d__ombra {
+    position: absolute; left: 8%; right: 8%; bottom: -4.2rem; height: 2.2rem; border-radius: 50%;
+    background: rgb(40 22 6 / .35); filter: blur(12px);
+    transform: translateZ(calc(var(--d) / -2));
+    animation: mgv-ombra 6s ease-in-out infinite; animation-delay: inherit;
+}
+@keyframes mgv-ombra { 50% { scale: .86; opacity: .7; } }
+
+/* le soste: il tavolo con gli amici e il capannone in fondo */
+.mgv-sosta { flex: none; scroll-snap-align: center; }
+.mgv-sosta--codice {
+    width: 18rem; padding: 1.4rem 1.3rem; border-radius: 6px; rotate: 1.5deg;
+    background: var(--carta); box-shadow: var(--ombra);
+}
+.mgv-sosta--codice .codice-form { margin: 0; }
+.mgv-sosta--bancone { width: min(46rem, 82vw); }
+.mgv-sosta--bancone:has(> .mg3d[hidden]) { display: none; }
+.pagina--magazzino.mgp .mgv-sosta--bancone .mg3d { margin: 0; }
+.pagina--magazzino.mgp .mgv-sosta--bancone .mg3d__scena { height: min(48vh, 400px); min-height: 16rem; }
+
+/* il nastro che corre sotto, con la barra di avanzamento */
+.mgv-nastro { position: relative; z-index: 1; margin-top: -1.6rem; padding-bottom: 1rem; overflow: hidden; pointer-events: none; }
+.mgv-nastro__striscia {
+    margin: 0 -2%; padding: .55rem 0; overflow: hidden; white-space: nowrap; rotate: -1deg;
+    background: var(--giallo); color: var(--inchiostro);
+    box-shadow: 0 6px 12px rgb(40 22 6 / .3), 0 2px 0 var(--inchiostro) inset, 0 -2px 0 var(--inchiostro) inset;
+}
+.mgv-nastro__testo { display: inline-flex; animation: mgv-scorre 38s linear infinite; }
+.mgv-nastro__testo span { padding: 0 1.6rem; font: 400 1rem/1 var(--macchina); letter-spacing: .14em; text-transform: uppercase; }
+.mgv-nastro__testo span::after { content: "✕"; margin-left: 3.2rem; font-size: .8em; }
+@keyframes mgv-scorre { to { transform: translateX(-50%); } }
+.mgv-nastro__barra { height: 4px; margin: 1rem var(--pad) 0; border-radius: 4px; background: rgb(22 18 14 / .12); overflow: hidden; }
+.mgv-nastro__barra span { display: block; height: 100%; width: calc(var(--avanzamento, 0) * 100%); min-width: 8%; border-radius: inherit; background: var(--inchiostro); transition: width .15s linear; }
+.mgv-frecce { position: absolute; right: var(--pad); top: .4rem; z-index: 2; display: flex; gap: .5rem; }
+.mgv-freccia {
+    display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border-radius: 50%; cursor: pointer;
+    border: 2px solid var(--inchiostro); background: var(--carta); color: var(--inchiostro);
+    box-shadow: 3px 3px 0 var(--inchiostro); transition: transform .2s var(--molla), box-shadow .2s, opacity .2s;
+}
+.mgv-freccia svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.mgv-freccia:hover { background: var(--giallo); }
+.mgv-freccia:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--inchiostro); }
+.mgv-freccia[disabled] { opacity: .35; cursor: default; }
+html:not(.js) .mgv-frecce { display: none; }
+
+/* entrata delle casse mentre il corridoio scorre */
+@supports (animation-timeline: view()) {
+    .mgv-entra, .mgv-binario .gioco-card {
+        animation: mgv-entra linear both;
+        animation-timeline: view(inline);
+        animation-range: entry 0% entry 100%;
+    }
+    @keyframes mgv-entra { from { opacity: 0; transform: translateX(110px) rotateY(-38deg); } }
+}
+
+/* ---------------------------------------------------------------- telefono */
+@media (max-width: 900px) {
+    .mgv-apertura { grid-template-columns: 1fr; }
+    .mgv-collage { min-height: 17rem; margin-top: .5rem; }
+    .mgv-frecce { display: none; }
+    .mgv-binario { padding-top: 1.6rem; scroll-snap-type: x mandatory; }
+    .mgv-binario .gioco-card { width: min(17rem, 74vw); }
+    .mgv-sosta--bancone { width: 86vw; }
+    .pagina--magazzino.mgp .mgv-sosta--bancone .mg3d__scena { height: min(40vh, 320px); }
+    .mgv-binario { padding-bottom: 2.4rem; }
+}
+@media (max-width: 480px) {
+    .mgv-titolo { font-size: clamp(3rem, 15vw, 4rem); }
+    .mgv-biglietto { width: 70%; }
+    .mgv-polaroid { width: 6.8rem; }
+    .mgv-collage .mgp-lisciu { display: none; }
+}
+
+/* ------------------------------------------------- niente movimento, per chi lo chiede */
+@media (prefers-reduced-motion: reduce) {
+    .mgv-apertura *, .mgv-collage > *, .cassa3d, .cassa3d__ombra, .mgv-nastro__testo, .mgv-entra, .mgv-binario .gioco-card { animation: none !important; }
+    .cassa3d, .mgv-polaroid, .mgv-bottone svg, .mgv-binario .gioco-card__gioca { transition: none !important; }
+}
+:root.calm .mgv-apertura *, :root.calm .mgv-collage > *, :root.calm .cassa3d, :root.calm .cassa3d__ombra,
+:root.calm .mgv-nastro__testo, :root.calm .mgv-entra, :root.calm .mgv-binario .gioco-card { animation: none !important; }
+:root.calm .cassa3d, :root.calm .mgv-polaroid, :root.calm .mgv-bottone svg, :root.calm .mgv-binario .gioco-card__gioca { transition: none !important; }

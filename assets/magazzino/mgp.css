@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Magazzino: pagina a due colonne nello spirito di una bacheca di cartone.
+   Magazzino: pagina a due colonne su un pavimento di maioliche (siamo a Sassuolo, dopotutto).
    Sinistra i social (Discord dal vivo, TikTok), destra le sezioni a schede.
    ========================================================================== */
 
@@ -13,19 +13,61 @@
     position: relative;
     min-height: 100vh;
     padding: calc(var(--testata) + clamp(1rem, 2.5vw, 2.2rem)) var(--bordo) clamp(3rem, 6vw, 5rem);
-    background: #c09060 url("arte/cartone.webp") center / 420px;
+    /* maioliche (piastrelle.js); senza script, una griglia di piastrelle bianche con i cerchi agli incroci */
+    --piastrella: 96px;
+    background-color: #f2ead8;
+    background-image:
+        radial-gradient(circle at 0 0, #cc5a2c 0 18%, #f2ead8 18% 22%, #1d4f96 22% 25%, transparent 25%),
+        linear-gradient(to right, #c9bfae 2px, transparent 2px),
+        linear-gradient(to bottom, #c9bfae 2px, transparent 2px);
+    background-size: var(--piastrella) var(--piastrella);
+    background-position: calc(var(--piastrella) / -2) calc(var(--piastrella) / -2), 0 0, 0 0;
     color: var(--inchiostro);
     isolation: isolate;
 }
-/* la grana del sito sopra il cartone sarebbe troppa */
+/* la grana del sito sopra le maioliche sarebbe troppa */
 body:has(.mgp)::before { opacity: .03; }
-/* pochi pezzi di nastro e un'etichetta, sparsi sul cartone */
+/* un nastro segnaletico steso sul pavimento */
 .mgp::before, .mgp::after {
     content: ""; position: absolute; z-index: -1; pointer-events: none;
 }
-/* nastro segnaletico vero (ambientCG Sticker001) attraverso il cartone */
-.mgp::before { left: -4%; right: -4%; height: 42px; bottom: calc(.8rem + 2.8vw); /* ruotato di 3°: il capo sinistro scende di ~2.6vw, così resta sul cartone */ background: url("arte/nastro-segnaletico.webp") left center / auto 100% repeat-x; rotate: -3deg; box-shadow: 0 6px 12px rgb(40 22 6 / .35); opacity: .95; }
+/* nastro segnaletico vero (ambientCG Sticker001) attraverso il pavimento */
+.mgp::before { left: -4%; right: -4%; height: 42px; bottom: calc(.8rem + 2.8vw); /* ruotato di 3°: il capo sinistro scende di ~2.6vw, così resta sul pavimento */ background: url("arte/nastro-segnaletico.webp") left center / auto 100% repeat-x; rotate: -3deg; box-shadow: 0 6px 12px rgb(40 22 6 / .35); opacity: .95; }
 .mgp::after { content: none; }
+
+/* le piastrelle: sotto tutto, anche sotto il nastro */
+@media (max-width: 719px) { .mgp { --piastrella: 64px; } }
+.mgp-piastrelle { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+.mgp-piastrelle.pronta { background: #c9bfae var(--trama) 0 0 / var(--trama-lato) var(--trama-lato) repeat; }
+.piastrella {
+    position: absolute; pointer-events: none;
+    background-image: var(--trama); background-size: var(--trama-lato) var(--trama-lato);
+}
+/* sotto la piastrella che gira si vede la colla */
+.piastrella--buco { background: #6f6252; box-shadow: inset 0 2px 6px rgb(30 20 10 / .6); }
+.piastrella--gira {
+    z-index: 1; transform-origin: center;
+    animation: piastrella-gira 1.7s cubic-bezier(.45, 0, .2, 1) both;
+}
+@keyframes piastrella-gira {
+    0%   { transform: perspective(700px) translateZ(0) rotate3d(var(--asse), 0deg); box-shadow: none; }
+    18%  { transform: perspective(700px) translateZ(46px) rotate3d(var(--asse), 0deg); box-shadow: 0 18px 26px -10px rgb(30 20 10 / .55); }
+    82%  { transform: perspective(700px) translateZ(46px) rotate3d(var(--asse), calc(var(--verso) * 360deg)); box-shadow: 0 18px 26px -10px rgb(30 20 10 / .55); }
+    100% { transform: perspective(700px) translateZ(0) rotate3d(var(--asse), calc(var(--verso) * 360deg)); box-shadow: none; }
+}
+.piastrella--crepata { animation: piastrella-colpo .32s ease-out; transition: opacity .9s; }
+.piastrella--crepata.cambiata { opacity: 0; }
+.piastrella--crepata svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.piastrella--crepata path {
+    fill: none; stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 1; stroke-dashoffset: 1; animation: crepa-corre .45s ease-out .05s forwards;
+}
+.crepa__segno { stroke: rgb(38 28 18 / .8); stroke-width: 1.1; vector-effect: non-scaling-stroke; }
+.crepa__luce { stroke: rgb(255 255 255 / .7); stroke-width: 1.2; vector-effect: non-scaling-stroke; transform: translate(.8px, .8px); }
+@keyframes crepa-corre { to { stroke-dashoffset: 0; } }
+@keyframes piastrella-colpo { 0%, 100% { translate: 0 0; } 25% { translate: -1.5px 1px; } 50% { translate: 1.5px -1px; } 75% { translate: -1px 0; } }
+html.calm .piastrella--gira, html.calm .piastrella--crepata { animation: none; }
+html.calm .piastrella--crepata path { animation: none; stroke-dashoffset: 0; }
 
 .mgp-griglia {
     max-width: 1360px; margin: 0 auto;

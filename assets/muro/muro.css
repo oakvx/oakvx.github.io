@@ -249,8 +249,19 @@
 }
 .pagina.orizzontale .progetti.sezione > .sezione-testa > * { grid-column: auto; }
 .pagina.orizzontale .progetti__elenco { flex: none; width: min(82rem, 72vw); }
-.pagina.orizzontale .progetto__link { padding-block: clamp(.6rem, 1.6vh, 1.2rem); grid-template-columns: 2.5rem minmax(0, 1fr) minmax(14rem, 22rem) 1.5rem; }
-.pagina.orizzontale .progetto__nome { --taglia: min(6vw, 10.5vh); }
+/* Larghezze note: la colonna del nome si calcola, così i nomi lunghi (--lungo) non invadono la descrizione. */
+.pagina.orizzontale .progetto__link {
+    --lista: min(82rem, 72vw);
+    --g: clamp(1rem, 3vw, 3rem);
+    --d: clamp(14rem, calc(var(--lista) * .3), 22rem);
+    --libero: calc(var(--lista) - 4rem - 3 * var(--g) - var(--d));
+    padding-block: clamp(.6rem, 1.6vh, 1.2rem); column-gap: var(--g);
+    grid-template-columns: 2.5rem minmax(0, 1fr) var(--d) 1.5rem;
+}
+.pagina.orizzontale .progetto__nome {
+    /* il nome lungo più largo sta in circa 9,3 em: il corpo non supera lo spazio libero diviso per quella misura */
+    --taglia: min(6vw, 10.5vh, calc(var(--libero) / (9.3 * (1 - var(--lungo, 0) * .45)) + (1 - var(--lungo, 0)) * 100rem));
+}
 .pagina.orizzontale .progetto__desc { font-size: clamp(.8rem, 1.55vh, .95rem); }
 .pagina.orizzontale .progetto__info { gap: .45rem; }
 .pagina.orizzontale .progetti.sezione > .archivio__piede { align-self: flex-end; flex: none; width: 14rem; margin: 0; }

@@ -612,6 +612,8 @@ export async function creaMagazzino(contenitore, { acceso = false, lingua = 'it'
         renderer.render(scena, camera);
         if (visibile && !document.hidden) raf = requestAnimationFrame(ciclo);
     }
+    // gli shader si compilano prima del primo fotogramma, in parallelo dove il browser lo permette: niente scatto all'apertura
+    if (renderer.compileAsync) await renderer.compileAsync(scena, camera).catch(() => {});
     raf = requestAnimationFrame(ciclo);
     document.addEventListener('visibilitychange', () => { if (!document.hidden && !raf) { prima = ora(); raf = requestAnimationFrame(ciclo); } });
 

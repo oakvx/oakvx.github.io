@@ -21,11 +21,27 @@ export function tela(w, h, disegna) {
     return t;
 }
 export function grana(g, w, h, forza = 10, n = 9000) {
-    for (let i = 0; i < n; i++) {
-        const v = (Math.random() - .5) * forza;
-        g.fillStyle = v > 0 ? `rgba(255,255,255,${v / 100})` : `rgba(0,0,0,${-v / 100})`;
-        g.fillRect(Math.random() * w, Math.random() * h, 1.5, 1.5);
+    // tutti i puntini in un colpo solo sui pixel: decine di migliaia di fillRect bloccavano la pagina per centinaia di ms
+    let img = null;
+    try { img = g.getImageData && g.getImageData(0, 0, w, h); } catch { img = null; }
+    if (!img || !img.data) {
+        for (let i = 0; i < n; i++) {
+            const v = (Math.random() - .5) * forza;
+            g.fillStyle = v > 0 ? `rgba(255,255,255,${v / 100})` : `rgba(0,0,0,${-v / 100})`;
+            g.fillRect(Math.random() * w, Math.random() * h, 1.5, 1.5);
+        }
+        return;
     }
+    const d = img.data, W = img.width, H = img.height;
+    for (let i = 0; i < n; i++) {
+        const v = (Math.random() - .5) * forza, c = v > 0 ? 255 : 0, a = Math.abs(v) / 100 * .56;   // 2×2 pixel ≈ l'area di un quadretto da 1,5
+        const x0 = Math.random() * W | 0, y0 = Math.random() * H | 0;
+        for (let y = y0; y < y0 + 2 && y < H; y++) for (let x = x0; x < x0 + 2 && x < W; x++) {
+            const k = (y * W + x) * 4;
+            d[k] += (c - d[k]) * a; d[k + 1] += (c - d[k + 1]) * a; d[k + 2] += (c - d[k + 2]) * a;
+        }
+    }
+    g.putImageData(img, 0, 0);
 }
 /** Un SVG (le carte di disegno.js) in texture; null se il browser non lo legge. */
 export function texDaSvg(svg, w = 400, h = 600) {

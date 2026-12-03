@@ -35,7 +35,7 @@ PAGES = [
     ('sicurezza/index.html', 'sicurezza', '../', '/sicurezza/', '07', 'nav.security', 'Sicurezza', False, ''),
     ('stile/index.html', 'stile', '../', '/stile/', '08', 'nav.style', 'Stile', False, ''),
     ('contatti/index.html', 'contatti', '../', '/contatti/', '09', 'nav.contact', 'Contatti', False, ''),
-    ('magazzino/index.html', 'magazzino', '../', '/magazzino/', 'M', 'nav.warehouse', 'Magazzino', False, 'magazzino/magazzino.css magazzino/mgp.css magazzino/deposito.js magazzino/corsia.js magazzino/discord.js magazzino/social.js magazzino/schede.js magazzino/saracinesca.js magazzino/magazzino.js vendor/supabase/supabase.js magazzino/avatar.js magazzino/conto.js magazzino/presenza.js'),
+    ('magazzino/index.html', 'magazzino', '../', '/magazzino/', 'M', 'nav.warehouse', 'Magazzino', False, 'magazzino/magazzino.css magazzino/mgp.css magazzino/deposito.js magazzino/corsia.js magazzino/discord.js magazzino/social.js magazzino/schede.js magazzino/saracinesca.js magazzino/binario.js magazzino/invito.js magazzino/magazzino.js vendor/supabase/supabase.js magazzino/avatar.js magazzino/conto.js magazzino/presenza.js'),
     ('magazzino/scala-40/index.html', 'magazzino-scala40', '../../', '/magazzino/scala-40/', 'M.4', 'gm.scala40', 'Scala 40', False, 'magazzino/magazzino.css magazzino/carte.js magazzino/disegno.js magazzino/deposito.js magazzino/turno.js magazzino/tavolo.js magazzino/scala40.js'),
     ('magazzino/scopa/index.html', 'magazzino-scopa', '../../', '/magazzino/scopa/', 'M.3', 'gm.scopa', 'Scopa', False, 'magazzino/magazzino.css magazzino/carte.js magazzino/disegno.js magazzino/deposito.js magazzino/turno.js magazzino/tavolo.js magazzino/regia.js vendor/supabase/supabase.js magazzino/avatar.js magazzino/conto.js magazzino/scopa.js'),
     ('magazzino/briscola/index.html', 'magazzino-briscola', '../../', '/magazzino/briscola/', 'M.2', 'gm.briscola', 'Briscola', False, 'magazzino/magazzino.css magazzino/carte.js magazzino/disegno.js magazzino/deposito.js magazzino/turno.js magazzino/tavolo.js magazzino/briscola.js'),
@@ -343,7 +343,7 @@ def main():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script type="importmap">{{"imports":{{"three":"/gioco/vendor/three/three.module.js"}}}}</script>
+<script type="importmap">{{"imports":{{"three":"/gioco/vendor/three/three.module.min.js"}}}}</script>
 {BOOT}
 <link rel="stylesheet" href="{a}ingresso/ingresso.css">
 {PREPAINT}

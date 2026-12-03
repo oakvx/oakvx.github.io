@@ -1190,6 +1190,7 @@ html.sparo-arrivo::after {
     padding: 0 0 0 2rem;
     border-top: 0; border-left: 1px solid var(--linea);
 }
+.pagina--chi.orizzontale .capitolo:last-child { flex-basis: min(38rem, 44vw); }
 .pagina--chi.orizzontale .capitolo > *,
 .pagina--chi.orizzontale .capitolo:nth-child(even) > * { grid-column: 1 / -1; grid-row: auto; text-align: left; }
 .pagina--chi.orizzontale .capitolo:nth-child(even) .capitolo__citazione {

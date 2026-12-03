@@ -376,6 +376,8 @@
                 if (sta(s)) return;
                 // l'apertura dei casi ha già il suo disegno orizzontale (nero.css): niente rimedi
                 if (s.classList.contains('caso-apertura')) { s.classList.add('nastro-lato'); return; }
+                // anche i capitoli di "Chi sono" sono già in fila: le colonne li spezzerebbero a metà
+                if (s.querySelector(':scope > .capitoli')) return;
                 for (const f of [1.35, 1.7, 2.1]) {
                     s.style.width = Math.round(innerWidth * f) + 'px';
                     if (sta(s)) return;
@@ -422,7 +424,8 @@
             // parallasse: ogni blocco interno scorre a una velocità un po' diversa
             pezzi = $$(':scope > :not(.nastro-colonne) > *:not(.capitoli), .capitolo', nastro).map((el, i) => {
                 const r = el.getBoundingClientRect();
-                return { el, c: r.left + r.width / 2, k: [.015, .035, .06][i % 3] };
+                // i capitoli si muovono insieme: con velocità diverse finirebbero uno sopra l'altro
+                return { el, c: r.left + r.width / 2, k: el.classList.contains('capitolo') ? .035 : [.015, .035, .06][i % 3] };
             });
             centri = sezioni.map(s => { const r = s.getBoundingClientRect(); return r.left + r.width / 2; });
             // punti di sosta: l'inizio di ogni sezione e, nelle sezioni più larghe dello schermo,

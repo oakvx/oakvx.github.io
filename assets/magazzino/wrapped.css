@@ -47,6 +47,7 @@
 
 /* risultato */
 .wr__risultato { margin-top: calc(var(--u) * 4); }
+.wr__rete { margin: -.6rem 0 1.4rem; max-width: 46rem; font-size: .9rem; line-height: 1.5; color: var(--wr-grigio); }
 .wr__barra { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.6rem; }
 .wr__anni, .wr__azioni { display: flex; flex-wrap: wrap; gap: .5rem; }
 .wr__bottone {

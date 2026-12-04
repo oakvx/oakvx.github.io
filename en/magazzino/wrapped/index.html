@@ -134,10 +134,12 @@
             <div class="wr__anni" role="group" aria-label="Year" data-i18n-aria="wr.yearAria" data-wr-anni></div>
             <div class="wr__azioni">
                 <button class="wr__bottone" type="button" data-wr-guarda data-i18n="wr.watch">Watch as a story</button>
+                <button class="wr__bottone wr__bottone--vuoto" type="button" data-wr-copertine aria-describedby="wr-rete" data-i18n="wr.covers">Add covers and genres</button>
                 <button class="wr__bottone wr__bottone--vuoto" type="button" data-wr-tutte data-i18n="wr.all">Download all</button>
                 <button class="wr__bottone wr__bottone--vuoto" type="button" data-wr-altro data-i18n="wr.other">Another zip</button>
             </div>
         </div>
+        <p class="wr__rete" id="wr-rete" data-i18n="wr.coversNote">Covers, genres and release years have to be asked for: the button sends the title and artist of your most played tracks to Apple and Spotify. The zip stays here.</p>
         <ol class="wr__schede" data-wr-schede tabindex="0" aria-label="Cards, scrolling sideways" data-i18n-aria="wr.cardsAria"></ol>
     </div>
 
@@ -165,6 +167,7 @@
         <li data-i18n="wr.r2">I only count plays of 30 seconds or more, like Spotify does. Podcasts and audiobooks stay out.</li>
         <li data-i18n="wr.r3">Hours are in your current time zone. If you spent the year somewhere else, your peak hour might look odd.</li>
         <li data-i18n="wr.r4">Every card downloads as a 1080×1920 image, the right size for a story. “Watch as a story” plays them full screen: tap right or left, or use the arrow keys. The zip never leaves your computer: no server, nothing saved.</li>
+        <li data-i18n="wr.r5">Covers are the only thing that uses the network, and only if you press the button: the title and artist of about twenty tracks go to Apple’s catalogue, their IDs to Spotify. Apple also sends back genre and release year, which make two extra cards.</li>
     </ul>
 </section>
 

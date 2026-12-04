@@ -217,3 +217,64 @@ test('calcola: la scoperta dell’anno è un artista mai sentito prima, con alme
     assert.equal(new Date(s.scoperta.dal).toISOString().slice(0, 10), '2026-09-01');
     assert.equal(W.calcola(righe, 2025, { tipo: 'esteso' }).scoperta, null);
 });
+
+test('normalizza: identificativo Spotify e dispositivo dall’export esteso', () => {
+    const [r] = W.normalizza([{ ts: '2024-01-01T10:00:00Z', ms_played: 100000, master_metadata_track_name: 'A', master_metadata_album_artist_name: 'X',
+        spotify_track_uri: 'spotify:track:4cOdK2wGLETKBW3PvgPWqT', platform: 'Android OS 14 API 34 (Google, Pixel 8)' }], 'esteso');
+    assert.equal(r.uri, 'spotify:track:4cOdK2wGLETKBW3PvgPWqT');
+    assert.equal(r.dispositivo, 'telefono');
+    assert.equal(W.normalizza([{ ts: '2024-01-01T10:00:00Z', ms_played: 1, master_metadata_track_name: 'A', master_metadata_album_artist_name: 'X', spotify_track_uri: 'javascript:alert(1)' }], 'esteso')[0].uri, null);
+    assert.equal(W.dispositivo('OS X 14.1 [x86 8]'), 'computer');
+    assert.equal(W.dispositivo('web_player windows 10;chrome 120'), 'web');
+    assert.equal(W.dispositivo('Partner sonos_speaker'), 'cassa');
+    assert.equal(W.dispositivo(''), null);
+});
+
+test('calcola: estate, artista mollato, primo ascolto, dispositivi e brani da cercare', async () => {
+    const r = (ts, artista, brano, extra = {}) => ({ ts, ms_played: 200000, master_metadata_track_name: brano, master_metadata_album_artist_name: artista, platform: 'iOS 17', conn_country: 'IT', ...extra });
+    const voci = [];
+    for (let i = 0; i < 25; i++) voci.push(r(`2023-0${1 + (i % 9)}-1${i % 9}T10:00:00Z`, 'Vecchio', 'V' + (i % 3)));
+    for (let i = 0; i < 20; i++) voci.push(r(`2023-10-${String(1 + i).padStart(2, '0')}T10:00:00Z`, 'Vecchio', 'V0'));
+    for (let i = 0; i < 6; i++) voci.push(r(`2024-07-0${1 + i}T10:00:00Z`, 'Nuovo', 'Estiva', { spotify_track_uri: 'spotify:track:4cOdK2wGLETKBW3PvgPWqT' }));
+    voci.push(r('2024-03-01T10:00:00Z', 'Nuovo', 'Altra', { platform: 'Windows 10' }));
+    const { righe } = await W.leggiZip(zip([{ nome: 'Streaming_History_Audio_2023-2024.json', testo: JSON.stringify(voci) }]));
+    const s = W.calcola(righe, 2024, { tipo: 'esteso' });
+    assert.deepEqual(j(s.estate), { brano: 'Estiva', artista: 'Nuovo', volte: 6 });
+    assert.equal(s.mollato.nome, 'Vecchio');
+    assert.equal(s.mollato.ora, 0);
+    assert.equal(s.inizio.artista, 'Vecchio');
+    assert.deepEqual(j(s.dispositivi), [{ nome: 'telefono', quota: 86 }, { nome: 'computer', quota: 14 }]);
+    assert.equal(s.paese, 'IT');
+    const estiva = s.campione.find(c => c.nome === 'Estiva');
+    assert.equal(estiva.uri, 'spotify:track:4cOdK2wGLETKBW3PvgPWqT');
+    assert.equal(new Set(s.campione.map(c => c.chiave)).size, s.campione.length, 'niente doppioni');
+});
+
+test('scegliRisultato: prende il brano giusto, non il primo che capita', () => {
+    const ris = [
+        { kind: 'song', trackName: 'Brividi', artistName: 'Murciano' },
+        { kind: 'song', trackName: 'Paracetamolo (Live)', artistName: 'Calcutta' },
+        { kind: 'music-video', trackName: 'Paracetamolo', artistName: 'Calcutta' },
+    ];
+    assert.equal(W.scegliRisultato(ris, 'Paracetamolo', 'Calcutta').trackName, 'Paracetamolo (Live)');
+    assert.equal(W.scegliRisultato(ris, 'Frosinone', 'Calcutta'), null);
+    assert.equal(W.pulisci('Città – Remastered 2011'), 'citta remastered 2011');
+    assert.equal(W.pulisci('Pink + White - 2016 Remaster'), 'pink white');
+});
+
+test('riassumiMeta: generi pesati sui minuti, età, decennio, il più vecchio', () => {
+    const campione = [
+        { chiave: 'a', nome: 'A', artista: 'X', ms: 600 },
+        { chiave: 'b', nome: 'B', artista: 'Y', ms: 300 },
+        { chiave: 'c', nome: 'C', artista: 'Z', ms: 100 },
+        { chiave: 'd', nome: 'D', artista: 'W', ms: 50 },
+    ];
+    const meta = { a: { genere: 'Pop', anno: 2020, esplicito: false }, b: { genere: 'Rock', anno: 2010, esplicito: true }, c: { genere: 'Pop', anno: 1977, esplicito: false } };
+    const m = W.riassumiMeta(campione, meta, 2026);
+    assert.deepEqual(j(m.generi), [{ nome: 'Pop', quota: 70 }, { nome: 'Rock', quota: 30 }]);
+    assert.equal(m.decennio, 2020);
+    assert.equal(m.vecchio.anno, 1977);
+    assert.equal(m.esplicito, 30);
+    assert.equal(m.eta, Math.round(2026 - (2020 * 600 + 2010 * 300 + 1977 * 100) / 1000));
+    assert.equal(W.riassumiMeta(campione, { a: meta.a }, 2026), null, 'troppo pochi');
+});

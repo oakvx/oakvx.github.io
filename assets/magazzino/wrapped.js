@@ -73,7 +73,23 @@
         return m ? Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5]) : NaN;
     }
 
-    /** Righe grezze di un file → righe normalizzate {ts, ms, artista, brano, album, saltato, shuffle, privata, paese, offline}.
+    /** Il dispositivo, dalla stringa `platform` dell'export esteso (che cambia formato negli anni). */
+    function dispositivo(p) {
+        const x = String(p || '').toLowerCase();
+        if (!x) return null;
+        if (/cast|chromecast|sonos|speaker|alexa|echo|google_home|homepod|amazon_dash/.test(x)) return 'cassa';
+        if (/tv|tizen|webos|roku|fire_?tv|apple_tv|android_tv|sky/.test(x)) return 'tv';
+        if (/playstation|ps4|ps5|xbox|nintendo/.test(x)) return 'console';
+        if (/car|auto|tesla|carplay/.test(x)) return 'auto';
+        if (/watch|wear/.test(x)) return 'orologio';
+        if (/ios|iphone|ipad|android|mobile/.test(x)) return 'telefono';
+        if (/web|browser|chrome|firefox|safari/.test(x)) return 'web';
+        if (/windows|os x|osx|mac|linux|desktop/.test(x)) return 'computer';
+        return 'altro';
+    }
+    const URI = /^spotify:track:[A-Za-z0-9]{22}$/;
+
+    /** Righe grezze di un file → righe normalizzate {ts, ms, artista, brano, album, saltato, shuffle, privata, paese, offline, uri, dispositivo}.
         `ts` è la fine dell'ascolto (in entrambi gli export): l'inizio è ts - ms. */
     function normalizza(righe, tipo) {
         const fuori = [];
@@ -84,7 +100,7 @@
             if (tipo === 'rapido') {
                 if (!r.trackName || !r.artistName) continue;
                 x = { ts: dataRapido(r.endTime), ms: +r.msPlayed || 0, artista: String(r.artistName), brano: String(r.trackName), album: null, saltato: null,
-                      shuffle: null, privata: null, paese: null, offline: null };
+                      shuffle: null, privata: null, paese: null, offline: null, uri: null, dispositivo: null };
             } else {
                 const brano = r.master_metadata_track_name, artista = r.master_metadata_album_artist_name;
                 if (!brano || !artista) continue;   // podcast, audiolibri, video
@@ -96,6 +112,8 @@
                     privata: typeof r.incognito_mode === 'boolean' ? r.incognito_mode : null,
                     paese: typeof r.conn_country === 'string' && /^[A-Z]{2}$/.test(r.conn_country) && r.conn_country !== 'ZZ' ? r.conn_country : null,
                     offline: typeof r.offline === 'boolean' ? r.offline : null,
+                    uri: URI.test(r.spotify_track_uri) ? r.spotify_track_uri : null,
+                    dispositivo: dispositivo(r.platform),
                 };
             }
             if (Number.isFinite(x.ts)) fuori.push(x);
@@ -230,9 +248,63 @@
             }
         }
 
+        // gli artisti mollati: nella top 5 dell'anno prima, quest'anno quasi spariti
+        let mollato = null;
+        if (tipo === 'esteso') {
+            const primaAnno = tutte.filter(r => anno(r.loc) === quale - 1);
+            if (primaAnno.length) {
+                const vecchi = new Map();
+                for (const r of primaAnno) somma(vecchi, r.artista, { nome: r.artista }, r);
+                classifica(vecchi, 5).forEach((a, i) => {
+                    const ora = artisti.get(a.nome);
+                    const msOra = ora ? ora.ms : 0;
+                    if (a.ms >= 60 * 60000 && msOra < a.ms * 0.2 && (!mollato || a.ms - msOra > mollato.calo)) {
+                        mollato = { nome: a.nome, posto: i + 1, prima: Math.round(a.ms / 60000), ora: Math.round(msOra / 60000), calo: a.ms - msOra };
+                    }
+                });
+                if (mollato) delete mollato.calo;
+            }
+        }
+
+        // il primo ascolto che lo storico ricorda, se è di un anno precedente
+        const inizio = precedenti.length ? { quando: precedenti[0].loc, brano: precedenti[0].brano, artista: precedenti[0].artista } : null;
+
+        // la canzone dell'estate: giugno, luglio, agosto
+        const estive = conta(qui, r => { const m = new Date(r.loc).getUTCMonth(); return m >= 5 && m <= 7; });
+        const estate = estive[0] && estive[0].volte >= 5 ? estive[0] : null;
+
+        // da dove ascolti
+        const perDisp = new Map();
+        let msDisp = 0;
+        for (const r of qui) if (r.dispositivo) { perDisp.set(r.dispositivo, (perDisp.get(r.dispositivo) || 0) + r.ms); msDisp += r.ms; }
+        const dispositivi = msDisp ? [...perDisp].sort((a, b) => b[1] - a[1]).map(([nome, m]) => ({ nome, quota: Math.round(m / msDisp * 100) })) : null;
+
+        // il paese da cui ascolti di più: serve a cercare le copertine nel catalogo giusto
+        const perPaese = new Map();
+        for (const r of qui) if (r.paese) perPaese.set(r.paese, (perPaese.get(r.paese) || 0) + 1);
+        const paese = perPaese.size ? [...perPaese].sort((a, b) => b[1] - a[1])[0][0] : null;
+
+        // l'identificativo Spotify di ogni brano (il più frequente, se un brano ne ha più d'uno)
+        const uriConte = new Map();
+        for (const r of qui) if (r.uri) { const k = chiaveBrano(r); const m = uriConte.get(k) || new Map(); m.set(r.uri, (m.get(r.uri) || 0) + 1); uriConte.set(k, m); }
+        const uri = k => { const m = uriConte.get(k); return m ? [...m].sort((a, b) => b[1] - a[1])[0][0] : null; };
+
+        // i brani su cui cercare copertine, generi e anni: i più ascoltati, più quelli citati dalle schede
+        const citati = [extra.primo, extra.ossessione, extra.loop, extra.notte, extra.saltata, estate]
+            .filter(Boolean).map(x => ({ nome: x.brano, artista: x.artista }));
+        const campione = [];
+        const vistiC = new Set();
+        for (const b of [...classifica(brani, 16), ...citati]) {
+            const k = b.nome + '\u0000' + b.artista;
+            if (vistiC.has(k)) continue;
+            vistiC.add(k);
+            const pieno = brani.get(k);
+            campione.push({ chiave: k, nome: b.nome, artista: b.artista, ms: pieno ? pieno.ms : 0, uri: uri(k) });
+        }
+
         return {
             ...extra,
-            scoperta,
+            scoperta, mollato, inizio, estate, dispositivi, paese, campione,
             anno: quale,
             tipo,
             minuti: Math.round(ms / 60000),
@@ -387,5 +459,46 @@
         };
     }
 
-    W.wrapped = { SOGLIA_MS, ErroreWrapped, vociZip, estrai, tipoFile, normalizza, leggiZip, anni, calcola, fascia, approfondisci };
+    /* ---------- quello che arriva da fuori (copertine, generi, anni) ---------- */
+
+    /** Per confrontare titoli e nomi tra cataloghi diversi: minuscole, senza accenti, senza "(feat. …)" e "- Remastered". */
+    function pulisci(s) {
+        return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+            .replace(/\s*[([].*?[)\]]/g, '').replace(/\s+-\s+.*$/, '').replace(/[^a-z0-9]+/g, ' ').trim();
+    }
+    /** Tra i risultati di iTunes, quello che è davvero il brano cercato (o null). */
+    function scegliRisultato(risultati, brano, artista) {
+        const a = pulisci(artista), b = pulisci(brano);
+        const stessoArtista = r => { const x = pulisci(r.artistName); return x && (x === a || x.includes(a) || a.includes(x)); };
+        const stessoBrano = r => { const x = pulisci(r.trackName); return x && (x === b || x.startsWith(b) || b.startsWith(x)); };
+        const lista = (risultati || []).filter(r => r && r.kind === 'song');
+        return lista.find(r => stessoArtista(r) && stessoBrano(r)) || null;
+    }
+    /**
+     * Dai metadati trovati (chiave → {genere, anno, esplicito}) al riassunto: generi pesati sui minuti,
+     * età media della musica, decennio, brano più vecchio, quota di esplicito. Null se i dati sono troppo pochi.
+     */
+    function riassumiMeta(campione, meta, annoCorrente) {
+        const con = campione.map(c => ({ ...c, m: meta[c.chiave] })).filter(c => c.m && c.ms > 0);
+        if (con.length < 3) return null;
+        const tot = con.reduce((a, c) => a + c.ms, 0);
+        const generi = new Map();
+        for (const c of con) if (c.m.genere) generi.set(c.m.genere, (generi.get(c.m.genere) || 0) + c.ms);
+        const conAnno = con.filter(c => c.m.anno);
+        const msAnno = conAnno.reduce((a, c) => a + c.ms, 0);
+        const decenni = new Map();
+        for (const c of conAnno) { const d = Math.floor(c.m.anno / 10) * 10; decenni.set(d, (decenni.get(d) || 0) + c.ms); }
+        const vecchio = conAnno.slice().sort((a, b) => a.m.anno - b.m.anno || b.ms - a.ms)[0];
+        const conEsp = con.filter(c => typeof c.m.esplicito === 'boolean');
+        return {
+            generi: [...generi].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([nome, m]) => ({ nome, quota: Math.round(m / tot * 100) })).filter(g => g.quota >= 1),
+            eta: msAnno ? Math.max(0, Math.round(annoCorrente - conAnno.reduce((a, c) => a + c.m.anno * c.ms, 0) / msAnno)) : null,
+            decennio: decenni.size ? [...decenni].sort((a, b) => b[1] - a[1])[0][0] : null,
+            vecchio: vecchio ? { brano: vecchio.nome, artista: vecchio.artista, anno: vecchio.m.anno, chiave: vecchio.chiave } : null,
+            esplicito: conEsp.length >= 3 ? Math.round(conEsp.filter(c => c.m.esplicito).reduce((a, c) => a + c.ms, 0) / conEsp.reduce((a, c) => a + c.ms, 0) * 100) : null,
+            trovati: con.length,
+        };
+    }
+
+    W.wrapped = { SOGLIA_MS, ErroreWrapped, vociZip, estrai, tipoFile, normalizza, leggiZip, anni, calcola, fascia, approfondisci, dispositivo, pulisci, scegliRisultato, riassumiMeta };
 })();

@@ -53,6 +53,13 @@ const TESTI = {
             maratoneta: s => `una sessione di ${Math.floor(s.sessione.minuti / 60)} ore e ${s.sessione.minuti % 60} minuti`,
             abitudinario: s => `${s.topBrani[0].nome}, ${s.topBrani[0].ascolti} volte`,
         },
+        estateT: 'LA TUA CANZONE DELL’ESTATE', estateN: n => `${n} volte tra giugno e agosto.`,
+        mollT: 'CHI HAI MOLLATO', mollQ: (p, m) => `L’anno scorso: n.${p}, ${m} minuti.`, mollOra: m => m ? `Quest’anno: ${m} minuti.` : 'Quest’anno, nemmeno un minuto.',
+        inizioT: 'IL TUO PRIMO ASCOLTO', inizioQ: (d, o) => `Il ${d}, alle ${o}.`, inizioNota: 'Lo storico parte da qui. Da qualche parte bisognava cominciare.',
+        dispT: 'DA DOVE ASCOLTI', disp: { telefono: 'DAL TELEFONO', computer: 'DAL COMPUTER', web: 'DAL BROWSER', cassa: 'DA UNA CASSA', tv: 'DALLA TV', console: 'DALLA CONSOLE', auto: 'IN MACCHINA', orologio: 'DALL’OROLOGIO', altro: 'DA ALTRO' },
+        generiT: 'I TUOI GENERI', generiNota: 'Dal catalogo di Apple, pesati sui tuoi minuti.',
+        epocaT: 'LA TUA MUSICA HA IN MEDIA', eta: n => n === 1 ? '1 ANNO' : `${n} ANNI`, decennio: d => `Il decennio che ascolti di più: gli anni ’${String(d).slice(2)}.`,
+        vecchio: (b, a, y) => `Il pezzo più vecchio tra i tuoi preferiti: ${b} di ${a}, del ${y}.`, esplicito: q => q ? `Il ${q}% di quello che ascolti ha il bollino «explicit».` : 'Nemmeno un brano col bollino «explicit».',
         riepilogo: a => `IL TUO ${a}`, artistiTop: 'ARTISTI TOP', braniTop: 'BRANI TOP', artistiDiversi: 'ARTISTI DIVERSI',
     },
     en: {
@@ -101,6 +108,13 @@ const TESTI = {
             maratoneta: s => `one session of ${Math.floor(s.sessione.minuti / 60)} hours ${s.sessione.minuti % 60} minutes`,
             abitudinario: s => `${s.topBrani[0].nome}, ${s.topBrani[0].ascolti} times`,
         },
+        estateT: 'YOUR SONG OF THE SUMMER', estateN: n => `${n} times between June and August.`,
+        mollT: 'WHO YOU LEFT BEHIND', mollQ: (p, m) => `Last year: no.${p}, ${m} minutes.`, mollOra: m => m ? `This year: ${m} minutes.` : 'This year, not a single minute.',
+        inizioT: 'YOUR FIRST PLAY', inizioQ: (d, o) => `On ${d}, at ${o}.`, inizioNota: 'Your history starts here. Everything has to start somewhere.',
+        dispT: 'WHERE YOU LISTEN', disp: { telefono: 'ON YOUR PHONE', computer: 'ON A COMPUTER', web: 'IN A BROWSER', cassa: 'ON A SPEAKER', tv: 'ON TV', console: 'ON A CONSOLE', auto: 'IN THE CAR', orologio: 'ON A WATCH', altro: 'ELSEWHERE' },
+        generiT: 'YOUR GENRES', generiNota: 'From Apple’s catalogue, weighted by your minutes.',
+        epocaT: 'YOUR MUSIC IS, ON AVERAGE', eta: n => n === 1 ? '1 YEAR OLD' : `${n} YEARS OLD`, decennio: d => `The decade you play the most: the ’${String(d).slice(2)}s.`,
+        vecchio: (b, a, y) => `The oldest of your favourites: ${b} by ${a}, from ${y}.`, esplicito: q => q ? `${q}% of what you play carries the explicit tag.` : 'Not a single track with the explicit tag.',
         riepilogo: a => `YOUR ${a}`, artistiTop: 'TOP ARTISTS', braniTop: 'TOP TRACKS', artistiDiversi: 'DIFFERENT ARTISTS',
     },
 };
@@ -175,6 +189,21 @@ function titolone(ctx, testo, y, { px = 240, min = 100, maxRighe = 2, stile = cr
     return { y: y + (b.righe.length - 1) * b.px * passo, px: b.px };
 }
 
+/** Una copertina quadrata centrata in (cx, cy), con le due cornici sfasate viola e lime. `tonda` per gli artisti. */
+function copertina(ctx, img, cx, cy, lato, { tonda = false, grigia = false } = {}) {
+    const x = cx - lato / 2, y = cy - lato / 2, o = lato * 0.035;
+    const forma = (dx, dy) => { ctx.beginPath(); if (tonda) ctx.arc(cx + dx, cy + dy, lato / 2, 0, Math.PI * 2); else ctx.rect(x + dx, y + dy, lato, lato); };
+    ctx.save();
+    ctx.shadowColor = VIOLA; ctx.shadowBlur = lato * 0.25;
+    ctx.fillStyle = VIOLA; forma(-o, o); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = LIME; forma(o, -o); ctx.fill();
+    forma(0, 0); ctx.clip();
+    if (grigia) ctx.filter = 'grayscale(1) contrast(1.1)';
+    ctx.drawImage(img, x, y, lato, lato);
+    ctx.restore();
+}
+
 /** Un pezzo che entra: dissolvenza e un po' di salita. */
 function entra(ctx, q, fn, dy = 60) {
     if (q <= 0) return;
@@ -187,8 +216,9 @@ function entra(ctx, q, fn, dy = 60) {
 
 /* ------------------------------------------------------------ le schede */
 
-/** Le schede di un anno. `s` è il risultato di calcola, `nome` quello del profilo (o null). */
-export function schede(s, nome, lingua = 'it') {
+/** Le schede di un anno. `s` è il risultato di calcola, `nome` quello del profilo (o null).
+    `extra` (facoltativo) arriva da wrapped-copertine.js: { img(chiave) → immagine o null, riassunto, galleria }. */
+export function schede(s, nome, lingua = 'it', extra = null) {
     const T = TESTI[lingua] || TESTI.it;
     const numero = n => new Intl.NumberFormat(T.locale, { useGrouping: 'always' }).format(n);
     const data = loc => {
@@ -196,11 +226,15 @@ export function schede(s, nome, lingua = 'it') {
         return lingua === 'it' ? d.replace(/^1 /, '1º ') : d;
     };
     const ora = loc => { const d = new Date(loc); return `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`; };
+    const dataAnno = loc => new Date(loc).toLocaleDateString(T.locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).replace(/^1 /, lingua === 'it' ? '1º ' : '1 ');
+    const img = (brano, artista) => (extra && extra.img ? extra.img(brano + '\u0000' + artista) : null);
+    const imgArtista = n => { for (const c of s.campione || []) if (c.artista === n) { const i = img(c.nome, c.artista); if (i) return i; } return null; };
+    const R = extra && extra.riassunto;
     const anno = String(s.anno);
     const L = [];
     const scheda = (nome, v, testo, disegna) => L.push({ nome, v, testo, disegna });
 
-    scheda('copertina', { scena: 'tunnel' }, `${nome || T.tuo} ${anno} ${T.wrapped}`, (ctx, A) => {
+    scheda('copertina', { scena: extra && extra.galleria ? 'galleria' : 'tunnel' }, `${nome || T.tuo} ${anno} ${T.wrapped}`, (ctx, A) => {
         const a = blocco(ctx, (nome || T.tuo).toUpperCase(), { px: 300, min: 120, maxW: 940, maxRighe: 2 });
         const passo = a.px * 0.9, totale = a.righe.length * passo + 2 * 290;
         const y0 = 960 - totale / 2 + a.px * 0.78;
@@ -220,10 +254,12 @@ export function schede(s, nome, lingua = 'it') {
     });
 
     scheda('primo', { freq: 22, seme: 8, buio: 0.42, tavolozza: 2 }, `${T.primoT}: ${s.primo.brano}, ${s.primo.artista}`, (ctx, A) => {
-        entra(ctx, A(0.1), () => occhiello(ctx, T.primoT, 560));
-        entra(ctx, A(0.35), () => scritta(ctx, T.primoQ(data(s.primo.quando), ora(s.primo.quando)).toUpperCase(), 540, 720, { peso: 800, px: 96, colore: LIME, larg: 'extra-condensed' }));
-        let fine = 1000;
-        entra(ctx, A(0.6), () => { fine = titolone(ctx, s.primo.brano, 960, { px: 220, min: 90 }).y; }, 80);
+        const c = img(s.primo.brano, s.primo.artista), su = c ? -260 : 0, giu = c ? 170 : 0;
+        entra(ctx, A(0.1), () => occhiello(ctx, T.primoT, 560 + su));
+        if (c) entra(ctx, A(0.25), () => copertina(ctx, c, 540, 560, 380), 80);
+        entra(ctx, A(0.35), () => scritta(ctx, T.primoQ(data(s.primo.quando), ora(s.primo.quando)).toUpperCase(), 540, c ? 860 : 720, { peso: 800, px: 96, colore: LIME, larg: 'extra-condensed' }));
+        let fine = 1000 + giu;
+        entra(ctx, A(0.6), () => { fine = titolone(ctx, s.primo.brano, 960 + giu, { px: c ? 180 : 220, min: 90 }).y; }, 80);
         entra(ctx, A(0.9), () => scritta(ctx, s.primo.artista, 540, fine + 120, { peso: 700, px: 64, larg: 'semi-condensed' }));
         entra(ctx, A(1.3), () => paragrafo(ctx, T.primoNota, fine + 240));
     });
@@ -231,17 +267,18 @@ export function schede(s, nome, lingua = 'it') {
     scheda('artisti', { freq: 26, seme: 9, buio: 0.6 }, `${T.artistiT}: ${s.topArtisti.map((a, i) => `${i + 1}. ${a.nome}`).join(', ')}`, (ctx, A) => {
         entra(ctx, A(0.1), () => occhiello(ctx, T.artistiT, 430));
         s.topArtisti.forEach((a, i) => entra(ctx, A(0.3 + i * 0.18), () => {
-            const y = 650 + i * 235;
-            ctx.textAlign = 'center'; imposta(ctx, 800, i ? 150 : 190); contorno(ctx, String(i + 1), 170, y + 28, i ? 150 : 190);
+            const y = 650 + i * 235, c = imgArtista(a.nome), x = c ? 420 : 290;
+            ctx.textAlign = 'center'; imposta(ctx, 800, c ? 130 : i ? 150 : 190); contorno(ctx, String(i + 1), c ? 120 : 170, y + 28, c ? 130 : i ? 150 : 190);
+            if (c) copertina(ctx, c, 300, y - 18, 170, { tonda: true });
             ctx.textAlign = 'left';
-            const t = blocco(ctx, a.nome.toUpperCase(), { px: i ? 100 : 130, min: 50, maxW: 720 });
-            usa(ctx, t); cromo(ctx, t.righe[0], 290, y, t.px, { spost: 0.025 });
-            scritta(ctx, T.min(numero(a.minuti)), 290, y + 56, { peso: 600, px: 38, colore: GRIGIO, allinea: 'left', maxW: 700 });
+            const t = blocco(ctx, a.nome.toUpperCase(), { px: i ? 100 : 130, min: 50, maxW: 960 - x });
+            usa(ctx, t); cromo(ctx, t.righe[0], x, y, t.px, { spost: 0.025 });
+            scritta(ctx, T.min(numero(a.minuti)), x, y + 56, { peso: 600, px: 38, colore: GRIGIO, allinea: 'left', maxW: 960 - x });
         }, 40));
     });
 
     const top = s.topArtisti[0];
-    scheda('artista', { scena: 'vinile', freq: 24, seme: 3, buio: 0.25, vinileY: -0.24 }, `${T.artista}: ${top.nome}`, (ctx, A) => {
+    scheda('artista', { scena: 'vinile', freq: 24, seme: 3, buio: 0.25, vinileY: -0.24, etichetta: imgArtista(top.nome) }, `${T.artista}: ${top.nome}`, (ctx, A) => {
         entra(ctx, A(0.1), () => occhiello(ctx, T.artista, 330));
         let y = 600;
         entra(ctx, A(0.35), () => { y = titolone(ctx, top.nome, 560, { px: 240, min: 100 }).y; }, 100);
@@ -256,21 +293,62 @@ export function schede(s, nome, lingua = 'it') {
     scheda('brani', { freq: 36, seme: 4, buio: 0.62 }, `${T.brani}: ${s.topBrani.map((b, i) => `${i + 1}. ${b.nome} (${b.artista})`).join(', ')}`, (ctx, A) => {
         entra(ctx, A(0.1), () => occhiello(ctx, T.brani, 430));
         s.topBrani.forEach((b, i) => entra(ctx, A(0.3 + i * 0.18), () => {
-            const y = 640 + i * 235;
-            ctx.textAlign = 'center'; imposta(ctx, 800, 170); contorno(ctx, String(i + 1), 180, y + 30, 170);
+            const y = 640 + i * 235, c = img(b.nome, b.artista), x = c ? 420 : 290;
+            ctx.textAlign = 'center'; imposta(ctx, 800, c ? 130 : 170); contorno(ctx, String(i + 1), c ? 120 : 180, y + 30, c ? 130 : 170);
+            if (c) copertina(ctx, c, 300, y - 10, 170);
             ctx.textAlign = 'left';
-            const t = blocco(ctx, b.nome.toUpperCase(), { px: 92, min: 50, maxW: 700 });
-            usa(ctx, t); cromo(ctx, t.righe[0], 290, y - 10, t.px, { spost: 0.025 });
-            scritta(ctx, `${b.artista} · ${T.ascolti(numero(b.ascolti))}`, 290, y + 50, { peso: 500, px: 40, colore: GRIGIO, allinea: 'left', maxW: 700 });
+            const t = blocco(ctx, b.nome.toUpperCase(), { px: 92, min: 50, maxW: 960 - x });
+            usa(ctx, t); cromo(ctx, t.righe[0], x, y - 10, t.px, { spost: 0.025 });
+            scritta(ctx, `${b.artista} · ${T.ascolti(numero(b.ascolti))}`, x, y + 50, { peso: 500, px: 40, colore: GRIGIO, allinea: 'left', maxW: 960 - x });
         }, 40));
     });
+
+    if (R && R.generi.length >= 2) {
+        const [g0] = R.generi;
+        scheda('generi', { freq: 26, seme: 18, buio: 0.6, tavolozza: 1 }, `${T.generiT}: ${R.generi.map(g => `${g.nome} ${g.quota}%`).join(', ')}`, (ctx, A) => {
+            entra(ctx, A(0.1), () => occhiello(ctx, T.generiT, 420));
+            entra(ctx, A(0.3), () => titolone(ctx, g0.nome, 640, { px: 230, min: 90, maxRighe: 2 }), 100);
+            const max = R.generi[0].quota;
+            R.generi.forEach((g, i) => {
+                const q = A(0.7 + i * 0.15, 0.6);
+                if (q <= 0) return;
+                const y = 900 + i * 150, w = Math.max(20, g.quota / max * 560) * q;
+                ctx.save(); ctx.globalAlpha = q;
+                scritta(ctx, g.nome.toUpperCase(), 120, y, { peso: 800, px: 54, allinea: 'left', larg: 'extra-condensed', maxW: 840, colore: i ? BIANCO : LIME });
+                ctx.shadowColor = i ? VIOLA : LIME; ctx.shadowBlur = 24; ctx.fillStyle = i ? VIOLA : LIME;
+                ctx.fillRect(120, y + 24, w, 30); ctx.shadowBlur = 0;
+                scritta(ctx, `${Math.round(g.quota * q)}%`, 120 + w + 20, y + 52, { peso: 800, px: 44, allinea: 'left', larg: 'condensed', maxW: 200 });
+                ctx.restore();
+            });
+            entra(ctx, A(1.5), () => paragrafo(ctx, T.generiNota, 1760, { px: 36 }));
+        });
+    }
+
+    if (R && R.eta !== null) {
+        const v = R.vecchio, cv = v && img(v.brano, v.artista);
+        scheda('epoca', { freq: 22, seme: 19, buio: 0.45, tavolozza: 2, centro: 0.1 }, `${T.epocaT} ${T.eta(R.eta)}`, (ctx, A) => {
+            entra(ctx, A(0.1), () => occhiello(ctx, T.epocaT, 360));
+            const q = A(0.3, 1.2);
+            entra(ctx, Math.min(1, q * 3), () => { imposta(ctx, 800, 400); ctx.textAlign = 'center'; contorno(ctx, String(Math.round(R.eta * q)), 540, 760, 400); }, 0);
+            entra(ctx, A(0.8), () => scritta(ctx, T.eta(R.eta).replace(/^\d+\s*/, ''), 540, 890, { peso: 800, px: 110, colore: LIME, larg: 'extra-condensed' }));
+            let y = 1010;
+            if (R.decennio) entra(ctx, A(1.0), () => paragrafo(ctx, T.decennio(R.decennio), y, { colore: BIANCO, maxRighe: 2 }));
+            if (v) entra(ctx, A(1.25), () => {
+                if (cv) copertina(ctx, cv, 540, 1290, 240);
+                paragrafo(ctx, T.vecchio(v.brano, v.artista, v.anno), cv ? 1490 : 1140, { maxRighe: 3 });
+            });
+            if (R.esplicito !== null) entra(ctx, A(1.5), () => paragrafo(ctx, T.esplicito(R.esplicito), cv ? 1700 : 1340, { maxRighe: 2, colore: LIME, peso: 700 }));
+        });
+    }
 
     if (s.ossessione) {
         const o = s.ossessione;
         scheda('ossessione', { freq: 44, seme: 11, buio: 0.4, tavolozza: 1, amp: 0.2 }, `${T.ossT}: ${o.brano}, ${T.ossN(o.volte)}`, (ctx, A) => {
-            entra(ctx, A(0.1), () => occhiello(ctx, T.ossT, 520));
-            let y = 800;
-            entra(ctx, A(0.4), () => { y = titolone(ctx, o.brano, 760, { px: 220, min: 90 }).y; }, 100);
+            const c = img(o.brano, o.artista);
+            entra(ctx, A(0.1), () => occhiello(ctx, T.ossT, c ? 300 : 520));
+            if (c) entra(ctx, A(0.25), () => copertina(ctx, c, 540, 560, 400), 80);
+            let y = c ? 1000 : 800;
+            entra(ctx, A(0.4), () => { y = titolone(ctx, o.brano, c ? 960 : 760, { px: c ? 180 : 220, min: 90 }).y; }, 100);
             entra(ctx, A(0.75), () => scritta(ctx, o.artista, 540, y + 110, { peso: 700, px: 60, larg: 'semi-condensed' }));
             entra(ctx, A(1.0), () => scritta(ctx, T.ossN(o.volte), 540, y + 240, { peso: 800, px: 96, colore: LIME, larg: 'extra-condensed' }));
             entra(ctx, A(1.3), () => paragrafo(ctx, `${T.ossQ(data(o.dal), data(o.al))} ${T.ossDopo(o.dopo)}`, y + 350, { colore: BIANCO }));
@@ -323,10 +401,12 @@ export function schede(s, nome, lingua = 'it') {
     if (s.notte) {
         const n = s.notte;
         scheda('notte', { freq: 18, seme: 13, buio: 0.45, tavolozza: 2, centro: -0.05 }, `${T.notteT}: ${n.brano}, ${n.artista}`, (ctx, A) => {
-            entra(ctx, A(0.1), () => occhiello(ctx, T.notteT, 520));
-            entra(ctx, A(0.3), () => { imposta(ctx, 800, 200); ctx.textAlign = 'center'; contorno(ctx, '03:00', 540, 740, 200); });
-            let y = 1000;
-            entra(ctx, A(0.6), () => { y = titolone(ctx, n.brano, 980, { px: 200, min: 90 }).y; }, 100);
+            const c = img(n.brano, n.artista);
+            entra(ctx, A(0.1), () => occhiello(ctx, T.notteT, c ? 300 : 520));
+            if (c) entra(ctx, A(0.2), () => copertina(ctx, c, 540, 540, 340), 80);
+            entra(ctx, A(0.3), () => { imposta(ctx, 800, c ? 150 : 200); ctx.textAlign = 'center'; contorno(ctx, '03:00', 540, c ? 860 : 740, c ? 150 : 200); });
+            let y = c ? 1080 : 1000;
+            entra(ctx, A(0.6), () => { y = titolone(ctx, n.brano, c ? 1050 : 980, { px: c ? 170 : 200, min: 90 }).y; }, 100);
             entra(ctx, A(0.9), () => scritta(ctx, n.artista, 540, y + 110, { peso: 700, px: 60, larg: 'semi-condensed' }));
             entra(ctx, A(1.2), () => { const z = paragrafo(ctx, T.notteN(numero(n.volte)), y + 230, { colore: BIANCO }); paragrafo(ctx, T.notteQ(s.quotaNotte), z + 70); });
         });
@@ -370,12 +450,26 @@ export function schede(s, nome, lingua = 'it') {
         });
     }
 
+    if (s.estate) {
+        const e = s.estate, c = img(e.brano, e.artista);
+        scheda('estate', { freq: 30, seme: 20, buio: 0.4, tavolozza: 2, amp: 0.18 }, `${T.estateT}: ${e.brano}, ${e.artista}`, (ctx, A) => {
+            entra(ctx, A(0.1), () => occhiello(ctx, T.estateT, c ? 300 : 560));
+            if (c) entra(ctx, A(0.25), () => copertina(ctx, c, 540, 560, 400), 80);
+            let y = c ? 1000 : 860;
+            entra(ctx, A(0.4), () => { y = titolone(ctx, e.brano, c ? 960 : 820, { px: c ? 180 : 230, min: 90 }).y; }, 100);
+            entra(ctx, A(0.75), () => scritta(ctx, e.artista, 540, y + 110, { peso: 700, px: 60, larg: 'semi-condensed' }));
+            entra(ctx, A(1.05), () => paragrafo(ctx, T.estateN(numero(e.volte)), y + 230, { colore: LIME, peso: 700, px: 52 }));
+        });
+    }
+
     if (s.saltata) {
         const k = s.saltata;
         scheda('saltata', { freq: 40, seme: 16, buio: 0.42, tavolozza: 1 }, `${T.saltT}: ${k.brano}, ${T.saltN(k.volte)}`, (ctx, A) => {
-            entra(ctx, A(0.1), () => occhiello(ctx, T.saltT, 520));
-            let y = 800;
-            entra(ctx, A(0.35), () => { y = titolone(ctx, k.brano, 780, { px: 220, min: 90 }).y; }, 100);
+            const c = img(k.brano, k.artista);
+            entra(ctx, A(0.1), () => occhiello(ctx, T.saltT, c ? 300 : 520));
+            if (c) entra(ctx, A(0.25), () => copertina(ctx, c, 540, 560, 400, { grigia: true }), 80);
+            let y = c ? 1000 : 800;
+            entra(ctx, A(0.35), () => { y = titolone(ctx, k.brano, c ? 960 : 780, { px: c ? 180 : 220, min: 90 }).y; }, 100);
             entra(ctx, A(0.7), () => scritta(ctx, k.artista, 540, y + 110, { peso: 700, px: 60, larg: 'semi-condensed' }));
             entra(ctx, A(0.95), () => scritta(ctx, T.saltN(numero(k.volte)), 540, y + 250, { peso: 800, px: 110, colore: LIME, larg: 'extra-condensed' }));
             entra(ctx, A(1.3), () => paragrafo(ctx, T.saltNota(k.intere), y + 360, { colore: BIANCO }));
@@ -409,6 +503,45 @@ export function schede(s, nome, lingua = 'it') {
         });
     }
 
+    if (s.mollato) {
+        const m = s.mollato, c = imgArtista(m.nome);
+        scheda('mollato', { freq: 16, seme: 21, buio: 0.5, tavolozza: 1, centro: -0.05 }, `${T.mollT}: ${m.nome.replace(/\.+$/, '')}. ${T.mollQ(m.posto, numero(m.prima))} ${T.mollOra(m.ora && numero(m.ora))}`, (ctx, A) => {
+            entra(ctx, A(0.1), () => occhiello(ctx, T.mollT, c ? 330 : 560));
+            if (c) entra(ctx, A(0.25), () => { ctx.globalAlpha *= 0.85; copertina(ctx, c, 540, 590, 360, { tonda: true, grigia: true }); }, 80);
+            let y = c ? 1000 : 860;
+            entra(ctx, A(0.4), () => { y = titolone(ctx, m.nome, c ? 960 : 820, { px: c ? 190 : 240, min: 90 }).y; }, 100);
+            entra(ctx, A(0.8), () => paragrafo(ctx, T.mollQ(m.posto, numero(m.prima)), y + 140, { colore: BIANCO, px: 50 }));
+            entra(ctx, A(1.2), () => paragrafo(ctx, T.mollOra(m.ora && numero(m.ora)), y + 220, { colore: LIME, px: 50, peso: 700 }));
+        });
+    }
+
+    if (s.dispositivi && s.dispositivi.length) {
+        const D = s.dispositivi.slice(0, 4), [d0] = D;
+        scheda('dispositivi', { freq: 38, seme: 22, buio: 0.55 }, `${T.dispT}: ${D.map(d => `${d.quota}% ${T.disp[d.nome]}`).join(', ')}`, (ctx, A) => {
+            entra(ctx, A(0.1), () => occhiello(ctx, T.dispT, 460));
+            const q = A(0.3, 1.1);
+            entra(ctx, Math.min(1, q * 3), () => { imposta(ctx, 800, 360); ctx.textAlign = 'center'; cromo(ctx, `${Math.round(d0.quota * q)}%`, 540, 820, 360); }, 0);
+            entra(ctx, A(0.8), () => scritta(ctx, T.disp[d0.nome], 540, 950, { peso: 800, px: 110, colore: LIME, larg: 'extra-condensed' }));
+            D.slice(1).forEach((d, i) => entra(ctx, A(1.1 + i * 0.15), () => {
+                const y = 1150 + i * 150;
+                scritta(ctx, `${d.quota}%`, 330, y, { peso: 800, px: 96, allinea: 'right', larg: 'extra-condensed', maxW: 260 });
+                scritta(ctx, T.disp[d.nome], 370, y, { peso: 800, px: 56, allinea: 'left', larg: 'condensed', maxW: 600, colore: PERVINCA });
+            }));
+        });
+    }
+
+    if (s.inizio && s.anno - new Date(s.inizio.quando).getUTCFullYear() >= 1) {
+        const p = s.inizio, c = img(p.brano, p.artista);
+        scheda('inizio', { scena: 'tunnel' }, `${T.inizioT}: ${p.brano}, ${p.artista}. ${T.inizioQ(dataAnno(p.quando), ora(p.quando))}`, (ctx, A) => {
+            entra(ctx, A(0.1), () => occhiello(ctx, T.inizioT, 420));
+            entra(ctx, A(0.3), () => { const y = new Date(p.quando).getUTCFullYear(); imposta(ctx, 800, 340); ctx.textAlign = 'center'; contorno(ctx, String(y), 540, 760, 340); }, 100);
+            let y = 1060;
+            entra(ctx, A(0.6), () => { y = titolone(ctx, p.brano, 1040, { px: 190, min: 90 }).y; }, 100);
+            entra(ctx, A(0.9), () => scritta(ctx, p.artista, 540, y + 110, { peso: 700, px: 60, larg: 'semi-condensed' }));
+            entra(ctx, A(1.2), () => { const z = paragrafo(ctx, T.inizioQ(dataAnno(p.quando), ora(p.quando)), y + 230, { colore: BIANCO }); paragrafo(ctx, T.inizioNota, z + 70); });
+        });
+    }
+
     const numeri = [];
     if (s.topAlbum) numeri.push([s.topAlbum.nome.toUpperCase(), T.album(s.topAlbum.artista), true]);
     if (s.saltati !== null) numeri.push([`${s.saltati}%`, T.saltati]);
@@ -434,6 +567,8 @@ export function schede(s, nome, lingua = 'it') {
     });
 
     scheda('riepilogo', { freq: 22, seme: 7, buio: 0.62, centro: -0.1 }, `${T.riepilogo(anno)}: ${numero(s.minuti)} ${T.minuti}`, (ctx, A) => {
+        const strisce = s.topBrani.map(b => img(b.nome, b.artista)).filter(Boolean).slice(0, 5);
+        strisce.forEach((c, i) => entra(ctx, A(0.05 + i * 0.08), () => copertina(ctx, c, 540 + (i - (strisce.length - 1) / 2) * 175, 150, 140), 40));
         entra(ctx, A(0.1), () => { ctx.textAlign = 'center'; imposta(ctx, 800, 170); cromo(ctx, T.riepilogo(anno), 540, 400, 170); });
         const colonna = (x, titolo, voci, d) => entra(ctx, A(d), () => {
             scritta(ctx, titolo, x, 560, { peso: 800, px: 52, colore: LIME, larg: 'condensed', allinea: 'left', maxW: 420 });
@@ -462,7 +597,7 @@ export function componi(ctx, w, h, scheda, sfondo, p = Infinity, ripiego) {
     if (sfondo) ctx.drawImage(sfondo, 0, 0, w, h); else ripiego(ctx, w, h, scheda.v);
     ctx.scale(w / LATO[0], h / LATO[1]);
     // il tunnel è luminoso fin dentro il centro: lì il velo serve più scuro e più largo
-    const tunnel = scheda.v.scena === 'tunnel';
+    const tunnel = scheda.v.scena === 'tunnel' || scheda.v.scena === 'galleria';
     const velo = ctx.createRadialGradient(540, 960, 100, 540, 960, tunnel ? 1100 : 900);
     velo.addColorStop(0, tunnel ? 'rgba(0,0,0,.8)' : 'rgba(0,0,0,.55)'); velo.addColorStop(tunnel ? 0.55 : 0, tunnel ? 'rgba(0,0,0,.6)' : 'rgba(0,0,0,.55)'); velo.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = velo; ctx.fillRect(0, 0, LATO[0], LATO[1]);

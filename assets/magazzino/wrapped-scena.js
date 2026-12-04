@@ -59,8 +59,8 @@ void main(){
     gl_FragColor = vec4(max(col, 0.0), 1.0);
 }`;
 
-/** La faccia del vinile: solchi, riflesso, etichetta viola e lime. */
-function texturaVinile() {
+/** La faccia del vinile: solchi, riflesso, etichetta viola e lime, o la copertina se c'è. */
+function texturaVinile(copertina = null) {
     const c = document.createElement('canvas');
     c.width = c.height = 1024;
     const g = c.getContext('2d'), W = 1024, M = W / 2;
@@ -75,10 +75,18 @@ function texturaVinile() {
         l.addColorStop(0, 'rgba(255,255,255,0)'); l.addColorStop(0.7, 'rgba(200,240,60,.10)'); l.addColorStop(1, 'rgba(255,255,255,0)');
         g.fillStyle = l; g.beginPath(); g.moveTo(M, M); g.arc(M, M, M, a - 0.22, a + 0.22); g.fill();
     }
-    g.fillStyle = VIOLA; g.beginPath(); g.arc(M, M, M * 0.33, 0, 7); g.fill();
-    g.fillStyle = LIME; g.beginPath(); g.moveTo(M, M); g.arc(M, M, M * 0.33, -0.7, 1.3); g.fill();
-    g.fillStyle = '#07070b'; g.font = '800 64px "Nero Sans", sans-serif'; g.textAlign = 'center';
-    g.fillText('WRAPPED', M, M - 70);
+    if (copertina) {
+        g.save(); g.beginPath(); g.arc(M, M, M * 0.34, 0, 7); g.clip();
+        g.drawImage(copertina, M - M * 0.34, M - M * 0.34, M * 0.68, M * 0.68);
+        g.restore();
+        g.strokeStyle = LIME; g.lineWidth = 6; g.beginPath(); g.arc(M, M, M * 0.34, 0, 7); g.stroke();
+    } else {
+        g.fillStyle = VIOLA; g.beginPath(); g.arc(M, M, M * 0.33, 0, 7); g.fill();
+        g.fillStyle = LIME; g.beginPath(); g.moveTo(M, M); g.arc(M, M, M * 0.33, -0.7, 1.3); g.fill();
+        g.fillStyle = '#07070b'; g.font = '800 64px "Nero Sans", sans-serif'; g.textAlign = 'center';
+        g.fillText('WRAPPED', M, M - 70);
+    }
+    g.fillStyle = '#07070b';
     g.beginPath(); g.arc(M, M, M * 0.025, 0, 7); g.fill();
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
@@ -134,11 +142,32 @@ export function motore(canvas, { ratio = 1 } = {}) {
     luci.add(l1, l2, l3);
     vinile.add(luci);
     scena.add(vinile);
+    let etichetta = null;
+
+    // galleria: le copertine che arrivano dal fondo del tunnel
+    const galleria = new THREE.Group();
+    const quadro = new THREE.PlaneGeometry(1, 1);
+    let quadri = [];
+    scena.add(galleria);
+    function copertine(immagini) {
+        for (const q of quadri) { q.material.map.dispose(); q.material.dispose(); galleria.remove(q); }
+        quadri = [];
+        const lista = immagini.filter(Boolean);
+        if (!lista.length) return;
+        // almeno 14 quadri: le copertine si ripetono se sono poche
+        for (let i = 0; i < Math.max(14, lista.length); i++) {
+            const tex = new THREE.Texture(lista[i % lista.length]);
+            tex.colorSpace = THREE.SRGBColorSpace; tex.needsUpdate = true;
+            const q = new THREE.Mesh(quadro, new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, side: THREE.DoubleSide }));
+            galleria.add(q); quadri.push(q);
+        }
+    }
 
     let lw = 0, lh = 0;
     return {
         canvas: renderer.domElement,
-        /** v: { scena: 'onde'|'tunnel'|'vinile', freq, seme, centro, buio, amp, tavolozza, vinileY } */
+        copertine,
+        /** v: { scena: 'onde'|'tunnel'|'vinile'|'galleria', freq, seme, centro, buio, amp, tavolozza, vinileY, etichetta } */
         disegna(w, h, t, v = {}, inclina = [0, 0]) {
             if (w !== lw || h !== lh) { renderer.setSize(w, h, false); lw = w; lh = h; }
             const asp = w / h;
@@ -148,9 +177,11 @@ export function motore(canvas, { ratio = 1 } = {}) {
             const [a, b, c] = TAVOLOZZE[v.tavolozza || 0];
             uniforms.uA.value.set(a); uniforms.uB.value.set(b); uniforms.uC.value.set(c);
 
-            piano.visible = tipo !== 'tunnel';
-            tunnel.visible = tipo === 'tunnel';
+            const conGalleria = tipo === 'galleria' && quadri.length > 0;
+            piano.visible = tipo !== 'tunnel' && tipo !== 'galleria';
+            tunnel.visible = tipo === 'tunnel' || tipo === 'galleria';
             vinile.visible = tipo === 'vinile';
+            galleria.visible = conGalleria;
 
             if (piano.visible) {
                 piano.scale.set(visH * 1.35 * asp, visH * 1.35, 1);
@@ -178,7 +209,24 @@ export function motore(canvas, { ratio = 1 } = {}) {
                 });
                 tunnel.rotation.set(inclina[1] * 0.15, inclina[0] * 0.2, 0);
             }
+            if (conGalleria) {
+                const raggio = Math.max(visW, visH) * 0.3, n = quadri.length, passo = 26 / n;
+                quadri.forEach((q, i) => {
+                    const z = ((i * passo + t * 1.3) % 26) - 26 + 3;
+                    const a = i * 2.399 + t * 0.15;
+                    q.position.set(Math.cos(a) * raggio * 0.85, Math.sin(a) * raggio, z);
+                    q.rotation.set(Math.sin(t * 0.7 + i) * 0.25, Math.cos(t * 0.6 + i) * 0.35, Math.sin(i) * 0.15);
+                    q.scale.setScalar(visW * 0.32);
+                    q.material.opacity = THREE.MathUtils.smoothstep(z, -23, -17) * (1 - THREE.MathUtils.smoothstep(z, 2, 3));
+                });
+                galleria.rotation.set(inclina[1] * 0.15, inclina[0] * 0.2, 0);
+            }
             if (vinile.visible) {
+                const voluta = v.etichetta || null;
+                if (voluta !== etichetta) {
+                    faccia.map.dispose(); faccia.map = texturaVinile(voluta); faccia.needsUpdate = true;
+                    etichetta = voluta;
+                }
                 const r = visW * 0.46;
                 vinile.scale.setScalar(r);
                 vinile.position.set(0, (v.vinileY ?? -0.3) * visH, 0.4);

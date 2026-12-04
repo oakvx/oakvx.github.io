@@ -3,6 +3,7 @@
    Niente rete: lo zip resta nel browser. */
 import { motore, sfondoPiano } from './wrapped-scena.js';
 import { schede, componi, LATO } from './wrapped-schede.js';
+import { arricchisci } from './wrapped-copertine.js';
 
 const radice = document.querySelector('[data-wrapped]');
 
@@ -25,6 +26,10 @@ const TESTI = {
         },
         scarica: 'Scarica', salvo: 'Preparo…', pausa: 'Pausa', riprendi: 'Riprendi',
         posizione: (i, n) => `Scheda ${i} di ${n}`,
+        cerco: (a, b) => `Cerco copertine e generi… ${a} di ${b}`,
+        trovate: (a, b) => `Fatto: ${a} copertine su ${b} brani.`,
+        nessuna: 'Non ho trovato copertine. Può darsi che il catalogo non abbia questi brani, o che la rete non risponda.',
+        limite: 'Apple mi ha chiesto di rallentare: alcune copertine mancano. Riprova tra un minuto.',
     },
     en: {
         apro: 'Opening the zip…', conto: 'Counting the plays…', fatto: n => `Done: ${n} cards.`,
@@ -41,6 +46,10 @@ const TESTI = {
         },
         scarica: 'Download', salvo: 'Preparing…', pausa: 'Pause', riprendi: 'Resume',
         posizione: (i, n) => `Card ${i} of ${n}`,
+        cerco: (a, b) => `Looking for covers and genres… ${a} of ${b}`,
+        trovate: (a, b) => `Done: ${a} covers for ${b} tracks.`,
+        nessuna: 'I couldn’t find any covers. The catalogue may not have these tracks, or the network isn’t answering.',
+        limite: 'Apple asked me to slow down, so some covers are missing. Try again in a minute.',
     },
 };
 const lingua = document.documentElement.lang === 'en' ? 'en' : 'it';
@@ -52,6 +61,7 @@ function avvia() {
     const $ = s => radice.querySelector(s);
     const carica = $('[data-wr-carica]'), zona = $('[data-wr-zona]'), file = $('[data-wr-file]'), stato = $('[data-wr-stato]');
     const risultato = $('[data-wr-risultato]'), anniEl = $('[data-wr-anni]'), lista = $('[data-wr-schede]');
+    const copBottone = $('[data-wr-copertine]');
     const tutte = $('[data-wr-tutte]'), altro = $('[data-wr-altro]'), guarda = $('[data-wr-guarda]'), scenaEl = $('[data-wr-scena]');
     const storia = $('[data-wr-storia]'), tacche = $('[data-wr-tacche]'), palco = $('[data-wr-palco]'), tela = $('[data-wr-tela]');
     const prima = $('[data-wr-prima]'), dopo = $('[data-wr-dopo]'), pausaB = $('[data-wr-pausa]'), questa = $('[data-wr-questa]'), chiudi = $('[data-wr-chiudi]');
@@ -219,7 +229,10 @@ function avvia() {
     /* ---------------------------------------------------- caricamento */
 
     const dici = (testo, errore = false) => { stato.textContent = testo; stato.classList.toggle('is-errore', errore); };
-    let dati = null;
+    let dati = null, statOra = null, annoOra = null;
+    // copertine: si chiedono solo dopo il pulsante; poi, cambiando anno, si cercano da sole
+    let consenso = false, cercando = null;
+    const extraPerAnno = new Map();
 
     async function apri(f) {
         if (!f) return;
@@ -238,6 +251,7 @@ function avvia() {
                 return b;
             }));
             await document.fonts.load('800 100px "Nero Sans"').catch(() => {});
+            consenso = false; extraPerAnno.clear(); copBottone.hidden = false; copBottone.disabled = false;
             mostra(anni[anni.length - 1]);
             carica.hidden = true; risultato.hidden = false;
             risultato.scrollIntoView({ behavior: calmo() ? 'auto' : 'smooth', block: 'start' });
@@ -254,8 +268,39 @@ function avvia() {
         for (const b of anniEl.children) b.setAttribute('aria-pressed', String(+b.dataset.anno === anno));
         const s = W.calcola(dati.righe, anno, { fuso: -new Date().getTimezoneOffset(), tipo: dati.tipo });
         if (!s) return;
+        statOra = s; annoOra = anno;
+        costruisci(s, anno, extraPerAnno.get(anno) || null);
+        dici(T.fatto(correnti.length));
+        if (consenso && !extraPerAnno.has(anno)) cercaCopertine();
+    }
+
+    async function cercaCopertine() {
+        if (!statOra || cercando) return;
+        const s = statOra, anno = annoOra;
+        consenso = true;
+        cercando = new AbortController();
+        copBottone.disabled = true;
+        dici(T.cerco(0, s.campione.length));
+        try {
+            const extra = await arricchisci(W, s, { lingua, segnale: cercando.signal, avanza: (a, b) => { if (annoOra === anno) dici(T.cerco(a, b)); } });
+            extraPerAnno.set(anno, extra);
+            if (annoOra !== anno) return;
+            costruisci(s, anno, extra);
+            copBottone.hidden = true;
+            dici(extra.fermato ? T.limite : extra.trovate ? T.trovate(extra.trovate, extra.cercate) : T.nessuna, !extra.trovate);
+        } catch (e) {
+            if (e.name !== 'AbortError') { console.warn('Wrapped, copertine:', e); dici(T.nessuna, true); }
+        } finally {
+            cercando = null; copBottone.disabled = false;
+            if (consenso && annoOra !== anno && !extraPerAnno.has(annoOra)) cercaCopertine();
+        }
+    }
+
+    function costruisci(s, anno, extra) {
+        if (carte) carte.copertine(extra && extra.galleria ? extra.galleria : []);
+        const eraAperta = S.aperta, dove = S.i;
         osservaSchede.disconnect(); visibili = new Set();
-        correnti = schede(s, dati.nome, lingua).map((scheda, i) => {
+        correnti = schede(s, dati.nome, lingua, extra).map((scheda, i) => {
             const li = document.createElement('li');
             li.className = 'wr__scheda'; li.dataset.i = i;
             const canvas = document.createElement('canvas');
@@ -281,7 +326,7 @@ function avvia() {
         lista.scrollLeft = 0;
         // prima di entrare in vista ogni scheda è già disegnata finita: chi non ha WebGL o ha il movimento ridotto la vede così
         correnti.forEach(c => { disegnaScheda(c, 2.5 + c.i); osservaSchede.observe(c.li); });
-        dici(T.fatto(correnti.length));
+        if (eraAperta) { preparaTacche(); vai(Math.min(dove, correnti.length - 1)); }
     }
 
     /** La scheda a 1080×1920, finita, nello stesso istante dello sfondo. */
@@ -310,6 +355,7 @@ function avvia() {
     zona.addEventListener('dragleave', () => zona.classList.remove('is-sopra'));
     zona.addEventListener('drop', e => { e.preventDefault(); zona.classList.remove('is-sopra'); apri(e.dataTransfer.files[0]); });
     guarda.addEventListener('click', () => apriStoria(0));
+    copBottone.addEventListener('click', cercaCopertine);
     tutte.addEventListener('click', async () => {
         const etichetta = tutte.textContent;
         tutte.disabled = true;
@@ -317,6 +363,8 @@ function avvia() {
         finally { tutte.disabled = false; tutte.textContent = etichetta; }
     });
     altro.addEventListener('click', () => {
+        if (cercando) cercando.abort();
+        consenso = false; extraPerAnno.clear(); statOra = null; annoOra = null;
         risultato.hidden = true; carica.hidden = false; dati = null; correnti = []; lista.replaceChildren();
         osservaSchede.disconnect(); visibili = new Set(); dici('');
         file.focus();

@@ -166,6 +166,20 @@ const EMBLEMI = {
         const fascia = cilindro(.385, .385, .08, mat('#1a120c')); fascia.position.y = .12;
         g.add(falda, cupola, fascia); g.rotation.x = -.35; return g;
     },
+    vinile() {
+        // il disco del Wrapped: nero con i solchi, l'etichetta viola e lime
+        const t = tela(256, 256, (g, W, H) => {
+            g.fillStyle = '#0b0b0f'; g.beginPath(); g.arc(W / 2, H / 2, W / 2, 0, 7); g.fill();
+            g.strokeStyle = 'rgba(143,176,255,.35)'; g.lineWidth = 1.5;
+            for (let r = W * .2; r < W * .49; r += 6) { g.beginPath(); g.arc(W / 2, H / 2, r, 0, 7); g.stroke(); }
+            g.fillStyle = '#6E4BFF'; g.beginPath(); g.arc(W / 2, H / 2, W * .17, 0, 7); g.fill();
+            g.fillStyle = '#C8F03C'; g.beginPath(); g.arc(W / 2, H / 2, W * .17, -.6, 1.4); g.lineTo(W / 2, H / 2); g.fill();
+            g.fillStyle = '#0b0b0f'; g.beginPath(); g.arc(W / 2, H / 2, W * .025, 0, 7); g.fill();
+        });
+        const m = cilindro(.5, .5, .04, [mat('#0b0b0f', { roughness: .3 }), mat('#fff', { map: t, roughness: .25, metalness: .2 }), mat('#fff', { map: t, roughness: .25 })], 48);
+        m.rotation.x = Math.PI / 2; m.position.y = .5;
+        const g = new THREE.Group(); g.add(m); g.rotation.z = -.15; return g;
+    },
     'blocco-sudoku'() {
         const t = tela(256, 256, (g, W, H) => {
             g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, W, H); g.strokeStyle = '#1a1a20';

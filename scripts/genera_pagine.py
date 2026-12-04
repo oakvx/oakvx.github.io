@@ -40,6 +40,7 @@ PAGES = [
     ('magazzino/scopa/index.html', 'magazzino-scopa', '../../', '/magazzino/scopa/', 'M.3', 'gm.scopa', 'Scopa', False, 'magazzino/magazzino.css magazzino/carte.js magazzino/disegno.js magazzino/deposito.js magazzino/turno.js magazzino/tavolo.js magazzino/regia.js vendor/supabase/supabase.js magazzino/avatar.js magazzino/conto.js magazzino/scopa.js'),
     ('magazzino/briscola/index.html', 'magazzino-briscola', '../../', '/magazzino/briscola/', 'M.2', 'gm.briscola', 'Briscola', False, 'magazzino/magazzino.css magazzino/carte.js magazzino/disegno.js magazzino/deposito.js magazzino/turno.js magazzino/tavolo.js magazzino/briscola.js'),
     ('magazzino/blackjack/index.html', 'magazzino-blackjack', '../../', '/magazzino/blackjack/', 'M.1', 'gm.blackjack', 'Blackjack', False, 'magazzino/magazzino.css magazzino/carte.js magazzino/disegno.js magazzino/deposito.js magazzino/turno.js magazzino/tavolo.js magazzino/regia.js magazzino/blackjack.js vendor/supabase/supabase.js magazzino/avatar.js magazzino/conto.js'),
+    ('magazzino/wrapped/index.html', 'magazzino-wrapped', '../../', '/magazzino/wrapped/', 'M.10', 'gm.wrapped', 'Wrapped', False, 'magazzino/magazzino.css magazzino/wrapped.css magazzino/wrapped.js module:magazzino/wrapped-ui.js'),
     ('magazzino/texas-holdem/index.html', 'magazzino-texas', '../../', '/magazzino/texas-holdem/', 'M.9', 'gm.texas', 'Texas hold’em', False, 'magazzino/magazzino.css magazzino/deposito.js magazzino/carte.js magazzino/disegno.js magazzino/turno.js magazzino/tavolo.js magazzino/texas.js vendor/supabase/supabase.js magazzino/avatar.js magazzino/conto.js'),
     ('magazzino/roulette/index.html', 'magazzino-roulette', '../../', '/magazzino/roulette/', 'M.8', 'gm.roulette', 'Roulette', False, 'magazzino/magazzino.css magazzino/deposito.js magazzino/tavolo.js magazzino/roulette.js vendor/supabase/supabase.js magazzino/avatar.js magazzino/conto.js'),
     ('magazzino/sudoku/index.html', 'magazzino-sudoku', '../../', '/magazzino/sudoku/', 'M.7', 'gm.sudoku', 'Sudoku', False, 'magazzino/magazzino.css magazzino/carte.js magazzino/deposito.js magazzino/tavolo.js magazzino/sudoku.js'),
@@ -107,6 +108,8 @@ SEO_NUOVE = {
                     'Free online Scopa against the computer | oakvx', 'Play Scopa online for free with Sicilian cards: settebello, primiera and sweeps, first to 11 against the computer. No sign-up.', 'scopa'),
     '/magazzino/scala-40/': ('Scala 40 online gratis contro il computer | oakvx', 'Scala 40 gratis nel browser contro il computer: due mazzi, quattro jolly, si apre con 40 punti. Senza registrarsi.',
                     'Free online Scala 40 against the computer | oakvx', 'Free Scala 40 in the browser against the computer: two decks, four jokers, open with 40 points. No sign-up.', 'scala-40'),
+    '/magazzino/wrapped/': ('Wrapped dallo zip di Spotify, nel browser | oakvx', 'Carica lo zip dei tuoi dati Spotify e ottieni il tuo anno in schede da scaricare: artisti, brani, minuti, orari. Tutto nel browser, niente upload.',
+                    'Wrapped from your Spotify zip, in the browser | oakvx', 'Drop your Spotify data zip and get your year as downloadable cards: artists, tracks, minutes, peak hours. All in the browser, no upload.', 'wrapped'),
     '/magazzino/texas-holdem/': ('Texas hold’em online gratis in 3D, contro tre bot | oakvx', 'Poker Texas hold’em gratis nel browser, in 3D: tre avversari con il loro carattere, bui 5/10, piatti laterali veri. Gettoni finti, niente soldi veri, senza registrarsi.',
                     'Free online Texas hold’em in 3D, against three bots | oakvx', 'Free Texas hold’em poker in the browser, in 3D: three opponents with their own temper, blinds 5/10, real side pots. Fake chips, no real money, no sign-up.', 'texas-holdem'),
     '/magazzino/roulette/': ('Roulette online gratis in 3D, con gettoni finti | oakvx', 'Roulette francese gratis nel browser, in 3D: ruota vera, pallina che corre, pieni, dozzine, colonne e semplici. Gettoni finti, niente soldi veri, senza registrarsi.',
@@ -153,6 +156,8 @@ SCHEMA_NUOVE = {
                           'gioco': ('Scopa', 'Gioco di carte')},
     '/magazzino/scala-40/': {'tipo': 'WebPage', 'briciole': [('Magazzino', '/magazzino/'), ('Scala 40', '/magazzino/scala-40/')],
                              'gioco': ('Scala 40', 'Gioco di carte')},
+    '/magazzino/wrapped/': {'tipo': 'WebPage', 'briciole': [('Magazzino', '/magazzino/'), ('Wrapped', '/magazzino/wrapped/')],
+                           'strumento': ('Wrapped', 'MultimediaApplication')},
     '/magazzino/texas-holdem/': {'tipo': 'WebPage', 'briciole': [('Magazzino', '/magazzino/'), ('Texas hold’em', '/magazzino/texas-holdem/')],
                                 'gioco': ('Texas hold’em', 'Gioco di carte')},
     '/magazzino/roulette/': {'tipo': 'WebPage', 'briciole': [('Magazzino', '/magazzino/'), ('Roulette', '/magazzino/roulette/')],
@@ -202,6 +207,12 @@ def schema_nuova(route: str, title: str, description: str, image: str, image_alt
         graph.append({'@type': 'VideoGame', '@id': url + '#game', 'name': nome, 'description': description,
                       'url': url, 'genre': genere, 'gamePlatform': 'Web browser', 'applicationCategory': 'GameApplication',
                       'operatingSystem': 'Any', 'isAccessibleForFree': True, 'inLanguage': 'it', 'author': persona})
+    if 'strumento' in conf:
+        nome, categoria = conf['strumento']
+        pagina['mainEntity'] = {'@id': url + '#app'}
+        graph.append({'@type': 'WebApplication', '@id': url + '#app', 'name': nome, 'description': description,
+                      'url': url, 'applicationCategory': categoria, 'operatingSystem': 'Any',
+                      'browserRequirements': 'JavaScript, WebGL', 'isAccessibleForFree': True, 'inLanguage': 'it', 'author': persona})
     if 'servizi' in conf:
         pagina['about'] = [{'@type': 'Service', 'name': nome, 'provider': persona} for nome in conf['servizi']]
     if route == '/contatti/':

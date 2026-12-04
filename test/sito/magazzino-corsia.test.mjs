@@ -5,17 +5,17 @@ import { carica } from './carica.mjs';
 const { corsia: C } = await carica('assets/magazzino/corsia.js');
 const j = x => JSON.parse(JSON.stringify(x));
 
-test('CASSE: 11 casse, i giochi aperti in basso con il loro indirizzo, gli altri chiusi in alto, id e codici unici', () => {
-    assert.equal(C.CASSE.length, 11);
+test('CASSE: 12 casse, i giochi aperti in basso con il loro indirizzo, gli altri chiusi in alto, id e codici unici', () => {
+    assert.equal(C.CASSE.length, 12);
     const aperte = C.CASSE.filter(c => c.aperta), chiuse = C.CASSE.filter(c => !c.aperta);
     assert.deepEqual(j(aperte.slice(0, 4).map(c => c.id)), ['blackjack', 'briscola', 'scopa', 'scala-40']);
     // l'indirizzo è l'id, tranne quando il nome per esteso si legge meglio (texas → texas-holdem/)
     assert.ok(aperte.every(c => c.livello === 0 && c.href === ({ texas: 'texas-holdem' }[c.id] || c.id) + '/'));
     assert.ok(chiuse.every(c => c.livello === 1 && !c.href));
-    assert.deepEqual(j(aperte.map(c => c.codice)), j(aperte.map((_, i) => `A-0${i + 1}`)), 'il ripiano basso si numera in ordine');
-    assert.equal(new Set(C.CASSE.map(c => c.id)).size, 11);
-    assert.equal(new Set(C.CASSE.map(c => c.codice)).size, 11);
-    assert.equal(new Set(C.CASSE.map(c => c.emblema)).size, 11, 'ogni gioco ha il suo emblema');
+    assert.deepEqual(j(aperte.map(c => c.codice)), j(aperte.map((_, i) => `A-${String(i + 1).padStart(2, '0')}`)), 'il ripiano basso si numera in ordine');
+    assert.equal(new Set(C.CASSE.map(c => c.id)).size, 12);
+    assert.equal(new Set(C.CASSE.map(c => c.codice)).size, 12);
+    assert.equal(new Set(C.CASSE.map(c => c.emblema)).size, 12, 'ogni gioco ha il suo emblema');
 });
 
 test('postoCassa: stesso passo, livelli diversi, nessuna sovrapposizione', () => {

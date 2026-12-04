@@ -29,6 +29,7 @@ const PAGINE = {
     briscola: ['(M.2) MAGAZZINO', '(M.2) WAREHOUSE', 'Bris<em>cola.</em>', 'Bris<em>cola.</em>', 'Carte siciliane, uno contro uno', 'Sicilian cards, one on one'],
     scopa: ['(M.3) MAGAZZINO', '(M.3) WAREHOUSE', 'Sco<em>pa.</em>', 'Sco<em>pa.</em>', 'Settebello, primiera, fino a 11', 'Settebello, primiera, first to 11'],
     'scala-40': ['(M.4) MAGAZZINO', '(M.4) WAREHOUSE', 'Scala <em>40.</em>', 'Scala <em>40.</em>', 'Due mazzi, quattro jolly', 'Two decks, four jokers'],
+    'wrapped': ['(M.10) MAGAZZINO', '(M.10) WAREHOUSE', 'Wrap<em>ped.</em>', 'Wrap<em>ped.</em>', 'Il tuo anno in musica, dallo zip di Spotify', 'Your year in music, from your Spotify zip'],
     'texas-holdem': ['(M.9) MAGAZZINO', '(M.9) WAREHOUSE', 'Texas <em>hold’em.</em>', 'Texas <em>hold’em.</em>', 'Tre bot che bluffano male', 'Three bots who bluff badly'],
     'roulette': ['(M.8) MAGAZZINO', '(M.8) WAREHOUSE', 'Rou<em>lette.</em>', 'Rou<em>lette.</em>', 'Uno zero solo, gettoni finti', 'Single zero, fake chips'],
     'sudoku': ['(M.7) MAGAZZINO', '(M.7) WAREHOUSE', 'Su<em>doku.</em>', 'Su<em>doku.</em>', 'Una soluzione sola, la matita c’è', 'One solution, pencil included'],

@@ -132,3 +132,88 @@ test('calcola: con la cronologia estesa ci sono album, salti e artisti nuovi', a
     assert.equal(s.nuovi, 1, 'Z non c’era nel 2023');
     assert.equal(W.calcola(righe, 2023, { tipo: 'esteso' }).nuovi, null, 'niente anni prima, niente confronto');
 });
+
+test('calcola: i salti sotto i 30 secondi contano tra i salti', async () => {
+    const r = (ts, ms, skipped) => ({ ts, ms_played: ms, master_metadata_track_name: 'T', master_metadata_album_artist_name: 'A', skipped });
+    const voci = [r('2024-03-01T10:00:00Z', 200000, false), r('2024-03-01T10:05:00Z', 8000, true), r('2024-03-01T10:06:00Z', 9000, true), r('2024-03-01T10:07:00Z', 200000, false)];
+    const { righe } = await W.leggiZip(zip([{ nome: 'Streaming_History_Audio_2024.json', testo: JSON.stringify(voci) }]));
+    assert.equal(W.calcola(righe, 2024, { tipo: 'esteso' }).saltati, 50);
+});
+
+/* ------------------------------------------------------------ le statistiche "ma come lo sai" */
+
+const riga = (iso, brano, artista, ms = 200000, altro = {}) => ({
+    ts: iso, ms_played: ms, master_metadata_track_name: brano, master_metadata_album_artist_name: artista,
+    master_metadata_album_album_name: artista + ' LP', skipped: false, ...altro,
+});
+
+test('approfondisci: prima canzone, ossessione con il dopo, loop, sessione, notte', async () => {
+    const r = [
+        riga('2026-01-01T00:14:00Z', 'Primo', 'A'),
+        // ossessione: 6 volte tra il 3 e il 9 marzo, poi niente per un mese
+        ...[3, 4, 5, 6, 8, 9].map(g => riga(`2026-03-0${g}T18:00:00Z`, 'Fissa', 'B')),
+        // loop: 4 di fila il 2 giugno, una sessione di tre ore e mezza
+        ...Array.from({ length: 4 }, (_, i) => riga(`2026-06-02T21:${String(i * 4 + 4).padStart(2, '0')}:00Z`, 'Giro', 'C', 230000)),
+        ...Array.from({ length: 50 }, (_, i) => riga(new Date(Date.UTC(2026, 5, 2, 21, 20) + i * 240000).toISOString(), 'Lunga ' + i, 'D', 230000)),
+        // la notte: tre volte alle 3
+        ...[10, 11, 12].map(g => riga(`2026-07-${g}T03:10:00Z`, 'Insonnia', 'E')),
+    ];
+    const { righe } = await W.leggiZip(zip([{ nome: 'Streaming_History_Audio_2026.json', testo: JSON.stringify(r) }]));
+    const s = W.calcola(righe, 2026, { tipo: 'esteso' });
+    assert.equal(s.primo.brano, 'Primo');
+    assert.equal(new Date(s.primo.quando).toISOString(), '2026-01-01T00:14:00.000Z');
+    assert.equal(s.ossessione.brano, 'Fissa');
+    assert.equal(s.ossessione.volte, 6);
+    assert.equal(s.ossessione.dopo, 0);
+    assert.equal(s.loop.brano, 'Giro');
+    assert.equal(s.loop.volte, 4);
+    assert.ok(s.sessione.minuti >= 200 && s.sessione.minuti <= 220, `sessione di ${s.sessione.minuti} minuti`);
+    assert.equal(s.sessione.brani, 54);
+    assert.equal(s.notte.brano, 'Insonnia');
+    assert.equal(s.notte.volte, 3);
+    assert.equal(s.mesi.length, 12);
+    assert.equal(s.mesi[1], null, 'a febbraio niente');
+    assert.equal(s.mesi[5].artista, 'D');
+    assert.equal(s.meseTop.mese, 5);
+    assert.equal(s.settimana.length, 7);
+    assert.equal(s.personalita, 'fedele', 'D fa quasi tutti i minuti');
+});
+
+test('approfondisci: la più saltata conta anche gli ascolti brevi del rapido; segreti solo con l’esteso', async () => {
+    const rap = [
+        ...[1, 2, 3, 4].map(g => ({ endTime: `2026-02-0${g} 10:00`, artistName: 'X', trackName: 'Basta', msPlayed: 4000 })),
+        { endTime: '2026-02-05 10:00', artistName: 'X', trackName: 'Basta', msPlayed: 200000 },
+        { endTime: '2026-02-06 10:00', artistName: 'Y', trackName: 'Altro', msPlayed: 200000 },
+    ];
+    const a = await W.leggiZip(zip([{ nome: 'StreamingHistory_music_0.json', testo: JSON.stringify(rap) }]));
+    const s = W.calcola(a.righe, 2026, { tipo: 'rapido' });
+    assert.deepEqual(j(s.saltata), { brano: 'Basta', artista: 'X', volte: 4, intere: 1 });
+    assert.equal(s.segreti, null);
+    assert.equal(s.ossessione, null, 'servono almeno 5 ascolti in una settimana');
+    assert.equal(s.loop, null);
+
+    const est = [
+        riga('2026-04-01T10:00:00Z', 'Uno', 'P', 200000, { shuffle: true, incognito_mode: true, conn_country: 'IT', offline: false }),
+        riga('2026-04-02T10:00:00Z', 'Due', 'P', 200000, { shuffle: false, incognito_mode: false, conn_country: 'ES', offline: true }),
+        riga('2026-04-03T10:00:00Z', 'Tre', 'Q', 200000, { shuffle: true, incognito_mode: false, conn_country: 'IT', offline: false }),
+    ];
+    const b = await W.leggiZip(zip([{ nome: 'Streaming_History_Audio_2026.json', testo: JSON.stringify(est) }]));
+    const e = W.calcola(b.righe, 2026, { tipo: 'esteso' });
+    assert.deepEqual(j(e.segreti), { shuffle: 67, paesi: ['ES', 'IT'], privati: 1, offline: 1 });
+    assert.equal(e.quotaPrimo, 67);
+    assert.equal(e.giornoPrimo.data, '2026-04-01');
+    assert.equal(e.mediaGiorno, 3);
+});
+
+test('calcola: la scoperta dell’anno è un artista mai sentito prima, con almeno mezz’ora', async () => {
+    const r = [
+        riga('2025-05-01T10:00:00Z', 'Vecchio', 'V'),
+        ...Array.from({ length: 12 }, (_, i) => riga(`2026-09-${String(i + 1).padStart(2, '0')}T10:00:00Z`, 'Nuovo', 'N', 200000)),
+        riga('2026-03-01T10:00:00Z', 'Vecchio', 'V'),
+    ];
+    const { righe } = await W.leggiZip(zip([{ nome: 'Streaming_History_Audio_2025-2026.json', testo: JSON.stringify(r) }]));
+    const s = W.calcola(righe, 2026, { tipo: 'esteso' });
+    assert.equal(s.scoperta.nome, 'N');
+    assert.equal(new Date(s.scoperta.dal).toISOString().slice(0, 10), '2026-09-01');
+    assert.equal(W.calcola(righe, 2025, { tipo: 'esteso' }).scoperta, null);
+});

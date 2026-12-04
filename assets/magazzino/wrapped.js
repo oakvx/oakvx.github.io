@@ -73,7 +73,8 @@
         return m ? Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5]) : NaN;
     }
 
-    /** Righe grezze di un file → righe normalizzate {ts, ms, artista, brano, album, saltato}. */
+    /** Righe grezze di un file → righe normalizzate {ts, ms, artista, brano, album, saltato, shuffle, privata, paese, offline}.
+        `ts` è la fine dell'ascolto (in entrambi gli export): l'inizio è ts - ms. */
     function normalizza(righe, tipo) {
         const fuori = [];
         if (!Array.isArray(righe)) return fuori;
@@ -82,7 +83,8 @@
             let x;
             if (tipo === 'rapido') {
                 if (!r.trackName || !r.artistName) continue;
-                x = { ts: dataRapido(r.endTime), ms: +r.msPlayed || 0, artista: String(r.artistName), brano: String(r.trackName), album: null, saltato: null };
+                x = { ts: dataRapido(r.endTime), ms: +r.msPlayed || 0, artista: String(r.artistName), brano: String(r.trackName), album: null, saltato: null,
+                      shuffle: null, privata: null, paese: null, offline: null };
             } else {
                 const brano = r.master_metadata_track_name, artista = r.master_metadata_album_artist_name;
                 if (!brano || !artista) continue;   // podcast, audiolibri, video
@@ -90,6 +92,10 @@
                     ts: Date.parse(r.ts), ms: +r.ms_played || 0, artista: String(artista), brano: String(brano),
                     album: r.master_metadata_album_album_name ? String(r.master_metadata_album_album_name) : null,
                     saltato: typeof r.skipped === 'boolean' ? r.skipped : (r.skipped == null ? null : !!r.skipped),
+                    shuffle: typeof r.shuffle === 'boolean' ? r.shuffle : null,
+                    privata: typeof r.incognito_mode === 'boolean' ? r.incognito_mode : null,
+                    paese: typeof r.conn_country === 'string' && /^[A-Z]{2}$/.test(r.conn_country) && r.conn_country !== 'ZZ' ? r.conn_country : null,
+                    offline: typeof r.offline === 'boolean' ? r.offline : null,
                 };
             }
             if (Number.isFinite(x.ts)) fuori.push(x);
@@ -176,7 +182,12 @@
             ore[new Date(r.loc).getUTCHours()] += r.ms;
             const g = giorno(r.loc);
             giorni.set(g, (giorni.get(g) || 0) + r.ms);
-            if (r.saltato !== null && r.saltato !== undefined) { conSalto++; if (r.saltato) saltati++; }
+        }
+        // i salti si contano su tutti gli avvii dell'anno: quelli saltati stanno quasi sempre sotto i 30 secondi
+        for (const r of righe) {
+            if (r.saltato === null || r.saltato === undefined || anno(r.ts + sposta) !== quale) continue;
+            conSalto++;
+            if (r.saltato || r.ms < SOGLIA_MS) saltati++;
         }
 
         const topArtisti = classifica(artisti, 5);
@@ -206,7 +217,22 @@
             nuovi = [...artisti.keys()].filter(a => !visti.has(a)).length;
         }
 
+        const extra = approfondisci(qui, righe.map(r => ({ ...r, loc: r.ts + sposta })).filter(r => anno(r.loc) === quale), {
+            ms, topArtista: primo, artisti: artisti.size, ascolti: qui.length, ore,
+        });
+        let scoperta = null;
+        if (tipo === 'esteso' && precedenti.length) {
+            const visti = new Set(precedenti.map(r => r.artista));
+            const nuoviArtisti = [...artisti.values()].filter(a => !visti.has(a.nome)).sort((a, b) => b.ms - a.ms);
+            if (nuoviArtisti.length && nuoviArtisti[0].ms >= 30 * 60000) {
+                const n = nuoviArtisti[0];
+                scoperta = { nome: n.nome, minuti: Math.round(n.ms / 60000), dal: qui.find(r => r.artista === n.nome).loc };
+            }
+        }
+
         return {
+            ...extra,
+            scoperta,
             anno: quale,
             tipo,
             minuti: Math.round(ms / 60000),
@@ -228,5 +254,138 @@
         };
     }
 
-    W.wrapped = { SOGLIA_MS, ErroreWrapped, vociZip, estrai, tipoFile, normalizza, leggiZip, anni, calcola, fascia };
+    const GIORNO = 86400000;
+    const chiave = r => r.brano + '\u0000' + r.artista;
+    const conta = (righe, filtro = () => true) => {
+        const m = new Map();
+        for (const r of righe) if (filtro(r)) { const k = chiave(r); const x = m.get(k) || { brano: r.brano, artista: r.artista, volte: 0 }; x.volte++; m.set(k, x); }
+        return [...m.values()].sort((a, b) => b.volte - a.volte || (a.brano < b.brano ? -1 : 1));
+    };
+
+    /**
+     * Le statistiche "ma come lo sai": prima canzone, ossessione, loop, sessione più lunga, canzone della notte,
+     * settimana, mesi, la più saltata, i segreti dell'export esteso e la personalità d'ascolto.
+     * `qui`: ascolti da 30 s dell'anno, in ordine, con `loc` (ora locale); `tutte`: tutte le righe dell'anno, anche brevi.
+     */
+    function approfondisci(qui, tutte, { ms, topArtista, artisti, ascolti, ore }) {
+        const ora = r => new Date(r.loc).getUTCHours();
+        const primo = { quando: qui[0].loc, brano: qui[0].brano, artista: qui[0].artista };
+
+        // l'ossessione: il brano con più ascolti in sette giorni
+        const perBrano = new Map();
+        for (const r of qui) { const k = chiave(r); (perBrano.get(k) || perBrano.set(k, []).get(k)).push(r); }
+        let ossessione = null;
+        for (const lista of perBrano.values()) {
+            for (let i = 0, j = 0; j < lista.length; j++) {
+                while (lista[j].loc - lista[i].loc > 7 * GIORNO) i++;
+                const n = j - i + 1;
+                if (n >= 5 && (!ossessione || n > ossessione.volte)) ossessione = { brano: lista[j].brano, artista: lista[j].artista, volte: n, dal: lista[i].loc, al: lista[j].loc, i, j, lista };
+            }
+        }
+        if (ossessione) {
+            const { lista, j } = ossessione;
+            ossessione.dopo = lista.slice(j + 1).filter(r => r.loc - ossessione.al <= 30 * GIORNO).length;
+            ossessione.totale = lista.length;
+            delete ossessione.lista; delete ossessione.i; delete ossessione.j;
+        }
+
+        // il loop: lo stesso brano più volte di fila, nella stessa sessione
+        let loop = null;
+        for (let i = 0, serie = 1; i < qui.length; i++) {
+            const attaccato = i && chiave(qui[i]) === chiave(qui[i - 1]) && (qui[i].loc - qui[i].ms) - qui[i - 1].loc <= 15 * 60000;
+            serie = attaccato ? serie + 1 : 1;
+            if (serie >= 3 && (!loop || serie > loop.volte)) loop = { brano: qui[i].brano, artista: qui[i].artista, volte: serie, quando: qui[i].loc };
+        }
+
+        // la sessione più lunga: ascolti con pause di al massimo un quarto d'ora
+        let sessione = null;
+        const ordinate = [...tutte].sort((a, b) => a.loc - b.loc);
+        let inizio = null, fine = null, quanti = 0;
+        const chiudi = () => {
+            if (inizio !== null && quanti >= 3 && (!sessione || fine - inizio > sessione.fine - sessione.inizio)) sessione = { inizio, fine, brani: quanti };
+        };
+        for (const r of ordinate) {
+            const parte = r.loc - r.ms;
+            if (inizio === null || parte - fine > 15 * 60000) { chiudi(); inizio = parte; quanti = 0; }
+            fine = Math.max(fine ?? r.loc, r.loc); quanti++;
+        }
+        chiudi();
+        if (sessione) sessione.minuti = Math.round((sessione.fine - sessione.inizio) / 60000);
+
+        // la canzone della notte (00–05)
+        const notturne = conta(qui, r => ora(r) < 5);
+        const notte = notturne[0] && notturne[0].volte >= 3 ? notturne[0] : null;
+        const msNotte = ore.slice(0, 5).reduce((a, b) => a + b, 0);
+
+        // la settimana (lunedì = 0) e i mesi
+        const settimana = new Array(7).fill(0);
+        const mesiMs = new Array(12).fill(0), mesiArtisti = Array.from({ length: 12 }, () => new Map());
+        for (const r of qui) {
+            const d = new Date(r.loc);
+            settimana[(d.getUTCDay() + 6) % 7] += r.ms;
+            const m = d.getUTCMonth();
+            mesiMs[m] += r.ms;
+            mesiArtisti[m].set(r.artista, (mesiArtisti[m].get(r.artista) || 0) + r.ms);
+        }
+        const mesi = mesiMs.map((m, i) => {
+            if (!m) return null;
+            const [artista] = [...mesiArtisti[i]].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0];
+            return { mese: i, minuti: Math.round(m / 60000), artista };
+        });
+        const conMusica = mesi.filter(Boolean);
+        const voti = new Map();
+        for (const m of conMusica) voti.set(m.artista, (voti.get(m.artista) || 0) + 1);
+        const [fedeleNome, fedeleMesi] = [...voti].sort((a, b) => b[1] - a[1])[0];
+        const meseTop = conMusica.reduce((a, b) => (b.minuti > a.minuti ? b : a));
+
+        // la più saltata: sotto i 30 secondi, o segnata come saltata
+        const saltate = conta(tutte, r => r.ms < 30000 || r.saltato === true);
+        let saltata = null;
+        if (saltate[0] && saltate[0].volte >= 3) {
+            const s = saltate[0];
+            saltata = { ...s, intere: qui.filter(r => r.brano === s.brano && r.artista === s.artista && r.saltato !== true).length };
+        }
+
+        // i segreti dell'export esteso
+        const conShuffle = qui.filter(r => r.shuffle !== null && r.shuffle !== undefined);
+        const paesi = [...new Set(tutte.map(r => r.paese).filter(Boolean))].sort();
+        const privati = tutte.filter(r => r.privata === true).length;
+        const offline = tutte.filter(r => r.offline === true).length;
+        const haSegreti = conShuffle.length || paesi.length || tutte.some(r => r.privata !== null && r.privata !== undefined);
+        const segreti = haSegreti ? {
+            shuffle: conShuffle.length ? Math.round(conShuffle.filter(r => r.shuffle).length / conShuffle.length * 100) : null,
+            paesi, privati, offline,
+        } : null;
+
+        // media al giorno, dal primo all'ultimo giorno con musica
+        const giorni = Math.max(1, Math.round((Date.parse(new Date(qui[qui.length - 1].loc).toISOString().slice(0, 10)) - Date.parse(new Date(qui[0].loc).toISOString().slice(0, 10))) / GIORNO) + 1);
+        const mediaGiorno = Math.round(ms / 60000 / giorni);
+
+        // quanto pesa l'artista n.1, e il suo giorno
+        const quotaPrimo = Math.round(topArtista.ms / ms * 100);
+        const giorniPrimo = new Map();
+        for (const r of qui) if (r.artista === topArtista.nome) { const g = new Date(r.loc).toISOString().slice(0, 10); giorniPrimo.set(g, (giorniPrimo.get(g) || 0) + r.ms); }
+        const [gp, gpMs] = [...giorniPrimo].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0];
+
+        // la personalità: il tratto che spicca di più rispetto a una soglia
+        const punteggi = {
+            nottambulo: msNotte / ms / 0.12,
+            fedele: quotaPrimo / 25,
+            esploratore: artisti / ascolti / 0.25,
+            ripetitore: (loop ? loop.volte : 0) / 6,
+            maratoneta: (sessione ? sessione.minuti : 0) / 240,
+        };
+        const [tipo, voto] = Object.entries(punteggi).sort((a, b) => b[1] - a[1])[0];
+        const personalita = voto >= 1 ? tipo : 'abitudinario';
+
+        return {
+            primo, ossessione, loop, sessione, notte, quotaNotte: Math.round(msNotte / ms * 100),
+            settimana: settimana.map(m => Math.round(m / 60000)), giornoSettimana: settimana.indexOf(Math.max(...settimana)),
+            mesi, fedele: { nome: fedeleNome, mesi: fedeleMesi, su: conMusica.length }, meseTop,
+            saltata, segreti, mediaGiorno, quotaPrimo, giornoPrimo: { data: gp, minuti: Math.round(gpMs / 60000) },
+            personalita, punteggi,
+        };
+    }
+
+    W.wrapped = { SOGLIA_MS, ErroreWrapped, vociZip, estrai, tipoFile, normalizza, leggiZip, anni, calcola, fascia, approfondisci };
 })();

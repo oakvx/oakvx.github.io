@@ -26,11 +26,26 @@
         <div class="wr__barra">
             <div class="wr__anni" role="group" aria-label="Anno" data-i18n-aria="wr.yearAria" data-wr-anni></div>
             <div class="wr__azioni">
-                <button class="wr__bottone" type="button" data-wr-tutte data-i18n="wr.all">Scarica tutte</button>
+                <button class="wr__bottone" type="button" data-wr-guarda data-i18n="wr.watch">Guarda come storia</button>
+                <button class="wr__bottone wr__bottone--vuoto" type="button" data-wr-tutte data-i18n="wr.all">Scarica tutte</button>
                 <button class="wr__bottone wr__bottone--vuoto" type="button" data-wr-altro data-i18n="wr.other">Un altro zip</button>
             </div>
         </div>
         <ol class="wr__schede" data-wr-schede tabindex="0" aria-label="Schede, scorrono in orizzontale" data-i18n-aria="wr.cardsAria"></ol>
+    </div>
+
+    <div class="wr__storia" data-wr-storia role="dialog" aria-modal="true" aria-label="Il tuo Wrapped, come storia" data-i18n-aria="wr.storyAria" hidden>
+        <div class="wr__tacche" data-wr-tacche aria-hidden="true"></div>
+        <div class="wr__palco" data-wr-palco>
+            <canvas class="wr__storia-tela" data-wr-tela role="img"></canvas>
+            <button class="wr__lato wr__lato--prima" type="button" data-wr-prima aria-label="Scheda precedente" data-i18n-aria="wr.prev"></button>
+            <button class="wr__lato wr__lato--dopo" type="button" data-wr-dopo aria-label="Scheda successiva" data-i18n-aria="wr.next"></button>
+        </div>
+        <div class="wr__storia-barra">
+            <button class="wr__bottone wr__bottone--piccolo wr__bottone--vuoto" type="button" data-wr-pausa data-i18n="wr.pause">Pausa</button>
+            <button class="wr__bottone wr__bottone--piccolo" type="button" data-wr-questa data-i18n="wr.this">Scarica questa</button>
+            <button class="wr__bottone wr__bottone--piccolo wr__bottone--vuoto" type="button" data-wr-chiudi data-i18n="wr.close">Chiudi</button>
+        </div>
     </div>
 
     <p class="wr__nota" data-i18n="wr.note">Non affiliato a Spotify. Usa solo i dati che carichi tu.</p>
@@ -42,7 +57,7 @@
         <li data-i18n="wr.r1">Vanno bene tutti e due gli zip di Spotify: i «Dati dell'account» e la «Cronologia streaming estesa». Se dentro ci sono entrambe, uso l'estesa.</li>
         <li data-i18n="wr.r2">Conto solo gli ascolti da 30 secondi in su, come fa Spotify. Podcast e audiolibri restano fuori.</li>
         <li data-i18n="wr.r3">Le ore sono quelle del tuo fuso orario di adesso. Se l'anno l'hai passato altrove, il tuo orario di punta potrebbe sembrarti strano.</li>
-        <li data-i18n="wr.r4">Ogni scheda si scarica come immagine 1080×1920, della misura giusta per una storia. Lo zip non lascia mai il tuo computer: niente server, niente salvataggi.</li>
+        <li data-i18n="wr.r4">Ogni scheda si scarica come immagine 1080×1920, della misura giusta per una storia. «Guarda come storia» le fa scorrere a tutto schermo: tocca a destra o a sinistra, oppure usa le frecce. Lo zip non lascia mai il tuo computer: niente server, niente salvataggi.</li>
     </ul>
 </section>
 

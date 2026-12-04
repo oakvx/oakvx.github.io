@@ -133,11 +133,26 @@
         <div class="wr__barra">
             <div class="wr__anni" role="group" aria-label="Year" data-i18n-aria="wr.yearAria" data-wr-anni></div>
             <div class="wr__azioni">
-                <button class="wr__bottone" type="button" data-wr-tutte data-i18n="wr.all">Download all</button>
+                <button class="wr__bottone" type="button" data-wr-guarda data-i18n="wr.watch">Watch as a story</button>
+                <button class="wr__bottone wr__bottone--vuoto" type="button" data-wr-tutte data-i18n="wr.all">Download all</button>
                 <button class="wr__bottone wr__bottone--vuoto" type="button" data-wr-altro data-i18n="wr.other">Another zip</button>
             </div>
         </div>
         <ol class="wr__schede" data-wr-schede tabindex="0" aria-label="Cards, scrolling sideways" data-i18n-aria="wr.cardsAria"></ol>
+    </div>
+
+    <div class="wr__storia" data-wr-storia role="dialog" aria-modal="true" aria-label="Your Wrapped, as a story" data-i18n-aria="wr.storyAria" hidden>
+        <div class="wr__tacche" data-wr-tacche aria-hidden="true"></div>
+        <div class="wr__palco" data-wr-palco>
+            <canvas class="wr__storia-tela" data-wr-tela role="img"></canvas>
+            <button class="wr__lato wr__lato--prima" type="button" data-wr-prima aria-label="Previous card" data-i18n-aria="wr.prev"></button>
+            <button class="wr__lato wr__lato--dopo" type="button" data-wr-dopo aria-label="Next card" data-i18n-aria="wr.next"></button>
+        </div>
+        <div class="wr__storia-barra">
+            <button class="wr__bottone wr__bottone--piccolo wr__bottone--vuoto" type="button" data-wr-pausa data-i18n="wr.pause">Pause</button>
+            <button class="wr__bottone wr__bottone--piccolo" type="button" data-wr-questa data-i18n="wr.this">Download this one</button>
+            <button class="wr__bottone wr__bottone--piccolo wr__bottone--vuoto" type="button" data-wr-chiudi data-i18n="wr.close">Close</button>
+        </div>
     </div>
 
     <p class="wr__nota" data-i18n="wr.note">Not affiliated with Spotify. Uses only the data you upload.</p>
@@ -149,7 +164,7 @@
         <li data-i18n="wr.r1">Both Spotify zips work: “Account data” and “Extended streaming history”. If both are inside, I use the extended one.</li>
         <li data-i18n="wr.r2">I only count plays of 30 seconds or more, like Spotify does. Podcasts and audiobooks stay out.</li>
         <li data-i18n="wr.r3">Hours are in your current time zone. If you spent the year somewhere else, your peak hour might look odd.</li>
-        <li data-i18n="wr.r4">Every card downloads as a 1080×1920 image, the right size for a story. The zip never leaves your computer: no server, nothing saved.</li>
+        <li data-i18n="wr.r4">Every card downloads as a 1080×1920 image, the right size for a story. “Watch as a story” plays them full screen: tap right or left, or use the arrow keys. The zip never leaves your computer: no server, nothing saved.</li>
     </ul>
 </section>
 

@@ -18,6 +18,7 @@
         { id: 'sudoku', codice: 'A-07', nome: 'Sudoku', nomeEn: 'Sudoku', emblema: 'blocco-sudoku', aperta: true, href: 'sudoku/', livello: 0 },
         { id: 'roulette', codice: 'A-08', nome: 'Roulette', nomeEn: 'Roulette', emblema: 'ruota', aperta: true, href: 'roulette/', livello: 0 },
         { id: 'texas', codice: 'A-09', nome: 'Texas hold’em', nomeEn: 'Texas hold’em', emblema: 'cappello', aperta: true, href: 'texas-holdem/', livello: 0 },
+        { id: 'wrapped', codice: 'A-10', nome: 'Wrapped', nomeEn: 'Wrapped', emblema: 'vinile', aperta: true, href: 'wrapped/', livello: 0 },
         { id: 'dama', codice: 'B-06', nome: 'Dama', nomeEn: 'Draughts', emblema: 'pedina', aperta: false, href: null, livello: 1 },
         { id: 'forza-4', codice: 'B-07', nome: 'Forza 4', nomeEn: 'Four in a row', emblema: 'disco-forza-4', aperta: false, href: null, livello: 1 }
     ];

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="it" data-lang-en-url="/en/magazzino/wrapped/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script type="importmap">{"imports":{"three":"/gioco/vendor/three/three.module.min.js"}}</script>
+<script>/(^|[#&])(access_token|error_description)=/.test(location.hash.slice(1))&&!/^[/](en[/])?magazzino[/]/.test(location.pathname)&&location.replace('/magazzino/'+location.hash)</script>
+<script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,paused=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);try{lang=localStorage.getItem('lang');paused=localStorage.getItem('motion')==='paused'}catch{}const q=new URLSearchParams(location.search).get('lang');if(q==='it'||q==='en'){lang=q;try{localStorage.setItem('lang',q)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.dataset.staticLang!=='en'&&r.dataset.langEnUrl&&!bot){location.replace(r.dataset.langEnUrl+location.hash);return}const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||paused)r.classList.add('calm');if(paused)r.classList.add('paused');try{const e=Date.now()-Number(sessionStorage.getItem('nero-sparo'));if(!reduce&&!paused&&e>=0&&e<3000)r.classList.add('sparo-arrivo')}catch{}})();</script>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/magazzino/font/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/nero/nero.css">
+<link rel="stylesheet" href="../../assets/magazzino/wrapped.css">
+<link rel="stylesheet" href="../../assets/magazzino/magazzino.css">
+<script src="../../assets/nero/proiettile.js" defer></script>
+<script src="../../assets/nero/gelatina.js" defer></script>
+<script src="../../assets/nero/nero.js" defer></script>
+<script src="../../assets/magazzino/wrapped.js" defer></script>
+<script type="module" src="../../assets/magazzino/wrapped-ui.js"></script>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Wrapped dallo zip di Spotify, nel browser | oakvx</title>
+<meta name="description" content="Carica lo zip dei tuoi dati Spotify e ottieni il tuo anno in schede da scaricare: artisti, brani, minuti, orari. Tutto nel browser, niente upload.">
+<meta name="author" content="Gabriele Lucia">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://oakvx.github.io/magazzino/wrapped/">
+<link rel="alternate" hreflang="it" href="https://oakvx.github.io/magazzino/wrapped/">
+<link rel="alternate" hreflang="en" href="https://oakvx.github.io/en/magazzino/wrapped/">
+<link rel="alternate" hreflang="x-default" href="https://oakvx.github.io/magazzino/wrapped/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gabriele Lucia / oakvx">
+<meta property="og:title" content="Wrapped dallo zip di Spotify, nel browser | oakvx">
+<meta property="og:description" content="Carica lo zip dei tuoi dati Spotify e ottieni il tuo anno in schede da scaricare: artisti, brani, minuti, orari. Tutto nel browser, niente upload.">
+<meta property="og:url" content="https://oakvx.github.io/magazzino/wrapped/">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:image" content="https://oakvx.github.io/assets/social-wrapped-it.png">
+<meta property="og:image:secure_url" content="https://oakvx.github.io/assets/social-wrapped-it.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wrapped dallo zip di Spotify, nel browser — Gabriele Lucia / oakvx">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wrapped dallo zip di Spotify, nel browser | oakvx">
+<meta name="twitter:description" content="Carica lo zip dei tuoi dati Spotify e ottieni il tuo anno in schede da scaricare: artisti, brani, minuti, orari. Tutto nel browser, niente upload.">
+<meta name="twitter:image" content="https://oakvx.github.io/assets/social-wrapped-it.png">
+<meta name="twitter:image:alt" content="Wrapped dallo zip di Spotify, nel browser — Gabriele Lucia / oakvx">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://oakvx.github.io/#person","name":"Gabriele Lucia","alternateName":"oakvx","url":"https://oakvx.github.io/chi-sono/","image":"https://oakvx.github.io/assets/avatars/showingoff-still.webp","sameAs":["https://github.com/oakvx","https://github.com/oakvxish","https://www.tiktok.com/@oakvx.sh","https://www.tiktok.com/@uvst.oakvx","https://www.instagram.com/oakvx/"],"jobTitle":"Developer e graphic designer","worksFor":{"@type":"Organization","name":"TecnoFerrari","address":{"@type":"PostalAddress","addressLocality":"Fiorano Modenese","addressRegion":"MO","addressCountry":"IT"}},"homeLocation":{"@type":"Place","name":"Sassuolo","address":{"@type":"PostalAddress","addressLocality":"Sassuolo","addressRegion":"MO","addressCountry":"IT"}},"affiliation":{"@type":"CollegeOrUniversity","name":"Università degli Studi di Modena e Reggio Emilia","alternateName":"UNIMORE","url":"https://www.unimore.it/"},"knowsLanguage":["it","en","es","el","zh"]},{"@type":"WebSite","@id":"https://oakvx.github.io/#website","url":"https://oakvx.github.io/","name":"Gabriele Lucia / oakvx","alternateName":"oakvx","inLanguage":["it","en"],"publisher":{"@id":"https://oakvx.github.io/#person"}},{"@type":"WebPage","@id":"https://oakvx.github.io/magazzino/wrapped/#webpage","url":"https://oakvx.github.io/magazzino/wrapped/","name":"Wrapped dallo zip di Spotify, nel browser | oakvx","description":"Carica lo zip dei tuoi dati Spotify e ottieni il tuo anno in schede da scaricare: artisti, brani, minuti, orari. Tutto nel browser, niente upload.","inLanguage":"it","isPartOf":{"@id":"https://oakvx.github.io/#website"},"author":{"@id":"https://oakvx.github.io/#person"},"primaryImageOfPage":{"@id":"https://oakvx.github.io/magazzino/wrapped/#primaryimage"},"breadcrumb":{"@id":"https://oakvx.github.io/magazzino/wrapped/#breadcrumb"},"mainEntity":{"@id":"https://oakvx.github.io/magazzino/wrapped/#app"}},{"@type":"ImageObject","@id":"https://oakvx.github.io/magazzino/wrapped/#primaryimage","url":"https://oakvx.github.io/assets/social-wrapped-it.png","contentUrl":"https://oakvx.github.io/assets/social-wrapped-it.png","width":1200,"height":630,"caption":"Wrapped dallo zip di Spotify, nel browser — Gabriele Lucia / oakvx","inLanguage":"it"},{"@type":"BreadcrumbList","@id":"https://oakvx.github.io/magazzino/wrapped/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oakvx.github.io/"},{"@type":"ListItem","position":2,"name":"Magazzino","item":"https://oakvx.github.io/magazzino/"},{"@type":"ListItem","position":3,"name":"Wrapped","item":"https://oakvx.github.io/magazzino/wrapped/"}]},{"@type":"WebApplication","@id":"https://oakvx.github.io/magazzino/wrapped/#app","name":"Wrapped","description":"Carica lo zip dei tuoi dati Spotify e ottieni il tuo anno in schede da scaricare: artisti, brani, minuti, orari. Tutto nel browser, niente upload.","url":"https://oakvx.github.io/magazzino/wrapped/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"JavaScript, WebGL","isAccessibleForFree":true,"inLanguage":"it","author":{"@id":"https://oakvx.github.io/#person"}}]}</script>
+<script type="application/json" id="seo-translations">{"it": {"title": "Wrapped dallo zip di Spotify, nel browser | oakvx", "description": "Carica lo zip dei tuoi dati Spotify e ottieni il tuo anno in schede da scaricare: artisti, brani, minuti, orari. Tutto nel browser, niente upload.", "canonical": "https://oakvx.github.io/magazzino/wrapped/", "image": "https://oakvx.github.io/assets/social-wrapped-it.png", "image_alt": "Wrapped dallo zip di Spotify, nel browser — Gabriele Lucia / oakvx"}, "en": {"title": "Wrapped from your Spotify zip, in the browser | oakvx", "description": "Drop your Spotify data zip and get your year as downloadable cards: artists, tracks, minutes, peak hours. All in the browser, no upload.", "canonical": "https://oakvx.github.io/en/magazzino/wrapped/", "image": "https://oakvx.github.io/assets/social-wrapped-en.png", "image_alt": "Wrapped from your Spotify zip, in the browser — Gabriele Lucia / oakvx"}}</script>
+</head>
+<body data-pagina="magazzino-wrapped">
+<a class="salta" href="#main" data-i18n="ui.skip">Vai al contenuto</a>
+<header class="testata" data-testata>
+    <a class="testata__marchio" href="../../" aria-label="oakvx, torna all’ingresso" data-i18n-aria="ui.homeAria">
+        <span class="testata__nome">oak<b>v</b>x</span>
+        <span class="testata__ruolo t-meta" data-i18n="ui.role">Gabriele Lucia — sviluppo e design</span>
+    </a>
+    <div class="testata__azioni">
+        <p class="testata__ora t-meta"><span data-i18n="ui.place">Sassuolo</span> <time data-ora>--:--</time> <span data-meteo></span></p>
+        <a class="testata__magazzino" href="../../magazzino/" data-velo-n="M"><span data-velo-nome data-i18n="nav.warehouse">Magazzino</span></a>
+        <nav class="lingue t-meta" aria-label="Lingua" data-i18n-aria="ui.langAria">
+            <a href="https://oakvx.github.io/magazzino/wrapped/" data-lang-switch="it" hreflang="it" lang="it" data-no-velo>IT</a><span aria-hidden="true">/</span><a href="../../en/magazzino/wrapped/" data-lang-switch="en" hreflang="en" lang="en" data-no-velo>EN</a>
+        </nav>
+        <button class="testata__indice" type="button" aria-expanded="false" aria-controls="indice" data-apri-indice><span data-burger-label>Indice</span><span class="testata__indice-segno" aria-hidden="true"></span></button>
+    </div>
+</header>
+<div class="indice" id="indice" role="dialog" aria-modal="true" aria-label="Indice del sito" data-i18n-aria="nav.dialog" data-indice hidden>
+    <div class="indice__griglia">
+        <nav class="indice__voci" aria-label="Pagine" data-i18n-aria="nav.aria">
+            <ol>
+                <li><a href="../../" data-velo-n="01"><span class="indice__n t-meta">01</span><span class="indice__nome" data-velo-nome data-i18n="nav.home">Ingresso</span></a></li>
+                <li><a href="../../#lavori" data-velo-n="02"><span class="indice__n t-meta">02</span><span class="indice__nome" data-velo-nome data-i18n="nav.work">Lavori</span></a></li>
+                <li><a href="../../chi-sono/" data-velo-n="03"><span class="indice__n t-meta">03</span><span class="indice__nome" data-velo-nome data-i18n="nav.about">Chi sono</span></a></li>
+                <li><a href="../../fuori-orario/" data-velo-n="04"><span class="indice__n t-meta">04</span><span class="indice__nome" data-velo-nome data-i18n="nav.after">Fuori orario</span></a></li>
+                <li><a href="../../metodo/" data-velo-n="05"><span class="indice__n t-meta">05</span><span class="indice__nome" data-velo-nome data-i18n="nav.method">Metodo</span></a></li>
+                <li><a href="../../servizi/" data-velo-n="06"><span class="indice__n t-meta">06</span><span class="indice__nome" data-velo-nome data-i18n="nav.services">Servizi</span></a></li>
+                <li><a href="../../sicurezza/" data-velo-n="07"><span class="indice__n t-meta">07</span><span class="indice__nome" data-velo-nome data-i18n="nav.security">Sicurezza</span></a></li>
+                <li><a href="../../stile/" data-velo-n="08"><span class="indice__n t-meta">08</span><span class="indice__nome" data-velo-nome data-i18n="nav.style">Stile</span></a></li>
+                <li><a href="../../contatti/" data-velo-n="09"><span class="indice__n t-meta">09</span><span class="indice__nome" data-velo-nome data-i18n="nav.contact">Contatti</span></a></li>
+            </ol>
+        </nav>
+        <div class="indice__lato">
+            <div>
+                <p class="t-meta" data-i18n="nav.cases">Casi studio</p>
+                <ul>
+                    <li><a class="filo" href="../../projects/yag/" data-velo-n="02.6"><span data-velo-nome>YAG</span></a></li>
+                    <li><a class="filo" href="../../projects/piko/" data-velo-n="02.5"><span data-velo-nome>Piko</span></a></li>
+                    <li><a class="filo" href="../../projects/synk/" data-velo-n="02.2"><span data-velo-nome>synk</span></a></li>
+                    <li><a class="filo" href="../../projects/middleman/" data-velo-n="02.7"><span data-velo-nome>middleManPS4</span></a></li>
+                    <li><a class="filo" href="../../projects/brat-animator/" data-velo-n="02.1"><span data-velo-nome>Brat Animator</span></a></li>
+                    <li><a class="filo" href="../../lavori/" data-velo-n="02"><span data-velo-nome data-i18n="nav.archive">Tutti i lavori</span></a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="t-meta" data-i18n="nav.elsewhere">Altrove</p>
+                <ul>
+                    <li><a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                    <li><a class="filo" href="mailto:gabrielelucia07@gmail.com">Email</a></li>
+                </ul>
+            </div>
+            <button class="indice__animazioni t-meta" type="button" data-motion-toggle aria-pressed="false"><span data-motion-label>Ferma animazioni</span></button>
+        </div>
+    </div>
+</div>
+
+<main id="main" class="pagina pagina--magazzino pagina--wrapped">
+
+<section class="wr" aria-labelledby="wr-titolo" data-wrapped>
+    <div class="wr__testa">
+        <canvas class="wr__scena" data-wr-scena aria-hidden="true"></canvas>
+        <h1 class="wr__titolo" id="wr-titolo"><span class="wr__riga" data-i18n="wr.your">Il tuo</span> <span class="wr__riga wr__riga--anno" data-wr-anno>2026</span> <span class="wr__riga">Wrapped</span></h1>
+        <p class="wr__sopra" data-i18n="wr.kicker">Il tuo anno in musica, da uno zip</p>
+    </div>
+
+    <div class="wr__carica" data-wr-carica>
+        <p class="wr__intro" data-i18n="wr.intro">Trascina qui lo zip che ti manda Spotify. Lo apre il tuo browser, lo conta il tuo browser, e quando chiudi la pagina se lo scorda. A me non arriva niente.</p>
+        <label class="wr__zona" data-wr-zona>
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 20h16"/></svg>
+            <span class="wr__zona-titolo" data-i18n="wr.drop">Trascina lo zip qui</span>
+            <span class="wr__zona-riga" data-i18n="wr.pick">oppure clicca per sceglierlo</span>
+            <input class="wr__file" type="file" accept=".zip,application/zip" data-wr-file>
+        </label>
+        <p class="wr__stato" role="status" aria-live="polite" data-wr-stato></p>
+        <details class="wr__dove">
+            <summary data-i18n="wr.whereQ">Dove lo trovo, questo zip?</summary>
+            <p data-i18n-html="wr.whereA">Su spotify.com: Account › Privacy › <em>Scarica i tuoi dati</em>. I «Dati dell'account» arrivano in qualche giorno e coprono l'ultimo anno. La «Cronologia streaming estesa» ci mette di più ma va indietro di anni, e dà qualche scheda in più: album, brani saltati, artisti nuovi.</p>
+        </details>
+    </div>
+
+    <div class="wr__risultato" data-wr-risultato hidden>
+        <div class="wr__barra">
+            <div class="wr__anni" role="group" aria-label="Anno" data-i18n-aria="wr.yearAria" data-wr-anni></div>
+            <div class="wr__azioni">
+                <button class="wr__bottone" type="button" data-wr-tutte data-i18n="wr.all">Scarica tutte</button>
+                <button class="wr__bottone wr__bottone--vuoto" type="button" data-wr-altro data-i18n="wr.other">Un altro zip</button>
+            </div>
+        </div>
+        <ol class="wr__schede" data-wr-schede tabindex="0" aria-label="Schede, scorrono in orizzontale" data-i18n-aria="wr.cardsAria"></ol>
+    </div>
+
+    <p class="wr__nota" data-i18n="wr.note">Non affiliato a Spotify. Usa solo i dati che carichi tu.</p>
+</section>
+
+<section class="regole" aria-labelledby="regole-titolo">
+    <h2 id="regole-titolo" data-i18n="wr.how">Come funziona</h2>
+    <ul>
+        <li data-i18n="wr.r1">Vanno bene tutti e due gli zip di Spotify: i «Dati dell'account» e la «Cronologia streaming estesa». Se dentro ci sono entrambe, uso l'estesa.</li>
+        <li data-i18n="wr.r2">Conto solo gli ascolti da 30 secondi in su, come fa Spotify. Podcast e audiolibri restano fuori.</li>
+        <li data-i18n="wr.r3">Le ore sono quelle del tuo fuso orario di adesso. Se l'anno l'hai passato altrove, il tuo orario di punta potrebbe sembrarti strano.</li>
+        <li data-i18n="wr.r4">Ogni scheda si scarica come immagine 1080×1920, della misura giusta per una storia. Lo zip non lascia mai il tuo computer: niente server, niente salvataggi.</li>
+    </ul>
+</section>
+
+<a class="prossimo" href="../" data-velo-n="M" data-cursore="Avanti">
+    <span class="t-meta"><span data-i18n="gm.back">Torna agli scaffali</span><span>M</span></span>
+    <span class="prossimo__nome" data-velo-nome data-i18n="nav.warehouse">Magazzino</span>
+</a>
+
+</main>
+
+<footer class="colophon" id="contatti">
+    <div class="colophon__testa">
+        <p class="t-meta"><span data-i18n="foot.label">Contatti</span></p>
+        <h2 class="colophon__titolo" data-split data-i18n-html="foot.title">Scrivi<em>mi.</em></h2>
+    </div>
+    <div class="colophon__corpo">
+        <p class="colophon__sotto" data-i18n="foot.sub">Per un lavoro, un progetto o per dirmi che il sito non ti piace. Rispondo. Non subito, ma rispondo.</p>
+        <div class="colophon__contatto">
+            <a class="colophon__email filo" href="mailto:gabrielelucia07@gmail.com" data-cursore="Email">gabrielelucia07<span>@</span>gmail.com</a>
+            <div class="colophon__azioni t-meta">
+                <button type="button" data-copia-email data-i18n="foot.copy">Copia l’indirizzo (fa prima)</button>
+                <a href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub / oakvx <span class="freccia" aria-hidden="true"></span></a>
+            </div>
+        </div>
+    </div>
+    <div class="colophon__griglia">
+        <div>
+            <h3 class="t-meta" data-i18n="foot.index">Indice</h3>
+            <ul>
+                <li><a class="filo" href="../../" data-velo-n="01"><span data-velo-nome data-i18n="nav.home">Ingresso</span></a></li>
+                <li><a class="filo" href="../../#lavori" data-velo-n="02"><span data-velo-nome data-i18n="nav.work">Lavori</span></a></li>
+                <li><a class="filo" href="../../chi-sono/" data-velo-n="03"><span data-velo-nome data-i18n="nav.about">Chi sono</span></a></li>
+                <li><a class="filo" href="../../fuori-orario/" data-velo-n="04"><span data-velo-nome data-i18n="nav.after">Fuori orario</span></a></li>
+                <li><a class="filo" href="../../metodo/" data-velo-n="05"><span data-velo-nome data-i18n="nav.method">Metodo</span></a></li>
+                <li><a class="filo" href="../../lavori/" data-velo-n="02"><span data-velo-nome data-i18n="nav.archive">Tutti i lavori</span></a></li>
+                <li><a class="filo" href="../../servizi/" data-velo-n="06"><span data-velo-nome data-i18n="nav.services">Servizi</span></a></li>
+                <li><a class="filo" href="../../sicurezza/" data-velo-n="07"><span data-velo-nome data-i18n="nav.security">Sicurezza</span></a></li>
+                <li><a class="filo" href="../../stile/" data-velo-n="08"><span data-velo-nome data-i18n="nav.style">Stile</span></a></li>
+                <li><a class="filo" href="../../contatti/" data-velo-n="09"><span data-velo-nome data-i18n="nav.contact">Contatti</span></a></li>
+            </ul>
+        </div>
+        <div>
+            <h3 class="t-meta" data-i18n="nav.elsewhere">Altrove</h3>
+            <ul>
+                <li><a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">github.com/oakvx</a></li>
+                <li><a class="filo" href="https://github.com/oakvxish" target="_blank" rel="noopener noreferrer">github.com/oakvxish</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3 class="t-meta" data-i18n="foot.where">Dove</h3>
+            <p data-i18n="foot.whereText">Sassuolo. Sì, quella delle piastrelle.</p>
+            <p class="t-meta">44.53° N — 10.78° E · <time data-ora>--:--</time></p>
+        </div>
+        <div>
+            <h3 class="t-meta" data-i18n="foot.notes">Note</h3>
+            <ul>
+                <li><a class="filo" href="../../crediti/" data-velo-n="N.2"><span data-velo-nome data-i18n="foot.credits">Crediti dei materiali</span></a></li>
+                <li><a class="filo" href="../../privacy/" data-velo-n="N.1"><span data-velo-nome data-i18n="foot.privacy">Privacy, cioè quasi niente</span></a></li>
+                <li><a class="filo" href="../../com-era/" data-velo-n="N.3"><span data-velo-nome data-i18n="foot.before">Com’era prima del nero</span></a></li>
+                <li><button class="filo" type="button" data-motion-toggle aria-pressed="false"><span data-motion-label>Ferma animazioni</span></button></li>
+                <li><a class="filo" href="#main" data-i18n="foot.top">Torna su</a></li>
+            </ul>
+        </div>
+    </div>
+    <p class="colophon__firma" aria-hidden="true">oak<b>v</b>x</p>
+    <p class="colophon__fondo t-meta"><span>© 2026 Gabriele Lucia</span><span data-i18n="foot.made">Scritto a mano. Nessun template è stato maltrattato.</span></p>
+</footer>
+
+</body>
+</html>

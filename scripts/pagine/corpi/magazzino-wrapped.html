@@ -1,0 +1,54 @@
+<main id="main" class="pagina pagina--magazzino pagina--wrapped">
+
+<section class="wr" aria-labelledby="wr-titolo" data-wrapped>
+    <div class="wr__testa">
+        <canvas class="wr__scena" data-wr-scena aria-hidden="true"></canvas>
+        <h1 class="wr__titolo" id="wr-titolo"><span class="wr__riga" data-i18n="wr.your">Il tuo</span> <span class="wr__riga wr__riga--anno" data-wr-anno>2026</span> <span class="wr__riga">Wrapped</span></h1>
+        <p class="wr__sopra" data-i18n="wr.kicker">Il tuo anno in musica, da uno zip</p>
+    </div>
+
+    <div class="wr__carica" data-wr-carica>
+        <p class="wr__intro" data-i18n="wr.intro">Trascina qui lo zip che ti manda Spotify. Lo apre il tuo browser, lo conta il tuo browser, e quando chiudi la pagina se lo scorda. A me non arriva niente.</p>
+        <label class="wr__zona" data-wr-zona>
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 20h16"/></svg>
+            <span class="wr__zona-titolo" data-i18n="wr.drop">Trascina lo zip qui</span>
+            <span class="wr__zona-riga" data-i18n="wr.pick">oppure clicca per sceglierlo</span>
+            <input class="wr__file" type="file" accept=".zip,application/zip" data-wr-file>
+        </label>
+        <p class="wr__stato" role="status" aria-live="polite" data-wr-stato></p>
+        <details class="wr__dove">
+            <summary data-i18n="wr.whereQ">Dove lo trovo, questo zip?</summary>
+            <p data-i18n-html="wr.whereA">Su spotify.com: Account › Privacy › <em>Scarica i tuoi dati</em>. I «Dati dell'account» arrivano in qualche giorno e coprono l'ultimo anno. La «Cronologia streaming estesa» ci mette di più ma va indietro di anni, e dà qualche scheda in più: album, brani saltati, artisti nuovi.</p>
+        </details>
+    </div>
+
+    <div class="wr__risultato" data-wr-risultato hidden>
+        <div class="wr__barra">
+            <div class="wr__anni" role="group" aria-label="Anno" data-i18n-aria="wr.yearAria" data-wr-anni></div>
+            <div class="wr__azioni">
+                <button class="wr__bottone" type="button" data-wr-tutte data-i18n="wr.all">Scarica tutte</button>
+                <button class="wr__bottone wr__bottone--vuoto" type="button" data-wr-altro data-i18n="wr.other">Un altro zip</button>
+            </div>
+        </div>
+        <ol class="wr__schede" data-wr-schede tabindex="0" aria-label="Schede, scorrono in orizzontale" data-i18n-aria="wr.cardsAria"></ol>
+    </div>
+
+    <p class="wr__nota" data-i18n="wr.note">Non affiliato a Spotify. Usa solo i dati che carichi tu.</p>
+</section>
+
+<section class="regole" aria-labelledby="regole-titolo">
+    <h2 id="regole-titolo" data-i18n="wr.how">Come funziona</h2>
+    <ul>
+        <li data-i18n="wr.r1">Vanno bene tutti e due gli zip di Spotify: i «Dati dell'account» e la «Cronologia streaming estesa». Se dentro ci sono entrambe, uso l'estesa.</li>
+        <li data-i18n="wr.r2">Conto solo gli ascolti da 30 secondi in su, come fa Spotify. Podcast e audiolibri restano fuori.</li>
+        <li data-i18n="wr.r3">Le ore sono quelle del tuo fuso orario di adesso. Se l'anno l'hai passato altrove, il tuo orario di punta potrebbe sembrarti strano.</li>
+        <li data-i18n="wr.r4">Ogni scheda si scarica come immagine 1080×1920, della misura giusta per una storia. Lo zip non lascia mai il tuo computer: niente server, niente salvataggi.</li>
+    </ul>
+</section>
+
+<a class="prossimo" href="../" data-velo-n="M" data-cursore="Avanti">
+    <span class="t-meta"><span data-i18n="gm.back">Torna agli scaffali</span><span>M</span></span>
+    <span class="prossimo__nome" data-velo-nome data-i18n="nav.warehouse">Magazzino</span>
+</a>
+
+</main>

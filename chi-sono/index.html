@@ -14,6 +14,7 @@
 <link rel="preload" href="../assets/nero/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/nero/nero.css">
 <script src="../assets/nero/calcoli.js" defer></script>
+<script src="../assets/nero/matita.js" defer></script>
 <script src="../assets/nero/proiettile.js" defer></script>
 <script src="../assets/nero/gelatina.js" defer></script>
 <script src="../assets/nero/nero.js" defer></script>
@@ -51,32 +52,32 @@
 <body data-pagina="chi-sono">
 <a class="salta" href="#main" data-i18n="ui.skip">Vai al contenuto</a>
 <header class="testata" data-testata>
-    <a class="testata__marchio" href="../" aria-label="oakvx, torna all’ingresso" data-i18n-aria="ui.homeAria">
+    <a class="testata__marchio" href="../" data-matita aria-label="oakvx, torna all’ingresso" data-i18n-aria="ui.homeAria">
         <span class="testata__nome">oak<b>v</b>x</span>
         <span class="testata__ruolo t-meta" data-i18n="ui.role">Gabriele Lucia — sviluppo e design</span>
     </a>
     <div class="testata__azioni">
         <p class="testata__ora t-meta"><span data-i18n="ui.place">Sassuolo</span> <time data-ora>--:--</time> <span data-meteo></span></p>
-        <a class="testata__magazzino" href="../magazzino/" data-velo-n="M"><span data-velo-nome data-i18n="nav.warehouse">Magazzino</span></a>
-        <nav class="lingue t-meta" aria-label="Lingua" data-i18n-aria="ui.langAria">
+        <a class="testata__magazzino" href="../magazzino/" data-matita data-velo-n="M"><span data-velo-nome data-i18n="nav.warehouse">Magazzino</span></a>
+        <nav class="lingue t-meta" data-matita aria-label="Lingua" data-i18n-aria="ui.langAria">
             <a href="https://oakvx.github.io/chi-sono/" data-lang-switch="it" hreflang="it" lang="it" data-no-velo>IT</a><span aria-hidden="true">/</span><a href="../en/chi-sono/" data-lang-switch="en" hreflang="en" lang="en" data-no-velo>EN</a>
         </nav>
-        <button class="testata__indice" type="button" aria-expanded="false" aria-controls="indice" data-apri-indice><span data-burger-label>Indice</span><span class="testata__indice-segno" aria-hidden="true"></span></button>
+        <button class="testata__indice" type="button" data-matita aria-expanded="false" aria-controls="indice" data-apri-indice><span data-burger-label>Indice</span><span class="testata__indice-segno" aria-hidden="true"></span></button>
     </div>
 </header>
 <div class="indice" id="indice" role="dialog" aria-modal="true" aria-label="Indice del sito" data-i18n-aria="nav.dialog" data-indice hidden>
     <div class="indice__griglia">
         <nav class="indice__voci" aria-label="Pagine" data-i18n-aria="nav.aria">
             <ol>
-                <li><a href="../" data-velo-n="01"><span class="indice__n t-meta">01</span><span class="indice__nome" data-velo-nome data-i18n="nav.home">Ingresso</span></a></li>
-                <li><a href="../#lavori" data-velo-n="02"><span class="indice__n t-meta">02</span><span class="indice__nome" data-velo-nome data-i18n="nav.work">Lavori</span></a></li>
-                <li><a href="../chi-sono/" data-velo-n="03"><span class="indice__n t-meta">03</span><span class="indice__nome" data-velo-nome data-i18n="nav.about">Chi sono</span></a></li>
-                <li><a href="../fuori-orario/" data-velo-n="04"><span class="indice__n t-meta">04</span><span class="indice__nome" data-velo-nome data-i18n="nav.after">Fuori orario</span></a></li>
-                <li><a href="../metodo/" data-velo-n="05"><span class="indice__n t-meta">05</span><span class="indice__nome" data-velo-nome data-i18n="nav.method">Metodo</span></a></li>
-                <li><a href="../servizi/" data-velo-n="06"><span class="indice__n t-meta">06</span><span class="indice__nome" data-velo-nome data-i18n="nav.services">Servizi</span></a></li>
-                <li><a href="../sicurezza/" data-velo-n="07"><span class="indice__n t-meta">07</span><span class="indice__nome" data-velo-nome data-i18n="nav.security">Sicurezza</span></a></li>
-                <li><a href="../stile/" data-velo-n="08"><span class="indice__n t-meta">08</span><span class="indice__nome" data-velo-nome data-i18n="nav.style">Stile</span></a></li>
-                <li><a href="../contatti/" data-velo-n="09"><span class="indice__n t-meta">09</span><span class="indice__nome" data-velo-nome data-i18n="nav.contact">Contatti</span></a></li>
+                <li><a href="../" data-velo-n="01"><span class="indice__n t-meta">01</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.home">Ingresso</span></a></li>
+                <li><a href="../#lavori" data-velo-n="02"><span class="indice__n t-meta">02</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.work">Lavori</span></a></li>
+                <li><a href="../chi-sono/" data-velo-n="03"><span class="indice__n t-meta">03</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.about">Chi sono</span></a></li>
+                <li><a href="../fuori-orario/" data-velo-n="04"><span class="indice__n t-meta">04</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.after">Fuori orario</span></a></li>
+                <li><a href="../metodo/" data-velo-n="05"><span class="indice__n t-meta">05</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.method">Metodo</span></a></li>
+                <li><a href="../servizi/" data-velo-n="06"><span class="indice__n t-meta">06</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.services">Servizi</span></a></li>
+                <li><a href="../sicurezza/" data-velo-n="07"><span class="indice__n t-meta">07</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.security">Sicurezza</span></a></li>
+                <li><a href="../stile/" data-velo-n="08"><span class="indice__n t-meta">08</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.style">Stile</span></a></li>
+                <li><a href="../contatti/" data-velo-n="09"><span class="indice__n t-meta">09</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.contact">Contatti</span></a></li>
             </ol>
         </nav>
         <div class="indice__lato">
@@ -108,6 +109,7 @@
 <section class="chi-apertura" aria-labelledby="chi-titolo">
     <p class="t-meta"><span>(03) <span data-i18n="about.label">Chi sono</span></span><span data-i18n="about.labelB">Gabriele Lucia, detto oakvx</span></p>
     <h1 class="chi-apertura__titolo" id="chi-titolo" data-split data-i18n-html="about.title">Ho iniziato perché volevo capire <em>come funzionano</em> le cose.</h1>
+    <p class="chi-apertura__nota nota-matita" data-matita-nota data-matita-freccia="30,-4,58,-34" data-i18n="about.note">Spoiler: non ho ancora capito tutto.</p>
     <p class="chi-apertura__coda rivela" style="--ritardo:.5s" data-i18n="about.coda">Non ho ancora smesso, e nessuno me l’ha chiesto.</p>
     <dl class="scheda t-meta rivela" style="--ritardo:.7s">
         <div><dt data-i18n="about.k1">Base</dt><dd data-i18n="about.v1">Sassuolo, Italia</dd></div>

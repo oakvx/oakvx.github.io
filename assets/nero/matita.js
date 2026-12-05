@@ -122,6 +122,7 @@
         svg.setAttribute('focusable', 'false');
         el.prepend(svg);
         el.setAttribute('data-matita-pronta', '');
+        svg.addEventListener('animationend', finito);
         return svg;
     }
 
@@ -155,11 +156,16 @@
         return righe.map(x => ({ ...x, width: x.right - x.left }));
     }
 
+    /* il tratto a riposo è pieno; il tratteggio serve solo durante il disegno */
     function disegna(svg, senzaAttesa = false) {
         if (senzaAttesa) svg.style.removeProperty('--matita-ritardo');   // al passaggio niente attesa
-        svg.classList.remove('matita--disegna');
+        svg.classList.remove('matita--disegna', 'matita--attesa');
         void svg.getBoundingClientRect();   // riparte l'animazione
         svg.classList.add('matita--disegna');
+    }
+    function finito(e) {
+        const svg = e.currentTarget;
+        if (e.target === svg.lastElementChild) svg.classList.remove('matita--disegna');
     }
 
     function avvia(radice = document) {
@@ -226,7 +232,7 @@
         voci.forEach(v => {
             if (!v.passaggio) {
                 if (v.subito || !io) disegna(v.svg);
-                else io.observe(v.el);
+                else { v.svg.classList.add('matita--attesa'); io.observe(v.el); }
             }
             // riparte al passaggio e col fuoco da tastiera
             const di = v.el.closest('a, button') || v.el;
@@ -237,12 +243,13 @@
         // ridisegna quando cambiano le misure: finestra, caratteri, lingua
         let timer = 0;
         const tutto = () => { clearTimeout(timer); timer = setTimeout(() => voci.forEach(v => v.ridisegna()), 120); };
+        // un elemento in linea (le em dei titoli) per ResizeObserver non cambia mai misura:
+        // si osserva anche il blocco che lo contiene, e la finestra resta come rete
         if ('ResizeObserver' in window) {
             const ro = new ResizeObserver(tutto);
-            voci.forEach(v => ro.observe(v.el));
-        } else {
-            addEventListener('resize', tutto);
+            voci.forEach(v => { ro.observe(v.el); if (v.el.parentElement) ro.observe(v.el.parentElement); });
         }
+        addEventListener('resize', tutto);
         document.fonts?.ready.then(tutto);
     }
 
@@ -250,7 +257,8 @@
     window.OAKVX.matita = { percorso, sottolinea, freccia, avvia };
 
     if (typeof document !== 'undefined' && document.addEventListener) {
-        // dopo nero.js, che spezza i titoli in parole
+        // al DOMContentLoaded, prima dell'init di nero.js (registrato dopo): lo spezzare i titoli
+        // in parole sostituisce solo i nodi di testo e lascia al suo posto l'svg già inserito
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => avvia());
         else avvia();
     }

@@ -2396,8 +2396,9 @@ p em, li em, dd em { font-weight: 650; }
     stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
     filter: url(#matita-grana);
-    stroke-dasharray: 1 1; stroke-dashoffset: 1;
 }
+/* a riposo il tratto è pieno: il tratteggio (pathLength 1) serve solo per l'attesa e il disegno */
+.matita--attesa path, .matita--disegna path { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
 .matita--disegna path {
     animation: matita-disegna .7s var(--entra) both;
     animation-delay: calc(var(--matita-ritardo, 0ms) + var(--passata, 0) * 140ms);
@@ -2405,7 +2406,7 @@ p em, li em, dd em { font-weight: 650; }
 @keyframes matita-disegna { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .matita--passaggio { opacity: 0; transition: opacity .2s; }
 :is(a:hover, a:focus-visible) .matita--passaggio { opacity: 1; }
-html.calm .matita path { animation: none; stroke-dashoffset: 0; }
+html.calm .matita path { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
 
 /* margini della pillola intorno a ciascun elemento della testata */
 .testata__marchio { --matita-x: .7rem; --matita-y: .45rem; }

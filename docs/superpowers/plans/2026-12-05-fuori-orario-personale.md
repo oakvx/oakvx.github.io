@@ -217,6 +217,8 @@ Finché mancano: utente e chiave restano vuoti (il disco usa il file di ripiego)
 
 - [ ] **Step 3: Aggiungi la sezione** subito prima dei Giochi del cuore, con etichetta `(iii) Adesso` e rinumerando in modo coerente le etichette successive della pagina. Testo breve in tono asciutto: cosa ascolti sta nel Magazzino, in basso a sinistra, e il link ci porta. Titolo con l'ironia sul fatto di non scrivere a mano il brano, senza battute sulle etichette. Stile coerente con `.sezione`; nel nastro orizzontale occupa una colonna stretta. Tutte le stringhe con `data-i18n` e traduzione.
 
+- [ ] **Step 3b: Il mix di luoghi.** Nell'introduzione della pagina (`fo.intro`) aggiungi una frase breve in cui oakvx dice di essere siciliano di nascita e di aver vissuto nella Motor Valley, usando solo i nomi dei luoghi. Niente familiari, niente aziende, niente marchi di auto; tono asciutto, ironia solo su di sé. Aggiungi anche il test: il testo italiano e quello inglese della pagina non contengono "Ferrari" né "genitori"/"parents" nella nuova frase (l'unica menzione di TecnoFerrari già presente nei dati strutturati non si tocca).
+
 - [ ] **Step 4: Rigenera ed esegui i controlli**
   Esegui: `python3 scripts/genera_pagine.py && python3 scripts/build_static.py && node --test 'test/sito/*.test.mjs' && python3 scripts/check_site.py && python3 scripts/controlla_testi.py`
   Atteso: tutto verde.

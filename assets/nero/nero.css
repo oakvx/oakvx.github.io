@@ -120,6 +120,9 @@ body::after {
 }
 @media (max-width: 900px) { body::after { --passo: 80px; } }
 
+/* Scia del cursore: dietro al contenuto e sotto la testata, mai sopra il testo. */
+.scia { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
 img, svg, canvas, video { display: block; max-width: 100%; }
 img { height: auto; }
 a { color: inherit; text-decoration: none; }

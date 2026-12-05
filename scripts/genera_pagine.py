@@ -337,7 +337,7 @@ def main():
         a = R + 'assets/'
         if file.startswith('assets/'):
             a = ''
-        scripts = [f'<script src="{a}nero/calcoli.js" defer></script>', f'<script src="{a}nero/matita.js" defer></script>', f'<script src="{a}nero/proiettile.js" defer></script>', f'<script src="{a}nero/gelatina.js" defer></script>', f'<script src="{a}nero/nero.js" defer></script>']
+        scripts = [f'<script src="{a}nero/calcoli.js" defer></script>', f'<script src="{a}nero/matita.js" defer></script>', f'<script src="{a}nero/scia.js" defer></script>', f'<script src="{a}nero/proiettile.js" defer></script>', f'<script src="{a}nero/gelatina.js" defer></script>', f'<script src="{a}nero/nero.js" defer></script>']
         if campo:
             scripts.append(f'<script src="{a}nero/campo.js" defer></script>')
         for x in extra.split():

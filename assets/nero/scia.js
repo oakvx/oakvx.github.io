@@ -1,0 +1,98 @@
+/* La scia di luce dietro al cursore: una striscia cremisi che si assottiglia e svanisce.
+   punti() è puro; avvia() crea il canvas e disegna con un solo ciclo, fermo quando il mouse sta fermo. */
+(function () {
+    'use strict';
+
+    const DURATA = 650;      // ms di vita di un punto
+    const FERMO = 1200;      // ms senza movimento prima di spegnere il ciclo
+    const ALFA_MAX = .55;
+    const LARGO = 6, STRETTO = .5;
+    const COLORE = '229 36 59';
+
+    /* tiene i punti non scaduti, dal più vecchio al più nuovo, con opacità a ∈ (0, 1] */
+    function punti(storia, ora, durata) {
+        const fuori = [];
+        for (const p of storia) {
+            const eta = ora - p.t;
+            if (eta < durata) fuori.push({ x: p.x, y: p.y, a: 1 - eta / durata });
+        }
+        return fuori;
+    }
+
+    function avvia() {
+        if (!matchMedia('(pointer: fine)').matches) return;
+        const root = document.documentElement;
+        const canvas = document.createElement('canvas');
+        canvas.className = 'scia';
+        canvas.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(canvas);
+        const ctx = canvas.getContext('2d');
+        if (!ctx) { canvas.remove(); return; }
+
+        let storia = [], dpr = 1, w = 0, h = 0, giro = 0, ultimo = 0;
+        const calma = () => root.classList.contains('calm');
+        const visibile = () => !document.hidden && !calma();
+
+        function misura() {
+            dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+            w = innerWidth; h = innerHeight;
+            canvas.width = Math.round(w * dpr);
+            canvas.height = Math.round(h * dpr);
+        }
+
+        function pulisci() {
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function ferma() {
+            cancelAnimationFrame(giro);
+            giro = 0;
+            storia = [];
+            pulisci();
+        }
+
+        function disegna(ora) {
+            giro = 0;
+            storia = storia.filter(p => ora - p.t < DURATA);
+            pulisci();
+            if (!storia.length || ora - ultimo > FERMO + DURATA) { storia = []; return; }
+            const p = punti(storia, ora, DURATA);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.lineCap = 'round';
+            for (let i = 1; i < p.length; i++) {
+                const k = i / (p.length - 1);   // 0 in coda, 1 sul puntatore
+                ctx.strokeStyle = `rgb(${COLORE} / ${(ALFA_MAX * p[i].a).toFixed(3)})`;
+                ctx.lineWidth = STRETTO + (LARGO - STRETTO) * k;
+                ctx.beginPath();
+                ctx.moveTo(p[i - 1].x, p[i - 1].y);
+                ctx.lineTo(p[i].x, p[i].y);
+                ctx.stroke();
+            }
+            giro = requestAnimationFrame(disegna);
+        }
+
+        addEventListener('pointermove', e => {
+            if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+            if (!visibile()) return;
+            ultimo = performance.now();
+            storia.push({ x: e.clientX, y: e.clientY, t: ultimo });
+            if (storia.length > 120) storia.shift();
+            if (!giro) giro = requestAnimationFrame(disegna);
+        }, { passive: true });
+
+        const controlla = () => { if (!visibile()) ferma(); };
+        new MutationObserver(controlla).observe(root, { attributes: true, attributeFilter: ['class'] });
+        document.addEventListener('visibilitychange', controlla);
+        addEventListener('resize', misura);
+        misura();
+    }
+
+    window.OAKVX = window.OAKVX || {};
+    window.OAKVX.scia = { punti, avvia };
+
+    if (typeof document !== 'undefined' && typeof matchMedia === 'function' && document.addEventListener) {
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => avvia());
+        else avvia();
+    }
+})();

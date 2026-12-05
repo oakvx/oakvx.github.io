@@ -6,10 +6,10 @@ Piano: `docs/superpowers/plans/2026-12-05-sito-senza-parole.md`. Si esegue con s
 - [x] F1 calcoli puri + scena three.js condivisa (578dcbc), contatore commit da storia completa (b32833a)
 - [x] F2 tratto a matita (05f0ec7, fix 3e61a12)
 - [x] F3 scia dietro al cursore (c41e7f5, fix 6096e89: z-index -1, sfondo solo su html)
-- [ ] F4 menu col tasto destro: era in corso quando la sessione si è fermata. Controlla `git log`: se manca il commit «Menu col tasto destro», rifallo da capo (brief nel piano, task F4); se c'è, fai la revisione.
+- [x] F4 menu col tasto destro (4d530df): fatto e provato in Chromium, MA senza revisione. Report: .superpowers/sdd/.../task-F4-report.md (git-ignored, potrebbe mancare). Da rivedere: dialog modale del Magazzino copre il menu.
 
 ## Da fare
-- [ ] Revisione F4, poi riepilogo dell'ondata 0 a oakvx (schermate)
+- [ ] Revisione di F4 (PR aperta), poi riepilogo dell'ondata 0 a oakvx (schermate)
 - [ ] Ondata 1: task 1-6 di `2026-12-05-fuori-orario-personale.md`, con `creaScena`/`inchiostro` di `assets/nero/scena.js`
 - [ ] Ondata 2: task 2.1-2.6
 - [ ] Ondata 3: task 3.1-3.15 (3.15 cursori condivisi: APPROVATO da oakvx, aggiornare testo Privacy)

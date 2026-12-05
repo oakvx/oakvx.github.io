@@ -18,7 +18,7 @@
     {headline:'AUTHORIZATION / 03', text:'Hai approvato la procedura di questa simulazione. La macchina è pronta, ma non ha ancora premuto niente.', action:'SIMULA ESECUZIONE', label:'AUTHORIZED'},
     {headline:'VERIFICATION / 04', text:'Procedura simulata: titolo aggiornato, salvataggio effettuato, stato confrontato. Non è stato toccato il tuo PC.', action:'RICOMINCIA', label:'VERIFIED'}
   ];
-  let stage = 0, busy = false, threeUpdate = null;
+  let stage = 0, busy = false, threeUpdate = null, executionToken = 0;
   let startTime = performance.now();
 
   function updateClock() {
@@ -52,6 +52,7 @@
   function goNext() {
     if (busy) return;
     if (stage === 4) {
+      executionToken++;
       stage = 0;
       startTime = performance.now();
       renderDemo();
@@ -62,7 +63,9 @@
       button.disabled = true;
       qs('#demo-button-text').textContent = 'VERIFICA IN CORSO…';
       qs('#demo-window-stage').textContent = 'EXECUTING…';
+      const token = ++executionToken;
       window.setTimeout(() => {
+        if (token !== executionToken) return;
         stage = 4;
         busy = false;
         button.disabled = false;
@@ -75,7 +78,7 @@
   }
   button.addEventListener('click', goNext);
   reset.addEventListener('click', () => {
-    busy = false; stage = 0; button.disabled = false; startTime = performance.now();
+    executionToken++; busy = false; stage = 0; button.disabled = false; startTime = performance.now();
     renderDemo();
   });
   renderDemo();
@@ -308,7 +311,7 @@
     const halo=new THREE.Mesh(new THREE.PlaneGeometry(14,11),new THREE.ShaderMaterial({
       uniforms:haloUniforms,transparent:true,depthWrite:false,side:THREE.DoubleSide,
       vertexShader:'varying vec2 vUv; void main(){vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-      fragmentShader:'uniform float uTime; uniform vec3 uColor; varying vec2 vUv; void main(){vec2 p=vUv-.5;float r=length(p*vec2(.88,1.13));float a=atan(p.y,p.x);float warp=.06*sin(8.0*a+uTime*.22)*sin(11.0*r-uTime*.19);float halo=exp(-pow((r-.31-warp)*7.5,2.0))*.13;float core=exp(-r*r*16.)*.09;gl_FragColor=vec4(uColor,(halo+core)*smoothstep(.82,.24,r));}'
+      fragmentShader:'uniform float uTime; uniform vec3 uColor; varying vec2 vUv; void main(){vec2 p=vUv-.5;float r=length(p*vec2(.88,1.13));float a=atan(p.y,p.x);float warp=.06*sin(8.0*a+uTime*.22)*sin(11.0*r-uTime*.19);float halo=exp(-pow((r-.31-warp)*7.5,2.0))*.13;float core=exp(-r*r*16.)*.09;gl_FragColor=vec4(uColor,(halo+core)*(1.0-smoothstep(.24,.82,r)));}'
     }));
     halo.position.set(.8,.4,-5.5);scene.add(halo);
 

@@ -2439,3 +2439,24 @@ html.calm .matita path { animation: none; stroke-dasharray: none; stroke-dashoff
 }
 .chi-apertura__nota { grid-column: 1 / span 6; align-self: start; max-width: 18rem; margin-left: 2rem; }
 @media (max-width: 720px) { .chi-apertura__nota { grid-column: 1 / -1; } }
+
+/* --------------------------------------------------------------------------
+   Menu col tasto destro (menu-destro.js): sopra contenuto e testata, nessuna animazione in calma.
+   -------------------------------------------------------------------------- */
+.menu-destro {
+    position: fixed; z-index: 2500;
+    display: flex; flex-direction: column;
+    min-width: 12.5rem; padding: .35rem;
+    background: var(--superficie);
+    border: 1px solid var(--grafite);
+    animation: menu-destro-entra .12s ease-out;
+}
+.menu-destro button {
+    appearance: none; border: 0; background: none; cursor: pointer;
+    padding: .65rem .8rem; text-align: left; color: var(--bianco-80);
+}
+.menu-destro button:hover, .menu-destro button:focus-visible { background: var(--grafite); color: var(--bianco); }
+.menu-destro button:focus-visible { outline: 2px solid var(--cremisi); outline-offset: -2px; }
+@keyframes menu-destro-entra { from { opacity: 0; transform: translateY(-3px); } }
+.calm .menu-destro, .paused .menu-destro { animation: none; }
+@media (prefers-reduced-motion: reduce) { .menu-destro { animation: none; } }

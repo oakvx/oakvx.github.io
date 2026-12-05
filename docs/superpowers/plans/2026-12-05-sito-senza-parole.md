@@ -57,7 +57,7 @@
 **Interfaces:**
 - Produces, in `window.OAKVX.calcoli`:
   - `smorza(attuale: number, meta: number, dt: number, k: number): number` = `attuale + (meta - attuale) * (1 - Math.exp(-dt * k))`.
-  - `progresso(top: number, altezza: number, vh: number): number`: 0 quando `top >= vh`, 1 quando `top + altezza <= 0`, lineare in mezzo.
+  - `progresso(top: number, altezza: number, vh: number): number` = `(vh - top) / (vh + altezza)` limitato a [0, 1]: 0 quando `top >= vh`, 1 quando `top + altezza <= 0`.
   - `rumore(seme: number, t: number): number`: rumore morbido deterministico in [-1, 1] (valori casuali sui numeri interi, interpolazione a coseno).
   - `seme(testo: string): number`: intero senza segno a 32 bit, stabile, diverso per testi diversi.
 - Produces, in `assets/nero/scena.js` (ES, `import * as THREE from 'three'`):
@@ -67,7 +67,7 @@
 
 - [ ] **Step 1: Scrivi i test dei calcoli** (`test/sito/calcoli.test.mjs`):
   - `smorza(0, 10, 0, 6) === 0`; `smorza(0, 10, 100, 6)` è circa 10 (differenza minore di 1e-6); `smorza(0, 10, .1, 6) < smorza(0, 10, .2, 6)`.
-  - `progresso(900, 300, 900) === 0`; `progresso(-300, 300, 900) === 1`; `progresso(300, 300, 900)` è 0.5 entro 0.01 quando l'elemento di altezza 300 e `vh` 900 è a metà (usa il valore che la tua formula dà e fissalo, ma deve restare in [0, 1] e crescere al diminuire di `top`); valori fuori scala limitati a 0 e 1.
+  - `progresso(900, 300, 900) === 0`; `progresso(-300, 300, 900) === 1`; `progresso(300, 300, 900) === 0.5`; `progresso(2000, 300, 900) === 0` e `progresso(-2000, 300, 900) === 1` (limitati).
   - `rumore(7, 1.3) === rumore(7, 1.3)`; per `t` da 0 a 20 a passi di 0.37 il valore sta in [-1, 1]; `Math.abs(rumore(7, 2) - rumore(7, 2.001)) < 0.01`; `rumore(7, 2) !== rumore(8, 2)`.
   - `seme('a') === seme('a')`; `seme('a') !== seme('b')`; `seme('')` è un intero senza segno.
 

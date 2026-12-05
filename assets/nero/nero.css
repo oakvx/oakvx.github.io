@@ -25,6 +25,11 @@
     font-weight: 400; font-style: normal; font-display: swap;
 }
 @font-face {
+    font-family: "Nero Mano";
+    src: url('fonts/ReenieBeanie.woff2') format('woff2');
+    font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
     font-family: "Nero Mono";
     src: url('../cascadia-code.woff2') format('woff2');
     font-weight: 200 700; font-style: normal; font-display: swap;
@@ -78,7 +83,7 @@ html {
 body {
     margin: 0;
     min-height: 100vh;
-    background: var(--nero);
+    /* senza sfondo proprio: il nero è su html, così la scia (z-index -1) resta visibile */
     color: var(--bianco);
     font: 400 clamp(1rem, .9rem + .2vw, 1.125rem)/1.6 var(--sans);
     font-stretch: 100%;
@@ -114,6 +119,9 @@ body::after {
     background-position: var(--bordo) calc(var(--testata) - 1px);
 }
 @media (max-width: 900px) { body::after { --passo: 80px; } }
+
+/* Scia del cursore: z-index negativo, quindi dietro a qualunque contenuto, mai sopra il testo. */
+.scia { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 
 img, svg, canvas, video { display: block; max-width: 100%; }
 img { height: auto; }
@@ -2370,3 +2378,64 @@ p em, li em, dd em { font-weight: 650; }
 .copiato { animation: pagina-entra .15s ease-out both; }
 @keyframes segno-disegna { to { stroke-dashoffset: 0; } }
 [data-vivo] { font-variant-numeric: tabular-nums; }
+
+/* --------------------------------------------------------------------------
+   Matita: contorni, sottolineature e note disegnati a mano (matita.js).
+   Il tratto è decorativo (aria-hidden); senza JavaScript restano i bordi di prima.
+   -------------------------------------------------------------------------- */
+[data-matita], [data-matita-sotto], [data-matita-nota], .sezione-titolo em { position: relative; }
+.matita {
+    position: absolute; z-index: 0;
+    pointer-events: none; overflow: visible; max-width: none;
+    /* un svg è un elemento sostituito: inset da solo non lo allarga */
+    left: calc(-1 * var(--matita-x, 0px)); top: calc(-1 * var(--matita-y, 0px));
+    width: calc(100% + 2 * var(--matita-x, 0px)); height: calc(100% + 2 * var(--matita-y, 0px));
+}
+.matita--sotto, .matita--nota { left: 0; top: 0; width: 1px; height: 1px; }
+.matita-filtri { position: absolute; width: 0; height: 0; overflow: hidden; }
+.matita path {
+    fill: none;
+    stroke: var(--matita-colore, rgb(232 230 225 / .72));
+    stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    filter: url(#matita-grana);
+}
+/* a riposo il tratto è pieno: il tratteggio (pathLength 1) serve solo per l'attesa e il disegno */
+.matita--attesa path, .matita--disegna path { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.matita--disegna path {
+    animation: matita-disegna .7s var(--entra) both;
+    animation-delay: calc(var(--matita-ritardo, 0ms) + var(--passata, 0) * 140ms);
+}
+@keyframes matita-disegna { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.matita--passaggio { opacity: 0; transition: opacity .2s; }
+:is(a:hover, a:focus-visible) .matita--passaggio { opacity: 1; }
+html.calm .matita path { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
+
+/* margini della pillola intorno a ciascun elemento della testata */
+.testata__marchio { --matita-x: .7rem; --matita-y: .45rem; }
+.lingue { --matita-x: .45rem; --matita-y: 0px; }
+.testata__indice { --matita-x: .6rem; --matita-y: .1rem; }
+.testata__azioni:has([data-matita-pronta]) { gap: clamp(1.35rem, calc(var(--u) * 2.6), 2.4rem); }
+.testata__magazzino { --matita-colore: rgb(255 90 104 / .85); }
+.testata__magazzino[data-matita-pronta] { border-color: transparent; border-radius: 999px; }
+.su-chiaro .testata { --matita-colore: rgb(17 17 17 / .7); }
+
+/* note scritte a mano */
+.nota-matita {
+    font: 400 1.4rem/1.05 "Nero Mano", "Bradley Hand", "Segoe Print", cursive;
+    color: var(--cremisi-testo);
+    letter-spacing: .01em;
+    rotate: -3deg;
+    margin: 0;
+}
+.muro__titolo { position: relative; }
+.muro__nota {
+    /* dentro il titolo, appena sopra la fine del nome: ripete il testo nascosto del titolo, quindi aria-hidden */
+    --matita-colore: rgb(17 17 17 / .7);
+    position: absolute; right: 0; bottom: 100%;
+    width: max-content; max-width: 14rem;
+    white-space: normal;
+    color: #A3101D; /* 6,8:1 sulla carta */
+}
+.chi-apertura__nota { grid-column: 1 / span 6; align-self: start; max-width: 18rem; margin-left: 2rem; }
+@media (max-width: 720px) { .chi-apertura__nota { grid-column: 1 / -1; } }

@@ -34,8 +34,8 @@
     }
 
     /* ------------------------------------------------ la trama: la maiolica
-       Una sola piastrella (vedi /crediti/), posata ovunque. Ognuna girata a caso e con lo smalto un po' diverso,
-       come un pavimento vero: gli angoli si incontrano e chiudono il disegno fra vicine. */
+       Una sola piastrella (vedi /crediti/), posata ovunque. Specchiata a coppie perché gli angoli si incontrino e chiudano il disegno fra vicine,
+       ognuna con lo smalto un po' diverso, come un pavimento vero. */
     const radiceArte = (doc.querySelector('script[src*="piastrelle.js"]') || {}).src || '';
     const FOTO = [radiceArte.replace(/piastrelle\.js.*$/, 'arte/maiolica.webp')];
     let foto = null;
@@ -55,7 +55,8 @@
             const x = k * t + f / 2, y = r * t + f / 2, l = t - f;
             g.save();
             g.translate(x + l / 2, y + l / 2);
-            g.rotate(Math.floor(caso() * 4) * Math.PI / 2);
+            // il disegno parte dall'angolo in basso a sinistra: si specchia a coppie, così i quattro angoli si incontrano in una rosetta
+            g.scale(k % 2 ? 1 : -1, r % 2 ? -1 : 1);
             g.drawImage(foto[0], -l / 2, -l / 2, l, l);
             g.restore();
             // smalto: chi più chiaro, chi più cotto

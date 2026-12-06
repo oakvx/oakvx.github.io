@@ -1030,7 +1030,7 @@ window.OAKVX_EN = {
     'fo.g4spoiler': 'The whole game you blame something monstrous for her parents’ death. In the end you find out she killed them.',
     'fo.g5alt': 'Sally Face cover',
     'fo.g5': 'Five episodes, a kid with a prosthetic mask and an apartment block full of secrets. Every episode adds a piece and changes the meaning of the ones before. I still haven’t got over the ending.',
-    'fo.g5spoiler': 'Sal does everything he can, to the very end, to stop what’s happening. And they kill him anyway.',
+    'fo.g5spoiler': 'Sal, Larry and the others uncover the cult hiding in the Addison Apartments and stop it. But the murders get pinned on Sal: he’s convicted and ends up in the electric chair.',
     'fo.spoiler': 'Spoiler',
     'fo.gitTitle': 'Commits, <em>since day one.</em>',
     'fo.gitText': 'The total of public commits attributed to <a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">@oakvx</a> and <a class="filo" href="https://github.com/oakvxish" target="_blank" rel="noopener noreferrer">@oakvxish</a>, read live from GitHub.',

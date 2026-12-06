@@ -13,13 +13,13 @@
     position: relative;
     min-height: 100vh;
     padding: calc(var(--testata) + clamp(1rem, 2.5vw, 2.2rem)) var(--bordo) clamp(3rem, 6vw, 5rem);
-    /* maioliche di Caltagirone (piastrelle.js); senza script, una delle due piastrelle in fila, con la fuga */
+    /* la maiolica (piastrelle.js); senza script, la stessa piastrella in fila, con la fuga */
     --piastrella: 96px;
     background-color: #b5ab9a;
     background-image:
         linear-gradient(to right, #b5ab9a 2px, transparent 2px),
         linear-gradient(to bottom, #b5ab9a 2px, transparent 2px),
-        url("arte/maiolica-a.webp");
+        url("arte/maiolica.webp");
     background-size: var(--piastrella) var(--piastrella);
     color: var(--inchiostro);
     isolation: isolate;

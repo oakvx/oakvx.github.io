@@ -32,7 +32,7 @@
         if (!matchMedia('(pointer: fine)').matches) return;
         const root = document.documentElement;
         const lingua = () => (root.lang === 'en' ? 'en' : 'it');
-        const calmo = () => root.classList.contains('calm');
+        const calmo = () => root.classList.contains('paused');
         let menu = null, precedente = null;
 
         const emailPagina = () => {
@@ -110,6 +110,7 @@
 
         document.addEventListener('contextmenu', e => {
             if (e.shiftKey || e.defaultPrevented) return;
+            if (document.querySelector('dialog[open]:modal')) return;
             const t = e.target;
             if (t.closest && t.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return;
             if (t.isContentEditable) return;

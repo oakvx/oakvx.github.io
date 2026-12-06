@@ -1028,7 +1028,7 @@ window.OAKVX_EN = {
     'fo.g4': 'It messes with your head from start to finish. I fell for it right up to the last scene.',
     'fo.g4spoiler': 'For the whole game you think something killed her parents; in the end you find out it was her.',
     'fo.g5': 'This one plays with your head too, and wins. I still haven’t got over the ending.',
-    'fo.g5spoiler': 'Sal does everything right up to the end, and gets killed anyway.',
+    'fo.g5spoiler': 'Sal does everything he can, to the very end, and gets killed anyway.',
     'fo.spoiler': 'Spoiler',
     'fo.gitTitle': 'Commits, <em>since day one.</em>',
     'fo.gitText': 'The total of public commits attributed to <a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">@oakvx</a> and <a class="filo" href="https://github.com/oakvxish" target="_blank" rel="noopener noreferrer">@oakvxish</a>, read live from GitHub.',

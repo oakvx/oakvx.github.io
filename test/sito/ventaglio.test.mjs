@@ -177,3 +177,10 @@ for (const [file, en] of [['fuori-orario/index.html', false], ['en/fuori-orario/
         assert.ok(!/ferrari|genitori|parents/i.test(frase));
     });
 }
+
+test('nero.css: gli stili delle carte restano dentro il ventaglio (le sezioni .gioco del Magazzino non li prendono)', () => {
+    const css = leggi('assets/nero/nero.css').replace(/\/\*[\s\S]*?\*\//g, '');
+    const selettori = [...css.matchAll(/([^{}]+)\{[^{}]*\}/g)].flatMap(m => m[1].split(',').map(s => s.trim()));
+    const fuori = selettori.filter(s => /\.gioco/.test(s) && !/\.ventaglio/.test(s) && !/\.gioco:where\(:not\(\[data-gioco\]\)\)/.test(s));
+    assert.equal(J(fuori), J([]));
+});

@@ -11,7 +11,15 @@ Piano: `docs/superpowers/plans/2026-12-05-sito-senza-parole.md`. Si esegue con s
 ## Da fare
 - [x] Revisione di F4. [ ] Riepilogo dell'ondata 0 a oakvx (schermate)
 - [x] Ondata 1 (task 1-6 di `2026-12-05-fuori-orario-personale.md`): disco 3D nel Magazzino (Last.fm con ripiego), ventaglio 3D dei 5 giochi con spoiler, blocco Adesso, frase Sicilia/Motor Valley, verifica a occhio. Commit d465fde..c787048, ogni task rivisto.
-- [ ] Ondata 1, chiusura: leggere la revisione finale (`.superpowers/sdd/2026-12-05-fuori-orario-personale/final-review.md`, git-ignored: se manca, rifare la revisione su e107ac9..HEAD), una sola ondata di correzioni, e nella stessa collegare le copertine `assets/fuori-orario/fran-bow.jpg` e `sally-face.jpg` (già committate, a033aa8) alle carte in `scripts/pagine/corpi/fuori-orario.html`. Poi PR e merge.
+- [x] Revisione finale dell'ondata 1 (e107ac9..c787048): pronta per il merge, nessun problema critico o importante. Minori da correggere in una sola ondata:
+  - M1 (prima di inserire la chiave Last.fm): il disco ricarica la copertina a ogni giro di 60 s anche se non è cambiata (errore CORS ripetuto in console); saltare URL uguali o già falliti e trattare la stella grigia di Last.fm come "nessuna copertina".
+  - M2: "Ferma il disco" ferma la rotazione ma la scena continua a disegnare ogni fotogramma.
+  - M3: senza JS il disco è un pulsante che non fa niente; con movimento ridotto e senza JS il disco piatto gira.
+  - M4: a 1440 px il disco copre parte della riga TikTok e va sotto il footer; commento sullo z-index in `disco.css` sbagliato.
+  - M5: su telefono il disco misura l'avviso durante l'animazione d'ingresso, sovrapposizione di circa 10 px.
+  - M6: passando sul ventaglio la nota viene riletta dagli screen reader a ogni passaggio.
+  - M7: helper `j` inutilizzato in `test/sito/magazzino-disco.test.mjs`.
+- [ ] Ondata 1, chiusura: una sola ondata di correzioni per M1-M7, e nella stessa collegare le copertine `assets/fuori-orario/fran-bow.jpg` e `sally-face.jpg` (già committate, a033aa8) alle carte in `scripts/pagine/corpi/fuori-orario.html`. Poi PR e merge.
 - [ ] Da chiedere a oakvx: disco più piccolo o nascosto su telefono? Carte del ventaglio a 390 px (~124 px) vanno bene? Note di Fran Bow / Sally Face approvate?
 - [ ] Ondata 2: task 2.1-2.6
 - [ ] Ondata 3: task 3.1-3.15 (3.15 cursori condivisi: APPROVATO da oakvx, aggiornare testo Privacy)

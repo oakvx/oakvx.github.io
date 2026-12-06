@@ -1,5 +1,5 @@
 /* Le piastrelle dietro il Magazzino: siamo a Sassuolo, il pavimento non poteva essere di cartone.
-   Maioliche siciliane vere, di Caltagirone, perché se si fanno le cose si fanno colorate.
+   Una maiolica blu e bianca vera, perché se si fanno le cose si fanno colorate.
    - la trama (8×8 piastrelle, ognuna girata e smaltata un po' diversa) si compone una volta su un canvas e si ripete
    - ogni tanto una piastrella in vista si crepa, o fa un giro su se stessa; dopo un po' quella crepata la cambiano
    - un clic su una piastrella scoperta la fa girare
@@ -33,12 +33,11 @@
         };
     }
 
-    /* ------------------------------------------------ la trama: maioliche vere
-       Due piastrelle della scalinata di Santa Maria del Monte a Caltagirone (foto di Andrew Malone,
-       CC BY 2.0: vedi /crediti/), posate a scacchiera. Ognuna girata a caso e con lo smalto un po' diverso,
+    /* ------------------------------------------------ la trama: la maiolica
+       Una sola piastrella (vedi /crediti/), posata ovunque. Ognuna girata a caso e con lo smalto un po' diverso,
        come un pavimento vero: gli angoli si incontrano e chiudono il disegno fra vicine. */
     const radiceArte = (doc.querySelector('script[src*="piastrelle.js"]') || {}).src || '';
-    const FOTO = ['a', 'b'].map(k => radiceArte.replace(/piastrelle\.js.*$/, `arte/maiolica-${k}.webp`));
+    const FOTO = [radiceArte.replace(/piastrelle\.js.*$/, 'arte/maiolica.webp')];
     let foto = null;
     const carica = src => new Promise((ok, no) => { const i = new Image(); i.decoding = 'async'; i.onload = () => ok(i); i.onerror = no; i.src = src; });
 
@@ -57,7 +56,7 @@
             g.save();
             g.translate(x + l / 2, y + l / 2);
             g.rotate(Math.floor(caso() * 4) * Math.PI / 2);
-            g.drawImage(foto[(k + r) % 2], -l / 2, -l / 2, l, l);
+            g.drawImage(foto[0], -l / 2, -l / 2, l, l);
             g.restore();
             // smalto: chi più chiaro, chi più cotto
             const v = caso();

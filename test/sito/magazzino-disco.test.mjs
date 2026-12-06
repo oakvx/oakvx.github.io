@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { carica } from './carica.mjs';
 
 const { disco: D } = await carica('assets/magazzino/disco.js');
@@ -64,4 +65,40 @@ test('quandoFa: it e en', () => {
     assert.equal(D.quandoFa(1000, 1000 + 5 * 60, 'en'), '5 min ago');
     assert.equal(D.quandoFa(1000, 1000 + 3 * 3600, 'en'), '3 h ago');
     assert.equal(D.quandoFa(1000, 1000 + 2 * 86400, 'en'), '2 d ago');
+});
+
+test('daRipiego: ascolti.json già pronto, vuoto o sporco', () => {
+    assert.equal(JSON.stringify(D.daRipiego({ inAscolto: false, brani: [] })), JSON.stringify({ inAscolto: false, brani: [] }));
+    assert.equal(JSON.stringify(D.daRipiego(null)), JSON.stringify({ inAscolto: false, brani: [] }));
+    const r = D.daRipiego({ inAscolto: true, brani: [{ titolo: 'A', artista: 'X', ts: 5 }, { artista: 'senza titolo' }, null] });
+    assert.equal(r.inAscolto, true);
+    assert.equal(JSON.stringify(r.brani), JSON.stringify([{ titolo: 'A', artista: 'X', copertina: null, ts: 5 }]));
+    assert.equal(D.daRipiego({ inAscolto: true, brani: [] }).inAscolto, false);
+});
+
+/* markup del disco nelle pagine generate */
+const leggi = f => readFileSync(new URL('../../' + f, import.meta.url), 'utf8');
+
+for (const [file, base] of [['magazzino/index.html', '../assets/'], ['en/magazzino/index.html', '/assets/']]) {
+    test(`${file}: markup del disco, script e stili`, () => {
+        const html = leggi(file);
+        for (const c of ['data-disco', 'data-disco-apri', 'data-disco-tela', 'aria-controls="disco-pannello"', 'magazzino/disco.js', 'magazzino/disco.css', 'data-ripiego=', 'data-lastfm-user=""', 'data-lastfm-key=""']) assert.ok(html.includes(c), c);
+        assert.ok(html.includes(`<script type="module" src="${base}magazzino/disco3d.js"`), 'modulo della scena');
+        assert.ok(html.includes(`data-ripiego="${base}magazzino/ascolti.json"`), 'ripiego');
+        const bottone = html.match(/<button[^>]*data-disco-apri[^>]*>/)?.[0] || '';
+        assert.ok(bottone.includes('aria-expanded="false"'), 'aria-expanded');
+        const pannello = html.match(/<div[^>]*id="disco-pannello"[^>]*>/)?.[0] || '';
+        assert.ok(/\shidden[\s>]/.test(pannello), 'pannello nascosto');
+        for (const c of ['data-disco-titolo', 'data-disco-artista', 'data-disco-quando', 'data-disco-lista', 'data-disco-ferma', 'class="disco__vinile"', 'class="disco__copertina"', 'class="disco__braccio"']) assert.ok(html.includes(c), c);
+        // il modulo della scena viene dopo disco.js
+        assert.ok(html.indexOf('magazzino/disco3d.js') > html.indexOf('magazzino/disco.js'));
+    });
+}
+
+test('en/magazzino: i testi del disco sono tradotti', () => {
+    const html = leggi('en/magazzino/index.html');
+    const disco = html.slice(html.indexOf('<aside class="disco"'), html.indexOf('</aside>', html.indexOf('<aside class="disco"')));
+    assert.ok(disco.length > 0);
+    for (const it of ['In ascolto adesso', 'Ultimo ascolto', 'Prima di questo', 'Ferma il disco', 'Ultimi ascolti', 'Nessun ascolto']) assert.ok(!disco.includes(it), it);
+    for (const en of ['Now playing', 'Last played']) assert.ok(disco.includes(en), en);
 });

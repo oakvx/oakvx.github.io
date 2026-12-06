@@ -5,54 +5,48 @@ import { carica } from './carica.mjs';
 
 const { disco: D } = await carica('assets/magazzino/disco.js');
 
-test('urlLastfm: metodo, utente, chiave, formato e limite, con codifica', () => {
-    const u = D.urlLastfm('u', 'k');
-    for (const parte of ['method=user.getrecenttracks', 'user=u', 'api_key=k', 'format=json', 'limit=6']) assert.ok(u.includes(parte), parte);
-    assert.ok(D.urlLastfm('u', 'k', 3).includes('limit=3'));
-    const c = D.urlLastfm('a b&c', 'k');
-    assert.ok(c.includes('user=a%20b%26c') || c.includes('user=a+b%26c'));
-    assert.ok(!c.includes('a b&c'));
+test('urlAscolti e urlInCorso: utente codificato, limite, nessuna chiave', () => {
+    const u = D.urlAscolti('u');
+    assert.ok(u.startsWith('https://api.listenbrainz.org/1/user/u/listens'));
+    assert.ok(u.includes('count=6'));
+    assert.ok(D.urlAscolti('u', 3).includes('count=3'));
+    const c = D.urlAscolti('a b&c');
+    assert.ok(c.includes('a%20b%26c') && !c.includes('a b&c'));
+    assert.ok(!/api_key|token/.test(u));
+    assert.equal(D.urlInCorso('u'), 'https://api.listenbrainz.org/1/user/u/playing-now');
 });
 
-const traccia = (titolo, artista, extra = {}) => ({ name: titolo, artist: { '#text': artista }, image: [{ size: 'small', '#text': 's.png' }, { size: 'large', '#text': 'l.png' }], ...extra });
+const MBID = '0a1b2c3d-0000-4000-8000-0123456789ab';
+const lb = (titolo, artista, extra = {}) => ({ listened_at: 1700000000, track_metadata: { track_name: titolo, artist_name: artista, ...extra } });
+const risposta = (...listens) => ({ payload: { count: listens.length, listens } });
 
-test('leggiAscolti: tre brani, il primo in corso', () => {
-    const r = D.leggiAscolti({ recenttracks: { track: [
-        traccia('A', 'X', { '@attr': { nowplaying: 'true' } }),
-        traccia('B', 'Y', { date: { uts: '1700000000' } }),
-        { ...traccia('C', 'Z', { date: { uts: '1699999000' } }), image: [{ size: 'large', '#text': '' }] }
-    ] } });
+test('leggiAscolti: il brano in corso viene prima degli ultimi ascolti', () => {
+    const r = D.leggiAscolti(
+        risposta(lb('B', 'Y'), { ...lb('C', 'Z', { mbid_mapping: { caa_release_mbid: MBID } }), listened_at: 1699999000 }),
+        risposta({ track_metadata: { track_name: 'A', artist_name: 'X' }, playing_now: true }));
     assert.equal(r.inAscolto, true);
     assert.equal(r.brani.length, 3);
+    assert.equal(r.brani[0].titolo, 'A');
+    assert.equal(r.brani[0].artista, 'X');
     assert.equal(r.brani[0].ts, null);
     assert.equal(r.brani[1].ts, 1700000000);
-    assert.equal(r.brani[0].artista, 'X');
-    assert.equal(r.brani[0].titolo, 'A');
-    assert.equal(r.brani[0].copertina, 'l.png');
-    assert.equal(r.brani[2].copertina, null);
+    assert.equal(r.brani[1].copertina, null);
+    assert.equal(r.brani[2].copertina, `https://coverartarchive.org/release/${MBID}/front-250`);
 });
 
-test('leggiAscolti: la stella grigia di Last.fm vale come nessuna copertina', () => {
-    const stella = 'https://lastfm.freetls.fastly.net/i/u/174s/2a96cbd8b46e442fc41c2b86b821562f.png';
-    const r = D.leggiAscolti({ recenttracks: { track: [{ ...traccia('A', 'X', { date: { uts: '5' } }), image: [{ size: 'large', '#text': stella }] }] } });
+test('leggiAscolti: una copertina con mbid strano non diventa un indirizzo', () => {
+    const r = D.leggiAscolti(risposta(lb('A', 'X', { mbid_mapping: { caa_release_mbid: '../x' } })), null);
     assert.equal(r.brani[0].copertina, null);
-    const f = D.daRipiego({ brani: [{ titolo: 'A', artista: 'X', copertina: stella }] });
-    assert.equal(f.brani[0].copertina, null);
-});
-
-test('leggiAscolti: un solo track come oggetto', () => {
-    const r = D.leggiAscolti({ recenttracks: { track: traccia('A', 'X', { date: { uts: '5' } }) } });
-    assert.equal(r.brani.length, 1);
 });
 
 test('leggiAscolti: risposte vuote o rotte non lanciano', () => {
-    for (const x of [{ recenttracks: { track: [] } }, {}, null, { error: 6 }]) {
-        assert.equal(JSON.stringify(D.leggiAscolti(x)), JSON.stringify({ inAscolto: false, brani: [] }));
+    for (const x of [risposta(), {}, null, { error: 'x' }, { payload: {} }]) {
+        assert.equal(JSON.stringify(D.leggiAscolti(x, x)), JSON.stringify({ inAscolto: false, brani: [] }));
     }
 });
 
 test('leggiAscolti: senza brano in corso il primo ha il suo ts', () => {
-    const r = D.leggiAscolti({ recenttracks: { track: [traccia('B', 'Y', { date: { uts: '1700000000' } })] } });
+    const r = D.leggiAscolti(risposta(lb('B', 'Y')), risposta());
     assert.equal(r.inAscolto, false);
     assert.equal(typeof r.brani[0].ts, 'number');
 });
@@ -89,7 +83,7 @@ const leggi = f => readFileSync(new URL('../../' + f, import.meta.url), 'utf8');
 for (const [file, base] of [['magazzino/index.html', '../assets/'], ['en/magazzino/index.html', '/assets/']]) {
     test(`${file}: markup del disco, script e stili`, () => {
         const html = leggi(file);
-        for (const c of ['data-disco', 'data-disco-apri', 'data-disco-tela', 'aria-controls="disco-pannello"', 'magazzino/disco.js', 'magazzino/disco.css', 'data-ripiego=', 'data-lastfm-user="oakvx"', 'data-lastfm-key=""']) assert.ok(html.includes(c), c);
+        for (const c of ['data-disco', 'data-disco-apri', 'data-disco-tela', 'aria-controls="disco-pannello"', 'magazzino/disco.js', 'magazzino/disco.css', 'data-ripiego=', 'data-listenbrainz-user="oakvx"']) assert.ok(html.includes(c), c);
         assert.ok(html.includes(`<script type="module" src="${base}magazzino/disco3d.js"`), 'modulo della scena');
         assert.ok(html.includes(`data-ripiego="${base}magazzino/ascolti.json"`), 'ripiego');
         const bottone = html.match(/<button[^>]*data-disco-apri[^>]*>/)?.[0] || '';

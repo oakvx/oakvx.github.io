@@ -1103,7 +1103,7 @@ window.OAKVX_EN = {
     'pv.store7': 'You can delete all of it from your browser settings: the site keeps working.',
     'pv.thirdTitle': 'Who else sees the visit',
     'pv.third1': 'The site is hosted on GitHub Pages: like any server, GitHub receives your IP address and the technical details of the request (<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>).',
-    'pv.third2': 'Some public data is requested straight from your browser: <code>api.github.com</code> for commits and statistics, <code>api.open-meteo.com</code> for the Sassuolo weather at the top. These services also see your IP address and browser, but not your location: the coordinates sent are Sassuolo’s.',
+    'pv.third2': 'Some public data is requested straight from your browser: <code>api.github.com</code> for commits and statistics, <code>api.open-meteo.com</code> for the Sassuolo weather at the top and, in the Warehouse, <code>api.listenbrainz.org</code> and <code>coverartarchive.org</code> for the record showing the last track played. These services also see your IP address and browser, but not your location: the coordinates sent are Sassuolo’s.',
     'pv.fileTitle': 'Files you open here',
     'pv.file1': 'The Spotify zip you give to <a href="../magazzino/wrapped/">Wrapped</a> is opened and counted by your browser. It is not uploaded anywhere, not saved, and it is gone when you close the page. The card images are made on your device too.',
     'pv.mailTitle': 'If you write to me',

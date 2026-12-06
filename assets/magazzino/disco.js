@@ -15,6 +15,10 @@
         return `https://ws.audioscrobbler.com/2.0/?${q}`;
     }
 
+    /** Last.fm manda questa stella grigia quando un brano non ha copertina: vale come nessuna copertina. */
+    const SEGNAPOSTO = '2a96cbd8b46e442fc41c2b86b821562f';
+    const copertinaVera = (u) => (u && !String(u).includes(SEGNAPOSTO) ? String(u) : null);
+
     /** Dalla risposta di Last.fm ai brani; il primo è quello in corso o l'ultimo ascoltato. */
     function leggiAscolti(risposta) {
         const vuoto = { inAscolto: false, brani: [] };
@@ -29,7 +33,7 @@
             return {
                 titolo: String(t.name),
                 artista: String((t.artist && (t.artist['#text'] || t.artist.name)) || ''),
-                copertina: img && img['#text'] ? img['#text'] : null,
+                copertina: copertinaVera(img && img['#text']),
                 ts: incorso ? null : (Number.isFinite(uts) ? uts : null)
             };
         });
@@ -59,7 +63,7 @@
     /** ascolti.json è già nella forma di leggiAscolti: si tengono solo i brani con un titolo. */
     function daRipiego(r) {
         const brani = (r && Array.isArray(r.brani) ? r.brani : []).filter(b => b && b.titolo).map(b => ({
-            titolo: String(b.titolo), artista: String(b.artista || ''), copertina: b.copertina || null, ts: Number.isFinite(b.ts) ? b.ts : null
+            titolo: String(b.titolo), artista: String(b.artista || ''), copertina: copertinaVera(b.copertina), ts: Number.isFinite(b.ts) ? b.ts : null
         }));
         return { inAscolto: !!(r && r.inAscolto) && brani.length > 0, brani };
     }
@@ -108,7 +112,10 @@
                 return li;
             }));
             const url = primo && primo.copertina ? primo.copertina : null;
-            if (url) { copertina.src = url; copertina.hidden = false; } else { copertina.removeAttribute('src'); copertina.hidden = true; }
+            // stesso indirizzo del giro scorso: l'immagine non si ricarica
+            if (url !== (radice.dataset.copertina || null)) {
+                if (url) { copertina.src = url; copertina.hidden = false; } else { copertina.removeAttribute('src'); copertina.hidden = true; }
+            }
             if (url) radice.dataset.copertina = url; else delete radice.dataset.copertina;
             radice.toggleAttribute('data-in-ascolto', !!(primo && dati.inAscolto));
             radice.dispatchEvent(new CustomEvent('oakvx:disco', { detail: { copertina: url, inAscolto: !!(primo && dati.inAscolto) } }));
@@ -155,6 +162,12 @@
             radice.style.removeProperty('--disco-su');
             const avviso = doc.querySelector('.mgp-avviso');
             if (!avviso) return;
+            // l'avviso entra con un'animazione: la misura giusta è a fine animazione
+            if (avviso.getAnimations && avviso.getAnimations().length && !avviso.dataset.discoAtteso) {
+                avviso.dataset.discoAtteso = '';
+                avviso.addEventListener('animationend', schiva, { once: true });
+                avviso.addEventListener('animationcancel', schiva, { once: true });
+            }
             const a = avviso.getBoundingClientRect(), d = radice.getBoundingClientRect();
             if (a.left < d.right && a.right > d.left && a.top < d.bottom) radice.style.setProperty('--disco-su', `${Math.ceil(d.bottom - a.top + 8)}px`);
         };

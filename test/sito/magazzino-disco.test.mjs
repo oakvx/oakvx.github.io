@@ -4,7 +4,6 @@ import { readFileSync } from 'node:fs';
 import { carica } from './carica.mjs';
 
 const { disco: D } = await carica('assets/magazzino/disco.js');
-const j = x => JSON.parse(JSON.stringify(x));
 
 test('urlLastfm: metodo, utente, chiave, formato e limite, con codifica', () => {
     const u = D.urlLastfm('u', 'k');
@@ -31,6 +30,14 @@ test('leggiAscolti: tre brani, il primo in corso', () => {
     assert.equal(r.brani[0].titolo, 'A');
     assert.equal(r.brani[0].copertina, 'l.png');
     assert.equal(r.brani[2].copertina, null);
+});
+
+test('leggiAscolti: la stella grigia di Last.fm vale come nessuna copertina', () => {
+    const stella = 'https://lastfm.freetls.fastly.net/i/u/174s/2a96cbd8b46e442fc41c2b86b821562f.png';
+    const r = D.leggiAscolti({ recenttracks: { track: [{ ...traccia('A', 'X', { date: { uts: '5' } }), image: [{ size: 'large', '#text': stella }] }] } });
+    assert.equal(r.brani[0].copertina, null);
+    const f = D.daRipiego({ brani: [{ titolo: 'A', artista: 'X', copertina: stella }] });
+    assert.equal(f.brani[0].copertina, null);
 });
 
 test('leggiAscolti: un solo track come oggetto', () => {

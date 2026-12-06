@@ -1826,19 +1826,12 @@ html.sparo-arrivo::after {
     border: 3px solid #050505; border-radius: 1cqh; background: #050505;
 }
 .ventaglio .gioco__copertina img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
-.ventaglio .gioco__copertina--testo {
-    display: flex; flex-direction: column; justify-content: center; padding: 0 1.8cqh;
-    background: radial-gradient(circle, rgb(232 230 225 / .14) 22%, transparent 24%) 0 0 / 2.4cqh 2.4cqh, #0c0c0c;
-    color: var(--bianco); font: 900 expanded 7.4cqh/.86 var(--sans); letter-spacing: -.04em; text-transform: uppercase;
-}
-.ventaglio .gioco:nth-child(4n + 4) .gioco__copertina--testo { background-color: #B3132A; }
-.ventaglio .gioco__copertina--testo b:last-child { color: var(--cremisi-testo); }
-.ventaglio .gioco:nth-child(4n + 4) .gioco__copertina--testo b:last-child { color: #0c0c0c; }
 .ventaglio .gioco__titolo { font: 900 expanded 4.6cqh/.95 var(--sans); letter-spacing: -.03em; }
 .ventaglio .gioco[aria-pressed="true"] { z-index: 2; transform: rotate(calc(var(--a, 0) * 1deg)) translateY(-9cqh); }
 .ventaglio .gioco:hover:not([aria-pressed="true"]), .ventaglio .gioco:focus-visible:not([aria-pressed="true"]) { transform: rotate(calc(var(--a, 0) * 1deg)) translateY(-4cqh); }
 .ventaglio .gioco:focus-visible { outline: 3px solid var(--cremisi-testo); outline-offset: 3px; }
 .calm .ventaglio .gioco { transition: none; }
+@media (prefers-reduced-motion: reduce) { .ventaglio .gioco { transition: none; } }
 /* con la scena pronta i <button> si nascondono senza sparire per tastiera e lettori di schermo */
 .ventaglio[data-3d] .gioco {
     position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; border: 0;

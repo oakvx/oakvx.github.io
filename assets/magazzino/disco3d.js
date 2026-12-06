@@ -208,16 +208,22 @@ function avviaDisco(radice) {
         py += ((sopraBottone ? ty : 0) - py) * k;
         if (!fermo()) { giro -= GIRO * dt; luceA += dt * 0.25; }
         applica();
+        // fermo e assestato: ridisegnato questo fotogramma, il ciclo si ferma finché qualcosa non lo risveglia
+        const assestato = Math.abs(p.inclina - inclina) + Math.abs(p.braccio - angolo) + Math.abs(px) + Math.abs(py) + Math.abs(sopraBottone ? tx - px : 0) + Math.abs(sopraBottone ? ty - py : 0) < 0.002;
+        return !(fermo() && assestato);
     });
+    const risveglia = () => s.risveglia();
+    new MutationObserver(risveglia).observe(radice, { attributes: true, attributeFilter: ['class'] });
 
     /* puntatore: piccola inclinazione verso il cursore */
     const muovi = (e) => {
+        risveglia();
         const r = bottone.getBoundingClientRect();
         tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1)) * PUNTATORE;
         ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1)) * PUNTATORE;
     };
     const entra = (e) => { if (e.pointerType !== 'touch') { sopraBottone = true; muovi(e); } };
-    const esce = () => { sopraBottone = false; };
+    const esce = () => { sopraBottone = false; risveglia(); };
     bottone.addEventListener('pointerenter', entra);
     bottone.addEventListener('pointermove', muovi);
     bottone.addEventListener('pointerleave', esce);
@@ -227,6 +233,8 @@ function avviaDisco(radice) {
     caricatore.setCrossOrigin('anonymous');
     let attesa = null;
     const copertina = (url) => {
+        // stesso indirizzo di prima (anche se non si è caricato): niente nuova richiesta né nuovo disegno
+        if ((url || null) === attesa) return;
         attesa = url || null;
         if (!url) { disegnaFaccia(g, null); faccia.needsUpdate = true; s.ridisegna(); return; }
         caricatore.load(url, (t) => {

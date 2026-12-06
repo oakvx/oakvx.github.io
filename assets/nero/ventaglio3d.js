@@ -348,14 +348,24 @@ async function avviaVentaglio(radice) {
         return hit ? { i: meshes.indexOf(hit.object), uv: hit.uv } : null;
     };
 
-    const segna = (i) => { if (i >= 0 && i !== scelta) bottoni[i].click(); };
+    /* il passaggio del mouse sceglie la carta ma non la annuncia: la nota si legge a voce solo con clic o tastiera */
+    const nota = radice.querySelector('[data-ventaglio-nota]');
+    const segna = (i, annuncia = true) => {
+        if (i < 0) return;
+        if (annuncia || !nota) { bottoni[i].click(); return; } // un clic su una carta già scelta dal passaggio rilegge la nota
+        if (i === scelta) return;
+        const vivo = nota.getAttribute('aria-live');
+        nota.setAttribute('aria-live', 'off');
+        bottoni[i].click();
+        setTimeout(() => nota.setAttribute('aria-live', vivo || 'polite'), 0);
+    };
     const muovi = (e) => {
         if (e.pointerType !== 'mouse') return;
         const h = colpisci(e);
         sopra = h ? h.i : -1;
         puntatore = { x: e.clientX, y: e.clientY, uv: h && h.uv };
         canvas.style.cursor = h ? 'pointer' : '';
-        if (h) segna(h.i);
+        if (h) segna(h.i, false);
     };
     const esce = () => { sopra = -1; puntatore = null; canvas.style.cursor = ''; };
     const tocca = (e) => { const h = colpisci(e); if (h) segna(h.i); };

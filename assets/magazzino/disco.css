@@ -1,9 +1,10 @@
 /* ==========================================================================
    Disco del Magazzino, in basso a sinistra: la scena three.js (disco3d.js) nel pulsante,
    sotto la versione piatta in CSS che resta finché la scena non mette data-3d.
-   z-index 840: sotto l'indice a tutto schermo (850), la testata (900), la saracinesca (950)
-   e le transizioni di pagina; l'avviso in basso al centro (2900) resta sopra, e se copre
-   il disco disco.js lo alza con --disco-su.
+   Sta dentro <main>, che fa da stacking context: lo z-index 840 conta solo tra i figli di
+   <main>, quindi il disco sta sopra al contenuto della pagina e finisce sotto il piè di pagina.
+   L'avviso in basso al centro (2900) è fuori da <main>; se copre il disco, disco.js lo alza
+   con --disco-su.
    ========================================================================== */
 
 .disco {
@@ -17,7 +18,7 @@
 }
 /* il messaggio "copiato" in basso al centro: sul telefono il disco gli fa spazio */
 @media (max-width: 40rem) {
-    body:has(> .avviso.visibile) .disco { translate: 0 -3.6rem; }
+    body:has(> .avviso.visibile) .disco { translate: 0 calc(-3.6rem - var(--disco-su, 0px)); }
 }
 
 .disco__piatto {
@@ -99,6 +100,13 @@ html.calm .disco__vinile, .disco--fermo .disco__vinile,
 html.calm .disco__vinile::before, .disco--fermo .disco__vinile::before,
 html.calm .disco__copertina, .disco--fermo .disco__copertina { animation: none; }
 html.calm .disco, html.calm .disco__braccio { transition: none; }
+/* senza JavaScript il pulsante non aprirebbe niente: il disco non si mostra */
+html:not(.js) .disco { display: none; }
+/* con la riduzione del movimento il disco piatto non gira nemmeno prima che lo script metta .calm */
+@media (prefers-reduced-motion: reduce) {
+    .disco__vinile::before, .disco__copertina { animation: none; }
+    .disco, .disco__braccio { transition: none; }
+}
 html.calm .disco__piatto .disco__braccio { rotate: 24deg; }
 html.calm .disco[data-in-ascolto] .disco__piatto::after { animation: none; }
 

@@ -37,9 +37,10 @@ export function creaScena(contenitore, opz = {}) {
         const dt = Math.min((ora - ultimo) / 1000, 0.05);
         ultimo = ora;
         t += dt;
-        funzione(dt, t);
+        const quieta = funzione(dt, t) === false;
         disegna();
-        raf = requestAnimationFrame(fotogramma);
+        // la funzione restituisce false quando la scena è ferma: si smette di ridisegnare finché non si chiama risveglia()
+        if (!quieta) raf = requestAnimationFrame(fotogramma);
     };
     const avvia = () => {
         if (raf || !funzione || !attivo()) return;
@@ -102,7 +103,7 @@ export function creaScena(contenitore, opz = {}) {
         canvas.remove();
     }
 
-    return { THREE, renderer, scena, camera, ciclo, ridisegna, distruggi };
+    return { THREE, renderer, scena, camera, ciclo, ridisegna, risveglia: aggiorna, distruggi };
 }
 
 /* Materiale a toni netti con contorno a copia rovesciata. */

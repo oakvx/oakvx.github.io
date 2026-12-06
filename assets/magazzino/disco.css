@@ -13,6 +13,7 @@
     translate: 0 calc(-1 * var(--disco-su, 0px));
     transition: translate .35s cubic-bezier(.2, .8, .2, 1);
     color: var(--bianco);
+    pointer-events: none; /* il riquadro è più grande del disco: gli angoli vuoti lasciano passare i clic */
 }
 /* il messaggio "copiato" in basso al centro: sul telefono il disco gli fa spazio */
 @media (max-width: 40rem) {
@@ -110,6 +111,7 @@ html.calm .disco[data-in-ascolto] .disco__piatto::after { animation: none; }
     background: var(--superficie); border: 1px solid var(--linea-forte); border-radius: 14px;
     box-shadow: 0 18px 40px -10px rgb(0 0 0 / .6);
     animation: disco-apri .22s cubic-bezier(.2, .8, .2, 1);
+    pointer-events: auto;
 }
 .disco__pannello[hidden] { display: none; }
 @keyframes disco-apri { from { opacity: 0; translate: 0 .5rem; } }

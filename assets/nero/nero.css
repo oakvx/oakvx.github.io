@@ -2534,3 +2534,6 @@ html.calm .matita path { animation: none; stroke-dasharray: none; stroke-dashoff
 .adesso__link { display: inline-block; margin-top: 1.5rem; }
 .pagina.orizzontale .oriz-nastro > .adesso { width: min(36rem, 40vw); }
 .pagina.orizzontale .adesso .sezione-titolo { font-size: clamp(2rem, 4.2vw, 3.6rem); }
+/* etichetta sopra il titolo, a colonna unica: testo e link partono dallo stesso filo del titolo */
+.pagina.orizzontale .adesso .sezione-testa { grid-template-columns: 1fr; }
+.pagina.orizzontale .adesso .sezione-testa > * { grid-column: 1 / -1; }

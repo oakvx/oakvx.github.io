@@ -184,3 +184,9 @@ test('nero.css: gli stili delle carte restano dentro il ventaglio (le sezioni .g
     const fuori = selettori.filter(s => /\.gioco/.test(s) && !/\.ventaglio/.test(s) && !/\.gioco:where\(:not\(\[data-gioco\]\)\)/.test(s));
     assert.equal(J(fuori), J([]));
 });
+
+test('nero.css: nel nastro orizzontale la testa di "Adesso" è a colonna unica, come quella dei giochi', () => {
+    const css = leggi('assets/nero/nero.css').replace(/\/\*[\s\S]*?\*\//g, '');
+    assert.match(css, /\.pagina\.orizzontale \.adesso \.sezione-testa\s*\{[^}]*grid-template-columns:\s*1fr/);
+    assert.match(css, /\.pagina\.orizzontale \.adesso \.sezione-testa > \*\s*\{[^}]*grid-column:\s*1 \/ -1/);
+});

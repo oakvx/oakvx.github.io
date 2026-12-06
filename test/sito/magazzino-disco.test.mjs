@@ -102,3 +102,9 @@ test('en/magazzino: i testi del disco sono tradotti', () => {
     for (const it of ['In ascolto adesso', 'Ultimo ascolto', 'Prima di questo', 'Ferma il disco', 'Ultimi ascolti', 'Nessun ascolto']) assert.ok(!disco.includes(it), it);
     for (const en of ['Now playing', 'Last played']) assert.ok(disco.includes(en), en);
 });
+
+test('disco.css: il riquadro non cattura i clic, solo il disco e il pannello aperto', () => {
+    const css = leggi('assets/magazzino/disco.css').replace(/\/\*[\s\S]*?\*\//g, '');
+    assert.match(css, /\.disco\s*\{[^}]*pointer-events:\s*none/, '.disco ignora il puntatore');
+    assert.match(css, /\.disco__pannello\s*\{[^}]*pointer-events:\s*auto/, 'il pannello lo riprende');
+});

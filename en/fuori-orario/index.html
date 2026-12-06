@@ -21,6 +21,8 @@
 <script src="/assets/nero/gelatina.js" defer></script>
 <script src="/assets/nero/nero.js" defer></script>
 <script src="/assets/github-stats.js" defer></script>
+<script src="/assets/nero/ventaglio.js" defer></script>
+<script type="module" src="/assets/nero/ventaglio3d.js"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>After hours | Gabriele Lucia — Developer &amp; Graphic Designer</title>
 <meta name="description" content="After hours: the channel for what stays open after I log off. Personal projects, consoles, games, languages and curiosities by Gabriele Lucia (oakvx).">
@@ -113,7 +115,7 @@
     <h1 class="fo-apertura__titolo" id="fo-titolo" data-split data-i18n-html="fo.title">After <em>hours.</em></h1>
     <div class="fo-apertura__piede">
         <p class="fo-apertura__sotto rivela" data-i18n="fo.sub">What I do when nobody's looking. More or less always.</p>
-        <p class="fo-apertura__testo rivela" style="--ritardo:.12s" data-i18n="fo.intro">I write code with no particular purpose, because I like understanding how things work. Every now and then I rebuild something that already worked. Yes, I know.</p>
+        <p class="fo-apertura__testo rivela" style="--ritardo:.12s" data-i18n="fo.intro">I write code with no particular purpose, because I like understanding how things work. Every now and then I rebuild something that already worked. Yes, I know. I was born in Sicily and lived in the Motor Valley: I changed places, not the habit of starting over.</p>
     </div>
 </section>
 
@@ -157,30 +159,61 @@
     </div>
 </section>
 
+<section class="sezione adesso" aria-labelledby="adesso-titolo">
+    <header class="sezione-testa">
+        <p class="t-meta">(iii) <span data-i18n="fo.nowLabel">Now</span></p>
+        <h2 class="sezione-titolo" id="adesso-titolo" data-split data-i18n-html="fo.nowTitle">What I'm listening to. <em>I don't type it by hand.</em></h2>
+    </header>
+    <p class="adesso__testo rivela" data-i18n="fo.nowText">The record spinning at the bottom left of the Warehouse shows my latest listen, without me having to remember to update it.</p>
+    <a class="filo adesso__link" href="/en/magazzino/" data-i18n="fo.nowLink">Go to the Warehouse</a>
+</section>
+
 <section class="sezione" aria-labelledby="giochi-titolo">
     <header class="sezione-testa">
-        <p class="t-meta">(iii) <span data-i18n="fo.gamesLabel">Favourite games</span></p>
-        <h2 class="sezione-titolo" id="giochi-titolo" data-split data-i18n-html="fo.gamesTitle">Three games. <em>Don't judge. Fine, judge.</em></h2>
+        <p class="t-meta">(iv) <span data-i18n="fo.gamesLabel">Favourite games</span></p>
+        <h2 class="sezione-titolo" id="giochi-titolo" data-split data-i18n-html="fo.gamesTitle">Five games. <em>I cut the rest to look selective.</em></h2>
     </header>
-    <div class="giochi">
-        <article class="gioco rivela">
-            <div class="gioco__copertina"><img src="/assets/fuori-orario/rayman-legends.jpg" width="276" height="361" alt="Rayman Legends cover" data-i18n-alt="fo.g1alt" loading="lazy" decoding="async"></div>
-            <p class="t-meta">01</p><h3>Rayman Legends</h3><p data-i18n="fo.g1">One of my favourite games.</p>
-        </article>
-        <article class="gioco rivela" style="--ritardo:.1s">
-            <div class="gioco__copertina"><img src="/assets/fuori-orario/yokai-watch-2.png" width="335" height="297" alt="Yo-kai Watch 2: Bony Spirits artwork" data-i18n-alt="fo.g2alt" loading="lazy" decoding="async"></div>
-            <p class="t-meta">02</p><h3>Yo-kai Watch 2</h3><p data-i18n="fo.g2">I like the whole series, but my favourite is the second one: Bony Spirits.</p>
-        </article>
-        <article class="gioco rivela" style="--ritardo:.2s">
-            <div class="gioco__copertina"><img src="/assets/fuori-orario/just-dance-2017.jpg" width="351" height="500" alt="Just Dance 2017 cover" data-i18n-alt="fo.g3alt" loading="lazy" decoding="async"></div>
-            <p class="t-meta">03</p><h3>Just Dance 2017</h3><p data-i18n="fo.g3">I like them all, but this is the one I’m most attached to.</p>
-        </article>
+    <div class="giochi ventaglio" data-ventaglio>
+        <div class="ventaglio__mazzo">
+            <button class="gioco" type="button" aria-pressed="false" data-gioco data-titolo="Rayman Legends" data-copertina="../assets/fuori-orario/rayman-legends.jpg">
+                <span class="t-meta">01</span>
+                <span class="gioco__copertina"><img src="/assets/fuori-orario/rayman-legends.jpg" width="276" height="361" alt="Rayman Legends cover" data-i18n-alt="fo.g1alt" loading="lazy" decoding="async"></span>
+                <span class="gioco__titolo">Rayman Legends</span>
+                <template data-gioco-nota><span data-i18n="fo.g1">One of my favourite games.</span></template>
+            </button>
+            <button class="gioco" type="button" aria-pressed="false" data-gioco data-titolo="Yo-kai Watch 2" data-copertina="../assets/fuori-orario/yokai-watch-2.png">
+                <span class="t-meta">02</span>
+                <span class="gioco__copertina"><img src="/assets/fuori-orario/yokai-watch-2.png" width="335" height="297" alt="Yo-kai Watch 2: Bony Spirits artwork" data-i18n-alt="fo.g2alt" loading="lazy" decoding="async"></span>
+                <span class="gioco__titolo">Yo-kai Watch 2</span>
+                <template data-gioco-nota><span data-i18n="fo.g2">I like the whole series, but my favourite is the second one: Bony Spirits.</span></template>
+            </button>
+            <button class="gioco" type="button" aria-pressed="true" data-gioco data-titolo="Just Dance 2017" data-copertina="../assets/fuori-orario/just-dance-2017.jpg">
+                <span class="t-meta">03</span>
+                <span class="gioco__copertina"><img src="/assets/fuori-orario/just-dance-2017.jpg" width="351" height="500" alt="Just Dance 2017 cover" data-i18n-alt="fo.g3alt" loading="lazy" decoding="async"></span>
+                <span class="gioco__titolo">Just Dance 2017</span>
+                <template data-gioco-nota><span data-i18n="fo.g3">I like them all, but this is the one I’m most attached to.</span></template>
+            </button>
+            <button class="gioco" type="button" aria-pressed="false" data-gioco data-titolo="Fran Bow" data-copertina="../assets/fuori-orario/fran-bow.jpg">
+                <span class="t-meta">04</span>
+                <span class="gioco__copertina"><img src="/assets/fuori-orario/fran-bow.jpg" width="350" height="426" alt="Fran Bow cover" data-i18n-alt="fo.g4alt" loading="lazy" decoding="async"></span>
+                <span class="gioco__titolo">Fran Bow</span>
+                <template data-gioco-nota><span data-i18n="fo.g4">A point-and-click that looks like a twisted fairy tale and then takes you apart piece by piece. Take the pills, the world changes, and you stop knowing who to trust. Fran included.</span> <details class="spoiler"><summary data-i18n="fo.spoiler">Spoiler</summary><span data-i18n="fo.g4spoiler">The whole game you blame something monstrous for her parents’ death. In the end you find out she killed them.</span></details></template>
+            </button>
+            <button class="gioco" type="button" aria-pressed="false" data-gioco data-titolo="Sally Face" data-copertina="../assets/fuori-orario/sally-face.jpg">
+                <span class="t-meta">05</span>
+                <span class="gioco__copertina"><img src="/assets/fuori-orario/sally-face.jpg" width="356" height="286" alt="Sally Face cover" data-i18n-alt="fo.g5alt" loading="lazy" decoding="async"></span>
+                <span class="gioco__titolo">Sally Face</span>
+                <template data-gioco-nota><span data-i18n="fo.g5">Five episodes, a kid with a prosthetic mask and an apartment block full of secrets. Every episode adds a piece and changes the meaning of the ones before. I still haven’t got over the ending.</span> <details class="spoiler"><summary data-i18n="fo.spoiler">Spoiler</summary><span data-i18n="fo.g5spoiler">Sal, Larry and the others uncover the cult hiding in the Addison Apartments and stop it. But the murders get pinned on Sal: he’s convicted and ends up in the electric chair.</span></details></template>
+            </button>
+            <div class="ventaglio__tela" data-ventaglio-tela></div>
+        </div>
+        <div class="ventaglio__nota" data-ventaglio-nota aria-live="polite"></div>
     </div>
 </section>
 
 <section class="sezione commit" aria-labelledby="commit-titolo">
     <div class="commit__testa">
-        <p class="t-meta">(iv) GitHub</p>
+        <p class="t-meta">(v) GitHub</p>
         <h2 id="commit-titolo" data-i18n-html="fo.gitTitle">Commits, <em>since day one.</em></h2>
         <p data-i18n-html="fo.gitText">The total of public commits attributed to <a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">@oakvx</a> and <a class="filo" href="https://github.com/oakvxish" target="_blank" rel="noopener noreferrer">@oakvxish</a>, read live from GitHub.</p>
     </div>
@@ -192,7 +225,7 @@
 
 <section class="sezione social" id="social" aria-labelledby="social-titolo" data-social>
     <header class="sezione-testa">
-        <p class="t-meta">(vii) <span data-i18n="fo.socialLabel">Elsewhere, live</span></p>
+        <p class="t-meta">(vi) <span data-i18n="fo.socialLabel">Elsewhere, live</span></p>
         <h2 class="sezione-titolo" id="social-titolo" data-split data-i18n-html="fo.socialTitle">Where I post, <em>counted every hour by a patient robot.</em></h2>
         <p class="sezione-nota rivela" data-i18n="fo.socialNote">Only public counts and content I picked. No follower lists. A GitHub Action checks the profiles every hour.</p>
     </header>
@@ -239,7 +272,7 @@
 
 <section class="sezione scrivimi" aria-labelledby="scrivimi-titolo">
     <header class="sezione-testa">
-        <p class="t-meta">(v) <span data-i18n="fo.langLabel">Languages</span></p>
+        <p class="t-meta">(vii) <span data-i18n="fo.langLabel">Languages</span></p>
         <h2 class="sezione-titolo" id="scrivimi-titolo" data-split data-i18n-html="fo.langTitle">Write to me in your language. <em>Mistakes included.</em></h2>
         <p class="sezione-nota rivela" data-i18n="fo.langNote">A ready-made email opens in the language you choose: I reply in the same one. Italian native, English C1, Spanish B1, Greek B1, Chinese A2.</p>
     </header>
@@ -257,7 +290,7 @@
 </section>
 
 <section class="sezione parola-giorno" aria-labelledby="parola-titolo">
-    <p class="t-meta" id="parola-titolo">(vi) <span data-i18n="fo.wordLabel">Word of the day</span></p>
+    <p class="t-meta" id="parola-titolo">(viii) <span data-i18n="fo.wordLabel">Word of the day</span></p>
     <p class="parola-giorno__parola" lang="el" data-split>ταξίδι</p>
     <p class="t-meta" data-i18n="fo.wordMeaning">taxídi — journey</p>
     <p class="parola-giorno__nota rivela" data-i18n="fo.wordNote">I start from a simple question about how something works and end up reading far more than necessary. Today it was Greek's turn.</p>

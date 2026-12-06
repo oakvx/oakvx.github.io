@@ -6,7 +6,7 @@
     <h1 class="fo-apertura__titolo" id="fo-titolo" data-split data-i18n-html="fo.title">Fuori <em>orario.</em></h1>
     <div class="fo-apertura__piede">
         <p class="fo-apertura__sotto rivela" data-i18n="fo.sub">Quello che faccio quando nessuno guarda. Più o meno sempre.</p>
-        <p class="fo-apertura__testo rivela" style="--ritardo:.12s" data-i18n="fo.intro">Scrivo codice che non serve a niente in particolare, perché mi piace capire come funzionano le cose. Ogni tanto rifaccio da zero qualcosa che andava già bene. Sì, lo so.</p>
+        <p class="fo-apertura__testo rivela" style="--ritardo:.12s" data-i18n="fo.intro">Scrivo codice che non serve a niente in particolare, perché mi piace capire come funzionano le cose. Ogni tanto rifaccio da zero qualcosa che andava già bene. Sì, lo so. Sono nato in Sicilia e ho vissuto nella Motor Valley: ho cambiato posto, non il vizio di ricominciare.</p>
     </div>
 </section>
 
@@ -50,30 +50,61 @@
     </div>
 </section>
 
+<section class="sezione adesso" aria-labelledby="adesso-titolo">
+    <header class="sezione-testa">
+        <p class="t-meta">(iii) <span data-i18n="fo.nowLabel">Adesso</span></p>
+        <h2 class="sezione-titolo" id="adesso-titolo" data-split data-i18n-html="fo.nowTitle">Cosa ascolto. <em>Non lo scrivo a mano.</em></h2>
+    </header>
+    <p class="adesso__testo rivela" data-i18n="fo.nowText">Il disco che gira in basso a sinistra nel Magazzino mostra l’ultimo ascolto, senza che io debba ricordarmi di aggiornarlo.</p>
+    <a class="filo adesso__link" href="../magazzino/" data-i18n="fo.nowLink">Vai al Magazzino</a>
+</section>
+
 <section class="sezione" aria-labelledby="giochi-titolo">
     <header class="sezione-testa">
-        <p class="t-meta">(iii) <span data-i18n="fo.gamesLabel">Giochi del cuore</span></p>
-        <h2 class="sezione-titolo" id="giochi-titolo" data-split data-i18n-html="fo.gamesTitle">Tre giochi. <em>Non giudicare. Ok, giudica.</em></h2>
+        <p class="t-meta">(iv) <span data-i18n="fo.gamesLabel">Giochi del cuore</span></p>
+        <h2 class="sezione-titolo" id="giochi-titolo" data-split data-i18n-html="fo.gamesTitle">Cinque giochi. <em>Gli altri li ho tolti per sembrare selettivo.</em></h2>
     </header>
-    <div class="giochi">
-        <article class="gioco rivela">
-            <div class="gioco__copertina"><img src="../assets/fuori-orario/rayman-legends.jpg" width="276" height="361" alt="Copertina di Rayman Legends" data-i18n-alt="fo.g1alt" loading="lazy" decoding="async"></div>
-            <p class="t-meta">01</p><h3>Rayman Legends</h3><p data-i18n="fo.g1">Tra i miei giochi preferiti.</p>
-        </article>
-        <article class="gioco rivela" style="--ritardo:.1s">
-            <div class="gioco__copertina"><img src="../assets/fuori-orario/yokai-watch-2.png" width="335" height="297" alt="Illustrazione di Yo-kai Watch 2: Bony Spirits" data-i18n-alt="fo.g2alt" loading="lazy" decoding="async"></div>
-            <p class="t-meta">02</p><h3>Yo-kai Watch 2</h3><p data-i18n="fo.g2">Mi piace tutta la saga, ma il mio preferito è il 2: Bony Spirits.</p>
-        </article>
-        <article class="gioco rivela" style="--ritardo:.2s">
-            <div class="gioco__copertina"><img src="../assets/fuori-orario/just-dance-2017.jpg" width="351" height="500" alt="Copertina di Just Dance 2017" data-i18n-alt="fo.g3alt" loading="lazy" decoding="async"></div>
-            <p class="t-meta">03</p><h3>Just Dance 2017</h3><p data-i18n="fo.g3">Mi piacciono tutti, ma è quello a cui sono più affezionato.</p>
-        </article>
+    <div class="giochi ventaglio" data-ventaglio>
+        <div class="ventaglio__mazzo">
+            <button class="gioco" type="button" aria-pressed="false" data-gioco data-titolo="Rayman Legends" data-copertina="../assets/fuori-orario/rayman-legends.jpg">
+                <span class="t-meta">01</span>
+                <span class="gioco__copertina"><img src="../assets/fuori-orario/rayman-legends.jpg" width="276" height="361" alt="Copertina di Rayman Legends" data-i18n-alt="fo.g1alt" loading="lazy" decoding="async"></span>
+                <span class="gioco__titolo">Rayman Legends</span>
+                <template data-gioco-nota><span data-i18n="fo.g1">Tra i miei giochi preferiti.</span></template>
+            </button>
+            <button class="gioco" type="button" aria-pressed="false" data-gioco data-titolo="Yo-kai Watch 2" data-copertina="../assets/fuori-orario/yokai-watch-2.png">
+                <span class="t-meta">02</span>
+                <span class="gioco__copertina"><img src="../assets/fuori-orario/yokai-watch-2.png" width="335" height="297" alt="Illustrazione di Yo-kai Watch 2: Bony Spirits" data-i18n-alt="fo.g2alt" loading="lazy" decoding="async"></span>
+                <span class="gioco__titolo">Yo-kai Watch 2</span>
+                <template data-gioco-nota><span data-i18n="fo.g2">Mi piace tutta la saga, ma il mio preferito è il 2: Bony Spirits.</span></template>
+            </button>
+            <button class="gioco" type="button" aria-pressed="true" data-gioco data-titolo="Just Dance 2017" data-copertina="../assets/fuori-orario/just-dance-2017.jpg">
+                <span class="t-meta">03</span>
+                <span class="gioco__copertina"><img src="../assets/fuori-orario/just-dance-2017.jpg" width="351" height="500" alt="Copertina di Just Dance 2017" data-i18n-alt="fo.g3alt" loading="lazy" decoding="async"></span>
+                <span class="gioco__titolo">Just Dance 2017</span>
+                <template data-gioco-nota><span data-i18n="fo.g3">Mi piacciono tutti, ma è quello a cui sono più affezionato.</span></template>
+            </button>
+            <button class="gioco" type="button" aria-pressed="false" data-gioco data-titolo="Fran Bow" data-copertina="../assets/fuori-orario/fran-bow.jpg">
+                <span class="t-meta">04</span>
+                <span class="gioco__copertina"><img src="../assets/fuori-orario/fran-bow.jpg" width="350" height="426" alt="Copertina di Fran Bow" data-i18n-alt="fo.g4alt" loading="lazy" decoding="async"></span>
+                <span class="gioco__titolo">Fran Bow</span>
+                <template data-gioco-nota><span data-i18n="fo.g4">Un punta e clicca che sembra una fiaba macabra e invece ti smonta pezzo per pezzo. Prendi le pillole, il mondo cambia, e non sai più di chi fidarti. Nemmeno di Fran.</span> <details class="spoiler"><summary data-i18n="fo.spoiler">Spoiler</summary><span data-i18n="fo.g4spoiler">Per tutto il gioco dai la colpa a qualcosa di mostruoso per la morte dei suoi genitori. Alla fine scopri che li ha uccisi lei.</span></details></template>
+            </button>
+            <button class="gioco" type="button" aria-pressed="false" data-gioco data-titolo="Sally Face" data-copertina="../assets/fuori-orario/sally-face.jpg">
+                <span class="t-meta">05</span>
+                <span class="gioco__copertina"><img src="../assets/fuori-orario/sally-face.jpg" width="356" height="286" alt="Copertina di Sally Face" data-i18n-alt="fo.g5alt" loading="lazy" decoding="async"></span>
+                <span class="gioco__titolo">Sally Face</span>
+                <template data-gioco-nota><span data-i18n="fo.g5">Cinque episodi, un ragazzo con una maschera e un condominio pieno di segreti. Ogni episodio aggiunge un pezzo e cambia il senso di quelli prima. Il finale non l’ho ancora digerito.</span> <details class="spoiler"><summary data-i18n="fo.spoiler">Spoiler</summary><span data-i18n="fo.g5spoiler">Sal, Larry e gli altri scoprono la setta che si nasconde negli Addison Apartments e la fermano. Ma gli omicidi li danno a Sal: lo condannano e finisce sulla sedia elettrica.</span></details></template>
+            </button>
+            <div class="ventaglio__tela" data-ventaglio-tela></div>
+        </div>
+        <div class="ventaglio__nota" data-ventaglio-nota aria-live="polite"></div>
     </div>
 </section>
 
 <section class="sezione commit" aria-labelledby="commit-titolo">
     <div class="commit__testa">
-        <p class="t-meta">(iv) GitHub</p>
+        <p class="t-meta">(v) GitHub</p>
         <h2 id="commit-titolo" data-i18n-html="fo.gitTitle">Commit, <em>dal primo giorno.</em></h2>
         <p data-i18n-html="fo.gitText">Il totale dei commit pubblici attribuiti a <a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">@oakvx</a> e <a class="filo" href="https://github.com/oakvxish" target="_blank" rel="noopener noreferrer">@oakvxish</a>, letto in diretta da GitHub.</p>
     </div>
@@ -85,7 +116,7 @@
 
 <section class="sezione social" id="social" aria-labelledby="social-titolo" data-social>
     <header class="sezione-testa">
-        <p class="t-meta">(vii) <span data-i18n="fo.socialLabel">Altrove, dal vivo</span></p>
+        <p class="t-meta">(vi) <span data-i18n="fo.socialLabel">Altrove, dal vivo</span></p>
         <h2 class="sezione-titolo" id="social-titolo" data-split data-i18n-html="fo.socialTitle">Dove pubblico, <em>contato ogni ora da un robot paziente.</em></h2>
         <p class="sezione-nota rivela" data-i18n="fo.socialNote">Solo conteggi pubblici e contenuti scelti da me. Nessun elenco di follower. Una GitHub Action ricontrolla i profili ogni ora.</p>
     </header>
@@ -132,7 +163,7 @@
 
 <section class="sezione scrivimi" aria-labelledby="scrivimi-titolo">
     <header class="sezione-testa">
-        <p class="t-meta">(v) <span data-i18n="fo.langLabel">Lingue</span></p>
+        <p class="t-meta">(vii) <span data-i18n="fo.langLabel">Lingue</span></p>
         <h2 class="sezione-titolo" id="scrivimi-titolo" data-split data-i18n-html="fo.langTitle">Scrivimi nella tua lingua. <em>Errori compresi.</em></h2>
         <p class="sezione-nota rivela" data-i18n="fo.langNote">Si apre una mail già pronta nella lingua che scegli: rispondo nella stessa. Italiano madrelingua, inglese C1, spagnolo B1, greco B1, cinese A2.</p>
     </header>
@@ -150,7 +181,7 @@
 </section>
 
 <section class="sezione parola-giorno" aria-labelledby="parola-titolo">
-    <p class="t-meta" id="parola-titolo">(vi) <span data-i18n="fo.wordLabel">Parola del giorno</span></p>
+    <p class="t-meta" id="parola-titolo">(viii) <span data-i18n="fo.wordLabel">Parola del giorno</span></p>
     <p class="parola-giorno__parola" lang="el" data-split>ταξίδι</p>
     <p class="t-meta" data-i18n="fo.wordMeaning">taxídi — viaggio</p>
     <p class="parola-giorno__nota rivela" data-i18n="fo.wordNote">Parto da una domanda semplice su come funziona qualcosa e finisco a leggere molto più del necessario. Oggi è toccato al greco.</p>

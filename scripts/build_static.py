@@ -545,7 +545,7 @@ def translate_document(doc: Element, source_file: str, en: dict[str, str], dyn: 
                     node.set("href", translated_url(path, query, fragment))
                 else:
                     node.set("href", italian_href)
-        for attr in ("src", "poster", "formaction", "data-avatar-animated", "data-avatar-still"):
+        for attr in ("src", "poster", "formaction", "data-avatar-animated", "data-avatar-still", "data-ripiego"):
             value = node.get(attr)
             if value:
                 resolved = resolve_local(value, route)

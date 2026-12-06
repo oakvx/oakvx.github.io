@@ -13,6 +13,7 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/magazzino/font/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/nero/nero.css">
+<link rel="stylesheet" href="/assets/magazzino/disco.css">
 <link rel="stylesheet" href="/assets/magazzino/mgp.css">
 <link rel="stylesheet" href="/assets/magazzino/magazzino.css">
 <script src="/assets/nero/calcoli.js" defer></script>
@@ -36,6 +37,8 @@
 <script src="/assets/magazzino/avatar.js" defer></script>
 <script src="/assets/magazzino/conto.js" defer></script>
 <script src="/assets/magazzino/presenza.js" defer></script>
+<script src="/assets/magazzino/disco.js" defer></script>
+<script type="module" src="/assets/magazzino/disco3d.js"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Free card games in the browser | oakvx Warehouse</title>
 <meta name="description" content="The oakvx Warehouse: Sicilian cards, blackjack with fake chips and classics to play in the browser. Free, no sign-up.">
@@ -438,6 +441,26 @@
         <p class="mgv-invito__nota" data-i18n="inv.note">Guests can play too, but the chips stay in this browser.</p>
     </div>
 </dialog>
+
+<aside class="disco" data-disco data-lastfm-user="" data-lastfm-key="" data-ripiego="/assets/magazzino/ascolti.json" aria-label="Music, last played" data-i18n-aria="disco.aria">
+    <button class="disco__piatto" type="button" data-disco-apri aria-expanded="false" aria-controls="disco-pannello" aria-label="oakvx&#x27;s recent plays" data-i18n-aria="disco.open">
+        <span class="disco__tela" data-disco-tela></span>
+        <span class="disco__vinile" aria-hidden="true"><img class="disco__copertina" alt="" hidden><span class="disco__braccio"></span></span>
+    </button>
+    <div class="disco__pannello" id="disco-pannello" hidden>
+        <p class="disco__etichetta"><span data-disco-ora data-i18n="disco.playing" hidden>Now playing</span><span data-disco-ultimo data-i18n="disco.last">Last played</span></p>
+        <p class="disco__titolo" data-disco-titolo></p>
+        <p class="disco__artista" data-disco-artista></p>
+        <p class="disco__quando" data-disco-quando></p>
+        <p class="disco__vuoto" data-disco-vuoto data-i18n="disco.empty" hidden>No plays to show, for now.</p>
+        <p class="disco__etichetta disco__prima" data-disco-prima data-i18n="disco.prev" hidden>Before this</p>
+        <ol class="disco__lista" data-disco-lista></ol>
+        <div class="disco__azioni">
+            <button class="disco__ferma" type="button" data-disco-ferma aria-pressed="false" data-i18n="disco.stop">Stop the record</button>
+            <a class="disco__wrapped" href="/en/magazzino/wrapped/" data-velo-n="M.10" data-i18n="disco.wrapped">Wrapped, the year in music</a>
+        </div>
+    </div>
+</aside>
 
 <a class="prossimo" href="/en/" data-velo-n="01" data-cursore="Avanti">
     <span class="t-meta"><span data-i18n="mg.next">Back to the serious part</span><span>01</span></span>

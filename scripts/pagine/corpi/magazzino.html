@@ -316,6 +316,26 @@
     </div>
 </dialog>
 
+<aside class="disco" data-disco data-lastfm-user="" data-lastfm-key="" data-ripiego="%R%assets/magazzino/ascolti.json" aria-label="Musica, ultimo ascolto" data-i18n-aria="disco.aria">
+    <button class="disco__piatto" type="button" data-disco-apri aria-expanded="false" aria-controls="disco-pannello" aria-label="Ultimi ascolti di oakvx" data-i18n-aria="disco.open">
+        <span class="disco__tela" data-disco-tela></span>
+        <span class="disco__vinile" aria-hidden="true"><img class="disco__copertina" alt="" hidden><span class="disco__braccio"></span></span>
+    </button>
+    <div class="disco__pannello" id="disco-pannello" hidden>
+        <p class="disco__etichetta"><span data-disco-ora data-i18n="disco.playing" hidden>In ascolto adesso</span><span data-disco-ultimo data-i18n="disco.last">Ultimo ascolto</span></p>
+        <p class="disco__titolo" data-disco-titolo></p>
+        <p class="disco__artista" data-disco-artista></p>
+        <p class="disco__quando" data-disco-quando></p>
+        <p class="disco__vuoto" data-disco-vuoto data-i18n="disco.empty" hidden>Nessun ascolto da mostrare, per ora.</p>
+        <p class="disco__etichetta disco__prima" data-disco-prima data-i18n="disco.prev" hidden>Prima di questo</p>
+        <ol class="disco__lista" data-disco-lista></ol>
+        <div class="disco__azioni">
+            <button class="disco__ferma" type="button" data-disco-ferma aria-pressed="false" data-i18n="disco.stop">Ferma il disco</button>
+            <a class="disco__wrapped" href="wrapped/" data-velo-n="M.10" data-i18n="disco.wrapped">Wrapped, l’anno in musica</a>
+        </div>
+    </div>
+</aside>
+
 <a class="prossimo" href="../" data-velo-n="01" data-cursore="Avanti">
     <span class="t-meta"><span data-i18n="mg.next">Torna alla parte seria</span><span>01</span></span>
     <span class="prossimo__nome" data-velo-nome data-i18n="nav.home">Ingresso</span>

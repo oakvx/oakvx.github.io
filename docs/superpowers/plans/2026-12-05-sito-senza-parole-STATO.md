@@ -19,8 +19,8 @@ Piano: `docs/superpowers/plans/2026-12-05-sito-senza-parole.md`. Si esegue con s
   - M5: su telefono il disco misura l'avviso durante l'animazione d'ingresso, sovrapposizione di circa 10 px.
   - M6: passando sul ventaglio la nota viene riletta dagli screen reader a ogni passaggio.
   - M7: helper `j` inutilizzato in `test/sito/magazzino-disco.test.mjs`.
-- [ ] Ondata 1, chiusura: una sola ondata di correzioni per M1-M7, e nella stessa collegare le copertine `assets/fuori-orario/fran-bow.jpg` e `sally-face.jpg` (già committate, a033aa8) alle carte in `scripts/pagine/corpi/fuori-orario.html`. Poi PR e merge.
-- [ ] Da chiedere a oakvx: disco più piccolo o nascosto su telefono? Carte del ventaglio a 390 px (~124 px) vanno bene? Note di Fran Bow / Sally Face approvate?
+- [x] Ondata 1, chiusura (d6b4ad9..ebeb73a, PR #51 unita): note e copertine di Fran Bow e Sally Face, M1-M7. Controllo nel browser NON fatto (bloccato dai permessi automatici): da guardare a occhio copertine, note sotto il ventaglio, "Ferma il disco", disco a 390 px. Era: una sola ondata di correzioni per M1-M7, e nella stessa collegare le copertine `assets/fuori-orario/fran-bow.jpg` e `sally-face.jpg` (già committate, a033aa8) alle carte in `scripts/pagine/corpi/fuori-orario.html`. Poi PR e merge.
+- [x] oakvx: disco visibile anche su telefono, carte a 390 px vanno bene, note approvate.
 - [ ] Ondata 2: task 2.1-2.6
 - [ ] Ondata 3: task 3.1-3.15 (3.15 cursori condivisi: APPROVATO da oakvx, aggiornare testo Privacy)
 - [ ] Task V e aggiornamento PR #49

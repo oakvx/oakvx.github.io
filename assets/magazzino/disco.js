@@ -86,7 +86,7 @@
         const en = doc.documentElement.lang === 'en';
         const bottone = $('[data-disco-apri]'), pannello = $('#disco-pannello');
         const ferma = $('[data-disco-ferma]'), lista = $('[data-disco-lista]');
-        const copertina = $('.disco__copertina');
+        const copertina = $('.disco__copertina'), hero = $('[data-disco-hero]');
         const utente = (radice.dataset.listenbrainzUser || '').trim();
         let ultimi = null;
 
@@ -104,6 +104,11 @@
             $('[data-disco-prima]').hidden = !altri.length;
             lista.replaceChildren(...altri.map(b => {
                 const li = doc.createElement('li');
+                const mini = b.copertina ? doc.createElement('img') : doc.createElement('span');
+                mini.className = 'disco__mini';
+                if (b.copertina) { mini.src = b.copertina; mini.alt = ''; mini.width = mini.height = 36; mini.loading = 'lazy'; }
+                mini.setAttribute('aria-hidden', 'true');
+                li.append(mini);
                 const t = doc.createElement('span'); t.className = 'disco__brano'; t.textContent = b.titolo;
                 const a = doc.createElement('span'); a.className = 'disco__chi'; a.textContent = b.artista;
                 li.append(t, a);
@@ -111,6 +116,7 @@
                 return li;
             }));
             const url = primo && primo.copertina ? primo.copertina : null;
+            if (url) { hero.src = url; hero.hidden = false; } else { hero.removeAttribute('src'); hero.hidden = true; }
             // stesso indirizzo del giro scorso: l'immagine non si ricarica
             if (url !== (radice.dataset.copertina || null)) {
                 if (url) { copertina.src = url; copertina.hidden = false; } else { copertina.removeAttribute('src'); copertina.hidden = true; }

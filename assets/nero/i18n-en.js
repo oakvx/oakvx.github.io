@@ -644,6 +644,7 @@ window.OAKVX_EN = {
     'disco.empty': "No plays to show, for now.",
     'disco.stop': "Stop the record",
     'disco.wrapped': "Wrapped, the year in music",
+    'disco.profile': "All my listens",
     'mgp.avatarAlt': "oakvx's Discord avatar",
     'mgp.offline': "Offline",
     'mgp.message': "Message",

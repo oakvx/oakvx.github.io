@@ -126,3 +126,31 @@ test('avvia: senza carte non fa nulla', async () => {
     const s = await scena([]);
     assert.equal(s.nota.textContent, '');
 });
+
+/* markup della pagina generata, italiana e inglese */
+import { readFileSync } from 'node:fs';
+const leggi = f => readFileSync(new URL('../../' + f, import.meta.url), 'utf8');
+
+for (const file of ['fuori-orario/index.html', 'en/fuori-orario/index.html']) {
+    test(`${file}: giochi del cuore a ventaglio, cinque carte`, () => {
+        const html = leggi(file);
+        for (const s of ['data-ventaglio', 'data-ventaglio-tela', 'data-ventaglio-nota', 'Fran Bow', 'Sally Face']) assert.ok(html.includes(s), s);
+        const carte = html.match(/<[a-z]+[^>]*\sdata-gioco[\s>=][^>]*>/g) || [];
+        assert.equal(carte.length, 5);
+        for (const c of carte) assert.ok(c.startsWith('<button'), c);
+        assert.equal((html.match(/<template data-gioco-nota>/g) || []).length, 5);
+        assert.ok(!html.includes('<article class="gioco"'));
+        assert.ok(/<script[^>]+src="[^"]*nero\/ventaglio\.js"/.test(html));
+        assert.ok(/<script type="module"[^>]+src="[^"]*nero\/ventaglio3d\.js"/.test(html));
+        assert.ok(html.indexOf('nero/ventaglio.js') < html.indexOf('nero/ventaglio3d.js'));
+        assert.ok(!/steam/i.test(html.slice(html.indexOf('data-ventaglio'), html.indexOf('data-ventaglio-nota'))));
+    });
+}
+
+test('en/fuori-orario: le note dentro i template sono tradotte', () => {
+    const html = leggi('en/fuori-orario/index.html');
+    const sezione = html.slice(html.indexOf('data-ventaglio'), html.indexOf('data-ventaglio-nota'));
+    assert.ok(sezione.includes('One of my favourite games.'));
+    assert.ok(sezione.includes('<summary'));
+    assert.ok(!sezione.includes('Tra i miei giochi preferiti.'));
+});

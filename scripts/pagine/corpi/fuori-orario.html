@@ -53,21 +53,43 @@
 <section class="sezione" aria-labelledby="giochi-titolo">
     <header class="sezione-testa">
         <p class="t-meta">(iii) <span data-i18n="fo.gamesLabel">Giochi del cuore</span></p>
-        <h2 class="sezione-titolo" id="giochi-titolo" data-split data-i18n-html="fo.gamesTitle">Tre giochi. <em>Non giudicare. Ok, giudica.</em></h2>
+        <h2 class="sezione-titolo" id="giochi-titolo" data-split data-i18n-html="fo.gamesTitle">Cinque giochi. <em>Gli altri li ho tolti per sembrare selettivo.</em></h2>
     </header>
-    <div class="giochi">
-        <article class="gioco rivela">
-            <div class="gioco__copertina"><img src="../assets/fuori-orario/rayman-legends.jpg" width="276" height="361" alt="Copertina di Rayman Legends" data-i18n-alt="fo.g1alt" loading="lazy" decoding="async"></div>
-            <p class="t-meta">01</p><h3>Rayman Legends</h3><p data-i18n="fo.g1">Tra i miei giochi preferiti.</p>
-        </article>
-        <article class="gioco rivela" style="--ritardo:.1s">
-            <div class="gioco__copertina"><img src="../assets/fuori-orario/yokai-watch-2.png" width="335" height="297" alt="Illustrazione di Yo-kai Watch 2: Bony Spirits" data-i18n-alt="fo.g2alt" loading="lazy" decoding="async"></div>
-            <p class="t-meta">02</p><h3>Yo-kai Watch 2</h3><p data-i18n="fo.g2">Mi piace tutta la saga, ma il mio preferito è il 2: Bony Spirits.</p>
-        </article>
-        <article class="gioco rivela" style="--ritardo:.2s">
-            <div class="gioco__copertina"><img src="../assets/fuori-orario/just-dance-2017.jpg" width="351" height="500" alt="Copertina di Just Dance 2017" data-i18n-alt="fo.g3alt" loading="lazy" decoding="async"></div>
-            <p class="t-meta">03</p><h3>Just Dance 2017</h3><p data-i18n="fo.g3">Mi piacciono tutti, ma è quello a cui sono più affezionato.</p>
-        </article>
+    <div class="giochi ventaglio" data-ventaglio>
+        <div class="ventaglio__mazzo">
+            <button class="gioco" type="button" aria-pressed="false" data-gioco data-titolo="Rayman Legends" data-copertina="../assets/fuori-orario/rayman-legends.jpg">
+                <span class="t-meta">01</span>
+                <span class="gioco__copertina"><img src="../assets/fuori-orario/rayman-legends.jpg" width="276" height="361" alt="Copertina di Rayman Legends" data-i18n-alt="fo.g1alt" loading="lazy" decoding="async"></span>
+                <span class="gioco__titolo">Rayman Legends</span>
+                <template data-gioco-nota><span data-i18n="fo.g1">Tra i miei giochi preferiti.</span></template>
+            </button>
+            <button class="gioco" type="button" aria-pressed="false" data-gioco data-titolo="Yo-kai Watch 2" data-copertina="../assets/fuori-orario/yokai-watch-2.png">
+                <span class="t-meta">02</span>
+                <span class="gioco__copertina"><img src="../assets/fuori-orario/yokai-watch-2.png" width="335" height="297" alt="Illustrazione di Yo-kai Watch 2: Bony Spirits" data-i18n-alt="fo.g2alt" loading="lazy" decoding="async"></span>
+                <span class="gioco__titolo">Yo-kai Watch 2</span>
+                <template data-gioco-nota><span data-i18n="fo.g2">Mi piace tutta la saga, ma il mio preferito è il 2: Bony Spirits.</span></template>
+            </button>
+            <button class="gioco" type="button" aria-pressed="true" data-gioco data-titolo="Just Dance 2017" data-copertina="../assets/fuori-orario/just-dance-2017.jpg">
+                <span class="t-meta">03</span>
+                <span class="gioco__copertina"><img src="../assets/fuori-orario/just-dance-2017.jpg" width="351" height="500" alt="Copertina di Just Dance 2017" data-i18n-alt="fo.g3alt" loading="lazy" decoding="async"></span>
+                <span class="gioco__titolo">Just Dance 2017</span>
+                <template data-gioco-nota><span data-i18n="fo.g3">Mi piacciono tutti, ma è quello a cui sono più affezionato.</span></template>
+            </button>
+            <button class="gioco" type="button" aria-pressed="false" data-gioco data-titolo="Fran Bow" data-copertina="">
+                <span class="t-meta">04</span>
+                <span class="gioco__copertina gioco__copertina--testo" aria-hidden="true"><b>Fran</b><b>Bow</b></span>
+                <span class="gioco__titolo">Fran Bow</span>
+                <template data-gioco-nota><span data-i18n="fo.g4">Ti rigira il cervello dall’inizio alla fine. Ci sono cascato fino all’ultima scena.</span> <details class="spoiler"><summary data-i18n="fo.spoiler">Spoiler</summary><span data-i18n="fo.g4spoiler">Per tutto il gioco pensi che qualcosa abbia ucciso i suoi genitori; alla fine scopri che è stata lei.</span></details></template>
+            </button>
+            <button class="gioco" type="button" aria-pressed="false" data-gioco data-titolo="Sally Face" data-copertina="">
+                <span class="t-meta">05</span>
+                <span class="gioco__copertina gioco__copertina--testo" aria-hidden="true"><b>Sally</b><b>Face</b></span>
+                <span class="gioco__titolo">Sally Face</span>
+                <template data-gioco-nota><span data-i18n="fo.g5">Anche questo gioca con la tua testa, e vince. Il finale non l’ho ancora digerito.</span> <details class="spoiler"><summary data-i18n="fo.spoiler">Spoiler</summary><span data-i18n="fo.g5spoiler">Sal fa di tutto fino all’ultimo, e alla fine lo ammazzano lo stesso.</span></details></template>
+            </button>
+            <div class="ventaglio__tela" data-ventaglio-tela></div>
+        </div>
+        <div class="ventaglio__nota" data-ventaglio-nota aria-live="polite"></div>
     </div>
 </section>
 

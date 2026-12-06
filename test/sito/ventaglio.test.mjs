@@ -154,3 +154,26 @@ test('en/fuori-orario: le note dentro i template sono tradotte', () => {
     assert.ok(sezione.includes('<summary'));
     assert.ok(!sezione.includes('Tra i miei giochi preferiti.'));
 });
+
+/* blocco Adesso e frase sui luoghi */
+const adesso = html => {
+    const i = html.indexOf('id="adesso-titolo"');
+    assert.ok(i > 0, 'adesso-titolo');
+    return html.slice(html.lastIndexOf('<section', i), html.indexOf('</section>', i));
+};
+for (const [file, en] of [['fuori-orario/index.html', false], ['en/fuori-orario/index.html', true]]) {
+    test(`${file}: blocco Adesso con il link al Magazzino`, () => {
+        const s = adesso(leggi(file));
+        assert.ok(s.includes(en ? 'href="/en/magazzino/"' : 'href="../magazzino/"'));
+        assert.ok(s.includes('data-i18n="fo.nowLink"'));
+        if (en) assert.ok(!/\b(ascolto|Magazzino|basso)\b/.test(s), 'testo italiano rimasto');
+        else assert.ok(s.includes('Magazzino'));
+    });
+    test(`${file}: la frase sui luoghi non nomina marchi né famiglia`, () => {
+        const html = leggi(file);
+        const i = html.indexOf('Sicil');
+        assert.ok(i > 0 && html.slice(i - 400, i + 400).includes('Motor Valley'), 'frase luoghi');
+        const frase = html.slice(html.lastIndexOf('<p', i), html.indexOf('</p>', i));
+        assert.ok(!/ferrari|genitori|parents/i.test(frase));
+    });
+}

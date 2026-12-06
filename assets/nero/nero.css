@@ -2519,3 +2519,9 @@ html.calm .matita path { animation: none; stroke-dasharray: none; stroke-dashoff
 @keyframes menu-destro-entra { from { opacity: 0; transform: translateY(-3px); } }
 .calm .menu-destro, .paused .menu-destro { animation: none; }
 @media (prefers-reduced-motion: reduce) { .menu-destro { animation: none; } }
+
+/* Fuori orario: blocco "Adesso", una colonna stretta nel nastro. */
+.adesso__testo { max-width: 34rem; margin-top: 1.5rem; color: var(--bianco-60); }
+.adesso__link { display: inline-block; margin-top: 1.5rem; }
+.pagina.orizzontale .oriz-nastro > .adesso { width: min(36rem, 40vw); }
+.pagina.orizzontale .adesso .sezione-titolo { font-size: clamp(2rem, 4.2vw, 3.6rem); }

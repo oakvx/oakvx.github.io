@@ -89,7 +89,7 @@ const leggi = f => readFileSync(new URL('../../' + f, import.meta.url), 'utf8');
 for (const [file, base] of [['magazzino/index.html', '../assets/'], ['en/magazzino/index.html', '/assets/']]) {
     test(`${file}: markup del disco, script e stili`, () => {
         const html = leggi(file);
-        for (const c of ['data-disco', 'data-disco-apri', 'data-disco-tela', 'aria-controls="disco-pannello"', 'magazzino/disco.js', 'magazzino/disco.css', 'data-ripiego=', 'data-lastfm-user=""', 'data-lastfm-key=""']) assert.ok(html.includes(c), c);
+        for (const c of ['data-disco', 'data-disco-apri', 'data-disco-tela', 'aria-controls="disco-pannello"', 'magazzino/disco.js', 'magazzino/disco.css', 'data-ripiego=', 'data-lastfm-user="oakvx"', 'data-lastfm-key=""']) assert.ok(html.includes(c), c);
         assert.ok(html.includes(`<script type="module" src="${base}magazzino/disco3d.js"`), 'modulo della scena');
         assert.ok(html.includes(`data-ripiego="${base}magazzino/ascolti.json"`), 'ripiego');
         const bottone = html.match(/<button[^>]*data-disco-apri[^>]*>/)?.[0] || '';

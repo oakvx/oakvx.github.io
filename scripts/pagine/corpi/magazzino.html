@@ -323,15 +323,21 @@
     </button>
     <div class="disco__pannello" id="disco-pannello" hidden>
         <p class="disco__etichetta"><span data-disco-ora data-i18n="disco.playing" hidden>In ascolto adesso</span><span data-disco-ultimo data-i18n="disco.last">Ultimo ascolto</span></p>
-        <p class="disco__titolo" data-disco-titolo></p>
-        <p class="disco__artista" data-disco-artista></p>
-        <p class="disco__quando" data-disco-quando></p>
+        <div class="disco__scheda">
+            <img class="disco__hero" data-disco-hero alt="" width="72" height="72" loading="lazy" hidden>
+            <div class="disco__testo">
+                <p class="disco__titolo" data-disco-titolo></p>
+                <p class="disco__artista" data-disco-artista></p>
+                <p class="disco__quando" data-disco-quando></p>
+            </div>
+        </div>
         <p class="disco__vuoto" data-disco-vuoto data-i18n="disco.empty" hidden>Nessun ascolto da mostrare, per ora.</p>
         <p class="disco__etichetta disco__prima" data-disco-prima data-i18n="disco.prev" hidden>Prima di questo</p>
         <ol class="disco__lista" data-disco-lista></ol>
         <div class="disco__azioni">
             <button class="disco__ferma" type="button" data-disco-ferma aria-pressed="false" data-i18n="disco.stop">Ferma il disco</button>
             <a class="disco__wrapped" href="wrapped/" data-velo-n="M.10" data-i18n="disco.wrapped">Wrapped, l’anno in musica</a>
+            <a class="disco__profilo" href="https://listenbrainz.org/user/oakvx/" target="_blank" rel="noopener noreferrer" data-i18n="disco.profile">Tutti gli ascolti</a>
         </div>
     </div>
 </aside>

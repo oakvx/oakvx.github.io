@@ -2121,6 +2121,11 @@ html.sparo-arrivo::after {
 .stile__stretto { font-stretch: 62%; }
 .stile__largo { font-stretch: 125%; }
 .stile__mono { font-family: var(--mono); }
+/* il rosso compare avvicinandosi: --rosso (0..1) lo imposta larghezza.js; senza script resta bianco */
+[data-rosso] { color: var(--bianco); }
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+    [data-rosso] { color: color-mix(in srgb, var(--cremisi-testo) calc(var(--rosso, 0) * 100%), var(--bianco)); }
+}
 @media (max-width: 760px) {
     .stile__palette { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .stile__caratteri { grid-template-columns: 1fr; }

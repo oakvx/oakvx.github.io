@@ -20,6 +20,7 @@
 <script src="../assets/nero/proiettile.js" defer></script>
 <script src="../assets/nero/gelatina.js" defer></script>
 <script src="../assets/nero/nero.js" defer></script>
+<script src="../assets/nero/larghezza.js" defer></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Stile: la guida grafica del sito | Gabriele Lucia</title>
 <meta name="description" content="La guida grafica di questo sito: palette nero e cremisi, caratteri Fraunces, Archivo e Cascadia Code, griglia, componenti e movimento.">
@@ -121,7 +122,7 @@
     <ul class="stile__palette">
         <li style="--c:#050505"><span class="stile__campione"></span><b data-i18n="st.c1">Nero</b><span class="t-meta">#050505</span></li>
         <li style="--c:#E8E6E1"><span class="stile__campione"></span><b data-i18n="st.c2">Bianco caldo</b><span class="t-meta">#E8E6E1</span></li>
-        <li style="--c:#E5243B"><span class="stile__campione"></span><b data-i18n="st.c3">Rosso bomboletta</b><span class="t-meta">#E5243B</span></li>
+        <li style="--c:#E5243B"><span class="stile__campione"></span><b data-rosso data-i18n="st.c3">Rosso bomboletta</b><span class="t-meta">#E5243B</span></li>
         <li style="--c:#292929"><span class="stile__campione"></span><b data-i18n="st.c4">Grafite</b><span class="t-meta">#292929</span></li>
     </ul>
 </section>
@@ -132,9 +133,9 @@
         <h2 class="sezione-titolo" id="tipo-titolo" data-split data-i18n-html="st.typeTitle">Un grottesco che urla, lo stesso che lavora, <em>un mono che tiene il conto.</em></h2>
     </header>
     <div class="stile__caratteri">
-        <article class="rivela"><p class="stile__campione-testo stile__serif">Aa <span class="stile__marker">Aa</span></p><h3>Archivo 900 · Permanent Marker</h3><p class="t-meta" data-i18n="st.f1">Titoli in Archivo nero alla larghezza massima; le scritte vecchie sul muro della home a pennarello</p></article>
-        <article class="rivela"><p class="stile__campione-testo stile__sans">Aa <span class="stile__stretto">Aa</span> <span class="stile__largo">Aa</span></p><h3>Archivo</h3><p class="t-meta" data-i18n="st.f2">Testo · asse di larghezza 62–125, usato come elemento grafico</p></article>
-        <article class="rivela"><p class="stile__campione-testo stile__mono">Aa 01</p><h3>Cascadia Code</h3><p class="t-meta" data-i18n="st.f3">Metadati, numerazioni, il terminale</p></article>
+        <article class="rivela"><p class="stile__campione-testo stile__serif">Aa <span class="stile__marker">Aa</span></p><h3 data-rosso>Archivo 900 · Permanent Marker</h3><p class="t-meta" data-i18n="st.f1">Titoli in Archivo nero alla larghezza massima; le scritte vecchie sul muro della home a pennarello</p></article>
+        <article class="rivela"><p class="stile__campione-testo stile__sans" data-larghezza>Aa <span class="stile__stretto">Aa</span> <span class="stile__largo">Aa</span></p><h3 data-rosso>Archivo</h3><p class="t-meta" data-i18n="st.f2">Testo · asse di larghezza 62–125, usato come elemento grafico</p></article>
+        <article class="rivela"><p class="stile__campione-testo stile__mono">Aa 01</p><h3 data-rosso>Cascadia Code</h3><p class="t-meta" data-i18n="st.f3">Metadati, numerazioni, il terminale</p></article>
     </div>
 </section>
 

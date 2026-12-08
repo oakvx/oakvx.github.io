@@ -861,6 +861,7 @@ window.OAKVX_EN = {
     'brat.s3': 'Exporting the video',
     'brat.s3text': 'WebCodecs and an MP4 muxer enable fast video-only export in compatible browsers. MediaRecorder records in real time and can include the uploaded audio.',
     'brat.lyricAria': 'Demo: three LRC lines turning into animated text, word by word',
+    'brat.lyricRange': 'Timeline: drag to move through time',
     'brat.lyricNote': 'The same three demo lines from the screenshot, re-animated here with CSS and JavaScript.',
     'brat.archTitle': 'Four modules, <em>each with one job.</em>',
     'brat.archText': 'The repository’s modules separate parsing, timing, media detection and export capability checks.',

@@ -20,6 +20,7 @@
 <script src="../../assets/nero/proiettile.js" defer></script>
 <script src="../../assets/nero/gelatina.js" defer></script>
 <script src="../../assets/nero/nero.js" defer></script>
+<script src="../../assets/nero/linea-tempo.js" defer></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Brat Animator: lyric video nel browser | Gabriele Lucia</title>
 <meta name="description" content="Brat Animator, editor di Gabriele Lucia per creare lyric video nel browser: testi LRC, timeline, animazioni Canvas ed export MP4/WebM.">
@@ -148,14 +149,14 @@
         <li class="passo rivela"><span class="passo__n" aria-hidden="true">ii.</span><h3 data-i18n="brat.s2">Dal timing ai fotogrammi</h3><p data-i18n="brat.s2text">La timeline collega parole e caratteri al tempo. Canvas 2D disegna il testo con lo stile e le animazioni scelte nell’editor.</p></li>
         <li class="passo rivela"><span class="passo__n" aria-hidden="true">iii.</span><h3 data-i18n="brat.s3">Esportare il video</h3><p data-i18n="brat.s3text">WebCodecs e un muxer MP4 permettono l’export veloce solo video nei browser compatibili. MediaRecorder registra in tempo reale e può includere l’audio caricato.</p></li>
     </ol>
-    <div class="lyric rivela" data-lyric role="img" aria-label="Dimostrazione: tre righe LRC che diventano testo animato, parola per parola" data-i18n-aria="brat.lyricAria">
-        <ol class="lyric__lrc" aria-hidden="true">
+    <div class="lyric rivela" data-lyric role="group" aria-label="Dimostrazione: tre righe LRC che diventano testo animato, parola per parola" data-i18n-aria="brat.lyricAria">
+        <ol class="lyric__lrc">
             <li data-t="0" data-parole="gabriele lucia"><span>[00:00.00]</span>gabriele lucia</li>
             <li data-t="2" data-parole="codice e grafica"><span>[00:02.00]</span>codice e grafica</li>
             <li data-t="4" data-parole="demo portfolio"><span>[00:04.00]</span>demo portfolio</li>
         </ol>
         <div class="lyric__palco" aria-hidden="true"><p class="lyric__riga"></p></div>
-        <div class="lyric__tempo t-meta" aria-hidden="true"><span data-lyric-tempo>00:00.00</span><span class="lyric__traccia"><i></i></span><span>00:06.00</span></div>
+        <div class="lyric__tempo t-meta"><span data-lyric-tempo aria-hidden="true">00:00.00</span><span class="lyric__traccia"><input class="lyric__range" type="range" min="0" max="6" step="0.01" value="0" data-lyric-range aria-label="Timeline: trascina per spostarti nel tempo" data-i18n-aria="brat.lyricRange"></span><span aria-hidden="true">00:06.00</span></div>
     </div>
     <p class="t-meta" style="margin-top:1rem" data-i18n="brat.lyricNote">Le stesse tre righe dimostrative della schermata, rianimate qui con CSS e JavaScript.</p>
 </section>

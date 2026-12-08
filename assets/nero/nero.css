@@ -1608,10 +1608,28 @@ html:not(.js) .pk-stop { display: none; }
 .lyric__riga span { display: inline-block; opacity: 0; transform: translateY(40%) scale(.92); filter: blur(6px); transition: opacity .35s, transform .5s var(--entra), filter .4s; }
 .lyric__riga span.on { opacity: 1; transform: none; filter: none; }
 .lyric__riga span.on:last-child { color: var(--cremisi); }
+/* stile brat: alone verde acido sfocato dietro il testo; il testo vero resta nitido e sopra */
+.lyric__palco::before {
+    content: ''; position: absolute; inset: 20% 10%; pointer-events: none; z-index: 0;
+    background: radial-gradient(closest-side, rgb(138 206 0 / .28), transparent); filter: blur(28px);
+}
+.lyric__riga { position: relative; z-index: 1; }
+.lyric__riga span.on { text-shadow: 0 0 .35em rgb(138 206 0 / .55); }
+.calm .lyric__riga span, .paused .lyric__riga span { transition: none; }
 .lyric__tempo { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center; padding: .9rem 1.4rem; border-top: 1px solid var(--linea); }
 .lyric__traccia { position: relative; height: 1px; background: var(--linea-forte); }
-.lyric__traccia i { position: absolute; left: 0; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--cremisi); transform: translateX(calc(var(--t, 0) * (100cqw - 7px))); }
 .lyric__traccia { container-type: inline-size; }
+/* il comando vero: una timeline che si trascina; senza JS non c'è, resta la traccia */
+.lyric__range { display: none; }
+.js .lyric__range {
+    display: block; position: absolute; left: 0; top: -.9rem; width: 100%; height: 1.8rem; margin: 0;
+    background: transparent; cursor: ew-resize; -webkit-appearance: none; appearance: none; touch-action: pan-y;
+}
+.lyric__range::-webkit-slider-runnable-track { height: 1.8rem; background: transparent; }
+.lyric__range::-moz-range-track { height: 1.8rem; background: transparent; }
+.lyric__range::-webkit-slider-thumb { -webkit-appearance: none; width: 11px; height: 11px; margin-top: calc((1.8rem - 11px) / 2); border-radius: 50%; border: 0; background: var(--cremisi); }
+.lyric__range::-moz-range-thumb { width: 11px; height: 11px; border-radius: 50%; border: 0; background: var(--cremisi); }
+.lyric__range:focus-visible { outline: 2px solid var(--cremisi); outline-offset: 2px; }
 .lyric__traccia b { position: absolute; top: -5px; width: 1px; height: 11px; background: var(--bianco-40); }
 @media (max-width: 820px) {
     .lyric__lrc, .lyric__palco { grid-column: 1 / -1; }

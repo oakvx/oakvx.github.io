@@ -807,40 +807,48 @@
         const stage = $('.lyric__riga', box);
         const clock = $('[data-lyric-tempo]', box);
         const track = $('.lyric__traccia', box);
-        const data = lines.map(li => ({ at: parseFloat(li.dataset.t), words: li.dataset.parole.split(' ') }));
+        const { parolaAl } = window.OAKVX?.lineaTempo || {};
+        const range = $('[data-lyric-range]', box);
+        if (!parolaAl) return;
+        const data = lines.map(li => ({ t: parseFloat(li.dataset.t), testo: li.dataset.parole, words: li.dataset.parole.split(' ') }));
         const total = 6;
-        let start = 0, raf = 0, current = -1;
+        let start = 0, raf = 0, current = -1, manuale = false;
         const render = time => {
-            let idx = data.length - 1;
-            for (let i = 0; i < data.length; i++) if (time < data[i].at) { idx = i - 1; break; }
-            idx = Math.max(0, idx);
+            const idx = Math.max(0, parolaAl(time, data));
             if (idx !== current) {
                 current = idx;
                 lines.forEach((li, i) => li.classList.toggle('attiva', i === idx));
                 stage.replaceChildren(...data[idx].words.map(w => { const s = document.createElement('span'); s.textContent = w; return s; }));
             }
-            const next = data[idx + 1]?.at ?? total;
-            const span = (next - data[idx].at) / (data[idx].words.length + 1);
-            [...stage.children].forEach((s, i) => s.classList.toggle('on', time >= data[idx].at + span * i));
+            const next = data[idx + 1]?.t ?? total;
+            const span = (next - data[idx].t) / (data[idx].words.length + 1);
+            [...stage.children].forEach((s, i) => s.classList.toggle('on', time >= data[idx].t + span * i));
             track.style.setProperty('--t', (time / total).toFixed(4));
             const sec = Math.floor(time), cs = Math.floor((time - sec) * 100);
-            clock.textContent = `00:${String(sec).padStart(2, '0')}.${String(cs).padStart(2, '0')}`;
+            const ora = `00:${String(sec).padStart(2, '0')}.${String(cs).padStart(2, '0')}`;
+            clock.textContent = ora;
+            if (range) {
+                if (!manuale) range.value = time.toFixed(2);
+                range.setAttribute('aria-valuetext', `${ora}: ${data[idx].testo}`);
+            }
         };
         const loop = now => {
             const time = ((now - start) / 1000) % total;
             render(time);
             raf = requestAnimationFrame(loop);
         };
-        const play = () => { if (calm() || raf) return; start = performance.now(); raf = requestAnimationFrame(loop); };
+        const play = () => { if (manuale || calm() || raf) return; start = performance.now(); raf = requestAnimationFrame(loop); };
         const stop = () => { cancelAnimationFrame(raf); raf = 0; };
         data.forEach(d => {
             const b = document.createElement('b');
-            b.style.left = (d.at / total * 100) + '%';
+            b.style.left = `calc(${(d.t / total).toFixed(4)} * (100% - 11px) + 5.5px)`;
             track.append(b);
         });
+        /* trascinando (o con le frecce) la timeline passa in mano a chi la muove */
+        range?.addEventListener('input', () => { manuale = true; stop(); render(parseFloat(range.value)); });
         render(calm() ? 5.9 : 0);
         quandoVisibile(box, play, stop);
-        addEventListener('nero:movimento', () => { if (calm()) { stop(); render(5.9); } else play(); });
+        addEventListener('nero:movimento', () => { if (calm()) { stop(); if (!manuale) render(5.9); } else play(); });
     }
 
     /* ----------------------------------------------------------------------

@@ -461,6 +461,10 @@ window.OAKVX_EN = {
     'ct.h2text': "What should change once it's done. It matters more than the how.",
     'ct.h3': "When",
     'ct.h3text': "If there's a date that can't move, say so straight away.",
+    'ct.formLabel': "The message",
+    'ct.formTitle': "Write here, it leaves as an email.",
+    'ct.formField': "What, why, when",
+    'ct.formSend': "Send",
     'ct.lang': "Write in Italian, English, Spanish, Greek or Chinese: I reply in the same one.",
 
     'home.liveRepos': "Public repos",

@@ -20,6 +20,7 @@
 <script src="/assets/nero/proiettile.js" defer></script>
 <script src="/assets/nero/gelatina.js" defer></script>
 <script src="/assets/nero/nero.js" defer></script>
+<script src="/assets/nero/spray.js" defer></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Contact | Gabriele Lucia (oakvx), developer in Italy</title>
 <meta name="description" content="How to reach Gabriele Lucia (oakvx) about a website, a program or a logo: email, GitHub and TikTok. He replies in Italian, English, Spanish, Greek and Chinese.">
@@ -124,6 +125,25 @@
     </ul>
 </section>
 
+<section class="sezione scrivi-spray" aria-labelledby="messaggio-titolo">
+    <header class="sezione-testa">
+        <p class="t-meta">(ii) <span data-i18n="ct.formLabel">The message</span></p>
+        <h2 class="sezione-titolo" id="messaggio-titolo" data-i18n="ct.formTitle">Write here, it leaves as an email.</h2>
+    </header>
+    <div class="spray-griglia">
+        <form class="spray-modulo" action="mailto:gabrielelucia07@gmail.com" method="get" enctype="text/plain">
+            <input type="hidden" name="subject" value="Ciao dal tuo portfolio">
+            <label class="t-meta" for="messaggio" data-i18n="ct.formField">What, why, when</label>
+            <textarea id="messaggio" name="body" rows="7" required data-spray-campo></textarea>
+            <button class="spray-modulo__invia" type="submit"><span data-i18n="ct.formSend">Send</span><span class="aereo" data-aereo aria-hidden="true"></span></button>
+        </form>
+        <div class="spray" data-spray aria-hidden="true">
+            <img src="/gioco/asset/texture/mattoni/diff.jpg" alt="" loading="lazy" decoding="async">
+            <canvas></canvas>
+        </div>
+    </div>
+</section>
+
 <section class="sezione" aria-labelledby="scrivi-titolo">
     <header class="sezione-testa">
         <p class="t-meta">(i) <span data-i18n="ct.helpLabel">To save time</span></p>
@@ -136,6 +156,8 @@
     </ol>
     <p class="t-meta" style="margin-top:2rem" data-i18n="ct.lang">Write in Italian, English, Spanish, Greek or Chinese: I reply in the same one.</p>
 </section>
+
+<p class="firma-oakvx" aria-label="oakvx"><span data-matita-sotto aria-hidden="true">oakvx</span></p>
 
 <a class="prossimo" href="/en/" data-velo-n="01" data-cursore="Avanti">
     <span class="t-meta"><span data-i18n="ct.next">Start again from the entrance</span><span>01</span></span>

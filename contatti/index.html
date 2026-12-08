@@ -20,6 +20,7 @@
 <script src="../assets/nero/proiettile.js" defer></script>
 <script src="../assets/nero/gelatina.js" defer></script>
 <script src="../assets/nero/nero.js" defer></script>
+<script src="../assets/nero/spray.js" defer></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Contatti | Gabriele Lucia (oakvx), developer a Sassuolo</title>
 <meta name="description" content="Come scrivere a Gabriele Lucia (oakvx) per un sito, un programma o un logo: email, GitHub e TikTok. Risponde in italiano, inglese, spagnolo, greco e cinese.">
@@ -124,6 +125,25 @@
     </ul>
 </section>
 
+<section class="sezione scrivi-spray" aria-labelledby="messaggio-titolo">
+    <header class="sezione-testa">
+        <p class="t-meta">(ii) <span data-i18n="ct.formLabel">Il messaggio</span></p>
+        <h2 class="sezione-titolo" id="messaggio-titolo" data-i18n="ct.formTitle">Scrivi qui, parte come email.</h2>
+    </header>
+    <div class="spray-griglia">
+        <form class="spray-modulo" action="mailto:gabrielelucia07@gmail.com" method="get" enctype="text/plain">
+            <input type="hidden" name="subject" value="Ciao dal tuo portfolio">
+            <label class="t-meta" for="messaggio" data-i18n="ct.formField">Cos’è, perché, quando</label>
+            <textarea id="messaggio" name="body" rows="7" required data-spray-campo></textarea>
+            <button class="spray-modulo__invia" type="submit"><span data-i18n="ct.formSend">Invia</span><span class="aereo" data-aereo aria-hidden="true"></span></button>
+        </form>
+        <div class="spray" data-spray aria-hidden="true">
+            <img src="../gioco/asset/texture/mattoni/diff.jpg" alt="" loading="lazy" decoding="async">
+            <canvas></canvas>
+        </div>
+    </div>
+</section>
+
 <section class="sezione" aria-labelledby="scrivi-titolo">
     <header class="sezione-testa">
         <p class="t-meta">(i) <span data-i18n="ct.helpLabel">Per fare prima</span></p>
@@ -136,6 +156,8 @@
     </ol>
     <p class="t-meta" style="margin-top:2rem" data-i18n="ct.lang">Scrivimi in italiano, inglese, spagnolo, greco o cinese: rispondo nella stessa lingua.</p>
 </section>
+
+<p class="firma-oakvx" aria-label="oakvx"><span data-matita-sotto aria-hidden="true">oakvx</span></p>
 
 <a class="prossimo" href="../" data-velo-n="01" data-cursore="Avanti">
     <span class="t-meta"><span data-i18n="ct.next">Ricomincia dall’ingresso</span><span>01</span></span>

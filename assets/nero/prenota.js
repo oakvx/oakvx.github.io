@@ -4,7 +4,7 @@
 
     const COLONNE = 6, RIGHE = 3, TOTALE = COLONNE * RIGHE;
     const OCCUPATI = [2, 3, 4, 8, 9, 13, 14];
-    const PARTENZE = [1, 7, 12, 0];   /* da dove prova ogni ciclo */
+    const PARTENZE = [2, 8, 13, 3];   /* da dove prova ogni ciclo */
     const CADUTA = 0.8, SALTO = 0.5, SOSTA = 2;   /* secondi */
 
     function puoPrenotare(occupati, slot) { return occupati.indexOf(slot) === -1; }
@@ -36,7 +36,7 @@
         if (r < CADUTA) return { slot: prove[0], da: prove[0], u: r / CADUTA, caduta: true, posato: false, libero, ciclo: k };
         r -= CADUTA;
         const i = Math.min(prove.length - 1, Math.floor(r / SALTO));
-        if (i < prove.length - 1) return { slot: prove[i + 1], da: prove[i], u: (r - i * SALTO) / SALTO, caduta: false, posato: false, libero, ciclo: k };
+        if (i < prove.length - 1) return { slot: prove[i + 1], da: prove[i], u: (r - i * SALTO) / SALTO, caduta: false, posato: false, libero, ciclo: k, occupato: !puoPrenotare(OCCUPATI, prove[i + 1]) };
         return { slot: libero, da: libero, u: 1, caduta: false, posato: true, libero, ciclo: k };
     }
 
@@ -65,7 +65,7 @@
             x = a.x + (b.x - a.x) * s.u;
             y = a.y + (b.y - a.y) * s.u - Math.sin(Math.PI * s.u) * ch * 0.55 * (s.posato ? 0 : 1);
         }
-        const rimbalzo = !s.posato && !s.caduta;
+        const rimbalzo = !s.posato && !s.caduta && s.occupato;
         ctx.fillStyle = rimbalzo ? c.rosso : c.bolla;
         ctx.beginPath();
         ctx.moveTo(x - r, y - r * 0.6);
@@ -114,6 +114,8 @@
         }
         document.addEventListener('visibilitychange', aggiorna);
         window.addEventListener('nero:movimento', aggiorna);
+        const mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+        if (mq && mq.addEventListener) mq.addEventListener('change', aggiorna);
         if (window.MutationObserver) new MutationObserver(aggiorna).observe(html, { attributes: true, attributeFilter: ['class'] });
         aggiorna();
     }

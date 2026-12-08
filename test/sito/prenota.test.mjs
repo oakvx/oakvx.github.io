@@ -31,3 +31,26 @@ test('scena: ogni ciclo atterra su uno slot libero, anche a tempo avanzato', () 
     }
     assert.ok(p.scena(p.fermo()).posato);
 });
+
+test('rimbalzo: ogni ciclo parte da uno slot occupato, rimbalza e finisce su uno libero', () => {
+    const rimbalzi = new Set();
+    for (let t = 0; t < 120; t += 0.05) {
+        const s = p.scena(t);
+        if (!s.caduta && !s.posato) rimbalzi.add(s.ciclo);
+        if (s.posato) assert.ok(p.puoPrenotare(p.OCCUPATI, s.slot));
+    }
+    assert.ok(rimbalzi.size >= 4);
+    assert.ok(p.tentativi(p.OCCUPATI, 2, p.TOTALE).length > 1);
+});
+
+test('scena: rossa solo se il salto atterra su uno slot occupato', () => {
+    let rosso = false, ultimoLibero = false;
+    for (let t = 0; t < 30; t += 0.02) {
+        const s = p.scena(t);
+        if (!s.caduta && !s.posato) {
+            if (s.occupato) rosso = true; else ultimoLibero = true;
+            assert.equal(s.occupato, !p.puoPrenotare(p.OCCUPATI, s.slot));
+        }
+    }
+    assert.ok(rosso && ultimoLibero);
+});

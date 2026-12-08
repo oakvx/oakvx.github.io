@@ -59,3 +59,82 @@ test('privacy: sezione cursori in IT e EN, e #vedo intatto', () => {
     assert.match(leggi('assets/nero/i18n-en.js'), /'pv\.cur2'/);
     assert.match(leggi('privacy/index.html'), /Questo riquadro non invia e non salva niente\./);
 });
+
+const C = cursoriCalcoli;
+const bene = { k: 'abc123', x: .5, y: .5, p: '/privacy/' };
+
+test('valida: messaggio buono passa', () => {
+    assert.equal(j(C.valida(bene, '/privacy/')), j({ k: 'abc123', x: .5, y: .5, off: false }));
+});
+
+test('valida: __proto__, codici lunghi o con caratteri strani sono scartati', () => {
+    for (const k of ['__proto__', 'ABC', 'a'.repeat(17), '', 'a-b', 5, null])
+        assert.equal(C.valida({ ...bene, k }, '/privacy/'), null, String(k));
+    assert.equal(Object.prototype.polluted, undefined);
+});
+
+test('valida: valori fuori da [0,1], non numeri, NaN', () => {
+    for (const [x, y] of [[-.1, .5], [1.1, .5], [.5, 2], ['.5', .5], [NaN, .5], [Infinity, .5], [undefined, .5]])
+        assert.equal(C.valida({ ...bene, x, y }, '/privacy/'), null, `${x} ${y}`);
+});
+
+test('valida: percorso diverso, troppo lungo o non stringa', () => {
+    assert.equal(C.valida({ ...bene, p: '/altra/' }, '/privacy/'), null);
+    assert.equal(C.valida({ ...bene, p: 5 }, '/privacy/'), null);
+    const lungo = '/' + 'a'.repeat(300) + '/';
+    assert.equal(C.valida({ ...bene, p: lungo }, lungo), null);
+    assert.equal(C.valida(null, '/privacy/'), null);
+});
+
+test('valida: off vale solo per quella chiave', () => {
+    assert.equal(j(C.valida({ k: 'abc', p: '/privacy/', off: 1 }, '/privacy/')), j({ k: 'abc', off: true }));
+});
+
+test('archivio: un mittente troppo veloce viene ignorato', () => {
+    const a = C.archivio(48, 40);
+    assert.equal(a.aggiungi({ k: 'a', x: .1, y: .1 }, 1000), true);
+    assert.equal(a.aggiungi({ k: 'a', x: .2, y: .2 }, 1010), false);
+    assert.equal(a.m.get('a').x, .1);
+    assert.equal(a.aggiungi({ k: 'a', x: .3, y: .3 }, 1050), true);
+});
+
+test('archivio: pieno, i nuovi si ignorano e i vivi restano', () => {
+    const a = C.archivio(48, 40);
+    for (let i = 0; i < 100; i++) a.aggiungi({ k: 'k' + i, x: 0, y: 0 }, 1000 + i);
+    assert.equal(a.m.size, 48);
+    assert.ok(a.m.has('k0') && !a.m.has('k48'));
+    assert.equal(a.aggiungi({ k: 'k0', x: .9, y: .9 }, 5000), true);
+});
+
+test('archivio: scaduti e off', () => {
+    const a = C.archivio();
+    a.aggiungi({ k: 'a', x: 0, y: 0 }, 1000); a.aggiungi({ k: 'b', x: 0, y: 0 }, 5500);
+    assert.equal(j(a.scaduti(7000, 5000)), j(['a']));
+    a.aggiungi({ k: 'b', off: true }, 6000);
+    assert.equal(a.m.size, 1);
+});
+
+test('classi: .ospite/.ospiti non collidono con il cursore del sito', () => {
+    const css = leggi('assets/nero/nero.css'), js = leggi('assets/nero/cursori.js'), nero = leggi('assets/nero/nero.js');
+    assert.match(js, /className = 'ospiti'/);
+    assert.match(js, /className = 'ospite'/);
+    assert.doesNotMatch(js, /className = 'cursor[ei]/);
+    assert.match(nero, /className = 'cursore'/);
+    // il cursore vero: regole intatte, e nessuna regola .cursore nuova in fondo al foglio
+    assert.match(css, /\.cursore\.visibile \{ opacity: 1; \}/);
+    assert.match(css, /\.cursore \{\s*display: block; position: fixed; left: 0; top: 0; z-index: 3000;/);
+    const dopo = css.slice(css.indexOf('Cursori condivisi (cursori.js)'));
+    assert.doesNotMatch(dopo, /(^|[\s,{])\.cursore[\s{,.:_]/m);
+});
+
+test('privacy EN: pv.cur1-3', () => {
+    const en = leggi('assets/nero/i18n-en.js');
+    for (const k of ['pv.cur1', 'pv.cur2', 'pv.cur3']) assert.match(en, new RegExp(`'${k.replace('.', '\\.')}'`));
+});
+
+test('il modulo apre il canale solo al primo movimento, con client anonimo a parte', () => {
+    const src = leggi('assets/nero/cursori.js');
+    assert.doesNotMatch(src, /OAKVX\.conto/);
+    assert.match(src, /persistSession: false/);
+    assert.doesNotMatch(src, /requestIdleCallback/);
+});

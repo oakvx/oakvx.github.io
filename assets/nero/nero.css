@@ -2979,9 +2979,9 @@ html.calm .lume--attiva { opacity: .5; -webkit-mask-image: none; mask-image: non
 @media (max-width: 900px), (max-height: 859px) { .lume { display: none; } }
 
 /* Cursori condivisi (cursori.js): frecce anonime degli altri visitatori. Sopra il contenuto, sotto testata, menu e dialoghi;
-   in calma e senza mouse non esistono. */
-.cursori { position: fixed; inset: 0; z-index: 800; pointer-events: none; overflow: hidden; }
-.cursore { position: absolute; left: 0; top: 0; transition: transform .09s linear; will-change: transform; }
-.cursore svg { display: block; fill: var(--cremisi); stroke: #050505; stroke-width: 1.2; stroke-linejoin: round; opacity: .85; }
-.calm .cursori, .paused .cursori { display: none; }
-@media (hover: none), (pointer: coarse) { .cursori { display: none; } }
+   in calma e senza mouse non esistono. Classi proprie: le altre sono il cursore del sito (nero.js). */
+.ospiti { position: fixed; inset: 0; z-index: 800; pointer-events: none; overflow: hidden; }
+.ospite { position: absolute; left: 0; top: 0; transition: transform .09s linear; will-change: transform; }
+.ospite svg { display: block; fill: var(--cremisi); stroke: #050505; stroke-width: 1.2; stroke-linejoin: round; opacity: .85; }
+.calm .ospiti, .paused .ospiti { display: none; }
+@media (hover: none), (pointer: coarse) { .ospiti { display: none; } }

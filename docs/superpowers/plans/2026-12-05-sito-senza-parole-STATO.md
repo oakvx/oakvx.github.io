@@ -26,7 +26,7 @@ Piano: `docs/superpowers/plans/2026-12-05-sito-senza-parole.md`. Si esegue con s
 - [ ] Task V e aggiornamento PR #49
 
 ## Decisioni di oakvx
-- Last.fm: struttura fatta (attributi utente/chiave vuoti nel markup del Magazzino, `assets/magazzino/ascolti.json` di riserva). Costruire la struttura (fetch + `ascolti.json` di riserva); utente e chiave li dà dopo (chiave via modulo sicuro, mai in chat).
+- Musica: oakvx ha spostato il disco da Last.fm a ListenBrainz (PR #52, #54: copertina grande, miniature, link al profilo). Non tornare a Last.fm.
 - Fran Bow e Sally Face: "mindbending". Fran Bow: per tutto il gioco pensi che qualcosa abbia ucciso i genitori, alla fine scopri che è stata lei. Sally Face: fa di tutto fino all'ultimo e alla fine viene ammazzato lo stesso. Il colpo di scena va dietro un `<details>` "spoiler".
 - Annotazioni a matita scritte dal costruttore, da far approvare: home «Per l'anagrafe, Gabriele Lucia. Per tutti, oakvx.»; Chi sono «Spoiler: non ho ancora capito tutto.»
 - Reenie Beanie: in uso, approvazione da confermare guardando le schermate.

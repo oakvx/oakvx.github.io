@@ -2575,3 +2575,39 @@ html.calm .matita path { animation: none; stroke-dasharray: none; stroke-dashoff
 .pagina.orizzontale.misura .oriz-nastro > .sezione--lucchetto > .capitolo {
     translate: calc(-1 * (var(--lucchetto-w) + var(--lucchetto-gola))) 0;
 }
+
+/* Spinotto Felice: il garage (garage.js), accanto alla schermata. Un'auto senza marchio
+   gira su una pedana dietro una serranda; l'interruttore della luce accende i fari e alza
+   la serranda (solo CSS: .luce.accesa + .garage). Senza WebGL, in calma o senza JS la
+   serranda resta alzata e si vede l'auto in SVG, ferma. */
+.garage-coppia { display: grid; gap: var(--gola); margin: 0 var(--bordo); }
+.garage-coppia > .luce { margin: 0; }
+@media (min-width: 821px) {
+    .garage-coppia { grid-template-columns: minmax(0, 1.44fr) minmax(0, 1fr); }
+}
+.garage {
+    position: relative; overflow: hidden; min-height: 16rem;
+    background: radial-gradient(ellipse 70% 55% at 50% 62%, #1d1d1d 0%, #0c0c0c 70%);
+}
+.garage__piatto, .garage__tela { position: absolute; inset: 0; width: 100%; height: 100%; }
+.garage__piatto { padding: 8% 6%; }
+.garage__tela { display: none; }
+.garage__tela canvas { display: block; width: 100%; height: 100%; }
+:root:not(.calm) .garage[data-3d] .garage__tela { display: block; }
+:root:not(.calm) .garage[data-3d] .garage__piatto { display: none; }
+.garage__serranda {
+    position: absolute; inset: 0; z-index: 1;
+    background:
+        linear-gradient(#050505, #050505) bottom 1.4rem center / 22% 4px no-repeat,
+        repeating-linear-gradient(180deg, #2b2b2b 0 1.05rem, #1a1a1a 1.05rem 1.2rem, #050505 1.2rem 1.3rem);
+    border-bottom: 3px solid #050505;
+    transform: translateY(-100%);
+    transition: transform .9s var(--entra);
+}
+.js:not(.calm) .garage[data-3d] .garage__serranda { transform: none; }
+.js .luce.accesa + .garage[data-3d] .garage__serranda { transform: translateY(-100%); }
+.calm .garage__serranda { transition: none; }
+.pagina.orizzontale .oriz-nastro > figure .garage-coppia { display: flex; align-items: stretch; margin: 0; }
+.pagina.orizzontale .oriz-nastro > figure .garage-coppia > .luce { width: min(50vw, calc((100svh - var(--testata) - 10rem) * 1.44)); }
+.pagina.orizzontale .oriz-nastro > figure .garage-coppia > .luce img { width: 100%; max-width: none; }
+.pagina.orizzontale .oriz-nastro > figure .garage { flex: 0 0 min(34vw, calc((100svh - var(--testata) - 10rem) * 1.1)); min-height: 0; }

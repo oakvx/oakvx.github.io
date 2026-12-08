@@ -66,8 +66,8 @@
     }
 
     window.OAKVX = window.OAKVX || {};
-    // inclinazione vive in calcoli.js (condivisa con il garage e l'anteprima di Lavori); qui resta raggiungibile come prima
-    const inclinazione = window.OAKVX.calcoli && window.OAKVX.calcoli.inclinazione;
+    // inclinazione vive in calcoli.js (condivisa con il garage e l'anteprima di Lavori); qui resta raggiungibile come prima (letta al momento della chiamata)
+    const inclinazione = (...a) => window.OAKVX.calcoli.inclinazione(...a);
     window.OAKVX.ventaglio = { angoli, inclinazione, posaCarta, avvia };
 
     if (typeof document !== 'undefined' && document.addEventListener) {

@@ -26,7 +26,7 @@ const tela = box && box.querySelector('[data-garage-tela]');
 const luce = document.querySelector('[data-luce]');
 
 function avviaGarage() {
-    const F = window.OAKVX.garageCalcoli, C = window.OAKVX.calcoli, 
+    const F = window.OAKVX.garageCalcoli, C = window.OAKVX.calcoli;
     const s = creaScena(tela, { fov: 30, alpha: true });
     if (!s) return null;
     const { THREE, renderer, scena, camera } = s;

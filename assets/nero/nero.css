@@ -2543,8 +2543,10 @@ html.calm .matita path { animation: none; stroke-dasharray: none; stroke-dashoff
 
 /* Sicurezza: il lucchetto (lucchetto.js), fermo a sinistra delle scelte dei progetti.
    In verticale una colonna stretta con position: sticky; nel nastro orizzontale il primo
-   pezzo della fila, tenuto al bordo da lucchetto.js con translate, con un fondo nero che
-   copre le scelte mentre gli passano dietro. Senza WebGL o in calma resta l'SVG chiuso. */
+   pezzo della fila, tenuto al bordo da lucchetto.js con translate. Lì le scelte gli passano
+   SOPRA: il lucchetto sta sotto il testo e, quando una scelta lo copre, si spegne quasi del
+   tutto (.lucchetto--sotto), così il testo resta leggibile anche fermo lì sopra.
+   Senza WebGL o in calma resta l'SVG chiuso. */
 .sezione--lucchetto { --lucchetto-w: clamp(5.5rem, 24vw, 14rem); --lucchetto-gola: 4vw; }
 .pagina:not(.orizzontale) .sezione--lucchetto {
     display: grid; grid-template-columns: var(--lucchetto-w) minmax(0, 1fr);
@@ -2564,17 +2566,18 @@ html.calm .matita path { animation: none; stroke-dasharray: none; stroke-dashoff
 .pagina.orizzontale .sezione--lucchetto > .lucchetto {
     flex: 0 0 var(--lucchetto-w); align-self: stretch;
     display: flex; align-items: center;
-    position: relative; z-index: 2;
-    background: var(--nero);
-    box-shadow: calc(-1 * var(--bordo)) 0 0 var(--nero); /* copre anche il margine a sinistra */
+    position: relative; z-index: 0; /* le scelte, dopo nel DOM e con il loro translate, dipingono sopra */
+    pointer-events: none;
 }
-.pagina.orizzontale .sezione--lucchetto .lucchetto__fermo { position: relative; top: auto; width: 100%; max-height: 100%; }
-/* mentre nero.js misura il nastro: il lucchetto al suo posto, e le scelte contate spostate
-   indietro della sua larghezza, così le soste le fermano a destra del lucchetto, non sotto */
+.pagina.orizzontale .sezione--lucchetto .lucchetto__fermo {
+    position: relative; top: auto; width: 100%; max-height: 100%;
+    transition: opacity .25s ease;
+}
+/* una scelta ci passa sopra: il lucchetto resta un'ombra, il testo bianco su quasi nero */
+.lucchetto--sotto .lucchetto__fermo { opacity: .14; }
+.calm .lucchetto__fermo { transition: none; }
+/* mentre nero.js misura il nastro il lucchetto sta al suo posto: niente soste spurie */
 .pagina.orizzontale.misura .oriz-nastro > .sezione--lucchetto > .lucchetto { translate: none !important; }
-.pagina.orizzontale.misura .oriz-nastro > .sezione--lucchetto > .capitolo {
-    translate: calc(-1 * (var(--lucchetto-w) + var(--lucchetto-gola))) 0;
-}
 
 /* Spinotto Felice: il garage (garage.js), accanto alla schermata. Un'auto senza marchio
    gira su una pedana dietro una serranda; l'interruttore della luce accende i fari e alza

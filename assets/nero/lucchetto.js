@@ -5,7 +5,8 @@
    OAKVX.calcoli.progresso sulla sezione. Renderer, ciclo, pause, calma e pulizia stanno in
    creaScena (scena.js). Senza WebGL o in calma resta il lucchetto in SVG, chiuso e fermo.
    Nel nastro orizzontale (nero.js) position: sticky non basta: il lucchetto si tiene
-   fermo a sinistra spostandolo con translate, e le scelte gli scorrono dietro. */
+   fermo a sinistra spostandolo con translate, e le scelte gli scorrono sopra; mentre una
+   lo copre il lucchetto si spegne, il testo resta sempre davanti e leggibile. */
 import { creaScena, inchiostro, webgl, calmo } from './scena.js';
 
 const CREMISI = '#E5243B', GRAFITE = '#4a4a4a', BUCO = '#0c0c0c';
@@ -46,7 +47,8 @@ function avanzamento() {
     const primo = capitoli[0], ultimo = capitoli[capitoli.length - 1];
     let inizio, misura, vista, a, b, linea;
     if (orizzontale()) {
-        // nel nastro le scelte riposano subito a destra del lucchetto fermo
+        // nel nastro: una scelta conta quando arriva accanto al lucchetto fermo. L'ultima ci
+        // arriva senza coprirlo, così lo scatto finale si vede a lucchetto acceso
         const cs = getComputedStyle(sezione);
         inizio = r.left; misura = r.width; vista = innerWidth;
         a = primo.offsetLeft; b = ultimo.offsetLeft;
@@ -62,10 +64,16 @@ function avanzamento() {
 }
 
 /* nel nastro orizzontale: il lucchetto resta al bordo sinistro finché l'ultima scelta non
-   gli arriva accanto, poi se ne va con lei. In verticale ci pensa position: sticky (CSS) */
+   gli arriva accanto, poi se ne va con lei. In verticale ci pensa position: sticky (CSS).
+   Le scelte gli scorrono sopra: quando una lo copre il lucchetto si spegne (CSS), mai il testo */
+const MARGINE = 6; // px di sovrapposizione tollerati prima di spegnere il lucchetto
 function fissa() {
     if (!box) return;
-    if (!orizzontale() || !capitoli.length) { box.style.translate = ''; return; }
+    if (!orizzontale() || !capitoli.length) {
+        box.style.translate = '';
+        box.classList.remove('lucchetto--sotto');
+        return;
+    }
     const cs = getComputedStyle(sezione);
     const bordo = parseFloat(cs.paddingLeft) || 0, gola = parseFloat(cs.columnGap) || 0;
     const naturale = sezione.getBoundingClientRect().left + box.offsetLeft;
@@ -73,6 +81,12 @@ function fissa() {
     const spinta = Math.max(0, Math.min(massimo, bordo - naturale));
     // il translate in linea vince anche sulla parallasse del nastro, che qui non serve
     box.style.translate = `${spinta.toFixed(2)}px 0`;
+    const sx = naturale + spinta, dx = sx + box.offsetWidth;
+    const sotto = capitoli.some((c) => {
+        const r = c.getBoundingClientRect(); // con la parallasse: conta dove il testo si vede
+        return r.left < dx - MARGINE && r.right > sx + MARGINE;
+    });
+    box.classList.toggle('lucchetto--sotto', sotto);
 }
 
 /* ombra a macchia sotto il lucchetto */
@@ -300,11 +314,11 @@ if (sezione && box && tela && capitoli.length && webgl()) {
     const prova = () => {
         if (avviato || !vicina || calmo() || !window.OAKVX?.lucchettoCalcoli || !window.OAKVX?.calcoli) return;
         avviato = avviaLucchetto();
-        if (avviato) {
-            io.disconnect(); mo.disconnect();
-            window.OAKVX.lucchetto = avviato;
-            tela.addEventListener('oakvx:scena-persa', () => { window.OAKVX.lucchetto = null; }, { once: true });
-        }
+        // un solo tentativo: se creaScena non ce la fa (null) resta l'SVG, senza riprovare a ogni giro
+        io.disconnect(); mo.disconnect();
+        if (!avviato) { avviato = true; return; }
+        window.OAKVX.lucchetto = avviato;
+        tela.addEventListener('oakvx:scena-persa', () => { window.OAKVX.lucchetto = null; }, { once: true });
     };
     const io = new IntersectionObserver((voci) => { vicina = voci[voci.length - 1].isIntersecting; prova(); }, { rootMargin: '300px 300px' });
     io.observe(sezione);

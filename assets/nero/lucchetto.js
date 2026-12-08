@@ -7,7 +7,7 @@
    Nel nastro orizzontale (nero.js) position: sticky non basta: il lucchetto si tiene
    fermo a sinistra spostandolo con translate, e le scelte gli scorrono sopra; mentre una
    lo copre il lucchetto si spegne, il testo resta sempre davanti e leggibile. */
-import { creaScena, inchiostro, webgl, calmo } from './scena.js';
+import { creaScena, inchiostro, webgl, calmo, inquadra as inquadraScena, avvioPigro, collega } from './scena.js';
 
 const CREMISI = '#E5243B', GRAFITE = '#4a4a4a', BUCO = '#0c0c0c';
 const LARGO = 1.5, ALTO = 1.2, FONDO = 0.56, SMUSSO = 0.09;  // corpo
@@ -197,28 +197,7 @@ function avviaLucchetto() {
         }
     }
     const dir = new THREE.Vector3(0.32, 0.26, 1).normalize();
-    const centro = new THREE.Vector3(), destra = new THREE.Vector3(), su = new THREE.Vector3(), q = new THREE.Vector3();
-    const inquadra = () => {
-        const tv = Math.tan(camera.fov / 2 * Math.PI / 180), th = tv * camera.aspect;
-        let dist = 10;
-        centro.set(0, (ALTEZZA_MAX - ALTO / 2) / 2, 0);
-        for (let passata = 0; passata < 3; passata++) {
-            camera.position.copy(centro).addScaledVector(dir, dist);
-            camera.lookAt(centro);
-            camera.updateMatrixWorld();
-            let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-            for (const p of spigoli) {
-                q.copy(p).project(camera);
-                x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y);
-            }
-            destra.setFromMatrixColumn(camera.matrixWorld, 0);
-            su.setFromMatrixColumn(camera.matrixWorld, 1);
-            centro.addScaledVector(destra, (x0 + x1) / 2 * th * dist).addScaledVector(su, (y0 + y1) / 2 * tv * dist);
-            dist *= Math.max((x1 - x0) / 2, (y1 - y0) / 2) * 1.06;
-        }
-        camera.position.copy(centro).addScaledVector(dir, dist);
-        camera.lookAt(centro);
-    };
+    const inquadra = () => inquadraScena(camera, spigoli, dir, new THREE.Vector3(0, (ALTEZZA_MAX - ALTO / 2) / 2, 0), 1.06);
 
     /* stato: a = angolo dell'arco, v = sua velocità, scossa = colpo dello scatto */
     let a = K.arco(avanzamento()), v = 0, chiuso = a < SCATTO, scossa = 0;
@@ -286,19 +265,11 @@ function avviaLucchetto() {
         removeEventListener('nero:nastro', sveglia);
         box.removeAttribute('data-3d');
     };
-    tela.addEventListener('oakvx:scena-persa', smonta, { once: true });
 
     inquadra();
     applica();
     s.ridisegna();
-    box.setAttribute('data-3d', '');
-    return {
-        distruggi() {
-            if (!box.hasAttribute('data-3d')) return;
-            smonta();
-            s.distruggi();
-        },
-    };
+    return collega(box, tela, s, smonta);
 }
 
 if (sezione && box) {
@@ -310,18 +281,8 @@ if (sezione && box) {
 
 /* avvio pigro: quando la sezione è vicina e fuori dalla calma */
 if (sezione && box && tela && capitoli.length && webgl()) {
-    let vicina = false, avviato = null;
-    const prova = () => {
-        if (avviato || !vicina || calmo() || !window.OAKVX?.lucchettoCalcoli || !window.OAKVX?.calcoli) return;
-        avviato = avviaLucchetto();
-        // un solo tentativo: se creaScena non ce la fa (null) resta l'SVG, senza riprovare a ogni giro
-        io.disconnect(); mo.disconnect();
-        if (!avviato) { avviato = true; return; }
-        window.OAKVX.lucchetto = avviato;
-        tela.addEventListener('oakvx:scena-persa', () => { window.OAKVX.lucchetto = null; }, { once: true });
-    };
-    const io = new IntersectionObserver((voci) => { vicina = voci[voci.length - 1].isIntersecting; prova(); }, { rootMargin: '300px 300px' });
-    io.observe(sezione);
-    const mo = new MutationObserver(prova);
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    avvioPigro(sezione, avviaLucchetto, {
+        registra: 'lucchetto', tela,
+        pronto: () => window.OAKVX?.lucchettoCalcoli && window.OAKVX?.calcoli,
+    });
 }

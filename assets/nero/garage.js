@@ -4,9 +4,9 @@
    il cursore. L'interruttore della luce (nero.js, [data-interruttore] su [data-luce]) qui
    non si tocca: si osserva la classe "accesa" della schermata e si accendono i fari con
    OAKVX.garageCalcoli.fari (garage-calcoli.js); la serranda la alza il CSS. L'inclinazione
-   viene da OAKVX.ventaglio.inclinazione (ventaglio.js). Renderer, ciclo, pause, calma e
+   viene da OAKVX.calcoli.inclinazione (calcoli.js). Renderer, ciclo, pause, calma e
    pulizia stanno in creaScena (scena.js). Senza WebGL o in calma resta l'auto in SVG. */
-import { creaScena, inchiostro, webgl, calmo } from './scena.js';
+import { creaScena, inchiostro, webgl, calmo, inquadra as inquadraScena, avvioPigro, collega } from './scena.js';
 
 const CREMISI = '#E5243B', NERO = '#0c0c0c', GRAFITE = '#2a2a2a', GOMMA = '#151515', CERCHIO = '#4a4a4a';
 const LUNGO = 2.4, ALTO = 0.5, LARGO = 1.1;  // carrozzeria
@@ -26,7 +26,7 @@ const tela = box && box.querySelector('[data-garage-tela]');
 const luce = document.querySelector('[data-luce]');
 
 function avviaGarage() {
-    const F = window.OAKVX.garageCalcoli, C = window.OAKVX.calcoli, V = window.OAKVX.ventaglio;
+    const F = window.OAKVX.garageCalcoli, C = window.OAKVX.calcoli, 
     const s = creaScena(tela, { fov: 30, alpha: true });
     if (!s) return null;
     const { THREE, renderer, scena, camera } = s;
@@ -118,7 +118,7 @@ function avviaGarage() {
     }
 
     /* inquadratura: la pedana (anche inclinata) e l'auto in ogni posizione del giro
-       riempiono la tela. Si proietta, si ricentra e si regola la distanza, tre passate */
+       riempiono la tela (inquadra, scena.js) */
     const spigoli = [];
     const auraAuto = Math.hypot(LUNGO / 2 + 0.05, LARGO / 2 + 0.12);
     const tettoAuto = CIMA + CABINA + 0.03;
@@ -129,28 +129,7 @@ function avviaGarage() {
         spigoli.push(new THREE.Vector3(x * auraAuto, tettoAuto + Math.sin(INCLINA) * auraAuto, z * auraAuto));
     }
     const dir = new THREE.Vector3(0, 0.42, 1).normalize();
-    const centro = new THREE.Vector3(), destra = new THREE.Vector3(), su = new THREE.Vector3(), q = new THREE.Vector3();
-    const inquadra = () => {
-        const tv = Math.tan(camera.fov / 2 * Math.PI / 180), th = tv * camera.aspect;
-        let dist = 10;
-        centro.set(0, tettoAuto / 2, 0);
-        for (let passata = 0; passata < 3; passata++) {
-            camera.position.copy(centro).addScaledVector(dir, dist);
-            camera.lookAt(centro);
-            camera.updateMatrixWorld();
-            let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-            for (const p of spigoli) {
-                q.copy(p).project(camera);
-                x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y);
-            }
-            destra.setFromMatrixColumn(camera.matrixWorld, 0);
-            su.setFromMatrixColumn(camera.matrixWorld, 1);
-            centro.addScaledVector(destra, (x0 + x1) / 2 * th * dist).addScaledVector(su, (y0 + y1) / 2 * tv * dist);
-            dist *= Math.max((x1 - x0) / 2, (y1 - y0) / 2) * 1.08;
-        }
-        camera.position.copy(centro).addScaledVector(dir, dist);
-        camera.lookAt(centro);
-    };
+    const inquadra = () => inquadraScena(camera, spigoli, dir, new THREE.Vector3(0, tettoAuto / 2, 0), 1.08);
 
     /* stato: acceso dalla schermata, fari che lo inseguono, inclinazione verso il cursore */
     const acceso = () => !!luce && luce.classList.contains('accesa');
@@ -180,7 +159,7 @@ function avviaGarage() {
     /* puntatore: la pedana pende verso il cursore (solo mouse e penna, non il tocco) */
     const muovi = (e) => {
         if (e.pointerType === 'touch') return;
-        mira = V.inclinazione(e.clientX, e.clientY, box.getBoundingClientRect(), INCLINA);
+        mira = C.inclinazione(e.clientX, e.clientY, box.getBoundingClientRect(), INCLINA);
         if (acceso()) s.risveglia(); // a serranda chiusa non si vede: niente giri a vuoto
     };
     const esce = () => { mira = { rx: 0, ry: 0 }; if (acceso()) s.risveglia(); };
@@ -207,36 +186,17 @@ function avviaGarage() {
         box.removeEventListener('pointerleave', esce);
         box.removeAttribute('data-3d');
     };
-    tela.addEventListener('oakvx:scena-persa', smonta, { once: true });
 
     inquadra();
     applica();
     s.ridisegna();
-    box.setAttribute('data-3d', '');
-    return {
-        distruggi() {
-            if (!box.hasAttribute('data-3d')) return;
-            smonta();
-            s.distruggi();
-        },
-    };
+    return collega(box, tela, s, smonta);
 }
 
 /* avvio pigro: quando il garage è vicino e fuori dalla calma */
 if (box && tela && webgl()) {
-    let vicino = false, avviato = null;
-    const pronto = () => window.OAKVX?.garageCalcoli && window.OAKVX?.calcoli && window.OAKVX?.ventaglio;
-    const prova = () => {
-        if (avviato || !vicino || calmo() || !pronto()) return;
-        avviato = avviaGarage();
-        // un solo tentativo: se creaScena non ce la fa (null) resta l'SVG, senza riprovare a ogni giro
-        io.disconnect(); mo.disconnect();
-        if (!avviato) { avviato = true; return; }
-        window.OAKVX.garage = avviato;
-        tela.addEventListener('oakvx:scena-persa', () => { window.OAKVX.garage = null; }, { once: true });
-    };
-    const io = new IntersectionObserver((voci) => { vicino = voci[voci.length - 1].isIntersecting; prova(); }, { rootMargin: '300px 300px' });
-    io.observe(box);
-    const mo = new MutationObserver(prova);
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    avvioPigro(box, avviaGarage, {
+        registra: 'garage', tela,
+        pronto: () => window.OAKVX?.garageCalcoli && window.OAKVX?.calcoli,
+    });
 }

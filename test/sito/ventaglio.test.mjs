@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { carica } from './carica.mjs';
 
 const finestra = { innerWidth: 1200 };
-const { ventaglio: v } = await carica('assets/nero/ventaglio.js', finestra);
+const { ventaglio: v } = await carica(['assets/nero/calcoli.js', 'assets/nero/ventaglio.js'], finestra);
 const J = JSON.stringify;
 
 test('angoli: simmetrici, a passo costante', () => {
@@ -189,4 +189,11 @@ test('nero.css: nel nastro orizzontale la testa di "Adesso" è a colonna unica, 
     const css = leggi('assets/nero/nero.css').replace(/\/\*[\s\S]*?\*\//g, '');
     assert.match(css, /\.pagina\.orizzontale \.adesso \.sezione-testa\s*\{[^}]*grid-template-columns:\s*1fr/);
     assert.match(css, /\.pagina\.orizzontale \.adesso \.sezione-testa > \*\s*\{[^}]*grid-column:\s*1 \/ -1/);
+});
+
+test('inclinazione: ventaglio la rilancia da calcoli', async () => {
+    const { calcoli } = await carica('assets/nero/calcoli.js', {});
+    assert.equal(typeof v.inclinazione, 'function');
+    const r = { left: 0, top: 0, width: 100, height: 100 };
+    assert.equal(J(v.inclinazione(100, 0, r, 8)), J(calcoli.inclinazione(100, 0, r, 8)));
 });

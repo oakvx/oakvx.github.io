@@ -38,6 +38,16 @@
         return h >>> 0;
     }
 
+    function limita(v, max) { return v < -max ? -max : v > max ? max : v; }
+
+    /* inclinazione dal puntatore: bordo destro ry = max, bordo alto rx = max */
+    function inclinazione(x, y, rect, max) {
+        if (!rect.width || !rect.height) return { rx: 0, ry: 0 };
+        const nx = (x - rect.left) / rect.width - 0.5;
+        const ny = (y - rect.top) / rect.height - 0.5;
+        return { rx: limita(-ny * 2 * max, max) + 0, ry: limita(nx * 2 * max, max) + 0 };
+    }
+
     window.OAKVX = window.OAKVX || {};
-    window.OAKVX.calcoli = { smorza, progresso, rumore, seme };
+    window.OAKVX.calcoli = { smorza, progresso, rumore, seme, inclinazione };
 })();

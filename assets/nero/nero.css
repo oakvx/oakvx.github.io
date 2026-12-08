@@ -1510,6 +1510,7 @@ html.sparo-arrivo::after {
 .passo__si:hover, .passo__si:focus-visible { background: var(--cremisi); border-color: var(--cremisi); color: var(--bianco); }
 .passo__si[hidden] { display: none; }
 .pk-stop { display: grid; justify-items: start; gap: 2rem; }
+html:not(.js) .pk-stop { display: none; }
 .pk-stop__bottone { min-width: min(100%, 22rem); padding: 1.6rem 2.4rem; font: 900 expanded clamp(1.4rem, 3vw, 2rem)/1 var(--sans); text-transform: uppercase; letter-spacing: .02em; color: #fff; background: #C4122B; border: 3px solid var(--nero); border-radius: 999px; box-shadow: 0 .45rem 0 #5c0812; cursor: pointer; transition: transform .15s var(--entra), box-shadow .15s var(--entra); }
 .pk-stop__bottone:hover { transform: translateY(.15rem); box-shadow: 0 .3rem 0 #5c0812; }
 .pk-stop__bottone:active, .pk-stop__bottone[aria-pressed="true"] { transform: translateY(.45rem); box-shadow: 0 0 0 #5c0812; }

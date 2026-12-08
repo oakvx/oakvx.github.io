@@ -62,10 +62,9 @@
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             ctx.fillStyle = colore;
             const passo = 3;
-            let k = 0;
             for (let y = 0; y < h; y += passo) for (let x = 0; x < w; x += passo) {
                 if (px[(y * w + x) * 4 + 3] < 128) continue;
-                punti(++k, 2, 2.4).forEach(p => {
+                punti(y * w + x + 1, 2, 2.4).forEach(p => {
                     ctx.globalAlpha = 0.55;
                     ctx.beginPath(); ctx.arc(x + p.dx, y + p.dy, p.r, 0, Math.PI * 2); ctx.fill();
                 });

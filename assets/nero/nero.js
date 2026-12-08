@@ -813,6 +813,7 @@
         const data = lines.map(li => ({ t: parseFloat(li.dataset.t), testo: li.dataset.parole, words: li.dataset.parole.split(' ') }));
         const total = 6;
         let start = 0, raf = 0, current = -1, manuale = false;
+        let valuetext = '';
         const render = time => {
             const idx = Math.max(0, parolaAl(time, data));
             if (idx !== current) {
@@ -823,13 +824,14 @@
             const next = data[idx + 1]?.t ?? total;
             const span = (next - data[idx].t) / (data[idx].words.length + 1);
             [...stage.children].forEach((s, i) => s.classList.toggle('on', time >= data[idx].t + span * i));
-            track.style.setProperty('--t', (time / total).toFixed(4));
             const sec = Math.floor(time), cs = Math.floor((time - sec) * 100);
             const ora = `00:${String(sec).padStart(2, '0')}.${String(cs).padStart(2, '0')}`;
             clock.textContent = ora;
             if (range) {
                 if (!manuale) range.value = time.toFixed(2);
-                range.setAttribute('aria-valuetext', `${ora}: ${data[idx].testo}`);
+                // solo quando la riga cambia: durante la demo il testo non viene riscritto a ogni fotogramma
+                const testo = `${idx}:${data[idx].testo}`;
+                if (testo !== valuetext) { valuetext = testo; range.setAttribute('aria-valuetext', `${ora}: ${data[idx].testo}`); }
             }
         };
         const loop = now => {

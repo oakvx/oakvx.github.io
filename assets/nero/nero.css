@@ -372,7 +372,7 @@ a:hover .freccia--giu { transform: rotate(135deg) translate(.1em, -.1em); }
 }
 .indice__animazioni[hidden] { display: none; }
 .indice__animazioni[data-cursori-toggle][aria-pressed="true"]::before { background: transparent; box-shadow: inset 0 0 0 1px var(--bianco-60); }
-.paused .indice__animazioni::before { background: transparent; box-shadow: inset 0 0 0 1px var(--bianco-60); }
+.paused .indice__animazioni[data-motion-toggle]::before { background: transparent; box-shadow: inset 0 0 0 1px var(--bianco-60); }
 @media (max-width: 900px) {
     .indice__voci, .indice__lato { grid-column: 1 / -1; }
     .indice__lato { margin-top: 2.5rem; grid-template-columns: 1fr 1fr; }
@@ -2115,7 +2115,7 @@ html:not(.js) .pk-stop { display: none; }
     position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background:
         linear-gradient(rgb(5 5 5 / .8), rgb(5 5 5 / .8)),
-        url("mattoni-404.jpg") 0 0 / 420px auto repeat;
+        url("mattoni.jpg") 0 0 / 420px auto repeat;
     background-color: var(--nero, #050505);
     clip-path: polygon(evenodd,
         0 0, 100% 0, 100% 100%, 0 100%, 0 0,
@@ -2862,8 +2862,8 @@ html.calm .rotta__linea { stroke-dasharray: none !important; stroke-dashoffset: 
 .pagina--caso.orizzontale .nastro-lato .forbici { grid-column: 1; grid-row: 3; }
 html.calm .agenda__blocco { opacity: 1 !important; translate: none !important; }
 /* yag: pacchetti al cancello (canvas decorativo, ferma in calma da script) */
-.pacchetti { grid-column: 1 / -1; height: clamp(9rem, 22vw, 15rem); border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); margin-top: 1.5rem; }
-.pacchetti canvas { display: block; width: 100%; height: 100%; }
+.js .pacchetti { grid-column: 1 / -1; height: clamp(9rem, 22vw, 15rem); border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); margin-top: 1.5rem; }
+.js .pacchetti canvas { display: block; width: 100%; height: 100%; }
 /* synk: bolla e calendario (canvas decorativo, fermo in calma da script) */
 .js .prenota { grid-column: 1 / -1; height: clamp(11rem, 26vw, 17rem); border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); margin-top: 1.5rem; }
 .js .prenota canvas { display: block; width: 100%; height: 100%; }
@@ -2873,6 +2873,8 @@ html.calm .rotta { transition: none; }
 /* middleManPS4: nodi e pacchetti (canvas decorativo, fermo in calma da script) */
 .js .mezzo { height: clamp(8rem, 20vw, 13rem); border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); margin: 1.5rem var(--bordo) 0; }
 .js .mezzo canvas { display: block; width: 100%; height: 100%; }
+/* senza JS le tele non hanno niente da disegnare: niente vuoto di 300×150 */
+html:not(.js) :is(.pacchetti, .prenota, .mezzo) { display: none; }
 
 /* Metodo: ogni principio e' una riga di diff che si scrive entrando in vista.
    Il testo resta DOM; il ritaglio c'e' solo con JS e solo finche' il blocco non e' "visto". */

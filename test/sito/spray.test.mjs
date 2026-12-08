@@ -29,7 +29,7 @@ for (const [file, pre] of [['contatti/index.html', ''], ['en/contatti/index.html
         const html = readFileSync(new URL('../../' + file, import.meta.url), 'utf8');
         assert.match(html, /<textarea[^>]*data-spray-campo/);
         assert.match(html, /<div[^>]*data-spray[^>]*aria-hidden="true"/);
-        const tex = html.match(/src="([^"]*texture\/mattoni\/diff\.jpg)"/);
+        const tex = html.match(/src="([^"]*nero\/mattoni\.jpg)"/);
         assert.ok(tex, 'texture');
         assert.ok(html.includes('nero/spray.js'));
         // il percorso, risolto dalla cartella della pagina, deve cadere su un file vero

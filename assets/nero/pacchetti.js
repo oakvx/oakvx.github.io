@@ -5,6 +5,7 @@
     const CANCELLO = 0.55;   /* posizione del cancello, in frazione della larghezza */
     const CORSA = 3.2;       /* secondi per attraversare tutto il canvas */
     const INTERVALLO = 0.7;  /* secondi tra un pacchetto e il successivo */
+    const VARCO = 0.16;      /* mezza altezza del varco nel cancello, in frazione dell'altezza */
     const VITA = 5;          /* secondi dopo cui un pacchetto sparisce */
 
     function esito(i) { return i % 4 === 3 ? 'respinto' : 'passa'; }
@@ -25,12 +26,16 @@
 
     function corsia(i) {
         const n = (window.OAKVX.calcoli ? window.OAKVX.calcoli.rumore(7, i * 3.7) : 0);
-        return 0.5 + n * 0.28;
+        const y = 0.5 + n * 0.28;
+        if (esito(i) === 'passa') return y;
+        /* i respinti sbattono contro il muro: la corsia sta fuori dal varco (mezzo ± VARCO), mai nel vuoto */
+        const fuori = VARCO + 0.04;
+        return y < 0.5 ? Math.min(y, 0.5 - fuori) : Math.max(y, 0.5 + fuori);
     }
 
     function disegna(ctx, w, h, t, colori) {
         ctx.clearRect(0, 0, w, h);
-        const gx = w * CANCELLO, mezzo = h * 0.5, varco = h * 0.16;
+        const gx = w * CANCELLO, mezzo = h * 0.5, varco = h * VARCO;
         ctx.lineWidth = 2;
         ctx.strokeStyle = colori.linea;
         ctx.beginPath();
@@ -101,7 +106,7 @@
     }
 
     window.OAKVX = window.OAKVX || {};
-    window.OAKVX.pacchetti = { esito, posizione, CANCELLO, CORSA, INTERVALLO, VITA };
+    window.OAKVX.pacchetti = { esito, posizione, corsia, VARCO, CANCELLO, CORSA, INTERVALLO, VITA };
 
     if (typeof document !== 'undefined' && document.querySelectorAll) {
         const go = () => document.querySelectorAll('[data-pacchetti]').forEach(avvia);

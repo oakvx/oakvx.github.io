@@ -83,7 +83,7 @@
         }
         function muovi(e) {
             if (!su) mostra(e);     /* dopo lo scroll la scheda torna al primo movimento */
-            else puntatore = { x: e.clientX, y: e.clientY };
+            else { puntatore = { x: e.clientX, y: e.clientY }; if (!giro && !calmo()) giro = requestAnimationFrame(ciclo); }
         }
 
         righe.forEach(function (riga) {
@@ -92,7 +92,7 @@
             riga.addEventListener('pointerleave', nascondi);
         });
         window.addEventListener('scroll', nascondi, { passive: true });
-        document.addEventListener('nero:movimento', function () { if (calmo()) nascondi(); });
+        window.addEventListener('nero:movimento', function () { if (calmo()) nascondi(); else if (su && !giro) giro = requestAnimationFrame(ciclo); });
     }
 
     window.OAKVX = window.OAKVX || {};

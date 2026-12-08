@@ -24,3 +24,17 @@ test('posizione: x resta in [0, 1] per ogni istante', () => {
         assert.ok(x >= 0 && x <= 1, `${i} ${t} ${x}`);
     }
 });
+
+test('corsia: i respinti restano fuori dal varco del cancello (mai nel vuoto), per i primi 400 pacchetti', async () => {
+    const { pacchetti: q } = await carica(['assets/nero/calcoli.js', 'assets/nero/pacchetti.js']);
+    let respinti = 0;
+    for (let i = 0; i < 400; i++) {
+        const y = q.corsia(i);
+        assert.ok(y >= 0 && y <= 1, `${i} ${y}`);
+        if (q.esito(i) === 'respinto') {
+            respinti++;
+            assert.ok(Math.abs(y - 0.5) >= q.VARCO, `corsia ${i} = ${y} dentro il varco`);
+        }
+    }
+    assert.equal(respinti, 100);
+});

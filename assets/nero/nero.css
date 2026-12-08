@@ -1609,7 +1609,7 @@ html:not(.js) .pk-stop { display: none; }
 .lyric__riga span.on { opacity: 1; transform: none; filter: none; }
 .lyric__riga span.on:last-child { color: var(--cremisi); }
 /* stile brat: alone verde acido sfocato dietro il testo; il testo vero resta nitido e sopra */
-.lyric__palco::before {
+.js .lyric__palco::before {
     content: ''; position: absolute; inset: 20% 10%; pointer-events: none; z-index: 0;
     background: radial-gradient(closest-side, rgb(138 206 0 / .28), transparent); filter: blur(28px);
 }

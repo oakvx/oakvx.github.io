@@ -16,7 +16,7 @@ PAGES = [
     # file, corpo, R, route, numero, chiave titolo, titolo, campo, extra script
     ('index.html', 'index', './', '/', '01', 'nav.home', 'Ingresso', False, 'muro/muro.css module:muro/home.js nero/skyline-calcoli.js module:nero/skyline.js'),
     ('chi-sono/index.html', 'chi-sono', '../', '/chi-sono/', '03', 'nav.about', 'Chi sono', False, 'module:nero/fogli.js nero/rotta.js'),
-    ('projects/brat-animator/index.html', 'brat', '../../', '/projects/brat-animator/', '02.1', 'seg.brat', 'Brat Animator', False, 'nero/linea-tempo.js'),
+    ('projects/brat-animator/index.html', 'brat', '../../', '/projects/brat-animator/', '02.1', 'seg.brat', 'Brat Animator', False, 'prima:nero/linea-tempo.js'),
     ('projects/synk/index.html', 'synk', '../../', '/projects/synk/', '02.2', 'seg.synk', 'Synk', False, 'nero/prenota.js'),
     ('projects/beautify/index.html', 'beautify', '../../', '/projects/beautify/', '02.3', 'seg.beautify', 'Beautify', False, 'nero/agenda.js'),
     ('projects/autoofficina/index.html', 'autoofficina', '../../', '/projects/autoofficina/', '02.4', 'seg.spinotto', 'Spinotto Felice', False, 'nero/garage-calcoli.js module:nero/garage.js'),
@@ -346,6 +346,9 @@ def main():
         for x in extra.split():
             if x.startswith('module:'):
                 scripts.append(f'<script type="module" src="{a}{x[7:]}"></script>')
+            elif x.startswith('prima:'):
+                # prima di nero.js: init() parte appena il documento e interattivo
+                scripts.insert(len(scripts) - 1 - (1 if campo else 0), f'<script src="{a}{x[6:]}" defer></script>')
             elif x.endswith('.css'):
                 scripts.insert(0, f'<link rel="stylesheet" href="{a}{x}">')
             else:

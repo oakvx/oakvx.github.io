@@ -809,7 +809,7 @@
         const track = $('.lyric__traccia', box);
         const { parolaAl } = window.OAKVX?.lineaTempo || {};
         const range = $('[data-lyric-range]', box);
-        if (!parolaAl) return;
+        if (!parolaAl) { addEventListener('load', initLyric, { once: true }); return; } /* script differito in ritardo */
         const data = lines.map(li => ({ t: parseFloat(li.dataset.t), testo: li.dataset.parole, words: li.dataset.parole.split(' ') }));
         const total = 6;
         let start = 0, raf = 0, current = -1, manuale = false;
@@ -848,7 +848,7 @@
         range?.addEventListener('input', () => { manuale = true; stop(); render(parseFloat(range.value)); });
         render(calm() ? 5.9 : 0);
         quandoVisibile(box, play, stop);
-        addEventListener('nero:movimento', () => { if (calm()) { stop(); if (!manuale) render(5.9); } else play(); });
+        addEventListener('nero:movimento', () => { if (calm()) { stop(); if (!manuale) render(5.9); } else { manuale = false; play(); } });
     }
 
     /* ----------------------------------------------------------------------

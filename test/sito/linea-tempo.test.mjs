@@ -23,6 +23,8 @@ test('la pagina brat carica lo script e ha il comando con etichetta tradotta', (
         const base = new URL('../../' + p, import.meta.url);
         const file = m[1].startsWith('/') ? new URL('../..' + m[1], import.meta.url) : new URL(m[1], base);
         assert.ok(fs.existsSync(file), p + ': file inesistente ' + m[1]);
+        const i = html.indexOf('linea-tempo.js'), n = html.indexOf('nero/nero.js');
+        assert.ok(i > 0 && i < n, p + ': linea-tempo.js deve stare prima di nero.js');
         assert.match(html, /<input[^>]*type="range"[^>]*data-lyric-range/);
     }
     assert.match(fs.readFileSync(new URL('../../assets/nero/i18n-en.js', import.meta.url), 'utf8'), /'brat\.lyricRange'/);

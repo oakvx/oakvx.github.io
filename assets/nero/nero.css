@@ -2540,3 +2540,38 @@ html.calm .matita path { animation: none; stroke-dasharray: none; stroke-dashoff
 /* etichetta sopra il titolo, a colonna unica: testo e link partono dallo stesso filo del titolo */
 .pagina.orizzontale .adesso .sezione-testa { grid-template-columns: 1fr; }
 .pagina.orizzontale .adesso .sezione-testa > * { grid-column: 1 / -1; }
+
+/* Sicurezza: il lucchetto (lucchetto.js), fermo a sinistra delle scelte dei progetti.
+   In verticale una colonna stretta con position: sticky; nel nastro orizzontale il primo
+   pezzo della fila, tenuto al bordo da lucchetto.js con translate, con un fondo nero che
+   copre le scelte mentre gli passano dietro. Senza WebGL o in calma resta l'SVG chiuso. */
+.sezione--lucchetto { --lucchetto-w: clamp(5.5rem, 24vw, 14rem); --lucchetto-gola: 4vw; }
+.pagina:not(.orizzontale) .sezione--lucchetto {
+    display: grid; grid-template-columns: var(--lucchetto-w) minmax(0, 1fr);
+    column-gap: var(--gola); align-items: start;
+}
+.pagina:not(.orizzontale) .sezione--lucchetto > .capitolo { grid-column: 2; }
+/* quattro scelte, quattro righe: la colonna del lucchetto è alta quanto l'elenco */
+.pagina:not(.orizzontale) .sezione--lucchetto > .lucchetto { grid-column: 1; grid-row: 1 / span 4; align-self: stretch; }
+.lucchetto__fermo { position: sticky; top: calc(var(--testata) + 1.5rem); aspect-ratio: 4 / 5; }
+.lucchetto__piatto, .lucchetto__tela { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lucchetto__piatto { padding: 12%; }
+.lucchetto__tela { display: none; }
+.lucchetto__tela canvas { display: block; width: 100%; height: 100%; }
+:root:not(.calm) .lucchetto[data-3d] .lucchetto__tela { display: block; }
+:root:not(.calm) .lucchetto[data-3d] .lucchetto__piatto { display: none; }
+.pagina.orizzontale .oriz-nastro > section.sezione--lucchetto { --lucchetto-w: min(18rem, 22vw); gap: var(--lucchetto-gola); }
+.pagina.orizzontale .sezione--lucchetto > .lucchetto {
+    flex: 0 0 var(--lucchetto-w); align-self: stretch;
+    display: flex; align-items: center;
+    position: relative; z-index: 2;
+    background: var(--nero);
+    box-shadow: calc(-1 * var(--bordo)) 0 0 var(--nero); /* copre anche il margine a sinistra */
+}
+.pagina.orizzontale .sezione--lucchetto .lucchetto__fermo { position: relative; top: auto; width: 100%; max-height: 100%; }
+/* mentre nero.js misura il nastro: il lucchetto al suo posto, e le scelte contate spostate
+   indietro della sua larghezza, così le soste le fermano a destra del lucchetto, non sotto */
+.pagina.orizzontale.misura .oriz-nastro > .sezione--lucchetto > .lucchetto { translate: none !important; }
+.pagina.orizzontale.misura .oriz-nastro > .sezione--lucchetto > .capitolo {
+    translate: calc(-1 * (var(--lucchetto-w) + var(--lucchetto-gola))) 0;
+}

@@ -32,7 +32,7 @@ PAGES = [
     ('projects/yag/index.html', 'yag', '../../', '/projects/yag/', '02.6', 'seg.yag', 'yag', False, ''),
     ('projects/middleman/index.html', 'middleman', '../../', '/projects/middleman/', '02.7', 'seg.middleman', 'middleManPS4', False, ''),
     ('servizi/index.html', 'servizi', '../', '/servizi/', '06', 'nav.services', 'Servizi', False, ''),
-    ('sicurezza/index.html', 'sicurezza', '../', '/sicurezza/', '07', 'nav.security', 'Sicurezza', False, ''),
+    ('sicurezza/index.html', 'sicurezza', '../', '/sicurezza/', '07', 'nav.security', 'Sicurezza', False, 'nero/lucchetto-calcoli.js module:nero/lucchetto.js'),
     ('stile/index.html', 'stile', '../', '/stile/', '08', 'nav.style', 'Stile', False, ''),
     ('contatti/index.html', 'contatti', '../', '/contatti/', '09', 'nav.contact', 'Contatti', False, ''),
     ('magazzino/index.html', 'magazzino', '../', '/magazzino/', 'M', 'nav.warehouse', 'Magazzino', False, 'magazzino/magazzino.css magazzino/mgp.css magazzino/deposito.js magazzino/corsia.js magazzino/discord.js magazzino/social.js magazzino/schede.js magazzino/saracinesca.js magazzino/binario.js magazzino/invito.js magazzino/piastrelle.js magazzino/magazzino.js vendor/supabase/supabase.js magazzino/avatar.js magazzino/conto.js magazzino/presenza.js magazzino/disco.css magazzino/disco.js module:magazzino/disco3d.js'),

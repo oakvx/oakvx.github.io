@@ -2728,7 +2728,8 @@ html.calm .servizi__segno .s-unita:nth-child(n) .s-led { animation: none; }
 @media (prefers-reduced-motion: reduce) { .servizi__segno, .servizi__segno * { animation: none; } }
 
 /* Chi sono: la rotta dalla Sicilia a Sassuolo. Senza JavaScript o in calma la linea è tutta disegnata. */
-.rotta { position: relative; width: min(13rem, 52vw); margin-top: 2rem; }
+.rotta { position: relative; z-index: 0; width: min(13rem, 52vw); margin-top: 2rem; pointer-events: none; }
+.pagina--chi .capitolo { position: relative; z-index: 1; }
 .rotta__svg { display: block; width: 100%; height: auto; overflow: visible; }
 .rotta__italia { fill: none; stroke: var(--bianco-40); stroke-width: 1.2; stroke-linejoin: round; }
 .rotta__linea { fill: none; stroke: var(--cremisi); stroke-width: 2; stroke-linecap: round; }

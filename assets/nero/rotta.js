@@ -25,19 +25,42 @@
     if (!linea || !capitoli || !linea.getTotalLength) return;
 
     const calmo = () => radice.classList.contains('calm');
-    let lunghezza = 0, attesa = false;
+    const MARGINE = 24; // px dal bordo mentre il disegno resta fermo in vista
+    let lunghezza = 0, attesa = false, spostamento = 0;
+
+    /* la lunghezza si legge quando l'SVG ha una misura: se prima era 0 si riprova */
+    function misura() {
+        if (lunghezza) return true;
+        lunghezza = linea.getTotalLength();
+        if (lunghezza) linea.style.strokeDasharray = String(lunghezza);
+        return !!lunghezza;
+    }
+
+    /* il disegno resta fermo in vista (translate, come il lucchetto) finché i capitoli passano,
+       poi se ne va con l'ultimo; la linea arriva in fondo prima che esca. Ritorna p in [0, 1] */
+    function avanza(C, orizzontale) {
+        const r = capitoli.getBoundingClientRect(), b = scena.getBoundingClientRect();
+        const pos = orizzontale ? b.left : b.top, dim = orizzontale ? b.width : b.height;
+        const naturale = pos - spostamento;
+        const fine = orizzontale ? r.right : r.bottom;
+        const bordo = orizzontale ? MARGINE : MARGINE * 4;
+        const voluto = bordo - naturale;
+        const massimo = fine - dim - naturale;
+        spostamento = Math.max(0, Math.min(voluto, Math.max(0, massimo)));
+        scena.style.translate = orizzontale ? spostamento + 'px 0' : '0 ' + spostamento + 'px';
+        const S = orizzontale ? r.width : r.height, V = orizzontale ? innerWidth : innerHeight;
+        const praw = orizzontale ? C.progresso(r.left, S, V) : C.progresso(r.top, S, V);
+        const pfine = (V + S - dim - 2 * bordo) / (V + S);
+        return pfine > 0 ? praw / pfine : praw;
+    }
 
     function disegna() {
         attesa = false;
         const C = window.OAKVX && window.OAKVX.calcoli;
-        if (!lunghezza) return;
-        if (calmo() || !C) { linea.style.strokeDashoffset = '0'; return; }
-        const r = capitoli.getBoundingClientRect();
+        if (!misura()) return;
+        if (calmo() || !C) { spostamento = 0; scena.style.translate = ''; linea.style.strokeDashoffset = '0'; return; }
         const orizzontale = !!main && main.classList.contains('orizzontale');
-        const p = orizzontale
-            ? C.progresso(r.left, r.width, innerWidth)
-            : C.progresso(r.top, r.height, innerHeight);
-        linea.style.strokeDashoffset = String(tratto(p, lunghezza));
+        linea.style.strokeDashoffset = String(tratto(avanza(C, orizzontale), lunghezza));
     }
     function richiedi() {
         if (attesa) return;
@@ -45,8 +68,6 @@
         requestAnimationFrame(disegna);
     }
 
-    lunghezza = linea.getTotalLength();
-    linea.style.strokeDasharray = String(lunghezza);
     disegna();
     addEventListener('scroll', richiedi, { passive: true });
     addEventListener('resize', richiedi);

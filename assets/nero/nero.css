@@ -2113,18 +2113,18 @@ html:not(.js) .pk-stop { display: none; }
     position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background:
         linear-gradient(rgb(5 5 5 / .8), rgb(5 5 5 / .8)),
-        url("../../gioco/asset/texture/mattoni/diff.jpg") 0 0 / 420px auto repeat;
+        url("mattoni-404.jpg") 0 0 / 420px auto repeat;
     background-color: var(--nero, #050505);
     clip-path: polygon(evenodd,
         0 0, 100% 0, 100% 100%, 0 100%, 0 0,
-        52% 18%, 58% 11%, 66% 13%, 72% 8%, 81% 14%, 84% 26%, 80% 33%, 85% 44%, 79% 55%, 70% 52%, 63% 60%, 55% 54%, 57% 44%, 50% 36%);
+        52% 18%, 58% 11%, 66% 13%, 72% 8%, 81% 14%, 84% 26%, 80% 33%, 85% 44%, 79% 55%, 70% 52%, 63% 60%, 55% 54%, 57% 44%, 50% 36%, 52% 18%, 0 0);
 }
 .vuoto__testo { position: relative; z-index: 1; }
 @media (max-aspect-ratio: 23/20) {
     .muro404 {
         clip-path: polygon(evenodd,
             0 0, 100% 0, 100% 100%, 0 100%, 0 0,
-            22% 22%, 34% 15%, 46% 19%, 60% 12%, 77% 20%, 80% 34%, 73% 42%, 78% 52%, 62% 58%, 48% 52%, 34% 59%, 24% 48%, 28% 36%);
+            22% 22%, 34% 15%, 46% 19%, 60% 12%, 77% 20%, 80% 34%, 73% 42%, 78% 52%, 62% 58%, 48% 52%, 34% 59%, 24% 48%, 28% 36%, 22% 22%, 0 0);
     }
 }
 

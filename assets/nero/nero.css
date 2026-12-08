@@ -1501,6 +1501,20 @@ html.sparo-arrivo::after {
 .passo p { color: var(--bianco-60); }
 @media (max-width: 900px) { .passo { grid-column: 1 / -1; margin-top: 0 !important; } }
 
+/* piko: i passi si accendono scorrendo (solo bordo e numero: il testo resta sempre leggibile); il quarto aspetta il sì */
+.passi--vivi .passo { border-top-color: var(--linea); transition: border-color .6s var(--entra); }
+.passi--vivi .passo .passo__n { color: var(--bianco-60); transition: color .6s var(--entra); }
+.passi--vivi .passo--acceso { border-top-color: var(--cremisi); }
+.passi--vivi .passo--acceso .passo__n { color: var(--cremisi); }
+.passo__si { justify-self: start; margin-top: .4rem; padding: .7rem 1.4rem; font: 600 1rem/1 var(--sans); color: var(--nero); background: var(--bianco); border: 1px solid var(--bianco); cursor: pointer; }
+.passo__si:hover, .passo__si:focus-visible { background: var(--cremisi); border-color: var(--cremisi); color: var(--bianco); }
+.passo__si[hidden] { display: none; }
+.pk-stop { display: grid; justify-items: start; gap: 2rem; }
+.pk-stop__bottone { min-width: min(100%, 22rem); padding: 1.6rem 2.4rem; font: 900 expanded clamp(1.4rem, 3vw, 2rem)/1 var(--sans); text-transform: uppercase; letter-spacing: .02em; color: #fff; background: #C4122B; border: 3px solid var(--nero); border-radius: 999px; box-shadow: 0 .45rem 0 #5c0812; cursor: pointer; transition: transform .15s var(--entra), box-shadow .15s var(--entra); }
+.pk-stop__bottone:hover { transform: translateY(.15rem); box-shadow: 0 .3rem 0 #5c0812; }
+.pk-stop__bottone:active, .pk-stop__bottone[aria-pressed="true"] { transform: translateY(.45rem); box-shadow: 0 0 0 #5c0812; }
+.calm .passi--vivi .passo, .calm .passi--vivi .passo .passo__n, .calm .pk-stop__bottone { transition: none; }
+
 /* Moduli / architettura: elenco tecnico a due colonne. */
 .moduli { margin-top: clamp(3rem, calc(var(--u) * 6), 3.8rem); border-top: 1px solid var(--linea); }
 .modulo {

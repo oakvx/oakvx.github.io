@@ -30,7 +30,7 @@ PAGES = [
     ('lavori/index.html', 'lavori', '../', '/lavori/', '02', 'nav.archive', 'Tutti i lavori', False, 'nero/anteprima.js'),
     ('projects/piko/index.html', 'piko', '../../', '/projects/piko/', '02.5', 'seg.piko', 'piko', False, 'nero/stop.js'),
     ('projects/yag/index.html', 'yag', '../../', '/projects/yag/', '02.6', 'seg.yag', 'yag', False, 'nero/pacchetti.js'),
-    ('projects/middleman/index.html', 'middleman', '../../', '/projects/middleman/', '02.7', 'seg.middleman', 'middleManPS4', False, ''),
+    ('projects/middleman/index.html', 'middleman', '../../', '/projects/middleman/', '02.7', 'seg.middleman', 'middleManPS4', False, 'nero/mezzo.js'),
     ('servizi/index.html', 'servizi', '../', '/servizi/', '06', 'nav.services', 'Servizi', False, ''),
     ('sicurezza/index.html', 'sicurezza', '../', '/sicurezza/', '07', 'nav.security', 'Sicurezza', False, 'nero/lucchetto-calcoli.js module:nero/lucchetto.js'),
     ('stile/index.html', 'stile', '../', '/stile/', '08', 'nav.style', 'Stile', False, 'nero/larghezza.js'),

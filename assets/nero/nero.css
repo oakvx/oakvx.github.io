@@ -2814,3 +2814,6 @@ html.calm .agenda__blocco { opacity: 1 !important; translate: none !important; }
 html:not(.calm) .rotta--sotto { opacity: .14; }
 .rotta { transition: opacity .25s; }
 html.calm .rotta { transition: none; }
+/* middleManPS4: nodi e pacchetti (canvas decorativo, fermo in calma da script) */
+.js .mezzo { height: clamp(8rem, 20vw, 13rem); border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); margin: 1.5rem var(--bordo) 0; }
+.js .mezzo canvas { display: block; width: 100%; height: 100%; }

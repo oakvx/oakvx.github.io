@@ -2907,3 +2907,10 @@ html.calm .aereo.parte { animation: none; }
 
 .firma-oakvx { padding: 3rem var(--bordo) 1rem; margin: 0; }
 .firma-oakvx span { font-family: "Muro Marker", cursive; font-size: clamp(2.4rem, 7vw, 4.5rem); color: var(--bianco); display: inline-block; }
+
+/* Privacy: cosa vedo di te adesso */
+.vedo__lista { display: grid; gap: .6rem; margin: 0; }
+.vedo__lista[hidden], .vedo__senzajs[hidden] { display: none; }
+.vedo__lista > div { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: 1rem; padding-bottom: .6rem; border-bottom: 1px solid var(--linea); }
+.vedo__lista dt { font: 400 .8rem/1.4 var(--mono); color: var(--bianco-80); text-transform: uppercase; letter-spacing: .06em; }
+.vedo__lista dd { margin: 0; color: var(--bianco); overflow-wrap: anywhere; }

@@ -20,6 +20,7 @@
 <script src="../assets/nero/proiettile.js" defer></script>
 <script src="../assets/nero/gelatina.js" defer></script>
 <script src="../assets/nero/nero.js" defer></script>
+<script src="../assets/nero/vedo.js" defer></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Privacy | Gabriele Lucia (oakvx)</title>
 <meta name="description" content="Il sito di Gabriele Lucia non usa cookie né statistiche: cosa resta nel browser, quali servizi vedono la visita e cosa succede se gli scrivi.">
@@ -148,6 +149,23 @@
         <div class="voce-crediti__corpo">
             <p data-i18n-html="pv.file1">Lo zip di Spotify che dai a <a href="../magazzino/wrapped/">Wrapped</a> lo apre e lo conta il tuo browser. Non viene caricato da nessuna parte, non viene salvato, e quando chiudi la pagina sparisce. Anche le immagini delle schede nascono sul tuo dispositivo.</p>
             <p data-i18n="pv.file2">Se premi «Aggiungi copertine e generi», il browser manda titolo e artista dei tuoi brani più ascoltati (una ventina) al catalogo di Apple, e gli identificativi Spotify di quei brani a Spotify, per avere copertine, generi e anni di uscita. Le richieste partono dal tuo dispositivo e vanno direttamente a loro, senza passare da me. Se non premi, non parte niente.</p>
+        </div>
+    </section>
+
+    <section class="voce-crediti vedo" id="vedo" data-vedo aria-labelledby="vedo-titolo">
+        <h2 id="vedo-titolo" data-i18n="pv.vedoTitle">Cosa vedo di te, adesso</h2>
+        <div class="voce-crediti__corpo">
+            <p data-i18n="pv.vedoIntro">Questo è ciò che il tuo browser dichiara a qualsiasi pagina. Lo leggo qui, nel tuo browser, e lo mostro qui.</p>
+            <p class="vedo__senzajs" data-vedo-senzajs data-i18n="pv.vedoSenzaJs">Questo riquadro ha bisogno di JavaScript per leggere i dati del tuo browser.</p>
+            <dl class="vedo__lista" data-vedo-lista hidden>
+                <div><dt data-i18n="pv.vedoLingua">Lingua</dt><dd data-vedo-valore="lingua">—</dd></div>
+                <div><dt data-i18n="pv.vedoFuso">Fuso orario</dt><dd data-vedo-valore="fuso">—</dd></div>
+                <div><dt data-i18n="pv.vedoSchermo">Schermo</dt><dd data-vedo-valore="schermo">—</dd></div>
+                <div><dt data-i18n="pv.vedoOra">Ora locale</dt><dd data-vedo-valore="ora">—</dd></div>
+                <div><dt data-i18n="pv.vedoSchema">Schema di colore</dt><dd data-vedo-valore="schema">—</dd></div>
+                <div><dt data-i18n="pv.vedoCore">Core del processore</dt><dd data-vedo-valore="core">—</dd></div>
+            </dl>
+            <p class="t-meta" data-i18n="pv.vedoNiente">Non parte niente: nessuna richiesta, nessun salvataggio.</p>
         </div>
     </section>
 

@@ -20,6 +20,7 @@
 <script src="/assets/nero/proiettile.js" defer></script>
 <script src="/assets/nero/gelatina.js" defer></script>
 <script src="/assets/nero/nero.js" defer></script>
+<script src="/assets/nero/vedo.js" defer></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Privacy | Gabriele Lucia (oakvx)</title>
 <meta name="description" content="Gabriele Lucia’s site uses no cookies and no analytics: what stays in your browser, which services see your visit and what happens if you write.">
@@ -148,6 +149,23 @@
         <div class="voce-crediti__corpo">
             <p data-i18n-html="pv.file1">The Spotify zip you give to <a href="/en/magazzino/wrapped/">Wrapped</a> is opened and counted by your browser. It is not uploaded anywhere, not saved, and it is gone when you close the page. The card images are made on your device too.</p>
             <p data-i18n="pv.file2">If you press “Add covers and genres”, your browser sends the title and artist of your most played tracks (about twenty) to Apple’s catalogue, and the Spotify IDs of those tracks to Spotify, to get covers, genres and release years. The requests go from your device straight to them, never through me. If you don’t press it, nothing is sent.</p>
+        </div>
+    </section>
+
+    <section class="voce-crediti vedo" id="vedo" data-vedo aria-labelledby="vedo-titolo">
+        <h2 id="vedo-titolo" data-i18n="pv.vedoTitle">What I see of you, right now</h2>
+        <div class="voce-crediti__corpo">
+            <p data-i18n="pv.vedoIntro">This is what your browser tells any page. I read it here, in your browser, and show it here.</p>
+            <p class="vedo__senzajs" data-vedo-senzajs data-i18n="pv.vedoSenzaJs">This box needs JavaScript to read your browser’s details.</p>
+            <dl class="vedo__lista" data-vedo-lista hidden>
+                <div><dt data-i18n="pv.vedoLingua">Language</dt><dd data-vedo-valore="lingua">—</dd></div>
+                <div><dt data-i18n="pv.vedoFuso">Time zone</dt><dd data-vedo-valore="fuso">—</dd></div>
+                <div><dt data-i18n="pv.vedoSchermo">Screen</dt><dd data-vedo-valore="schermo">—</dd></div>
+                <div><dt data-i18n="pv.vedoOra">Local time</dt><dd data-vedo-valore="ora">—</dd></div>
+                <div><dt data-i18n="pv.vedoSchema">Colour scheme</dt><dd data-vedo-valore="schema">—</dd></div>
+                <div><dt data-i18n="pv.vedoCore">Processor cores</dt><dd data-vedo-valore="core">—</dd></div>
+            </dl>
+            <p class="t-meta" data-i18n="pv.vedoNiente">Nothing is sent: no requests, nothing saved.</p>
         </div>
     </section>
 

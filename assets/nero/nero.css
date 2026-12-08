@@ -2817,3 +2817,24 @@ html.calm .rotta { transition: none; }
 /* middleManPS4: nodi e pacchetti (canvas decorativo, fermo in calma da script) */
 .js .mezzo { height: clamp(8rem, 20vw, 13rem); border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); margin: 1.5rem var(--bordo) 0; }
 .js .mezzo canvas { display: block; width: 100%; height: 100%; }
+
+/* Metodo: ogni principio e' una riga di diff che si scrive entrando in vista.
+   Il testo resta DOM; il ritaglio c'e' solo con JS e solo finche' il blocco non e' "visto". */
+.diff { display: grid; gap: .5rem; font-family: var(--mono); }
+.diff .diff__riga { display: grid; grid-template-columns: 1.4ch 1fr; column-gap: .8ch; margin: 0; font: 500 .9rem/1.45 var(--mono); letter-spacing: 0; text-transform: none; }
+.diff .diff__riga--ctx { color: var(--bianco-60); }
+.diff .diff__riga--meno { color: var(--cremisi-testo); }
+.diff .diff__riga--piu { color: #2fbf71; font-weight: 700; font-size: clamp(1.05rem, calc(var(--u) * 1.5), 1.35rem); line-height: 1.3; }
+.diff__segno { user-select: none; }
+.diff .diff__riga--meno > span:not(.diff__segno),
+.diff .diff__riga--piu > span:not(.diff__segno) { grid-column: 2; }
+.diff .sr-only { position: absolute !important; }
+.js .diff.rivela:not(.visto) .diff__riga { clip-path: inset(0 100% 0 0); }
+.js .diff.rivela.visto .diff__riga { clip-path: inset(0 0 0 0); transition: clip-path 1.1s steps(30, end); }
+.js .diff.rivela.visto .diff__riga--meno { transition-delay: .5s; }
+.js .diff.rivela.visto .diff__riga--piu { transition-delay: 1.3s; transition-duration: 1.6s; }
+html.calm .diff .diff__riga,
+html.calm .diff.rivela .diff__riga { clip-path: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+    .diff .diff__riga { clip-path: none !important; transition: none !important; }
+}

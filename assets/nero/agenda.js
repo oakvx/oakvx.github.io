@@ -62,7 +62,7 @@
 
     /* avanzamento proprio del taglio: dalla posizione naturale a poco più su (in verticale) o a un
        quarto di schermo più a sinistra (nel nastro); il disegno resta in vista per tutto il percorso */
-    function tagliaPer(C) {
+    function tagliaPer() {
         const r = forbici.getBoundingClientRect();
         if (orizzontale()) {
             if (origine === null || r.left > origine) origine = r.left;
@@ -91,7 +91,7 @@
         const fermo = calmo() || !C;
         if (forbici) {
             if (fermo) forbici.style.removeProperty('--p');
-            else forbici.style.setProperty('--p', tagliaPer(C).toFixed(4));
+            else forbici.style.setProperty('--p', tagliaPer().toFixed(4));
         }
         if (agenda) {
             const q = fermo ? 1 : entraPer(C);
@@ -113,7 +113,7 @@
     if (agenda) costruisci();
     disegna();
     addEventListener('scroll', richiedi, { passive: true });
-    addEventListener('resize', richiedi);
+    addEventListener('resize', () => { origine = null; richiedi(); });
     addEventListener('nero:movimento', richiedi);
     addEventListener('nero:nastro', richiedi);
     new MutationObserver(richiedi).observe(radice, { attributes: true, attributeFilter: ['class'] });

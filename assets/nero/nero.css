@@ -2774,13 +2774,33 @@ html.calm .rotta__linea { stroke-dasharray: none !important; stroke-dashoffset: 
 
 /* Beautify: forbici sotto il titolo (il titolo non si tocca) e agenda a corsie. Senza --p, o in calma,
    la linea è tagliata per intero. */
-.forbici { --p: 1; grid-column: 1 / -1; position: relative; height: 1.9rem; color: var(--cremisi); }
+.forbici {
+    --p: 1;
+    grid-column: 1 / -1; position: relative;
+    height: 1.9rem; color: var(--cremisi);
+}
 .forbici__linea, .forbici__taglio { position: absolute; left: 0; right: 0; top: 50%; height: 0; }
 .forbici__linea { border-top: 1px dashed var(--linea-forte); }
-.forbici__taglio { border-top: 2px solid currentColor; clip-path: inset(-3px calc(100% - (var(--p, 1) * (100% - 3rem) + 2.8rem)) -3px 0); }
-.forbici__ferri { position: absolute; top: 50%; left: calc(var(--p, 1) * (100% - 3rem)); width: 3rem; height: 1.5rem; margin-top: -.75rem; }
-.agenda { --corsie: 2; position: relative; height: calc(var(--corsie) * 2.6rem); margin-top: 1.5rem; border: 1px solid var(--linea); background: repeating-linear-gradient(90deg, transparent 0 calc(20% - 1px), var(--linea) calc(20% - 1px) 20%); }
-.agenda__blocco { position: absolute; height: calc(100% / var(--corsie)); box-sizing: border-box; border: 1px solid var(--linea-forte); background: color-mix(in srgb, var(--cremisi) 22%, transparent); }
+.forbici__taglio {
+    border-top: 2px solid currentColor;
+    clip-path: inset(-3px calc(100% - (var(--p, 1) * (100% - 3rem) + 2.8rem)) -3px 0);
+}
+.forbici__ferri {
+    position: absolute; top: 50%; left: calc(var(--p, 1) * (100% - 3rem));
+    width: 3rem; height: 1.5rem; margin-top: -.75rem;
+}
+/* i blocchi li costruisce lo script: senza JS la scatola non c'è, resta la nota */
+.js .agenda {
+    --corsie: 2;
+    position: relative; height: calc(var(--corsie) * 2.6rem); margin-top: 1.5rem;
+    border: 1px solid var(--linea);
+    background: repeating-linear-gradient(90deg, transparent 0 calc(20% - 1px), var(--linea) calc(20% - 1px) 20%);
+}
+.agenda__blocco {
+    position: absolute; height: calc(100% / var(--corsie)); box-sizing: border-box;
+    border: 1px solid var(--linea-forte);
+    background: color-mix(in srgb, var(--cremisi) 22%, transparent);
+}
 .agenda__blocco:nth-child(3n+2) { background: color-mix(in srgb, var(--bianco) 14%, transparent); }
 .agenda__nota { margin-top: .6rem; }
 .pagina--caso.orizzontale .nastro-lato .forbici { grid-column: 1; grid-row: 3; }

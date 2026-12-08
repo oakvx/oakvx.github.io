@@ -41,3 +41,16 @@ test('fase: normalizza in [0, 1]', () => {
     assert.equal(a.fase(9, 1, 3), 1);
     assert.equal(a.fase(5, 2, 2), 1);
 });
+
+test('lo script dell\'agenda si risolve a un file vero nelle pagine it e en', async () => {
+    const fs = await import('node:fs');
+    const path = await import('node:path');
+    const radice = path.resolve(import.meta.dirname, '../..');
+    for (const pagina of ['projects/beautify/index.html', 'en/projects/beautify/index.html']) {
+        const html = fs.readFileSync(path.join(radice, pagina), 'utf8');
+        const m = html.match(/<script src="([^"]*agenda\.js)"/);
+        assert.ok(m, pagina);
+        const file = m[1].startsWith('/') ? path.join(radice, m[1]) : path.resolve(radice, path.dirname(pagina), m[1]);
+        assert.ok(fs.existsSync(file), `${pagina} -> ${file}`);
+    }
+});

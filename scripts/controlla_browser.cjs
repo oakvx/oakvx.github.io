@@ -108,6 +108,89 @@ async function controlla(contesto, vista, rotta, cartella) {
     return problemi.map(x => ({ pagina: '/' + rotta, vista: vista.nome, ...x }));
 }
 
+// Le scene 3D: pagina, selettore del contenitore (quello che riceve il canvas e `data-frames`).
+const SCENE = [
+    ['', '[data-skyline]'],
+    ['sicurezza/', '[data-lucchetto-tela]'],
+    ['projects/autoofficina/', '[data-garage-tela]'],
+    ['fuori-orario/', '[data-ventaglio-tela]'],
+    ['magazzino/', '[data-disco-tela]'],
+];
+
+const leggiScena = sel => {
+    const c = document.querySelector(sel);
+    if (!c) return null;
+    const radice = c.closest('[data-3d]') || c;
+    const piatto = [...radice.querySelectorAll('[class*="piatto"], [class*="asse"]')].filter(e => e !== c && !c.contains(e));
+    return {
+        canvas: !!c.querySelector('canvas'),
+        frames: Number(c.dataset.frames) || 0,
+        con3d: !!c.closest('[data-3d]'),
+        piattoVisibile: piatto.some(e => getComputedStyle(e).display !== 'none'),
+    };
+};
+
+async function controllaScena(browser, rotta, sel, lingua) {
+    const url = BASE + (lingua === 'en' ? 'en/' : '') + rotta;
+    const problemi = [];
+    const aggiungi = (codice, valore) => problemi.push({ pagina: '/' + (lingua === 'en' ? 'en/' : '') + rotta, vista: 'scena', codice, valore });
+    const apri = async opzioni => {
+        const { args = [], ...ctx } = opzioni;
+        const b = args.length ? await chromium.launch({ args }) : browser;
+        const c = await b.newContext({ viewport: { width: 1440, height: 900 }, ...ctx });
+        await c.addInitScript(() => { try { sessionStorage.setItem('oakvx-ingresso', '1'); } catch {} });
+        const p = await c.newPage();
+        p.on('pageerror', e => aggiungi('js', e.message));
+        p.on('console', m => { if (m.type() === 'error' && !IGNORA.test(m.text())) aggiungi('console', m.text().slice(0, 120)); });
+        await p.goto(url, { waitUntil: 'load' });
+        // la scena parte quando entra in vista
+        await p.evaluate(sel => document.querySelector(sel)?.scrollIntoView({ block: 'center' }), sel);
+        await p.waitForTimeout(3000);
+        return { p, chiudi: async () => { await c.close(); if (args.length) await b.close(); } };
+    };
+    // 1. normale: canvas presente, fotogrammi che crescono
+    let s = await apri({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
+    const a = await s.p.evaluate(leggiScena, sel);
+    await s.p.waitForTimeout(1500);
+    const b2 = await s.p.evaluate(leggiScena, sel);
+    if (!a) aggiungi('scena-assente', sel);
+    else {
+        if (!a.canvas) aggiungi('scena-senza-canvas', sel);
+        if (!(b2.frames > a.frames)) aggiungi('scena-ferma', `${a.frames} → ${b2.frames}`);
+    }
+    await s.chiudi();
+    // 2. movimento ridotto: al massimo un fotogramma, la scena 3D c'è ma non anima
+    s = await apri({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'], reducedMotion: 'reduce' });
+    const r = await s.p.evaluate(leggiScena, sel);
+    if (r && r.frames > 1) aggiungi('calma-anima', `frames ${r.frames}`);
+    if (r && r.piattoVisibile && r.con3d) aggiungi('calma-piatto-e-3d', sel);
+    await s.chiudi();
+    // 3. senza WebGL: niente canvas, resta la versione piatta
+    s = await apri({ args: ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis'] });
+    const n = await s.p.evaluate(leggiScena, sel);
+    if (n && n.canvas) aggiungi('senza-webgl-con-canvas', sel);
+    if (n && n.con3d) aggiungi('senza-webgl-data-3d', sel);
+    await s.chiudi();
+    return problemi;
+}
+
+// La testata ha 4 SVG a matita, tutti con larghezza; uguali in italiano e in inglese.
+async function controllaMatita(browser, rotta) {
+    const out = [];
+    for (const lingua of ['it', 'en']) {
+        const c = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+        await c.addInitScript(() => { try { sessionStorage.setItem('oakvx-ingresso', '1'); } catch {} });
+        const p = await c.newPage();
+        await p.goto(BASE + (lingua === 'en' ? 'en/' : '') + rotta, { waitUntil: 'load' });
+        await p.waitForTimeout(1200);
+        const m = await p.evaluate(() => [...document.querySelectorAll('.testata .matita')].map(e => e.getBoundingClientRect().width));
+        if (m.length !== 4) out.push({ pagina: '/' + (lingua === 'en' ? 'en/' : '') + rotta, vista: 'matita', codice: 'matita-numero', valore: m.length });
+        if (m.some(w => !w)) out.push({ pagina: '/' + (lingua === 'en' ? 'en/' : '') + rotta, vista: 'matita', codice: 'matita-larghezza-0', valore: m.join(',') });
+        await c.close();
+    }
+    return out;
+}
+
 async function main() {
     const args = process.argv.slice(2);
     const iShot = args.indexOf('--screenshot');
@@ -137,6 +220,12 @@ async function main() {
             }
             await contesto.close();
         }
+        if (iSolo < 0) {
+            for (const [rotta, sel] of SCENE) {
+                for (const lingua of ['it', 'en']) tutti.push(...(await controllaScena(browser, rotta, sel, lingua)));
+            }
+        }
+        for (const r of rotte.filter(r => !r.startsWith('en/'))) tutti.push(...(await controllaMatita(browser, r)));
     } finally {
         await browser.close();
         if (server) server.kill();

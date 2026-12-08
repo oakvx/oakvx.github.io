@@ -2914,3 +2914,17 @@ html.calm .aereo.parte { animation: none; }
 .vedo__lista > div { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: 1rem; padding-bottom: .6rem; border-bottom: 1px solid var(--linea); }
 .vedo__lista dt { font: 400 .8rem/1.4 var(--mono); color: var(--bianco-80); text-transform: uppercase; letter-spacing: .06em; }
 .vedo__lista dd { margin: 0; color: var(--bianco); overflow-wrap: anywhere; }
+
+/* Crediti: titoli di coda. Copia decorativa che scorre una volta in cima e poi
+   si chiude (altezza a 0, niente vuoto); l'elenco vero resta nel DOM sotto.
+   Solo con JS acceso, e mai in calma. */
+.crediti__coda { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+    .js .crediti__coda { display: block; box-sizing: border-box; height: min(60vh, 22rem); padding-top: var(--testata); overflow: hidden; text-align: center; -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); animation: coda 14s linear 1 forwards; }
+    .js .crediti__scorre { display: grid; gap: .4rem; justify-items: center; animation: codaTesto 14s linear 1 forwards; }
+}
+.crediti__ruolo { font: 400 .8rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--bianco-60); margin-top: 1.6rem; }
+.crediti__nome { font: 900 expanded 1.6rem/1 var(--sans); letter-spacing: -.02em; color: var(--bianco); }
+@keyframes codaTesto { from { transform: translateY(min(60vh, 22rem)); } to { transform: translateY(-110%); } }
+@keyframes coda { 0%, 92% { height: min(60vh, 22rem); opacity: 1; } 100% { height: 0; opacity: 0; } }
+html.calm .crediti__coda, html.calm .crediti__scorre { animation: none; display: none; }

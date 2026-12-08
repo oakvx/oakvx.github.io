@@ -20,6 +20,7 @@
 <script src="/assets/nero/proiettile.js" defer></script>
 <script src="/assets/nero/gelatina.js" defer></script>
 <script src="/assets/nero/nero.js" defer></script>
+<script src="/assets/nero/larghezza.js" defer></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Style: the design guide of this site | Gabriele Lucia</title>
 <meta name="description" content="The style guide of this site: a black and crimson palette, Fraunces, Archivo and Cascadia Code type, grid, components and motion.">
@@ -121,7 +122,7 @@
     <ul class="stile__palette">
         <li style="--c:#050505"><span class="stile__campione"></span><b data-i18n="st.c1">Black</b><span class="t-meta">#050505</span></li>
         <li style="--c:#E8E6E1"><span class="stile__campione"></span><b data-i18n="st.c2">Warm white</b><span class="t-meta">#E8E6E1</span></li>
-        <li style="--c:#E5243B"><span class="stile__campione"></span><b data-i18n="st.c3">Spray-can red</b><span class="t-meta">#E5243B</span></li>
+        <li style="--c:#E5243B"><span class="stile__campione"></span><b data-rosso data-i18n="st.c3">Spray-can red</b><span class="t-meta">#E5243B</span></li>
         <li style="--c:#292929"><span class="stile__campione"></span><b data-i18n="st.c4">Graphite</b><span class="t-meta">#292929</span></li>
     </ul>
 </section>
@@ -132,9 +133,9 @@
         <h2 class="sezione-titolo" id="tipo-titolo" data-split data-i18n-html="st.typeTitle">A grotesque that shouts, the same one that works, <em>a mono that keeps count.</em></h2>
     </header>
     <div class="stile__caratteri">
-        <article class="rivela"><p class="stile__campione-testo stile__serif">Aa <span class="stile__marker">Aa</span></p><h3>Archivo 900 · Permanent Marker</h3><p class="t-meta" data-i18n="st.f1">Titles in black Archivo at full width; the old tags on the home wall in marker</p></article>
-        <article class="rivela"><p class="stile__campione-testo stile__sans">Aa <span class="stile__stretto">Aa</span> <span class="stile__largo">Aa</span></p><h3>Archivo</h3><p class="t-meta" data-i18n="st.f2">Text · width axis 62–125, used as a graphic element</p></article>
-        <article class="rivela"><p class="stile__campione-testo stile__mono">Aa 01</p><h3>Cascadia Code</h3><p class="t-meta" data-i18n="st.f3">Metadata, numbers, the terminal</p></article>
+        <article class="rivela"><p class="stile__campione-testo stile__serif">Aa <span class="stile__marker">Aa</span></p><h3 data-rosso>Archivo 900 · Permanent Marker</h3><p class="t-meta" data-i18n="st.f1">Titles in black Archivo at full width; the old tags on the home wall in marker</p></article>
+        <article class="rivela"><p class="stile__campione-testo stile__sans" data-larghezza>Aa <span class="stile__stretto" data-larghezza>Aa</span> <span class="stile__largo" data-larghezza>Aa</span></p><h3 data-rosso>Archivo</h3><p class="t-meta" data-i18n="st.f2">Text · width axis 62–125, used as a graphic element</p></article>
+        <article class="rivela"><p class="stile__campione-testo stile__mono">Aa 01</p><h3 data-rosso>Cascadia Code</h3><p class="t-meta" data-i18n="st.f3">Metadata, numbers, the terminal</p></article>
     </div>
 </section>
 

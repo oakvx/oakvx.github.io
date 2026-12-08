@@ -1,4 +1,4 @@
-# Stato del piano "sito senza parole" (aggiornato 2026-12-05)
+# Stato del piano "sito senza parole" (aggiornato 2026-12-08)
 
 Piano: `docs/superpowers/plans/2026-12-05-sito-senza-parole.md`. Si esegue con superpowers:subagent-driven-development, un'ondata alla volta.
 
@@ -19,14 +19,17 @@ Piano: `docs/superpowers/plans/2026-12-05-sito-senza-parole.md`. Si esegue con s
   - M5: su telefono il disco misura l'avviso durante l'animazione d'ingresso, sovrapposizione di circa 10 px.
   - M6: passando sul ventaglio la nota viene riletta dagli screen reader a ogni passaggio.
   - M7: helper `j` inutilizzato in `test/sito/magazzino-disco.test.mjs`.
-- [ ] Ondata 1, chiusura: una sola ondata di correzioni per M1-M7, e nella stessa collegare le copertine `assets/fuori-orario/fran-bow.jpg` e `sally-face.jpg` (già committate, a033aa8) alle carte in `scripts/pagine/corpi/fuori-orario.html`. Poi PR e merge.
-- [ ] Da chiedere a oakvx: disco più piccolo o nascosto su telefono? Carte del ventaglio a 390 px (~124 px) vanno bene? Note di Fran Bow / Sally Face approvate?
-- [ ] Ondata 2: task 2.1-2.6
+- [x] Ondata 1, chiusura (d6b4ad9..ebeb73a, PR #51 unita): note e copertine di Fran Bow e Sally Face, M1-M7. Controllo nel browser NON fatto (bloccato dai permessi automatici): da guardare a occhio copertine, note sotto il ventaglio, "Ferma il disco", disco a 390 px. Era: una sola ondata di correzioni per M1-M7, e nella stessa collegare le copertine `assets/fuori-orario/fran-bow.jpg` e `sally-face.jpg` (già committate, a033aa8) alle carte in `scripts/pagine/corpi/fuori-orario.html`. Poi PR e merge.
+- [x] oakvx: disco visibile anche su telefono, carte a 390 px vanno bene, note approvate.
+- [x] Ondata 2 (30f7f37..7a3d9fd): 2.1 skyline 3D dei commit in home, 2.2 lucchetto 3D in Sicurezza, 2.3 auto 3D e serranda in Spinotto Felice, 2.4 larghezza variabile e rosso in Stile, 2.5 stop di piko (il passo che aspetta è "Approvi tu"), 2.6 quattro segni CSS in Servizi. Ogni task rivisto, revisione finale pronta, correzioni in 7a3d9fd. Controllo nel browser NON fatto (oakvx: "vai alla cieca"): da guardare a occhio skyline, lucchetto, garage, Stile, piko, segni Servizi, e tutto con "Ferma animazioni".
+  - Rimandati a prima dell'ondata 3: `inquadra` e avvio pigro copiati in skyline/lucchetto/garage (spostarli in scena.js); skyline senza limite di colonne (tenere 53 settimane o InstancedMesh); garage carica tutto ventaglio.js per `inclinazione`; pulsante stop di piko senza JS e etichetta che cambia con aria-pressed.
+  - Da chiedere a oakvx: in Stile cambia larghezza solo la prima "Aa", le altre due no; JSON-LD in testa a ogni pagina con `worksFor` e `homeLocation` (c'era già prima): toglierli?
+  - Segni Servizi con bordo sottile, non `data-matita`: matita.js non legge il raggio dal markup e farebbe dei cerchi.
 - [ ] Ondata 3: task 3.1-3.15 (3.15 cursori condivisi: APPROVATO da oakvx, aggiornare testo Privacy)
 - [ ] Task V e aggiornamento PR #49
 
 ## Decisioni di oakvx
-- Last.fm: struttura fatta (attributi utente/chiave vuoti nel markup del Magazzino, `assets/magazzino/ascolti.json` di riserva). Costruire la struttura (fetch + `ascolti.json` di riserva); utente e chiave li dà dopo (chiave via modulo sicuro, mai in chat).
+- Musica: oakvx ha spostato il disco da Last.fm a ListenBrainz (PR #52, #54: copertina grande, miniature, link al profilo). Non tornare a Last.fm.
 - Fran Bow e Sally Face: "mindbending". Fran Bow: per tutto il gioco pensi che qualcosa abbia ucciso i genitori, alla fine scopri che è stata lei. Sally Face: fa di tutto fino all'ultimo e alla fine viene ammazzato lo stesso. Il colpo di scena va dietro un `<details>` "spoiler".
 - Annotazioni a matita scritte dal costruttore, da far approvare: home «Per l'anagrafe, Gabriele Lucia. Per tutti, oakvx.»; Chi sono «Spoiler: non ho ancora capito tutto.»
 - Reenie Beanie: in uso, approvazione da confermare guardando le schermate.

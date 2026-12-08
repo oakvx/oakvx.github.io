@@ -952,6 +952,16 @@ html.sparo-arrivo::after {
 .cantiere__barra.vuota { height: 3px; background: var(--grafite); }
 .js .cantiere__grafico .cantiere__barra { transform: scaleY(0); }
 .js .cantiere.visto-grafico .cantiere__barra, .calm .cantiere__barra { transform: none; }
+/* skyline 3D (skyline.js): quando la scena è pronta il grafico a barre esce dalla vista ma
+   resta nel DOM per i lettori di schermo; in calma torna lui */
+.cantiere__skyline { display: none; grid-column: 1 / -1; position: relative; height: clamp(20rem, calc(var(--u) * 38), 34rem); }
+.cantiere__skyline canvas { display: block; width: 100%; height: 100%; }
+:root:not(.calm) .cantiere[data-3d] .cantiere__skyline { display: block; }
+:root:not(.calm) .cantiere[data-3d] .cantiere__asse { display: none; } /* l'asse da sinistra a destra è delle barre */
+:root:not(.calm) .cantiere[data-3d] .cantiere__grafico {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap; border: 0;
+}
 .cantiere__asse { grid-column: 1 / -1; display: flex; justify-content: space-between; margin-top: -1.2rem; }
 .cantiere__stato { grid-column: 1 / -1; margin-top: -1rem; }
 @media (max-width: 900px) {
@@ -1490,6 +1500,20 @@ html.sparo-arrivo::after {
 .passo h3 { font: 500 1.5rem/1.1 var(--sans); font-stretch: 85%; letter-spacing: -.01em; }
 .passo p { color: var(--bianco-60); }
 @media (max-width: 900px) { .passo { grid-column: 1 / -1; margin-top: 0 !important; } }
+
+/* piko: i passi si accendono scorrendo (solo bordo e numero: il testo resta sempre leggibile); il quarto aspetta il sì */
+.passi--vivi .passo { border-top-color: var(--linea); transition: border-color .6s var(--entra); }
+.passi--vivi .passo .passo__n { color: var(--bianco-60); transition: color .6s var(--entra); }
+.passi--vivi .passo--acceso { border-top-color: var(--cremisi); }
+.passi--vivi .passo--acceso .passo__n { color: var(--cremisi); }
+.passo__si { justify-self: start; margin-top: .4rem; padding: .7rem 1.4rem; font: 600 1rem/1 var(--sans); color: var(--nero); background: var(--bianco); border: 1px solid var(--bianco); cursor: pointer; }
+.passo__si:hover, .passo__si:focus-visible { background: var(--cremisi); border-color: var(--cremisi); color: var(--bianco); }
+.passo__si[hidden] { display: none; }
+.pk-stop { display: grid; justify-items: start; gap: 2rem; }
+.pk-stop__bottone { min-width: min(100%, 22rem); padding: 1.6rem 2.4rem; font: 900 expanded clamp(1.4rem, 3vw, 2rem)/1 var(--sans); text-transform: uppercase; letter-spacing: .02em; color: #fff; background: #C4122B; border: 3px solid var(--nero); border-radius: 999px; box-shadow: 0 .45rem 0 #5c0812; cursor: pointer; transition: transform .15s var(--entra), box-shadow .15s var(--entra); }
+.pk-stop__bottone:hover { transform: translateY(.15rem); box-shadow: 0 .3rem 0 #5c0812; }
+.pk-stop__bottone:active, .pk-stop__bottone[aria-pressed="true"] { transform: translateY(.45rem); box-shadow: 0 0 0 #5c0812; }
+.calm .passi--vivi .passo, .calm .passi--vivi .passo .passo__n, .calm .pk-stop__bottone { transition: none; }
 
 /* Moduli / architettura: elenco tecnico a due colonne. */
 .moduli { margin-top: clamp(3rem, calc(var(--u) * 6), 3.8rem); border-top: 1px solid var(--linea); }
@@ -2111,6 +2135,11 @@ html.sparo-arrivo::after {
 .stile__stretto { font-stretch: 62%; }
 .stile__largo { font-stretch: 125%; }
 .stile__mono { font-family: var(--mono); }
+/* il rosso compare avvicinandosi: --rosso (0..1) lo imposta larghezza.js; senza script resta bianco */
+[data-rosso] { color: var(--bianco); }
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+    [data-rosso] { color: color-mix(in srgb, var(--cremisi-testo) calc(var(--rosso, 0) * 100%), var(--bianco)); }
+}
 @media (max-width: 760px) {
     .stile__palette { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .stile__caratteri { grid-template-columns: 1fr; }
@@ -2530,3 +2559,169 @@ html.calm .matita path { animation: none; stroke-dasharray: none; stroke-dashoff
 /* etichetta sopra il titolo, a colonna unica: testo e link partono dallo stesso filo del titolo */
 .pagina.orizzontale .adesso .sezione-testa { grid-template-columns: 1fr; }
 .pagina.orizzontale .adesso .sezione-testa > * { grid-column: 1 / -1; }
+
+/* Sicurezza: il lucchetto (lucchetto.js), fermo a sinistra delle scelte dei progetti.
+   In verticale una colonna stretta con position: sticky; nel nastro orizzontale il primo
+   pezzo della fila, tenuto al bordo da lucchetto.js con translate. Lì le scelte gli passano
+   SOPRA: il lucchetto sta sotto il testo e, quando una scelta lo copre, si spegne quasi del
+   tutto (.lucchetto--sotto), così il testo resta leggibile anche fermo lì sopra.
+   Senza WebGL o in calma resta l'SVG chiuso. */
+.sezione--lucchetto { --lucchetto-w: clamp(5.5rem, 24vw, 14rem); --lucchetto-gola: 4vw; }
+.pagina:not(.orizzontale) .sezione--lucchetto {
+    display: grid; grid-template-columns: var(--lucchetto-w) minmax(0, 1fr);
+    column-gap: var(--gola); align-items: start;
+}
+.pagina:not(.orizzontale) .sezione--lucchetto > .capitolo { grid-column: 2; }
+/* quattro scelte, quattro righe: la colonna del lucchetto è alta quanto l'elenco */
+.pagina:not(.orizzontale) .sezione--lucchetto > .lucchetto { grid-column: 1; grid-row: 1 / span 4; align-self: stretch; }
+.lucchetto__fermo { position: sticky; top: calc(var(--testata) + 1.5rem); aspect-ratio: 4 / 5; }
+.lucchetto__piatto, .lucchetto__tela { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lucchetto__piatto { padding: 12%; }
+.lucchetto__tela { display: none; }
+.lucchetto__tela canvas { display: block; width: 100%; height: 100%; }
+:root:not(.calm) .lucchetto[data-3d] .lucchetto__tela { display: block; }
+:root:not(.calm) .lucchetto[data-3d] .lucchetto__piatto { display: none; }
+.pagina.orizzontale .oriz-nastro > section.sezione--lucchetto { --lucchetto-w: min(18rem, 22vw); gap: var(--lucchetto-gola); }
+.pagina.orizzontale .sezione--lucchetto > .lucchetto {
+    flex: 0 0 var(--lucchetto-w); align-self: stretch;
+    display: flex; align-items: center;
+    position: relative; z-index: 0; /* le scelte, dopo nel DOM e con il loro translate, dipingono sopra */
+    pointer-events: none;
+}
+.pagina.orizzontale .sezione--lucchetto .lucchetto__fermo {
+    position: relative; top: auto; width: 100%; max-height: 100%;
+    transition: opacity .25s ease;
+}
+/* una scelta ci passa sopra: il lucchetto resta un'ombra, il testo bianco su quasi nero */
+.lucchetto--sotto .lucchetto__fermo { opacity: .14; }
+.calm .lucchetto__fermo, .calm .pagina.orizzontale .sezione--lucchetto .lucchetto__fermo { transition: none; }
+/* mentre nero.js misura il nastro il lucchetto sta al suo posto: niente soste spurie */
+.pagina.orizzontale.misura .oriz-nastro > .sezione--lucchetto > .lucchetto { translate: none !important; }
+
+/* Spinotto Felice: il garage (garage.js), accanto alla schermata. Un'auto senza marchio
+   gira su una pedana dietro una serranda; l'interruttore della luce accende i fari e alza
+   la serranda (solo CSS: .luce.accesa + .garage). Senza WebGL, in calma o senza JS la
+   serranda resta alzata e si vede l'auto in SVG, ferma. */
+.garage-coppia { display: grid; gap: var(--gola); margin: 0 var(--bordo); }
+.garage-coppia > .luce { margin: 0; }
+@media (min-width: 821px) {
+    .garage-coppia { grid-template-columns: minmax(0, 1.44fr) minmax(0, 1fr); }
+}
+.garage {
+    position: relative; overflow: hidden; min-height: 16rem;
+    background: radial-gradient(ellipse 70% 55% at 50% 62%, #1d1d1d 0%, #0c0c0c 70%);
+}
+.garage__piatto, .garage__tela { position: absolute; inset: 0; width: 100%; height: 100%; }
+.garage__piatto { padding: 8% 6%; }
+.garage__tela { display: none; }
+.garage__tela canvas { display: block; width: 100%; height: 100%; }
+:root:not(.calm) .garage[data-3d] .garage__tela { display: block; }
+:root:not(.calm) .garage[data-3d] .garage__piatto { display: none; }
+.garage__serranda {
+    position: absolute; inset: 0; z-index: 1;
+    background:
+        linear-gradient(#050505, #050505) bottom 1.4rem center / 22% 4px no-repeat,
+        repeating-linear-gradient(180deg, #2b2b2b 0 1.05rem, #1a1a1a 1.05rem 1.2rem, #050505 1.2rem 1.3rem);
+    border-bottom: 3px solid #050505;
+    transform: translateY(-100%);
+    transition: transform .9s var(--entra);
+}
+.js:not(.calm) .garage[data-3d] .garage__serranda { transform: none; }
+.js .luce.accesa + .garage[data-3d] .garage__serranda { transform: translateY(-100%); }
+.calm .garage__serranda { transition: none; }
+.pagina.orizzontale .oriz-nastro > figure .garage-coppia { display: flex; align-items: stretch; margin: 0; }
+.pagina.orizzontale .oriz-nastro > figure .garage-coppia > .luce { width: min(50vw, calc((100svh - var(--testata) - 10rem) * 1.44)); }
+.pagina.orizzontale .oriz-nastro > figure .garage-coppia > .luce img { width: 100%; max-width: none; }
+.pagina.orizzontale .oriz-nastro > figure .garage { flex: 0 0 min(34vw, calc((100svh - var(--testata) - 10rem) * 1.1)); min-height: 0; }
+
+/* ==========================================================================
+   Servizi: quattro piccoli disegni animati, solo CSS (aria-hidden).
+   Lo stato di base è il disegno finito: con "Ferma animazioni" o
+   prefers-reduced-motion restano fermi così. Il contorno è un bordo sottile:
+   la pillola di matita.js su un riquadro quasi quadrato diventerebbe un cerchio.
+   ========================================================================== */
+.servizi__segno {
+    display: block; position: relative; overflow: hidden;
+    width: 8.4rem; height: 5.8rem; margin-bottom: .2rem;
+    border: 1px solid var(--linea-forte); border-radius: .4rem; background: var(--superficie);
+}
+.servizi__segno > *, .servizi__segno i { position: absolute; display: block; box-sizing: border-box; }
+
+/* sito: i blocchi cadono al loro posto in 2,4 s, ogni 6 s */
+.servizi__segno--sito .s-barra { inset: 0 0 auto 0; height: .9rem; border-bottom: 1px solid var(--linea-forte); }
+.servizi__segno--sito .s-barra i { top: .32rem; width: .26rem; height: .26rem; border-radius: 50%; background: var(--bianco-40); }
+.servizi__segno--sito .s-barra i:nth-child(1) { left: .4rem; background: var(--cremisi); }
+.servizi__segno--sito .s-barra i:nth-child(2) { left: .85rem; }
+.servizi__segno--sito .s-barra i:nth-child(3) { left: 1.3rem; }
+.servizi__segno--sito .s-blocco { background: var(--grafite); border: 1px solid var(--linea-forte); border-radius: .15rem; }
+.servizi__segno--sito .s-a { left: .5rem; right: .5rem; top: 1.25rem; height: 1.6rem; border-color: var(--cremisi); background: rgb(229 36 59 / .18); }
+.servizi__segno--sito .s-b { left: .5rem; width: 3.5rem; top: 3.1rem; bottom: .5rem; }
+.servizi__segno--sito .s-c { left: 4.3rem; right: .5rem; top: 3.1rem; height: .9rem; }
+.servizi__segno--sito .s-d { left: 4.3rem; right: .5rem; top: 4.25rem; bottom: .5rem; }
+.servizi__segno--sito .s-barra, .servizi__segno--sito .s-blocco { transform-origin: 50% 0; }
+
+/* software: un rack, quattro led con ritmi diversi */
+.servizi__segno--software { padding: .45rem; }
+.servizi__segno--software .s-unita { left: .45rem; right: .45rem; height: 1rem; border: 1px solid var(--linea-forte); border-radius: .15rem; background: var(--grafite); }
+.servizi__segno--software .s-unita:nth-child(1) { top: .45rem; }
+.servizi__segno--software .s-unita:nth-child(2) { top: 1.9rem; }
+.servizi__segno--software .s-unita:nth-child(3) { top: 3.35rem; }
+.servizi__segno--software .s-unita:nth-child(4) { top: 4.8rem; height: .55rem; }
+.servizi__segno--software .s-unita::before { content: ""; position: absolute; left: 1.1rem; right: .4rem; top: 50%; border-top: 1px dashed var(--linea-forte); }
+.servizi__segno--software .s-led { left: .35rem; top: 50%; width: .38rem; height: .38rem; margin-top: -.19rem; border-radius: 50%; background: var(--cremisi); box-shadow: 0 0 .45rem rgb(229 36 59 / .85); }
+.servizi__segno--software .s-unita:nth-child(2) .s-led { background: var(--cremisi-testo); }
+.servizi__segno--software .s-unita:nth-child(3) .s-led { background: var(--bianco); box-shadow: 0 0 .4rem rgb(232 230 225 / .6); }
+
+/* grafica: tre quadrati che scattano sulle linee guida tratteggiate */
+.servizi__segno--grafica .s-guida { border: 0 dashed var(--linea-forte); }
+.servizi__segno--grafica .s-v1, .servizi__segno--grafica .s-v2 { top: 0; bottom: 0; border-left-width: 1px; }
+.servizi__segno--grafica .s-v1 { left: 2.2rem; }
+.servizi__segno--grafica .s-v2 { left: 5.6rem; }
+.servizi__segno--grafica .s-o1, .servizi__segno--grafica .s-o2 { left: 0; right: 0; border-top-width: 1px; }
+.servizi__segno--grafica .s-o1 { top: 1.7rem; }
+.servizi__segno--grafica .s-o2 { top: 4rem; }
+.servizi__segno--grafica .s-quadro { width: 1.1rem; height: 1.1rem; border: 1px solid var(--bianco-80); background: var(--superficie); }
+.servizi__segno--grafica .s-a { left: 1.65rem; top: 1.15rem; background: var(--cremisi); border-color: var(--cremisi); }
+.servizi__segno--grafica .s-b { left: 5.05rem; top: 1.15rem; }
+.servizi__segno--grafica .s-c { left: 3.35rem; top: 3.45rem; background: var(--grafite); }
+
+/* assistenza: il pulsante di accensione si spegne e si riaccende */
+.servizi__segno--assistenza { color: var(--cremisi-testo); }
+.servizi__segno--assistenza .s-tasto { left: 50%; top: 50%; width: 3.1rem; height: 3.1rem; margin: -1.55rem 0 0 -1.55rem; border: 1px solid currentColor; border-radius: 50%; box-shadow: 0 0 1rem rgb(229 36 59 / .35); }
+.servizi__segno--assistenza .s-arco { left: 50%; top: 50%; width: 1.3rem; height: 1.3rem; margin: -.55rem 0 0 -.65rem; border: 2px solid currentColor; border-top-color: transparent; border-radius: 50%; }
+.servizi__segno--assistenza .s-asta { left: 50%; top: .75rem; width: 2px; height: .85rem; margin-left: -1px; background: currentColor; border-radius: 1px; }
+.servizi__segno--assistenza .s-spia { right: .55rem; top: .55rem; width: .32rem; height: .32rem; border-radius: 50%; background: currentColor; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .servizi__segno--sito .s-a { animation: sv-sito-a 6s linear infinite both; }
+    .servizi__segno--sito .s-b { animation: sv-sito-b 6s linear infinite both; }
+    .servizi__segno--sito .s-c { animation: sv-sito-c 6s linear infinite both; }
+    .servizi__segno--sito .s-d { animation: sv-sito-d 6s linear infinite both; }
+    .servizi__segno--software .s-unita:nth-child(1) .s-led { animation: sv-led 1.1s steps(1) infinite; }
+    .servizi__segno--software .s-unita:nth-child(2) .s-led { animation: sv-led 1.7s steps(1) infinite .3s; }
+    .servizi__segno--software .s-unita:nth-child(3) .s-led { animation: sv-led-raro 2.3s steps(1) infinite .8s; }
+    .servizi__segno--software .s-unita:nth-child(4) .s-led { animation: sv-led 3.1s steps(1) infinite 1.2s; }
+    .servizi__segno--grafica .s-a { animation: sv-scatto-a 5s infinite both; }
+    .servizi__segno--grafica .s-b { animation: sv-scatto-b 5s infinite both; }
+    .servizi__segno--grafica .s-c { animation: sv-scatto-c 5s infinite both; }
+    .servizi__segno--assistenza { animation: sv-spegni 5s infinite; }
+    .servizi__segno--assistenza .s-tasto { animation: sv-alone 5s infinite; }
+}
+/* i blocchi cadono uno dopo l'altro (0, .5, 1, 1.5 s, ognuno in .9 s: tutto fermo a 2,4 s), restano, poi svaniscono */
+@keyframes sv-sito-a { 0% { transform: translateY(-160%); opacity: 0; } 1% { opacity: 1; } 12% { transform: translateY(5%); } 15%, 93% { transform: none; opacity: 1; } 97%, 100% { transform: none; opacity: 0; } }
+@keyframes sv-sito-b { 0%, 8.3% { transform: translateY(-160%); opacity: 0; } 9.3% { opacity: 1; } 20.3% { transform: translateY(5%); } 23.3%, 93% { transform: none; opacity: 1; } 97%, 100% { transform: none; opacity: 0; } }
+@keyframes sv-sito-c { 0%, 16.7% { transform: translateY(-260%); opacity: 0; } 17.7% { opacity: 1; } 28.7% { transform: translateY(8%); } 31.7%, 93% { transform: none; opacity: 1; } 97%, 100% { transform: none; opacity: 0; } }
+@keyframes sv-sito-d { 0%, 25% { transform: translateY(-260%); opacity: 0; } 26% { opacity: 1; } 37% { transform: translateY(6%); } 40%, 93% { transform: none; opacity: 1; } 97%, 100% { transform: none; opacity: 0; } }
+@keyframes sv-led { 0%, 49% { opacity: 1; } 50%, 100% { opacity: .15; } }
+@keyframes sv-led-raro { 0%, 12% { opacity: .15; } 13%, 30% { opacity: 1; } 31%, 55% { opacity: .15; } 56%, 70% { opacity: 1; } 71%, 100% { opacity: .15; } }
+/* i quadrati arrivano storti e scattano sul punto dove le guide si incrociano */
+@keyframes sv-scatto-a { 0%, 12% { transform: translate(1.6rem, 1.5rem) rotate(14deg); } 18%, 78% { transform: none; } 86%, 100% { transform: translate(1.6rem, 1.5rem) rotate(14deg); } }
+@keyframes sv-scatto-b { 0%, 22% { transform: translate(-1.2rem, 1.6rem) rotate(-10deg); } 28%, 82% { transform: none; } 90%, 100% { transform: translate(-1.2rem, 1.6rem) rotate(-10deg); } }
+@keyframes sv-scatto-c { 0%, 32% { transform: translate(1.7rem, -1.6rem) rotate(9deg); } 38%, 86% { transform: none; } 94%, 100% { transform: translate(1.7rem, -1.6rem) rotate(9deg); } }
+/* il pulsante si spegne, resta spento, si riaccende con un tremito */
+@keyframes sv-spegni { 0%, 38% { color: var(--cremisi-testo); } 44%, 62% { color: var(--bianco-40); } 66% { color: var(--cremisi-testo); } 69% { color: var(--bianco-40); } 72%, 100% { color: var(--cremisi-testo); } }
+@keyframes sv-alone { 0%, 38% { box-shadow: 0 0 1rem rgb(229 36 59 / .35); } 44%, 62% { box-shadow: 0 0 0 rgb(229 36 59 / 0); } 72%, 100% { box-shadow: 0 0 1rem rgb(229 36 59 / .35); } }
+html.calm .servizi__segno, html.calm .servizi__segno * { animation: none; }
+/* i led hanno selettori più forti (nth-child): la calma li raggiunge con uno più forte ancora */
+html.calm .servizi__segno .s-unita:nth-child(n) .s-led { animation: none; }
+@media (prefers-reduced-motion: reduce) { .servizi__segno, .servizi__segno * { animation: none; } }

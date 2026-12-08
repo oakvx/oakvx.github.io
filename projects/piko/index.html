@@ -20,6 +20,7 @@
 <script src="../../assets/nero/proiettile.js" defer></script>
 <script src="../../assets/nero/gelatina.js" defer></script>
 <script src="../../assets/nero/nero.js" defer></script>
+<script src="../../assets/nero/stop.js" defer></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>piko: un agente locale che chiede il permesso | Gabriele Lucia</title>
 <meta name="description" content="piko osserva l’app in primo piano, scrive un piano con un modello locale e agisce solo dopo l’approvazione. Windows, Python, Tauri.">
@@ -138,13 +139,18 @@
         <p class="t-meta">(ii) <span data-i18n="case.process">Processo</span></p>
         <h2 id="pk-processo" data-split data-i18n-html="pk.processTitle">Cinque passaggi. <em>Uno è tuo.</em></h2>
     </div>
-    <ol class="passi passi--cinque">
+    <ol class="passi passi--cinque" data-passi-tuo="2">
         <li class="passo rivela"><span class="passo__n" aria-hidden="true">i.</span><h3 data-i18n="pk.s1">Osserva</h3><p data-i18n="pk.s1text">Legge la finestra in primo piano con la UI Automation.</p></li>
         <li class="passo rivela"><span class="passo__n" aria-hidden="true">ii.</span><h3 data-i18n="pk.s2">Pianifica</h3><p data-i18n="pk.s2text">Il modello locale restituisce un piano strutturato in JSON.</p></li>
-        <li class="passo rivela"><span class="passo__n" aria-hidden="true">iii.</span><h3 data-i18n="pk.s3">Approvi tu</h3><p data-i18n="pk.s3text">Non parte niente finché non l’hai letto e hai detto sì.</p></li>
+        <li class="passo rivela"><span class="passo__n" aria-hidden="true">iii.</span><h3 data-i18n="pk.s3">Approvi tu</h3><p data-i18n="pk.s3text">Non parte niente finché non l’hai letto e hai detto sì.</p><button class="passo__si" type="button" data-si hidden data-i18n="pk.si">Dico sì</button></li>
         <li class="passo rivela"><span class="passo__n" aria-hidden="true">iv.</span><h3 data-i18n="pk.s4">Esegue</h3><p data-i18n="pk.s4text">Solo nelle app che hai autorizzato per questa sessione.</p></li>
         <li class="passo rivela"><span class="passo__n" aria-hidden="true">v.</span><h3 data-i18n="pk.s5">Verifica</h3><p data-i18n="pk.s5text">Controlla che gli elementi attesi ci siano. Se no, fallisce ad alta voce.</p></li>
     </ol>
+</section>
+
+<section class="sezione pk-stop" aria-labelledby="pk-stop">
+    <h2 id="pk-stop" class="pk-stop__titolo" data-split data-i18n-html="pk.stopTitle">E se cambi idea, <em>basta un tasto.</em></h2>
+    <button class="pk-stop__bottone" type="button" data-stop aria-pressed="false"><span data-stop-ferma data-i18n="pk.stop">Ferma tutto</span><span data-stop-riparti hidden data-i18n="pk.riparti">Riparti</span></button>
 </section>
 
 <section class="sezione" aria-labelledby="pk-architettura">

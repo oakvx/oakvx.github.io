@@ -20,6 +20,7 @@
 <script src="../../assets/nero/proiettile.js" defer></script>
 <script src="../../assets/nero/gelatina.js" defer></script>
 <script src="../../assets/nero/nero.js" defer></script>
+<script src="../../assets/nero/agenda.js" defer></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Beautify: gestionale PHP e MySQL | Gabriele Lucia</title>
 <meta name="description" content="Beautify, progetto di diploma di Gabriele Lucia: gestionale multisalone in PHP e MySQL per clienti, servizi, appuntamenti, magazzino e analitiche.">
@@ -110,6 +111,10 @@
 <section class="caso-apertura" aria-labelledby="caso-titolo">
     <p class="caso-apertura__meta t-meta"><span data-i18n="case.label3">Caso 03 / 07</span><span data-i18n="beautify.kind">Gestionale multisalone · progetto di diploma</span><span>2026</span></p>
     <h1 class="caso-apertura__titolo" id="caso-titolo" data-split>Beauti<em>fy.</em></h1>
+    <div class="forbici" data-forbici aria-hidden="true">
+        <span class="forbici__linea"></span><span class="forbici__taglio"></span>
+        <svg class="forbici__ferri" viewBox="0 0 48 24" width="48" height="24" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="5.5" r="4"/><circle cx="8" cy="18.5" r="4"/><path d="M11.4 7.6 L46 17.5 M11.4 16.4 L46 6.5"/></g></svg>
+    </div>
     <div class="caso-apertura__piede">
         <p class="caso-apertura__intro rivela" data-i18n="beautify.intro">Un gestionale per più saloni: clienti, servizi, orari e appuntamenti nello stesso posto. Il mio progetto di diploma, in PHP e MySQL.</p>
         <dl class="caso-scheda t-meta rivela" style="--ritardo:.15s">
@@ -161,6 +166,8 @@
         <div class="orari__griglia" aria-label="Orari della giornata" data-i18n-aria="beautify.gridAria"></div>
         <p class="orari__legenda t-meta"><span data-i18n="beautify.legend1">Barrato: già occupato</span><span data-i18n="beautify.legend2">Spento: il servizio non ci sta</span><span data-i18n="beautify.legend3">Simulazione con fasce di esempio</span></p>
     </div>
+    <div class="agenda" data-agenda data-durate="2,3,2,1,4,2,3,1,2" data-capienza="5" aria-hidden="true"></div>
+    <p class="t-meta agenda__nota" data-i18n="beautify.agendaNote">Ogni appuntamento va nella prima corsia in cui entra senza toccare gli altri; se non entra in nessuna, ne apre una nuova.</p>
     <p class="t-meta" style="margin-top:1rem" data-i18n="beautify.slotNote">La stessa idea del controllo condiviso tra agenda e prenotazione pubblica: slot ogni 30 minuti, confrontati con gli intervalli già occupati.</p>
 </section>
 

@@ -952,6 +952,7 @@ window.OAKVX_EN = {
     'beautify.legend1': 'Struck through: already booked',
     'beautify.legend2': 'Dimmed: the service doesn’t fit',
     'beautify.legend3': 'Simulation with example hours',
+    'beautify.agendaNote': 'Each appointment goes into the first lane where it fits without touching the others; if it fits in none, it opens a new one.',
     'beautify.slotNote': 'The same idea as the check shared by the calendar and public booking: slots every 30 minutes, compared with the intervals already taken.',
     'beautify.archTitle': 'Server side, <em>data side.</em>',
     'beautify.archText': 'I developed the PHP backend and the MySQL database, with CRUD flows, salon context and availability checks shared between the calendar and public booking.',

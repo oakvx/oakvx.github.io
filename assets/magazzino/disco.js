@@ -1,4 +1,4 @@
-/* Disco del Magazzino: lettura degli ultimi ascolti da Last.fm e pose del disco 3D.
+/* Disco del Magazzino: lettura degli ultimi ascolti da ListenBrainz e pose del disco 3D.
    Funzioni pure (test in test/sito/magazzino-disco.test.mjs); la scena le applica. */
 (() => {
     'use strict';
@@ -6,38 +6,37 @@
     const RIPOSO = { inclina: 0.95, braccio: 0.1 };
     const SOPRA = { inclina: 0.5, braccio: 0.42 };
 
-    /** Indirizzo dell'API Last.fm per gli ultimi brani ascoltati. */
-    function urlLastfm(utente, chiave, limite = 6) {
-        const q = [
-            ['method', 'user.getrecenttracks'], ['user', utente], ['api_key', chiave],
-            ['format', 'json'], ['limit', limite]
-        ].map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&');
-        return `https://ws.audioscrobbler.com/2.0/?${q}`;
+    /** Indirizzi dell'API pubblica di ListenBrainz: ultimi ascolti e brano in corso (nessuna chiave). */
+    const LB = 'https://api.listenbrainz.org/1/user/';
+    const urlAscolti = (utente, limite = 6) => `${LB}${encodeURIComponent(utente)}/listens?count=${encodeURIComponent(limite)}`;
+    const urlInCorso = (utente) => `${LB}${encodeURIComponent(utente)}/playing-now`;
+
+    /** Copertina dal Cover Art Archive, se il brano è riconosciuto; altrimenti nessuna. */
+    function copertinaDa(meta) {
+        const m = (meta && meta.mbid_mapping && meta.mbid_mapping.caa_release_mbid) || (meta && meta.additional_info && meta.additional_info.release_mbid);
+        return m && /^[0-9a-f-]{36}$/i.test(m) ? `https://coverartarchive.org/release/${m}/front-250` : null;
     }
 
-    /** Last.fm manda questa stella grigia quando un brano non ha copertina: vale come nessuna copertina. */
-    const SEGNAPOSTO = '2a96cbd8b46e442fc41c2b86b821562f';
-    const copertinaVera = (u) => (u && !String(u).includes(SEGNAPOSTO) ? String(u) : null);
+    const copertinaVera = (u) => (u ? String(u) : null);
 
-    /** Dalla risposta di Last.fm ai brani; il primo è quello in corso o l'ultimo ascoltato. */
-    function leggiAscolti(risposta) {
+    const listeDi = (r) => (r && r.payload && Array.isArray(r.payload.listens) ? r.payload.listens : []);
+
+    /** Dalle risposte di ListenBrainz ai brani; il primo è quello in corso (se c'è) o l'ultimo ascoltato. */
+    function leggiAscolti(ascolti, inCorso) {
         const vuoto = { inAscolto: false, brani: [] };
-        const grezzi = risposta && risposta.recenttracks && risposta.recenttracks.track;
-        if (!grezzi) return vuoto;
-        let inAscolto = false;
-        const brani = [].concat(grezzi).filter(t => t && t.name).map((t, i) => {
-            const incorso = !!(t['@attr'] && String(t['@attr'].nowplaying) === 'true');
-            if (i === 0 && incorso) inAscolto = true;
-            const img = [].concat(t.image || []).find(x => x && x.size === 'large');
-            const uts = t.date && Number(t.date.uts);
+        const conv = (l, inc) => {
+            const m = l && l.track_metadata;
+            if (!m || !m.track_name) return null;
+            const t = Number(l.listened_at);
             return {
-                titolo: String(t.name),
-                artista: String((t.artist && (t.artist['#text'] || t.artist.name)) || ''),
-                copertina: copertinaVera(img && img['#text']),
-                ts: incorso ? null : (Number.isFinite(uts) ? uts : null)
+                titolo: String(m.track_name), artista: String(m.artist_name || ''),
+                copertina: copertinaDa(m), ts: inc ? null : (Number.isFinite(t) ? t : null)
             };
-        });
-        return brani.length ? { inAscolto, brani } : vuoto;
+        };
+        const ora = listeDi(inCorso).map(l => conv(l, true)).filter(Boolean).slice(0, 1);
+        const prima = listeDi(ascolti).map(l => conv(l, false)).filter(Boolean);
+        const brani = ora.concat(prima);
+        return brani.length ? { inAscolto: ora.length > 0, brani } : vuoto;
     }
 
     /** "5 min fa" / "5 min ago"; ts e ora in secondi. */
@@ -60,7 +59,7 @@
     const CHIAVE = 'oakvx-disco';
     const OGNI = 60000, ATTESA = 6000;
 
-    /** ascolti.json è già nella forma di leggiAscolti: si tengono solo i brani con un titolo. */
+    /** ascolti.json è già nella forma di leggiAscolti (il risultato): si tengono solo i brani con un titolo. */
     function daRipiego(r) {
         const brani = (r && Array.isArray(r.brani) ? r.brani : []).filter(b => b && b.titolo).map(b => ({
             titolo: String(b.titolo), artista: String(b.artista || ''), copertina: copertinaVera(b.copertina), ts: Number.isFinite(b.ts) ? b.ts : null
@@ -87,8 +86,8 @@
         const en = doc.documentElement.lang === 'en';
         const bottone = $('[data-disco-apri]'), pannello = $('#disco-pannello');
         const ferma = $('[data-disco-ferma]'), lista = $('[data-disco-lista]');
-        const copertina = $('.disco__copertina');
-        const utente = (radice.dataset.lastfmUser || '').trim(), chiave = (radice.dataset.lastfmKey || '').trim();
+        const copertina = $('.disco__copertina'), hero = $('[data-disco-hero]');
+        const utente = (radice.dataset.listenbrainzUser || '').trim();
         let ultimi = null;
 
         function mostra(dati) {
@@ -105,6 +104,11 @@
             $('[data-disco-prima]').hidden = !altri.length;
             lista.replaceChildren(...altri.map(b => {
                 const li = doc.createElement('li');
+                const mini = b.copertina ? doc.createElement('img') : doc.createElement('span');
+                mini.className = 'disco__mini';
+                if (b.copertina) { mini.src = b.copertina; mini.alt = ''; mini.width = mini.height = 36; mini.loading = 'lazy'; }
+                mini.setAttribute('aria-hidden', 'true');
+                li.append(mini);
                 const t = doc.createElement('span'); t.className = 'disco__brano'; t.textContent = b.titolo;
                 const a = doc.createElement('span'); a.className = 'disco__chi'; a.textContent = b.artista;
                 li.append(t, a);
@@ -112,6 +116,7 @@
                 return li;
             }));
             const url = primo && primo.copertina ? primo.copertina : null;
+            if (url) { hero.src = url; hero.hidden = false; } else { hero.removeAttribute('src'); hero.hidden = true; }
             // stesso indirizzo del giro scorso: l'immagine non si ricarica
             if (url !== (radice.dataset.copertina || null)) {
                 if (url) { copertina.src = url; copertina.hidden = false; } else { copertina.removeAttribute('src'); copertina.hidden = true; }
@@ -122,9 +127,13 @@
         }
 
         async function carica() {
-            if (utente && chiave) {
+            if (utente) {
                 try {
-                    const dati = leggiAscolti(await prendi(urlLastfm(utente, chiave), ATTESA));
+                    const [asc, inc] = await Promise.all([
+                        prendi(urlAscolti(utente), ATTESA),
+                        prendi(urlInCorso(utente), ATTESA).catch(() => null)
+                    ]);
+                    const dati = leggiAscolti(asc, inc);
                     if (dati.brani.length) return mostra(dati);
                 } catch { /* si passa al ripiego */ }
             }
@@ -179,7 +188,7 @@
     }
 
     const OAKVX = window.OAKVX || (window.OAKVX = {});
-    OAKVX.disco = { urlLastfm, leggiAscolti, daRipiego, quandoFa, poseDisco, avvia };
+    OAKVX.disco = { urlAscolti, urlInCorso, leggiAscolti, daRipiego, quandoFa, poseDisco, avvia };
 
     const doc = window.document;
     if (doc && doc.querySelector) {

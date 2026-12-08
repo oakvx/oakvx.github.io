@@ -24,3 +24,14 @@ test('passo: si senza attesa non cambia nulla e lo stato non viene mutato', () =
     stop.passo({ attivo: 2, attesa: null }, 'scorri', 5, 3);
     assert.equal(j(s), j({ attivo: 1, attesa: null }));
 });
+
+test('passo: configurazione della pagina (tuo = 2), il sì è limitato a totale - 1', () => {
+    let s = { attivo: 0, attesa: null };
+    for (let i = 0; i < 2; i++) s = stop.passo(s, 'scorri', 5, 2);
+    assert.equal(j(s), j({ attivo: 2, attesa: 2 }));
+    assert.equal(j(stop.passo(s, 'scorri', 5, 2)), j(s));
+    s = stop.passo(s, 'si', 5, 2);
+    assert.equal(j(s), j({ attivo: 3, attesa: null }));
+    assert.equal(j(stop.passo(s, 'scorri', 5, 2)), j({ attivo: 4, attesa: null }));
+    assert.equal(j(stop.passo({ attivo: 4, attesa: 4 }, 'si', 5, 4)), j({ attivo: 4, attesa: null }));
+});

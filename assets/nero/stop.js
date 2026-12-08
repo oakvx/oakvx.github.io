@@ -6,7 +6,7 @@
     function passo(stato, evento, totale, tuo) {
         const { attivo, attesa } = stato;
         if (evento === 'si') {
-            return attesa === null ? { attivo, attesa } : { attivo: tuo + 1, attesa: null };
+            return attesa === null ? { attivo, attesa } : { attivo: Math.min(tuo + 1, totale - 1), attesa: null };
         }
         if (evento === 'scorri') {
             if (attesa !== null) return { attivo, attesa };
@@ -35,7 +35,15 @@
             };
             ol.classList.add('passi--vivi');
             mostra();
-            if (si) si.addEventListener('click', () => { stato = passo(stato, 'si', totale, tuo); mostra(); });
+            let visto = 0; // il passo più in basso già entrato in vista
+            const raggiungi = () => {
+                while (stato.attivo < visto && stato.attesa === null) {
+                    const prima = stato.attivo;
+                    stato = passo(stato, 'scorri', totale, tuo);
+                    if (stato.attivo === prima) break;
+                }
+            };
+            if (si) si.addEventListener('click', () => { stato = passo(stato, 'si', totale, tuo); raggiungi(); mostra(); });
             if (!('IntersectionObserver' in window)) { // senza osservatore si scorre fino al passo tuo
                 for (let i = 0; i < totale; i++) stato = passo(stato, 'scorri', totale, tuo);
                 mostra();
@@ -44,13 +52,9 @@
             const io = new IntersectionObserver(voce => {
                 voce.forEach(v => {
                     if (!v.isIntersecting) return;
-                    const i = voci.indexOf(v.target);
-                    while (stato.attivo < i && stato.attesa === null) {
-                        const prima = stato.attivo;
-                        stato = passo(stato, 'scorri', totale, tuo);
-                        if (stato.attivo === prima) break;
-                    }
+                    visto = Math.max(visto, voci.indexOf(v.target));
                 });
+                raggiungi();
                 mostra();
             }, { rootMargin: '0px 0px -20% 0px' });
             voci.forEach(li => io.observe(li));

@@ -74,11 +74,14 @@
         window.addEventListener('pointermove', e => muovi(e.clientX, e.clientY), { passive: true });
         window.addEventListener('pointerdown', e => muovi(e.clientX, e.clientY), { passive: true });
         /* sul tocco, alzato il dito il rosso si spegne e la larghezza resta dov'è */
-        window.addEventListener('pointerup', e => {
+        const alzato = e => {
             if (e.pointerType === 'mouse') return;
+            punto = null; /* lo scorrimento a inerzia non deve riaccendere il rosso */
             rosse.forEach(s => { s.meta = 0; });
             if (!attivo && !calmo()) { attivo = true; prima = performance.now(); requestAnimationFrame(passo); }
-        }, { passive: true });
+        };
+        window.addEventListener('pointerup', alzato, { passive: true });
+        window.addEventListener('pointercancel', alzato, { passive: true });
         /* la pagina scorre sotto un puntatore fermo: il rosso va ricalcolato */
         window.addEventListener('scroll', () => { if (punto) muovi(punto[0], punto[1]); }, { passive: true });
 

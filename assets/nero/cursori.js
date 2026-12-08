@@ -1,18 +1,19 @@
 /* Cursori condivisi: i puntatori degli altri visitatori della stessa pagina, come piccole frecce anonime.
-   Canale Supabase Realtime "cursori", solo broadcast: niente tabelle, niente presenza, niente salvataggi.
-   Esce dal browser { k, x, y, p }: un codice a caso valido finché la scheda è aperta, la posizione
+   Un canale Supabase Realtime per pagina ("cursori:" + percorso), solo broadcast: niente tabelle, niente presenza, niente salvataggi.
+   Esce dal browser { k, x, y, p }: un codice a caso che cambia a ogni caricamento di pagina, la posizione
    normalizzata in [0, 1] e il percorso della pagina. Nessun nome, nessun conto, nessun id vero.
    Spento con touch o senza hover, in calma, nei giochi e con "Nascondi i cursori" (ricordato).
    Il canale si apre solo al primo movimento del mouse, con un client anonimo a parte (mai la sessione del Magazzino).
+   Ritmo: al massimo un invio ogni 100 ms (battito compreso) e solo se un altro cursore è stato visto negli ultimi 10 s;
+   da soli, un invio ogni 5 s per farsi trovare. Sulla 404 il percorso è sempre /404/, mai l'indirizzo digitato.
    Se Supabase non risponde non succede niente. */
 
 const URL_SB = 'https://zxqmjliflfwvddaburfw.supabase.co';
 const CHIAVE = 'sb_publishable_hsC1S7L0GEGwijKUdpIrlw_2JUp01nN';   // la stessa chiave pubblicabile di magazzino/conto.js
-const INTERVALLO = 80;      // ms tra due invii
 const MASSIMO = 12;         // cursori in vista
-const SCADENZA = 5000;      // ms senza notizie: il cursore sparisce
+const SCADENZA = 12000;     // ms senza notizie (più del battito di 5 s): il cursore sparisce
 const CHIAVE_MEMORIA = 'cursori';
-const BATTITO = 2000;       // ms: si rimanda l'ultima posizione, così un cursore fermo non sparisce
+const BATTITO = 5000;       // ms: si rimanda l'ultima posizione, così un cursore fermo non sparisce
 
 const doc = document;
 const root = doc.documentElement;
@@ -20,7 +21,10 @@ const en = root.lang === 'en';
 const ETICHETTA = en ? { nascondi: 'Hide cursors', mostra: 'Show cursors' } : { nascondi: 'Nascondi i cursori', mostra: 'Mostra i cursori' };
 
 /* i giochi (Magazzino escluso l'ingresso, gioco 3D) non li vogliono */
-const percorso = location.pathname.replace(/^\/en(?=\/|$)/, '').replace(/index\.html$/, '').replace(/\/?$/, '/');
+const e404 = doc.body && doc.body.dataset.pagina === '404';
+const percorso = window.OAKVX && window.OAKVX.cursoriCalcoli
+    ? window.OAKVX.cursoriCalcoli.percorsoPagina(location.pathname, e404)
+    : location.pathname;
 const gioco = /^\/(magazzino\/[^/]+|gioco)\//.test(percorso);
 
 function avvia() {
@@ -37,7 +41,7 @@ function avvia() {
     const mio = Math.random().toString(36).slice(2, 10).padEnd(8, '0');
     const altri = C.archivio();
     let sb = null, canale = null, pronto = false, avviando = false, strato = null, mosso = false, dentro = false;
-    let ultimo = 0, attesa = 0, daInviare = null, ultimaPos = null, disegno = 0, pulizia = 0, battito = 0;
+    let ultimo = -Infinity, altroVisto = -Infinity, attesa = 0, daInviare = null, ultimaPos = null, disegno = 0, pulizia = 0, battito = 0;
 
     const calmo = () => root.classList.contains('calm') || root.classList.contains('paused');
     const attivo = () => !nascosti && !calmo() && !doc.hidden;
@@ -103,8 +107,12 @@ function avvia() {
         if (!attivo()) return;
         const v = C.valida(payload, percorso);
         if (!v || v.k === mio) return;
-        if (v.off) { togli(v.k); pianifica(); }
-        else if (altri.aggiungi(v, Date.now())) pianifica();
+        if (v.off) { togli(v.k); pianifica(); return; }
+        const ora = performance.now();
+        const eraSolo = ora - altroVisto > C.PRESENZA;
+        altroVisto = ora;     // c'è qualcuno: si può andare a pieno ritmo
+        if (eraSolo && attesa) { clearTimeout(attesa); attesa = 0; if (daInviare) programma(); }
+        if (altri.aggiungi(v, Date.now())) pianifica();
     }
 
     function carica() {
@@ -123,19 +131,19 @@ function avvia() {
             await carica();
             if (!window.supabase || !attivo() || !mosso) return;
             // sempre un client anonimo a parte: mai la sessione del Magazzino sul canale dei cursori
-            if (!sb) sb = window.supabase.createClient(URL_SB, CHIAVE, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'oakvx-cursori-anon' }, realtime: { params: { eventsPerSecond: 12 } } });
-            canale = sb.channel('cursori', { config: { broadcast: { self: false } } });
+            if (!sb) sb = window.supabase.createClient(URL_SB, CHIAVE, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'oakvx-cursori-anon' }, realtime: { params: { eventsPerSecond: 10 } } });
+            canale = sb.channel(C.nomeCanale(percorso), { config: { broadcast: { self: false } } });
             canale.on('broadcast', { event: 'p' }, ricevi)
                 .subscribe(s => { pronto = s === 'SUBSCRIBED'; });
             pulizia = setInterval(sfoltisci, 1000);
-            battito = setInterval(() => { if (dentro && ultimaPos) { daInviare = ultimaPos; invia(); } }, BATTITO);
+            battito = setInterval(() => { if (dentro && ultimaPos && !attesa) { daInviare = ultimaPos; programma(); } }, BATTITO);
         } catch { canale = null; pronto = false; }
         finally { avviando = false; }
     }
     function chiudi() {
         clearInterval(pulizia); clearInterval(battito); clearTimeout(attesa); attesa = 0; daInviare = null;
         if (disegno) { cancelAnimationFrame(disegno); disegno = 0; }
-        if (canale && sb) { try { canale.send({ type: 'broadcast', event: 'p', payload: { k: mio, p: percorso, off: 1 } }); } catch {} try { sb.removeChannel(canale); } catch {} }
+        if (canale && sb) { saluta(); try { sb.removeChannel(canale); } catch {} }
         canale = null; pronto = false;
         svuota();
     }
@@ -144,11 +152,25 @@ function avvia() {
         else chiudi();
     }
 
+    /* "me ne vado": solo se l'ultimo invio è di almeno 100 ms fa; altrimenti ci pensa la scadenza degli altri */
+    function saluta() {
+        if (!canale || !pronto || performance.now() - ultimo < C.INTERVALLO_MIN) return;
+        ultimo = performance.now();
+        try { canale.send({ type: 'broadcast', event: 'p', payload: { k: mio, p: percorso, off: 1 } }); } catch {}
+    }
+    /* un solo punto in cui si decide quando inviare: mai prima del ritmo consentito */
+    function programma() {
+        if (attesa) return;
+        attesa = setTimeout(invia, C.attesaInvio(performance.now(), ultimo, altroVisto));
+    }
     function invia() {
         attesa = 0;
         if (!daInviare || !canale || !pronto || !attivo()) { daInviare = null; return; }
+        const ora = performance.now();
+        const dopo = C.attesaInvio(ora, ultimo, altroVisto);
+        if (dopo > 0) { attesa = setTimeout(invia, dopo); return; }
         const d = daInviare; daInviare = null;
-        ultimo = performance.now();
+        ultimo = ora;
         try { canale.send({ type: 'broadcast', event: 'p', payload: { k: mio, p: percorso, x: +d.x.toFixed(4), y: +d.y.toFixed(4) } }); } catch {}
     }
     doc.addEventListener('pointermove', e => {
@@ -158,12 +180,12 @@ function avvia() {
         if (!mosso) { mosso = true; aggiorna(); }   // primo movimento: solo ora si carica e si apre il canale
         if (!canale || !pronto || !attivo()) return;
         daInviare = ultimaPos;
-        if (attesa) return;
-        attesa = setTimeout(invia, Math.max(0, INTERVALLO - (performance.now() - ultimo)));
+        programma();
     }, { passive: true });
     doc.documentElement.addEventListener('mouseleave', () => {
         dentro = false; daInviare = null;
-        if (canale && pronto) try { canale.send({ type: 'broadcast', event: 'p', payload: { k: mio, p: percorso, off: 1 } }); } catch {}
+        clearTimeout(attesa); attesa = 0;
+        saluta();
     });
 
     new MutationObserver(aggiorna).observe(root, { attributes: true, attributeFilter: ['class'] });

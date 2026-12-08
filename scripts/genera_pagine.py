@@ -353,8 +353,9 @@ def main():
                 scripts.insert(0, f'<link rel="stylesheet" href="{a}{x}">')
             else:
                 scripts.append(f'<script src="{a}{x}" defer></script>')
-        # cursori condivisi: ultimo modulo, dopo gli extra (sul Magazzino il client Supabase c'è già)
-        scripts.append(f'<script type="module" src="{a}nero/cursori.js"></script>')
+        # cursori condivisi: ultimo modulo, dopo gli extra; non nelle pagine dei giochi (il modulo ci esce comunque)
+        if not re.match(r'^/magazzino/[^/]+/', route):
+            scripts.append(f'<script type="module" src="{a}nero/cursori.js"></script>')
         head = f"""<!doctype html>
 <html lang="it" data-lang-en-url="{en_url}">
 <head>

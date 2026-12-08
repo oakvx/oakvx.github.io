@@ -39,17 +39,20 @@ test('menu col tasto destro: il comando cursori c\'è solo se richiesto, IT e EN
 
 test('il modulo non scrive sul database e usa il canale cursori', () => {
     const src = leggi('assets/nero/cursori.js');
-    assert.match(src, /channel\('cursori'/);
+    assert.match(src, /channel\(C\.nomeCanale\(percorso\)/);
     assert.doesNotMatch(src, /\.from\(|\.rpc\(|\.insert\(|\.upsert\(|\.track\(/);
 });
 
 test('ogni pagina carica calcoli e modulo, anche in en/ (percorsi assoluti o esistenti)', () => {
-    for (const f of ['index.html', 'en/index.html', 'privacy/index.html', 'en/privacy/index.html', 'magazzino/index.html', 'magazzino/scopa/index.html']) {
+    for (const f of ['index.html', 'en/index.html', 'privacy/index.html', 'en/privacy/index.html', 'magazzino/index.html']) {
         const h = leggi(f);
         assert.match(h, /nero\/cursori-calcoli\.js" defer/, f);
         assert.match(h, /type="module" src="[^"]*nero\/cursori\.js"/, f);
         assert.match(h, /data-cursori-toggle/, f);
     }
+    // le pagine dei giochi non scaricano il modulo (e 404 e contatti sì)
+    assert.doesNotMatch(leggi('magazzino/scopa/index.html'), /nero\/cursori\.js/);
+    assert.match(leggi('404.html'), /nero\/cursori\.js/);
     assert.ok(fs.existsSync(new URL('../../assets/vendor/supabase/supabase.js', import.meta.url)));
 });
 
@@ -137,4 +140,54 @@ test('il modulo apre il canale solo al primo movimento, con client anonimo a par
     assert.doesNotMatch(src, /OAKVX\.conto/);
     assert.match(src, /persistSession: false/);
     assert.doesNotMatch(src, /requestIdleCallback/);
+});
+
+test('percorsoPagina: normalizza en/, index.html e la barra finale', () => {
+    assert.equal(C.percorsoPagina('/en/privacy/index.html', false), '/privacy/');
+    assert.equal(C.percorsoPagina('/privacy', false), '/privacy/');
+    assert.equal(C.percorsoPagina('/en', false), '/');
+});
+
+test('percorsoPagina: la 404 manda sempre un percorso fisso, mai quello digitato', () => {
+    assert.equal(C.percorsoPagina('/qualcosa/token=segreto', true), '/404/');
+    assert.equal(C.percorsoPagina('/en/x', true), '/404/');
+});
+
+test('nomeCanale: uno per pagina, mai lo stesso per pagine diverse', () => {
+    assert.equal(C.nomeCanale('/privacy/'), 'cursori:/privacy/');
+    assert.notEqual(C.nomeCanale('/privacy/'), C.nomeCanale('/contatti/'));
+    assert.ok(C.nomeCanale('/' + 'a'.repeat(500)).length <= 'cursori:'.length + 120);
+});
+
+test('attesaInvio: da soli un invio ogni 5 s, la prima volta subito', () => {
+    assert.equal(C.attesaInvio(1000, -Infinity, -Infinity), 0);
+    assert.equal(C.attesaInvio(2000, 1000, -Infinity), C.PING - 1000);
+    assert.equal(C.attesaInvio(1000 + C.PING, 1000, -Infinity), 0);
+});
+
+test('attesaInvio: con un altro cursore visto da poco, mai meno di 100 ms fra due invii', () => {
+    assert.equal(C.attesaInvio(1050, 1000, 900), 50);
+    assert.equal(C.attesaInvio(1100, 1000, 900), 0);
+    assert.equal(C.attesaInvio(1000, 1000, 1000), C.INTERVALLO_MIN);
+});
+
+test('attesaInvio: dopo 10 s senza altri si torna al ritmo lento', () => {
+    assert.equal(C.attesaInvio(10000, 9950, 0), 50);
+    assert.equal(C.attesaInvio(10001, 9950, 0), C.PING - 51);
+});
+
+test('attesaInvio: in nessun caso due invii a meno di 100 ms (simulazione di 60 s)', () => {
+    let ultimo = -Infinity, altro = 0, ora = 0, ultimoReale = -Infinity;
+    for (; ora < 60000; ora += 7) {
+        if (ora < 30000) altro = ora;                       // un altro visitatore c'è per i primi 30 s
+        const dopo = C.attesaInvio(ora, ultimo, altro);
+        if (dopo === 0) { assert.ok(ora - ultimoReale >= C.INTERVALLO_MIN, `${ora}`); ultimo = ultimoReale = ora; }
+    }
+});
+
+test('i battiti e le notizie usano un solo punto di invio con attesa', () => {
+    const src = leggi('assets/nero/cursori.js');
+    assert.match(src, /const BATTITO = 5000/);
+    assert.match(src, /realtime: \{ params: \{ eventsPerSecond: 10 \}/);
+    assert.match(src, /dataset\.pagina === '404'/);
 });

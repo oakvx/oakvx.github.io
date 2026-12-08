@@ -59,6 +59,30 @@
         };
     }
 
+    const INTERVALLO_MIN = 100;  // ms tra due invii, battito compreso: al massimo dieci al secondo
+    const PING = 5000;           // ms tra due invii quando nessun altro è in vista (presenza) e tra due battiti
+    const PRESENZA = 10000;      // ms: un altro cursore visto da meno di così vale "c'è qualcuno"
+
+    /* percorso della pagina com'è nel canale e nei messaggi; la 404 risponde a qualsiasi indirizzo digitato,
+       quindi si manda sempre un percorso fisso */
+    function percorsoPagina(pathname, e404) {
+        if (e404) return '/404/';
+        return String(pathname || '/').replace(/^\/en(?=\/|$)/, '').replace(/index\.html$/, '').replace(/\/?$/, '/');
+    }
+
+    /* un canale per pagina: i messaggi arrivano solo a chi guarda la stessa pagina */
+    function nomeCanale(percorso) {
+        return 'cursori:' + String(percorso || '/').slice(0, 120);
+    }
+
+    /* quanti ms aspettare prima del prossimo invio. Orologio unico (ora, ultimoInvio, ultimoAltro nello stesso riferimento).
+       Con qualcun altro in vista: pieno ritmo (min. 100 ms); da soli: un solo invio ogni 5 s. */
+    function attesaInvio(ora, ultimoInvio, ultimoAltro) {
+        const compagnia = ora - ultimoAltro <= PRESENZA;
+        const passo = compagnia ? INTERVALLO_MIN : PING;
+        return Math.max(0, passo - (ora - ultimoInvio));
+    }
+
     window.OAKVX = window.OAKVX || {};
-    window.OAKVX.cursoriCalcoli = { normalizza, limita, valida, archivio };
+    window.OAKVX.cursoriCalcoli = { normalizza, limita, valida, archivio, percorsoPagina, nomeCanale, attesaInvio, INTERVALLO_MIN, PING, PRESENZA };
 })();

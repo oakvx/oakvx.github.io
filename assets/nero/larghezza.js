@@ -22,6 +22,14 @@
         return raggio > 0 ? limita(1 - d / raggio, 0, 1) : 0;
     }
 
+    /* ogni campione ha la sua risposta: il puntatore è sfasato e l'ammorbidimento diverso,
+       così le tre "Aa" non si muovono all'unisono (i = posizione tra i [data-larghezza]) */
+    const SFASO = [0, -.15, .15], RIGIDEZZA = [8, 5, 3];
+    function bersaglio(x, vw, min, max, i) {
+        return stretch(x + SFASO[i % 3] * vw, vw, min, max);
+    }
+    function rigidezza(i) { return RIGIDEZZA[i % 3]; }
+
     function avvia() {
         if (typeof document === 'undefined' || !document.querySelectorAll) return;
         const larghi = [...document.querySelectorAll('[data-larghezza]')];
@@ -34,7 +42,12 @@
         /* sul telefono il massimo è più basso: tre "Aa" larghi non devono uscire dalla colonna */
         const massimo = () => (window.innerWidth < 600 ? 100 : MAX);
 
-        const voci = larghi.map(el => ({ el, v: 100, meta: 100 }));
+        /* si parte dalla larghezza a riposo dichiarata dal CSS (62 / 100 / 125), non da un valore unico */
+        const riposo = el => {
+            const n = parseFloat(window.getComputedStyle ? window.getComputedStyle(el).fontStretch : '');
+            return n > 0 ? n : 100;
+        };
+        const voci = larghi.map((el, i) => { const r = riposo(el); return { el, i, v: r, meta: r }; });
         const rosse = rossi.map(el => ({ el, v: 0, meta: 0 }));
         let punto = null, attivo = false, prima = 0;
 
@@ -49,7 +62,7 @@
             if (calmo()) { attivo = false; fisso(); return; }
             let mosso = false;
             voci.forEach(s => {
-                s.v = smorza(s.v, s.meta, dt, 8);
+                s.v = smorza(s.v, s.meta, dt, rigidezza(s.i));
                 if (Math.abs(s.meta - s.v) < .05) s.v = s.meta; else mosso = true;
                 s.el.style.fontStretch = s.v.toFixed(1) + '%';
             });
@@ -65,7 +78,7 @@
             if (calmo()) return;
             punto = [x, y];
             const max = massimo();
-            voci.forEach(s => { s.meta = stretch(x, window.innerWidth, MIN, max); });
+            voci.forEach(s => { s.meta = bersaglio(x, window.innerWidth, MIN, max, s.i); });
             rosse.forEach(s => { s.meta = vicinanza(x, y, s.el.getBoundingClientRect(), 160); });
             if (!attivo) { attivo = true; prima = performance.now(); requestAnimationFrame(passo); }
         }
@@ -89,7 +102,7 @@
         new MutationObserver(() => { if (calmo()) fisso(); }).observe(html, { attributes: true, attributeFilter: ['class'] });
     }
 
-    window.OAKVX.larghezza = { stretch, vicinanza, avvia };
+    window.OAKVX.larghezza = { stretch, vicinanza, bersaglio, rigidezza, avvia };
 
     if (typeof document !== 'undefined' && document.addEventListener) {
         const parti = () => { if (window.OAKVX.calcoli) avvia(); };

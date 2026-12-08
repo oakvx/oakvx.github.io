@@ -27,3 +27,24 @@ test('vicinanza: 1 al centro, 0 a raggio o più, lineare', () => {
 test('avvia esiste ed è sicuro senza DOM', () => {
     assert.equal(typeof l.avvia, 'function');
 });
+
+test('bersaglio: le tre "Aa" rispondono in modo diverso ma restano nei limiti', () => {
+    const b = i => l.bersaglio(500, 1000, 62, 125, i);
+    assert.equal(b(0), 93.5);
+    assert.ok(b(1) < b(0) && b(0) < b(2));
+    for (const x of [-100, 0, 500, 1000, 5000]) for (const i of [0, 1, 2]) {
+        const v = l.bersaglio(x, 1000, 62, 100, i);
+        assert.ok(v >= 62 && v <= 100);
+    }
+});
+
+test('rigidezza: ammorbidimento diverso per ciascun campione', () => {
+    assert.equal(new Set([0, 1, 2].map(l.rigidezza)).size, 3);
+});
+
+test('stile: tutte e tre le "Aa" sono [data-larghezza]', async () => {
+    const { readFileSync } = await import('node:fs');
+    const html = readFileSync(new URL('../../scripts/pagine/corpi/stile.html', import.meta.url), 'utf8');
+    const riga = html.split('\n').find(r => r.includes('stile__sans'));
+    assert.equal((riga.match(/data-larghezza/g) || []).length, 3);
+});

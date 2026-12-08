@@ -37,9 +37,22 @@
         return !!lunghezza;
     }
 
-    /* il disegno resta fermo in vista (translate, come il lucchetto) finché i capitoli passano,
+    /* in verticale il disegno non si ferma (i capitoli a tutta larghezza gli passerebbero
+       sopra): resta nella testa della sezione e avanza col proprio scorrimento, da quando la
+       sua cima è al 90% dell'altezza a quando è al 25%, ben prima che esca */
+    function resta(C) {
+        spostamento = 0;
+        scena.style.translate = '';
+        scena.classList.remove('rotta--sotto');
+        const b = scena.getBoundingClientRect(), V = innerHeight, tot = V + b.height;
+        const p0 = 0.1 * V / tot, p1 = 0.75 * V / tot;
+        return (C.progresso(b.top, b.height, V) - p0) / (p1 - p0);
+    }
+
+    /* nel nastro orizzontale il disegno resta fermo in vista (translate, come il lucchetto) finché i capitoli passano,
        poi se ne va con l'ultimo; la linea arriva in fondo prima che esca. Ritorna p in [0, 1] */
     function avanza(C, orizzontale) {
+        if (!orizzontale) return resta(C);
         const r = capitoli.getBoundingClientRect(), b = scena.getBoundingClientRect();
         const pos = orizzontale ? b.left : b.top, dim = orizzontale ? b.width : b.height;
         const naturale = pos - spostamento;

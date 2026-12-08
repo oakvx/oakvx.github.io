@@ -21,6 +21,7 @@
 <script src="../assets/nero/gelatina.js" defer></script>
 <script src="../assets/nero/nero.js" defer></script>
 <script type="module" src="../assets/nero/fogli.js"></script>
+<script src="../assets/nero/rotta.js" defer></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Chi sono | Gabriele Lucia — Developer e Graphic Designer</title>
 <meta name="description" content="Il percorso di Gabriele Lucia: sviluppo web e grafica, Erasmus a Siviglia, software per automazione e Ingegneria Informatica a UNIMORE.">
@@ -157,6 +158,17 @@
     <header class="sezione-testa">
         <p class="t-meta">(iii) <span data-i18n="about.pathLabel">Percorso</span></p>
         <h2 class="sezione-titolo" id="capitoli-titolo" data-split data-i18n-html="about.pathTitle">Sei capitoli, <em>dal primo all’ultimo.</em></h2>
+        <div class="rotta" data-rotta aria-hidden="true">
+            <svg class="rotta__svg" viewBox="0 0 220 270" focusable="false">
+                <path class="rotta__italia" d="M20 50 L60 34 L100 40 L130 34 L150 52 L142 84 L160 108 L178 140 L196 178 L184 190 L170 172 L150 160 L146 186 L142 214 L128 196 L134 170 L112 142 L92 112 L68 86 L52 68 Z"/>
+                <path class="rotta__italia" d="M92 238 L132 228 L148 240 L116 254 L96 250 Z"/>
+                <path class="rotta__linea" data-rotta-linea d="M104 240 C122 224 138 214 128 192 S100 140 90 108 S84 82 84 62"/>
+                <circle class="rotta__punto" cx="104" cy="240" r="3.2"/>
+                <circle class="rotta__punto" cx="84" cy="62" r="3.2"/>
+            </svg>
+            <span class="rotta__luogo rotta__luogo--sud t-meta" data-i18n="about.routeFrom">Sicilia</span>
+            <span class="rotta__luogo rotta__luogo--nord t-meta" data-i18n="about.routeTo">Sassuolo</span>
+        </div>
     </header>
     <div class="capitoli">
         <article class="capitolo" id="inizio">

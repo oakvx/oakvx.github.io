@@ -2726,3 +2726,14 @@ html.calm .servizi__segno, html.calm .servizi__segno * { animation: none; }
 /* i led hanno selettori più forti (nth-child): la calma li raggiunge con uno più forte ancora */
 html.calm .servizi__segno .s-unita:nth-child(n) .s-led { animation: none; }
 @media (prefers-reduced-motion: reduce) { .servizi__segno, .servizi__segno * { animation: none; } }
+
+/* Chi sono: la rotta dalla Sicilia a Sassuolo. Senza JavaScript o in calma la linea è tutta disegnata. */
+.rotta { position: relative; width: min(13rem, 52vw); margin-top: 2rem; }
+.rotta__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.rotta__italia { fill: none; stroke: var(--bianco-40); stroke-width: 1.2; stroke-linejoin: round; }
+.rotta__linea { fill: none; stroke: var(--cremisi); stroke-width: 2; stroke-linecap: round; }
+.rotta__punto { fill: var(--cremisi); }
+.rotta__luogo { position: absolute; margin: 0; white-space: nowrap; }
+.rotta__luogo--sud { left: 58%; top: 90%; }
+.rotta__luogo--nord { left: 44%; top: 17%; }
+html.calm .rotta__linea { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; }

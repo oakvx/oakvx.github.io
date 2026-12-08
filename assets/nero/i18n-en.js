@@ -806,6 +806,8 @@ window.OAKVX_EN = {
     'about.c6date': 'Dec 2026 — today · Fiorano Modenese',
     'about.c6': 'Today',
     'about.c6text': "I work at TecnoFerrari in Fiorano Modenese as a high-level developer, and I don't mean the languages. I also study Computer Engineering at the University of Modena and Reggio Emilia. In my spare time I build my own things, and there's always spare time.",
+    'about.routeFrom': 'Sicily',
+    'about.routeTo': 'Sassuolo',
     'about.c6quote': 'Not everything went smoothly the first time. But it went.',
     'about.methodLabel': 'How I work',
     'about.methodTitle': "Three promises, <em>small print but true.</em>",

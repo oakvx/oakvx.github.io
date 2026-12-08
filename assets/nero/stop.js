@@ -45,6 +45,7 @@
             };
             if (si) si.addEventListener('click', () => { stato = passo(stato, 'si', totale, tuo); raggiungi(); mostra(); });
             if (!('IntersectionObserver' in window)) { // senza osservatore si scorre fino al passo tuo
+                visto = totale - 1; // tutti i passi contano come visti: il v si accende dopo "Dico sì"
                 for (let i = 0; i < totale; i++) stato = passo(stato, 'scorri', totale, tuo);
                 mostra();
                 return;

@@ -2594,7 +2594,7 @@ html.calm .matita path { animation: none; stroke-dasharray: none; stroke-dashoff
 }
 /* una scelta ci passa sopra: il lucchetto resta un'ombra, il testo bianco su quasi nero */
 .lucchetto--sotto .lucchetto__fermo { opacity: .14; }
-.calm .lucchetto__fermo { transition: none; }
+.calm .lucchetto__fermo, .calm .pagina.orizzontale .sezione--lucchetto .lucchetto__fermo { transition: none; }
 /* mentre nero.js misura il nastro il lucchetto sta al suo posto: niente soste spurie */
 .pagina.orizzontale.misura .oriz-nastro > .sezione--lucchetto > .lucchetto { translate: none !important; }
 
@@ -2722,4 +2722,6 @@ html.calm .matita path { animation: none; stroke-dasharray: none; stroke-dashoff
 @keyframes sv-spegni { 0%, 38% { color: var(--cremisi-testo); } 44%, 62% { color: var(--bianco-40); } 66% { color: var(--cremisi-testo); } 69% { color: var(--bianco-40); } 72%, 100% { color: var(--cremisi-testo); } }
 @keyframes sv-alone { 0%, 38% { box-shadow: 0 0 1rem rgb(229 36 59 / .35); } 44%, 62% { box-shadow: 0 0 0 rgb(229 36 59 / 0); } 72%, 100% { box-shadow: 0 0 1rem rgb(229 36 59 / .35); } }
 html.calm .servizi__segno, html.calm .servizi__segno * { animation: none; }
+/* i led hanno selettori più forti (nth-child): la calma li raggiunge con uno più forte ancora */
+html.calm .servizi__segno .s-unita:nth-child(n) .s-led { animation: none; }
 @media (prefers-reduced-motion: reduce) { .servizi__segno, .servizi__segno * { animation: none; } }

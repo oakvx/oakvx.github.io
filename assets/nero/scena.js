@@ -1,11 +1,17 @@
 /* Scena three.js condivisa: renderer, ciclo, pause fuori vista, calma, pulizia. */
 import * as THREE from 'three';
 
+let webglOk = null;
 export const webgl = () => {
+    if (webglOk !== null) return webglOk;
     try {
         const c = document.createElement('canvas');
-        return !!(c.getContext('webgl2') || c.getContext('webgl'));
-    } catch { return false; }
+        const gl = c.getContext('webgl2') || c.getContext('webgl');
+        webglOk = !!gl;
+        // il contesto di prova non serve più: lo si rilascia per non consumare il limite del browser
+        if (gl) gl.getExtension('WEBGL_lose_context')?.loseContext();
+    } catch { webglOk = false; }
+    return webglOk;
 };
 
 export const calmo = () => document.documentElement.classList.contains('calm');
@@ -14,7 +20,8 @@ export function creaScena(contenitore, opz = {}) {
     if (!webgl()) return null;
     const { fov = 45, alpha = true } = opz;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha });
+    let renderer;
+    try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha }); } catch { return null; }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     const canvas = renderer.domElement;
     canvas.setAttribute('aria-hidden', 'true');

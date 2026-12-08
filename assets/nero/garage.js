@@ -229,11 +229,11 @@ if (box && tela && webgl()) {
     const prova = () => {
         if (avviato || !vicino || calmo() || !pronto()) return;
         avviato = avviaGarage();
-        if (avviato) {
-            io.disconnect(); mo.disconnect();
-            window.OAKVX.garage = avviato;
-            tela.addEventListener('oakvx:scena-persa', () => { window.OAKVX.garage = null; }, { once: true });
-        }
+        // un solo tentativo: se creaScena non ce la fa (null) resta l'SVG, senza riprovare a ogni giro
+        io.disconnect(); mo.disconnect();
+        if (!avviato) { avviato = true; return; }
+        window.OAKVX.garage = avviato;
+        tela.addEventListener('oakvx:scena-persa', () => { window.OAKVX.garage = null; }, { once: true });
     };
     const io = new IntersectionObserver((voci) => { vicino = voci[voci.length - 1].isIntersecting; prova(); }, { rootMargin: '300px 300px' });
     io.observe(box);

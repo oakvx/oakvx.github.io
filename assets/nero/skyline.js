@@ -241,6 +241,8 @@ function avviaSkyline(box, tela, dati) {
         distruggi() {
             if (!box.hasAttribute('data-3d')) return;
             smonta();
+            crema.materiale.dispose();
+            if (crema.materiale.gradientMap) crema.materiale.gradientMap.dispose();
             s.distruggi();
         },
     };
@@ -258,11 +260,11 @@ if (box && tela && webgl()) {
     const prova = () => {
         if (avviato || !vicina || calmo() || muro() || !dati || !window.OAKVX?.skylineCalcoli || !window.OAKVX?.calcoli) return;
         avviato = avviaSkyline(box, tela, dati);
-        if (avviato) {
-            io.disconnect(); mo.disconnect();
-            window.OAKVX.skyline = avviato;
-            tela.addEventListener('oakvx:scena-persa', () => { window.OAKVX.skyline = null; }, { once: true });
-        }
+        // un solo tentativo: se creaScena non ce la fa (null) resta il grafico a barre, senza riprovare a ogni giro
+        io.disconnect(); mo.disconnect();
+        if (!avviato) { avviato = true; return; }
+        window.OAKVX.skyline = avviato;
+        tela.addEventListener('oakvx:scena-persa', () => { window.OAKVX.skyline = null; }, { once: true });
     };
     const io = new IntersectionObserver((voci) => { vicina = voci[voci.length - 1].isIntersecting; prova(); }, { rootMargin: '300px 0px' });
     io.observe(box);

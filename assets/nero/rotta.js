@@ -21,6 +21,7 @@
     const scena = document.querySelector('[data-rotta]');
     const linea = scena && scena.querySelector('[data-rotta-linea]');
     const capitoli = document.querySelector('.capitoli');
+    const schede = capitoli ? Array.from(capitoli.querySelectorAll('.capitolo')) : [];
     const main = document.querySelector('main.pagina');
     if (!linea || !capitoli || !linea.getTotalLength) return;
 
@@ -42,12 +43,20 @@
         const r = capitoli.getBoundingClientRect(), b = scena.getBoundingClientRect();
         const pos = orizzontale ? b.left : b.top, dim = orizzontale ? b.width : b.height;
         const naturale = pos - spostamento;
-        const fine = orizzontale ? r.right : r.bottom;
+        // con la parallasse del nastro: conta dove si vede l'ultimo capitolo
+        const ultimo = schede.length ? schede[schede.length - 1].getBoundingClientRect() : r;
+        const fine = orizzontale ? ultimo.right : ultimo.bottom;
         const bordo = orizzontale ? MARGINE : MARGINE * 4;
         const voluto = bordo - naturale;
         const massimo = fine - dim - naturale;
         spostamento = Math.max(0, Math.min(voluto, Math.max(0, massimo)));
         scena.style.translate = orizzontale ? spostamento + 'px 0' : '0 ' + spostamento + 'px';
+        // dove un capitolo gli passa sopra il disegno si spegne: il testo resta leggibile
+        const m = scena.getBoundingClientRect();
+        scena.classList.toggle('rotta--sotto', schede.some((c) => {
+            const q = c.getBoundingClientRect();
+            return q.left < m.right - 4 && q.right > m.left + 4 && q.top < m.bottom - 4 && q.bottom > m.top + 4;
+        }));
         const S = orizzontale ? r.width : r.height, V = orizzontale ? innerWidth : innerHeight;
         const praw = orizzontale ? C.progresso(r.left, S, V) : C.progresso(r.top, S, V);
         const pfine = (V + S - dim - 2 * bordo) / (V + S);
@@ -57,8 +66,11 @@
     function disegna() {
         attesa = false;
         const C = window.OAKVX && window.OAKVX.calcoli;
+        if (calmo() || !C) {
+            spostamento = 0; scena.style.translate = ''; scena.classList.remove('rotta--sotto');
+            linea.style.strokeDashoffset = '0'; return;
+        }
         if (!misura()) return;
-        if (calmo() || !C) { spostamento = 0; scena.style.translate = ''; linea.style.strokeDashoffset = '0'; return; }
         const orizzontale = !!main && main.classList.contains('orizzontale');
         linea.style.strokeDashoffset = String(tratto(avanza(C, orizzontale), lunghezza));
     }
@@ -72,5 +84,6 @@
     addEventListener('scroll', richiedi, { passive: true });
     addEventListener('resize', richiedi);
     addEventListener('nero:movimento', richiedi);
+    addEventListener('nero:nastro', richiedi);
     new MutationObserver(richiedi).observe(radice, { attributes: true, attributeFilter: ['class'] });
 })();

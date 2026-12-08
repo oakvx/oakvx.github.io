@@ -20,6 +20,7 @@
 <script src="/assets/nero/proiettile.js" defer></script>
 <script src="/assets/nero/gelatina.js" defer></script>
 <script src="/assets/nero/nero.js" defer></script>
+<script src="/assets/nero/prenota.js" defer></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Synk: WhatsApp appointment booking | Gabriele Lucia</title>
 <meta name="description" content="Synk by Gabriele Lucia: WhatsApp messages, conversation state and appointment booking with Node.js, Regex and PostgreSQL.">
@@ -133,6 +134,7 @@
         <p data-i18n="synk.concept1">Clients write on WhatsApp in their own words; synk works out what they need and books it. The hard part isn't the chat: it's keeping a local database and Google Calendar in agreement when one of them doesn't answer.</p>
         <p data-i18n="synk.concept2">So the rules are explicit: if Calendar doesn't answer reliably, the slot isn't free, and a queued request stays queued until it's synced. Every uncertain state shows in the dashboard and can be handed to a person.</p>
     </div>
+    <div class="prenota rivela" data-prenota aria-hidden="true"><canvas></canvas></div>
     <p class="caso-capo__lato rivela" data-i18n="synk.problem">The starting point: there's no distributed transaction between PostgreSQL and Google. You have to build the guarantees yourself.</p>
 </section>
 

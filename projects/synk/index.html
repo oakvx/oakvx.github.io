@@ -20,6 +20,7 @@
 <script src="../../assets/nero/proiettile.js" defer></script>
 <script src="../../assets/nero/gelatina.js" defer></script>
 <script src="../../assets/nero/nero.js" defer></script>
+<script src="../../assets/nero/prenota.js" defer></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Synk: prenotazioni via WhatsApp | Gabriele Lucia</title>
 <meta name="description" content="Il progetto Synk di Gabriele Lucia: messaggi WhatsApp, stato della conversazione e prenotazioni con Node.js, Regex e PostgreSQL.">
@@ -133,6 +134,7 @@
         <p data-i18n="synk.concept1">I clienti scrivono su WhatsApp con parole loro; synk capisce cosa serve e prenota. La parte difficile non è la chat: è tenere d’accordo un database locale e Google Calendar quando uno dei due non risponde.</p>
         <p data-i18n="synk.concept2">Quindi le regole sono esplicite: se Calendar non risponde in modo affidabile, lo slot non è libero, e una richiesta in coda resta in coda finché non è sincronizzata. Ogni stato incerto si vede in dashboard e si può passare a una persona.</p>
     </div>
+    <div class="prenota rivela" data-prenota aria-hidden="true"><canvas></canvas></div>
     <p class="caso-capo__lato rivela" data-i18n="synk.problem">Il punto di partenza: non esiste una transazione unica fra PostgreSQL e Google. Le garanzie vanno costruite a mano.</p>
 </section>
 

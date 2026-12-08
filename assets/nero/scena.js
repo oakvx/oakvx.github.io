@@ -131,3 +131,72 @@ export function inchiostro(THREE, colore, opz = {}) {
         },
     };
 }
+
+/* Inquadratura: proietta i punti, ricentra la camera e ne regola la distanza; tre passate
+   bastano a convergere. `punti` sono Vector3 o [x, y, z]; `dir` è la direzione (unitaria) dal
+   centro alla camera. Il margine è la scala del riquadro (1.08 = otto per cento d'aria). */
+export function inquadra(camera, punti, dir, centroIniziale, margine = 1.08, distanzaIniziale = 10) {
+    const V = camera.position.constructor;
+    const centro = new V().copy(centroIniziale), destra = new V(), su = new V(), q = new V();
+    const tv = Math.tan(camera.fov / 2 * Math.PI / 180), th = tv * camera.aspect;
+    let dist = distanzaIniziale;
+    for (let passata = 0; passata < 3; passata++) {
+        camera.position.copy(centro).addScaledVector(dir, dist);
+        camera.lookAt(centro);
+        camera.updateMatrixWorld();
+        let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+        for (const p of punti) {
+            if (Array.isArray(p)) q.set(p[0], p[1], p[2]); else q.copy(p);
+            q.project(camera);
+            x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y);
+        }
+        destra.setFromMatrixColumn(camera.matrixWorld, 0);
+        su.setFromMatrixColumn(camera.matrixWorld, 1);
+        centro.addScaledVector(destra, (x0 + x1) / 2 * th * dist).addScaledVector(su, (y0 + y1) / 2 * tv * dist);
+        dist *= Math.max((x1 - x0) / 2, (y1 - y0) / 2) * margine;
+    }
+    camera.position.copy(centro).addScaledVector(dir, dist);
+    camera.lookAt(centro);
+    return { centro, dist };
+}
+
+/* Avvio pigro di una scena: `avvia()` parte quando l'elemento è vicino (rootMargin), fuori dalla
+   calma e `pronto()` è vero. Un solo tentativo: riuscisse o meno (avvia restituisce null se
+   creaScena non ce la fa, e resta la versione piatta) gli osservatori si staccano.
+   `registra`: nome sotto cui l'esito vive in window.OAKVX, azzerato se la scena si perde.
+   `osserva`: altri elementi di cui riprovare al cambio di classe. */
+export function avvioPigro(elemento, avvia, opz = {}) {
+    const { rootMargin = '300px 300px', pronto = () => true, registra = null, osserva = [], tela = null } = opz;
+    let vicino = false, fatto = false;
+    const prova = () => {
+        if (fatto || !vicino || calmo() || !pronto()) return;
+        fatto = true;
+        io.disconnect(); mo.disconnect();
+        const esito = avvia();
+        if (!esito || !registra) return;
+        window.OAKVX = window.OAKVX || {};
+        window.OAKVX[registra] = esito;
+        (tela || elemento).addEventListener('oakvx:scena-persa', () => { window.OAKVX[registra] = null; }, { once: true });
+    };
+    const io = new IntersectionObserver((voci) => { vicino = voci[voci.length - 1].isIntersecting; prova(); }, { rootMargin });
+    io.observe(elemento);
+    const mo = new MutationObserver(prova);
+    for (const el of [document.documentElement, ...osserva]) mo.observe(el, { attributes: true, attributeFilter: ['class'] });
+    return { prova, annulla() { fatto = true; io.disconnect(); mo.disconnect(); } };
+}
+
+/* Chiusura di una scena montata: `smonta` stacca i propri ascoltatori; parte da solo se il
+   contesto WebGL va perso, o da distruggi(). Segna `data-3d` sul riquadro (il CSS nasconde
+   la versione piatta) e restituisce l'oggetto da esporre. `dopo` libera altro prima di s.distruggi(). */
+export function collega(box, tela, s, smonta, dopo) {
+    tela.addEventListener('oakvx:scena-persa', smonta, { once: true });
+    box.setAttribute('data-3d', '');
+    return {
+        distruggi() {
+            if (!box.hasAttribute('data-3d')) return;
+            smonta();
+            if (dopo) dopo();
+            s.distruggi();
+        },
+    };
+}

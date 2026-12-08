@@ -22,6 +22,7 @@
                 <li data-i18n-html="pv.store3"><code>motion</code>: se hai fermato le animazioni.</li>
                 <li data-i18n-html="pv.store4"><code>oakvx-api-…</code>: una copia, valida un’ora, dei dati pubblici di GitHub e del meteo, per non richiederli a ogni pagina.</li>
                 <li data-i18n-html="pv.store5"><code>gioco-…</code> e il saldo dei gettoni finti: lingua, audio e impostazioni del gioco in 3D e dei giochi del Magazzino.</li>
+                <li data-i18n-html="pv.store8"><code>cursori</code>: se hai nascosto i cursori degli altri visitatori.</li>
                 <li data-i18n-html="pv.store6"><code>nero-sparo</code>, solo finché la scheda resta aperta: se hai già visto la transizione fra le pagine.</li>
             </ul>
             <p data-i18n="pv.store7">Puoi cancellare tutto dalle impostazioni del browser: il sito continua a funzionare.</p>
@@ -36,6 +37,15 @@
         </div>
     </section>
 
+    <section class="voce-crediti" id="cursori">
+        <h2 data-i18n="pv.curTitle">Cursori degli altri visitatori</h2>
+        <div class="voce-crediti__corpo">
+            <p data-i18n="pv.cur1">Con il mouse, sulle pagine che non sono giochi, vedi come piccole frecce i puntatori di chi sta guardando la tua stessa pagina. Il tuo, per loro, è una freccia uguale.</p>
+            <p data-i18n="pv.cur2">Per farlo il tuo browser manda la posizione del puntatore come due numeri fra 0 e 1 (a che punto della finestra sei), il percorso della pagina e un codice a caso che cambia a ogni pagina che apri. Il ritmo è al massimo dieci invii al secondo, e solo se in quel momento c’è un altro visitatore sulla stessa pagina; da solo ne parte uno ogni cinque secondi circa. Niente nome, niente conto, niente altro. Passa dal servizio Realtime di Supabase, che gira a parte e vede anche il tuo indirizzo IP come ogni server: i messaggi vengono inoltrati agli altri visitatori collegati e non vengono salvati, né da me né nel database.</p>
+            <p data-i18n="pv.cur3">Non parte niente su schermi touch o senza mouse, con le animazioni ferme, nei giochi e nelle schede nascoste. Per spegnerli del tutto usa «Nascondi i cursori» nel menu in alto o nel menu col tasto destro: la scelta resta sul tuo dispositivo e, da quel momento, il browser non si collega più al canale.</p>
+        </div>
+    </section>
+
     <section class="voce-crediti" id="file">
         <h2 data-i18n="pv.fileTitle">I file che apri qui</h2>
         <div class="voce-crediti__corpo">
@@ -44,11 +54,28 @@
         </div>
     </section>
 
+    <section class="voce-crediti vedo" id="vedo" data-vedo aria-labelledby="vedo-titolo">
+        <h2 id="vedo-titolo" data-i18n="pv.vedoTitle">Cosa vedo di te, adesso</h2>
+        <div class="voce-crediti__corpo">
+            <p data-i18n="pv.vedoIntro">Il tuo browser lo dice a ogni sito. Qui lo vedi tu, io non ricevo niente.</p>
+            <p class="vedo__senzajs" data-vedo-senzajs data-i18n="pv.vedoSenzaJs">Questo riquadro ha bisogno di JavaScript per leggere i dati del tuo browser.</p>
+            <dl class="vedo__lista" data-vedo-lista hidden>
+                <div><dt data-i18n="pv.vedoLingua">Lingua</dt><dd data-vedo-valore="lingua">—</dd></div>
+                <div><dt data-i18n="pv.vedoFuso">Fuso orario</dt><dd data-vedo-valore="fuso">—</dd></div>
+                <div><dt data-i18n="pv.vedoSchermo">Schermo</dt><dd data-vedo-valore="schermo">—</dd></div>
+                <div><dt data-i18n="pv.vedoOra">Ora locale</dt><dd data-vedo-valore="ora">—</dd></div>
+                <div><dt data-i18n="pv.vedoSchema">Schema di colore</dt><dd data-vedo-valore="schema">—</dd></div>
+                <div><dt data-i18n="pv.vedoCore">Core del processore</dt><dd data-vedo-valore="core">—</dd></div>
+            </dl>
+            <p class="t-meta" data-i18n="pv.vedoNiente">Questo riquadro non invia e non salva niente.</p>
+        </div>
+    </section>
+
     <section class="voce-crediti" id="email">
         <h2 data-i18n="pv.mailTitle">Se mi scrivi</h2>
         <div class="voce-crediti__corpo">
             <p data-i18n="pv.mail1">Il tuo indirizzo e il messaggio restano nella mia casella email e li uso solo per risponderti. Se vuoi che li cancelli, basta chiederlo.</p>
-            <p class="t-meta" data-i18n="pv.updated">Aggiornata il 4 dicembre 2026</p>
+            <p class="t-meta" data-i18n="pv.updated">Aggiornata l’8 dicembre 2026</p>
         </div>
     </section>
 </div>

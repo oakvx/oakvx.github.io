@@ -17,7 +17,8 @@ for (const file of ['projects/autoofficina/index.html', 'en/projects/autoofficin
     test(`${file}: carica il garage`, () => {
         const html = leggi(file);
         assert.ok(html.includes('garage.js'), 'garage.js');
-        assert.match(html, /<script src="[^"]*nero\/ventaglio\.js" defer><\/script>/);
+        assert.ok(!html.includes('nero/ventaglio.js'), 'ventaglio.js non serve più');
+        assert.match(html, /<script src="[^"]*nero\/calcoli\.js" defer><\/script>/);
         assert.match(html, /<script src="[^"]*nero\/garage-calcoli\.js" defer><\/script>/);
         assert.match(html, /<script type="module" src="[^"]*nero\/garage\.js"><\/script>/);
         assert.ok(html.includes('garage__serranda'), 'serranda');

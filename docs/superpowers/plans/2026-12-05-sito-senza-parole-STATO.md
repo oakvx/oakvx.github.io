@@ -1,4 +1,4 @@
-# Stato del piano "sito senza parole" (aggiornato 2026-12-08)
+# Stato del piano "sito senza parole" (aggiornato 2026-12-08, dopo l'ondata 3)
 
 Piano: `docs/superpowers/plans/2026-12-05-sito-senza-parole.md`. Si esegue con superpowers:subagent-driven-development, un'ondata alla volta.
 
@@ -25,7 +25,11 @@ Piano: `docs/superpowers/plans/2026-12-05-sito-senza-parole.md`. Si esegue con s
   - Rimandati a prima dell'ondata 3: `inquadra` e avvio pigro copiati in skyline/lucchetto/garage (spostarli in scena.js); skyline senza limite di colonne (tenere 53 settimane o InstancedMesh); garage carica tutto ventaglio.js per `inclinazione`; pulsante stop di piko senza JS e etichetta che cambia con aria-pressed.
   - Da chiedere a oakvx: in Stile cambia larghezza solo la prima "Aa", le altre due no; JSON-LD in testa a ogni pagina con `worksFor` e `homeLocation` (c'era già prima): toglierli?
   - Segni Servizi con bordo sottile, non `data-matita`: matita.js non legge il raggio dal markup e farebbe dei cerchi.
-- [ ] Ondata 3: task 3.1-3.15 (3.15 cursori condivisi: APPROVATO da oakvx, aggiornare testo Privacy)
+- [x] Ondata 2, domande chiuse: in Stile si muovono tutte e tre le "Aa" (426b891); JSON-LD tenuto, `worksFor` elenca TecnoFerrari e JEMORE (d2190bc). Rimandati sistemati nel task 3.0.
+- [x] Ondata 3 (7f3a7dc..7d4a777): 3.0 preparazione (helper in scena.js, skyline a 53 settimane, `inclinazione` in calcoli, guardia sui moduli in check_site), 3.1 rotta in Chi sono, 3.2 anteprima inclinata in Lavori, 3.3 pacchetti di yag, 3.4 bolla di Synk, 3.5 forbici in Beautify, 3.6 linea del tempo di Brat, 3.7 nodi di middleman, 3.8 diff in Metodo, 3.9 Contatti (modulo mailto, spray, aereo, firma), 3.10 maschera in Com'era, 3.11 riquadro "vedo" in Privacy, 3.12 titoli di coda in Crediti, 3.13 muro della 404, 3.14 note a torcia in Fuori orario (classi `.lume`), 3.15 cursori condivisi (classi `.ospiti`, un canale per pagina, connessione solo dopo il primo movimento, sezione Privacy, interruttore "Nascondi i cursori"). Ogni task rivisto, revisione finale fatta, correzioni in 03a62db e 7d4a777. Controllo nel browser NON fatto (alla cieca).
+  - Da guardare a occhio: tutte le pagine sopra, anche con "Ferma animazioni" e senza JS; cursori con due schede aperte.
+  - Da decidere per oakvx: in Metodo su desktop il titolo "+" esce più grande del previsto (vince una regola esistente del nastro); tono delle righe "-" («Funziona tutto, ovviamente», «È andato tutto bene, fidati»); note fo.t1-t6 di Fuori orario; il modulo mailto nuovo in Contatti (si può togliere).
+  - Minori lasciati: ciclo dei canvas copiato in tre file (pacchetti, prenota, mezzo); solo 6 righe su 13 di Lavori hanno l'anteprima.
 - [ ] Task V e aggiornamento PR #49
 
 ## Decisioni di oakvx

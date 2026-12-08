@@ -2,8 +2,11 @@
 """Dependency-free smoke, link, SEO and accessibility checks for the static site."""
 from __future__ import annotations
 
+import os
 import posixpath
+import re
 import subprocess
+import tempfile
 import sys
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -175,7 +178,16 @@ def main() -> int:
     js_files = sorted([*ROOT.rglob("*.js"), *ROOT.rglob("*.cjs")])
     js_files = [path for path in js_files if ".git" not in path.parts]
     for path in js_files:
-        result = subprocess.run(["node", "--check", str(path)], cwd=ROOT, capture_output=True, text=True)
+        target, temporary = path, None
+        # `node --check` su un .js con import/export non controlla nulla (lo tratta come CommonJS e
+        # promette ok): i moduli ES si controllano da una copia .mjs
+        if re.search(r"^(import|export)\s", path.read_text(encoding="utf-8"), re.M):
+            temporary = tempfile.NamedTemporaryFile(suffix=".mjs", delete=False)
+            temporary.write(path.read_bytes()); temporary.close()
+            target = Path(temporary.name)
+        result = subprocess.run(["node", "--check", str(target)], cwd=ROOT, capture_output=True, text=True)
+        if temporary:
+            os.unlink(temporary.name)
         if result.returncode:
             failures.append(f"JavaScript syntax error in {path.relative_to(ROOT)}:\n{result.stderr.strip()}")
     if failures:

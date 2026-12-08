@@ -31,3 +31,13 @@ test('seme: stabile, diverso per testi diversi, intero senza segno', () => {
     const v = c.seme('');
     assert.ok(Number.isInteger(v) && v >= 0 && v <= 0xFFFFFFFF);
 });
+
+test('inclinazione: centro, bordi, fuori dal rettangolo, rettangolo vuoto', () => {
+    const J = JSON.stringify, r = { left: 0, top: 0, width: 100, height: 100 };
+    assert.equal(J(c.inclinazione(50, 50, r, 8)), J({ rx: 0, ry: 0 }));
+    assert.equal(c.inclinazione(100, 50, r, 8).ry, 8);
+    assert.equal(c.inclinazione(0, 50, r, 8).ry, -8);
+    assert.equal(c.inclinazione(50, 0, r, 8).rx, 8);
+    assert.equal(c.inclinazione(500, 50, r, 8).ry, 8);
+    assert.equal(J(c.inclinazione(10, 10, { left: 0, top: 0, width: 0, height: 100 }, 8)), J({ rx: 0, ry: 0 }));
+});

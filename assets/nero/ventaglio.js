@@ -11,15 +11,6 @@
         return r;
     }
 
-    /* inclinazione dal puntatore: bordo destro ry = max, bordo alto rx = max */
-    function limita(v, max) { return v < -max ? -max : v > max ? max : v; }
-    function inclinazione(x, y, rect, max) {
-        if (!rect.width || !rect.height) return { rx: 0, ry: 0 };
-        const nx = (x - rect.left) / rect.width - 0.5;
-        const ny = (y - rect.top) / rect.height - 0.5;
-        return { rx: limita(-ny * 2 * max, max) + 0, ry: limita(nx * 2 * max, max) + 0 };
-    }
-
     /* posa di una carta: angolo, sollevamento e profondità */
     function posaCarta(i, n, scelta, apertura, opz) {
         const o = opz || {};
@@ -75,6 +66,8 @@
     }
 
     window.OAKVX = window.OAKVX || {};
+    // inclinazione vive in calcoli.js (condivisa con il garage e l'anteprima di Lavori); qui resta raggiungibile come prima (letta al momento della chiamata)
+    const inclinazione = (...a) => window.OAKVX.calcoli.inclinazione(...a);
     window.OAKVX.ventaglio = { angoli, inclinazione, posaCarta, avvia };
 
     if (typeof document !== 'undefined' && document.addEventListener) {

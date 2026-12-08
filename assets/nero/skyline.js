@@ -6,7 +6,7 @@
    e la griglia in OAKVX.skylineCalcoli (skyline-calcoli.js).
    La scena nasce solo quando la sezione si avvicina e il muro dell'apertura non c'è più:
    una sola scena WebGL viva per volta. Senza WebGL o in calma resta il grafico a barre. */
-import { creaScena, inchiostro, webgl, calmo } from './scena.js';
+import { creaScena, inchiostro, webgl, calmo, inquadra as inquadraScena, avvioPigro, collega } from './scena.js';
 
 const CREMISI = '#E5243B', GRAFITE = '#3a3a3a', CREMA = '#e8e6e1', LASTRA = '#1c1c1c';
 const PASSO = 1, LATO = 0.72;          // cella e base della colonna
@@ -109,32 +109,13 @@ function avviaSkyline(box, tela, dati) {
     /* inquadratura: la lastra e le cime delle colonne (alzata compresa) riempiono la tela.
        Si proietta, si ricentra e si regola la distanza; tre passate bastano a convergere */
     const dir = new THREE.Vector3(Math.sin(GIRO) * Math.cos(ALTEZZA), Math.sin(ALTEZZA), Math.cos(GIRO) * Math.cos(ALTEZZA));
-    const centro = new THREE.Vector3(), destra = new THREE.Vector3(), su = new THREE.Vector3(), q = new THREE.Vector3();
     const inquadra = () => {
         const punti = [];
         for (const x of [-1, 1]) for (const z of [-1, 1]) {
             punti.push([x * (larga / 2 + 0.3), -0.16, z * (fonda / 2 + 0.3)], [x * (larga / 2 + 0.3), 0, z * (fonda / 2 + 0.3)]);
             for (const c of colonne) punti.push([c.mesh.position.x + x * LATO / 2, c.h + ALZATA, c.mesh.position.z + z * LATO / 2]);
         }
-        const tv = Math.tan(camera.fov / 2 * Math.PI / 180), th = tv * camera.aspect;
-        let dist = 30;
-        centro.set(0, H_MAX * 0.3, 0);
-        for (let passata = 0; passata < 3; passata++) {
-            camera.position.copy(centro).addScaledVector(dir, dist);
-            camera.lookAt(centro);
-            camera.updateMatrixWorld();
-            let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-            for (const [x, y, z] of punti) {
-                q.set(x, y, z).project(camera);
-                x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y);
-            }
-            destra.setFromMatrixColumn(camera.matrixWorld, 0);
-            su.setFromMatrixColumn(camera.matrixWorld, 1);
-            centro.addScaledVector(destra, (x0 + x1) / 2 * th * dist).addScaledVector(su, (y0 + y1) / 2 * tv * dist);
-            dist *= Math.max((x1 - x0) / 2, (y1 - y0) / 2) * 1.08;
-        }
-        camera.position.copy(centro).addScaledVector(dir, dist);
-        camera.lookAt(centro);
+        inquadraScena(camera, punti, dir, new THREE.Vector3(0, H_MAX * 0.3, 0), 1.08, 30);
     };
 
     /* forma di ogni colonna: altezza attuale, alzata, filo d'inchiostro di spessore costante */
@@ -231,21 +212,14 @@ function avviaSkyline(box, tela, dati) {
         if (sopra && stato) { stato.textContent = base; stato.setAttribute('aria-live', 'polite'); }
         box.removeAttribute('data-3d');
     };
-    tela.addEventListener('oakvx:scena-persa', smonta, { once: true });
 
     costruisci(dati.giorni || {});
     applica();
     s.ridisegna();
-    box.setAttribute('data-3d', '');
-    return {
-        distruggi() {
-            if (!box.hasAttribute('data-3d')) return;
-            smonta();
-            crema.materiale.dispose();
-            if (crema.materiale.gradientMap) crema.materiale.gradientMap.dispose();
-            s.distruggi();
-        },
-    };
+    return collega(box, tela, s, smonta, () => {
+        crema.materiale.dispose();
+        if (crema.materiale.gradientMap) crema.materiale.gradientMap.dispose();
+    });
 }
 
 /* avvio pigro: quando la sezione è vicina, fuori dalla calma e senza il muro vivo */
@@ -255,21 +229,10 @@ if (box && tela && webgl()) {
     let dati = null;
     try { dati = JSON.parse(document.getElementById('commit-sito-dati')?.textContent || 'null'); } catch {}
     addEventListener('nero:commit', (e) => { if (e.detail && e.detail.giorni) dati = e.detail; });
-    let vicina = false, avviato = null;
     const muro = () => !!document.querySelector('[data-muro].muro--vivo');
-    const prova = () => {
-        if (avviato || !vicina || calmo() || muro() || !dati || !window.OAKVX?.skylineCalcoli || !window.OAKVX?.calcoli) return;
-        avviato = avviaSkyline(box, tela, dati);
-        // un solo tentativo: se creaScena non ce la fa (null) resta il grafico a barre, senza riprovare a ogni giro
-        io.disconnect(); mo.disconnect();
-        if (!avviato) { avviato = true; return; }
-        window.OAKVX.skyline = avviato;
-        tela.addEventListener('oakvx:scena-persa', () => { window.OAKVX.skyline = null; }, { once: true });
-    };
-    const io = new IntersectionObserver((voci) => { vicina = voci[voci.length - 1].isIntersecting; prova(); }, { rootMargin: '300px 0px' });
-    io.observe(box);
-    const mo = new MutationObserver(prova);
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-    const sezioneMuro = document.querySelector('[data-muro]');
-    if (sezioneMuro) mo.observe(sezioneMuro, { attributes: true, attributeFilter: ['class'] });
+    avvioPigro(box, () => avviaSkyline(box, tela, dati), {
+        registra: 'skyline', tela, rootMargin: '300px 0px',
+        osserva: [document.querySelector('[data-muro]')].filter(Boolean),
+        pronto: () => !muro() && dati && window.OAKVX?.skylineCalcoli && window.OAKVX?.calcoli,
+    });
 }

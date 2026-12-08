@@ -15,26 +15,26 @@ HERE = SITE / 'scripts' / 'pagine'
 PAGES = [
     # file, corpo, R, route, numero, chiave titolo, titolo, campo, extra script
     ('index.html', 'index', './', '/', '01', 'nav.home', 'Ingresso', False, 'muro/muro.css module:muro/home.js nero/skyline-calcoli.js module:nero/skyline.js'),
-    ('chi-sono/index.html', 'chi-sono', '../', '/chi-sono/', '03', 'nav.about', 'Chi sono', False, 'module:nero/fogli.js'),
-    ('projects/brat-animator/index.html', 'brat', '../../', '/projects/brat-animator/', '02.1', 'seg.brat', 'Brat Animator', False, ''),
-    ('projects/synk/index.html', 'synk', '../../', '/projects/synk/', '02.2', 'seg.synk', 'Synk', False, ''),
-    ('projects/beautify/index.html', 'beautify', '../../', '/projects/beautify/', '02.3', 'seg.beautify', 'Beautify', False, ''),
-    ('projects/autoofficina/index.html', 'autoofficina', '../../', '/projects/autoofficina/', '02.4', 'seg.spinotto', 'Spinotto Felice', False, 'nero/ventaglio.js nero/garage-calcoli.js module:nero/garage.js'),
-    ('fuori-orario/index.html', 'fuori-orario', '../', '/fuori-orario/', '04', 'nav.after', 'Fuori orario', False, 'github-stats.js nero/ventaglio.js module:nero/ventaglio3d.js'),
+    ('chi-sono/index.html', 'chi-sono', '../', '/chi-sono/', '03', 'nav.about', 'Chi sono', False, 'module:nero/fogli.js nero/rotta.js'),
+    ('projects/brat-animator/index.html', 'brat', '../../', '/projects/brat-animator/', '02.1', 'seg.brat', 'Brat Animator', False, 'prima:nero/linea-tempo.js'),
+    ('projects/synk/index.html', 'synk', '../../', '/projects/synk/', '02.2', 'seg.synk', 'Synk', False, 'nero/prenota.js'),
+    ('projects/beautify/index.html', 'beautify', '../../', '/projects/beautify/', '02.3', 'seg.beautify', 'Beautify', False, 'nero/agenda.js'),
+    ('projects/autoofficina/index.html', 'autoofficina', '../../', '/projects/autoofficina/', '02.4', 'seg.spinotto', 'Spinotto Felice', False, 'nero/garage-calcoli.js module:nero/garage.js'),
+    ('fuori-orario/index.html', 'fuori-orario', '../', '/fuori-orario/', '04', 'nav.after', 'Fuori orario', False, 'github-stats.js nero/ventaglio.js nero/torcia.js module:nero/ventaglio3d.js'),
     ('fuori-orario/classic/index.html', 'classic', '../../', '/fuori-orario/classic/', '04', 'nav.after', 'Fuori orario', False, ''),
     ('404.html', '404', '/', '/404.html', '—', 'seg.404', 'Pagina non trovata', True, ''),
     ('crediti/index.html', 'crediti', '../', '/crediti/', 'N.2', 'foot.credits', 'Crediti dei materiali', False, ''),
-    ('privacy/index.html', 'privacy', '../', '/privacy/', 'N.1', 'foot.privacy', 'Privacy', False, ''),
-    ('com-era/index.html', 'com-era', '../', '/com-era/', 'N.3', 'foot.before', 'Com’era', False, ''),
+    ('privacy/index.html', 'privacy', '../', '/privacy/', 'N.1', 'foot.privacy', 'Privacy', False, 'nero/vedo.js'),
+    ('com-era/index.html', 'com-era', '../', '/com-era/', 'N.3', 'foot.before', 'Com’era', False, 'nero/maschera.js'),
     ('metodo/index.html', 'metodo', '../', '/metodo/', '05', 'nav.method', 'Metodo', False, ''),
-    ('lavori/index.html', 'lavori', '../', '/lavori/', '02', 'nav.archive', 'Tutti i lavori', False, ''),
+    ('lavori/index.html', 'lavori', '../', '/lavori/', '02', 'nav.archive', 'Tutti i lavori', False, 'nero/anteprima.js'),
     ('projects/piko/index.html', 'piko', '../../', '/projects/piko/', '02.5', 'seg.piko', 'piko', False, 'nero/stop.js'),
-    ('projects/yag/index.html', 'yag', '../../', '/projects/yag/', '02.6', 'seg.yag', 'yag', False, ''),
-    ('projects/middleman/index.html', 'middleman', '../../', '/projects/middleman/', '02.7', 'seg.middleman', 'middleManPS4', False, ''),
+    ('projects/yag/index.html', 'yag', '../../', '/projects/yag/', '02.6', 'seg.yag', 'yag', False, 'nero/pacchetti.js'),
+    ('projects/middleman/index.html', 'middleman', '../../', '/projects/middleman/', '02.7', 'seg.middleman', 'middleManPS4', False, 'nero/mezzo.js'),
     ('servizi/index.html', 'servizi', '../', '/servizi/', '06', 'nav.services', 'Servizi', False, ''),
     ('sicurezza/index.html', 'sicurezza', '../', '/sicurezza/', '07', 'nav.security', 'Sicurezza', False, 'nero/lucchetto-calcoli.js module:nero/lucchetto.js'),
     ('stile/index.html', 'stile', '../', '/stile/', '08', 'nav.style', 'Stile', False, 'nero/larghezza.js'),
-    ('contatti/index.html', 'contatti', '../', '/contatti/', '09', 'nav.contact', 'Contatti', False, ''),
+    ('contatti/index.html', 'contatti', '../', '/contatti/', '09', 'nav.contact', 'Contatti', False, 'nero/spray.js'),
     ('magazzino/index.html', 'magazzino', '../', '/magazzino/', 'M', 'nav.warehouse', 'Magazzino', False, 'magazzino/magazzino.css magazzino/mgp.css magazzino/deposito.js magazzino/corsia.js magazzino/discord.js magazzino/social.js magazzino/schede.js magazzino/saracinesca.js magazzino/binario.js magazzino/invito.js magazzino/piastrelle.js magazzino/magazzino.js vendor/supabase/supabase.js magazzino/avatar.js magazzino/conto.js magazzino/presenza.js magazzino/disco.css magazzino/disco.js module:magazzino/disco3d.js'),
     ('magazzino/scala-40/index.html', 'magazzino-scala40', '../../', '/magazzino/scala-40/', 'M.4', 'gm.scala40', 'Scala 40', False, 'magazzino/magazzino.css magazzino/carte.js magazzino/disegno.js magazzino/deposito.js magazzino/turno.js magazzino/tavolo.js magazzino/scala40.js'),
     ('magazzino/scopa/index.html', 'magazzino-scopa', '../../', '/magazzino/scopa/', 'M.3', 'gm.scopa', 'Scopa', False, 'magazzino/magazzino.css magazzino/carte.js magazzino/disegno.js magazzino/deposito.js magazzino/turno.js magazzino/tavolo.js magazzino/regia.js vendor/supabase/supabase.js magazzino/avatar.js magazzino/conto.js magazzino/scopa.js'),
@@ -67,8 +67,11 @@ PERSON = {
         'https://www.instagram.com/oakvx/',
     ],
     'jobTitle': 'Developer e graphic designer',
-    'worksFor': {'@type': 'Organization', 'name': 'TecnoFerrari', 'address': {
-        '@type': 'PostalAddress', 'addressLocality': 'Fiorano Modenese', 'addressRegion': 'MO', 'addressCountry': 'IT'}},
+    'worksFor': [
+        {'@type': 'Organization', 'name': 'TecnoFerrari', 'address': {
+            '@type': 'PostalAddress', 'addressLocality': 'Fiorano Modenese', 'addressRegion': 'MO', 'addressCountry': 'IT'}},
+        {'@type': 'Organization', 'name': 'JEMORE', 'description': 'Junior enterprise', 'url': 'https://jemore.it'},
+    ],
     'homeLocation': {'@type': 'Place', 'name': 'Sassuolo', 'address': {
         '@type': 'PostalAddress', 'addressLocality': 'Sassuolo', 'addressRegion': 'MO', 'addressCountry': 'IT'}},
     'affiliation': {'@type': 'CollegeOrUniversity', 'name': 'Università degli Studi di Modena e Reggio Emilia',
@@ -337,16 +340,22 @@ def main():
         a = R + 'assets/'
         if file.startswith('assets/'):
             a = ''
-        scripts = [f'<script src="{a}nero/calcoli.js" defer></script>', f'<script src="{a}nero/matita.js" defer></script>', f'<script src="{a}nero/scia.js" defer></script>', f'<script src="{a}nero/menu-destro.js" defer></script>', f'<script src="{a}nero/proiettile.js" defer></script>', f'<script src="{a}nero/gelatina.js" defer></script>', f'<script src="{a}nero/nero.js" defer></script>']
+        scripts = [f'<script src="{a}nero/calcoli.js" defer></script>', f'<script src="{a}nero/cursori-calcoli.js" defer></script>', f'<script src="{a}nero/matita.js" defer></script>', f'<script src="{a}nero/scia.js" defer></script>', f'<script src="{a}nero/menu-destro.js" defer></script>', f'<script src="{a}nero/proiettile.js" defer></script>', f'<script src="{a}nero/gelatina.js" defer></script>', f'<script src="{a}nero/nero.js" defer></script>']
         if campo:
             scripts.append(f'<script src="{a}nero/campo.js" defer></script>')
         for x in extra.split():
             if x.startswith('module:'):
                 scripts.append(f'<script type="module" src="{a}{x[7:]}"></script>')
+            elif x.startswith('prima:'):
+                # prima di nero.js: init() parte appena il documento e interattivo
+                scripts.insert(len(scripts) - 1 - (1 if campo else 0), f'<script src="{a}{x[6:]}" defer></script>')
             elif x.endswith('.css'):
                 scripts.insert(0, f'<link rel="stylesheet" href="{a}{x}">')
             else:
                 scripts.append(f'<script src="{a}{x}" defer></script>')
+        # cursori condivisi: ultimo modulo, dopo gli extra; non nelle pagine dei giochi (il modulo ci esce comunque)
+        if not re.match(r'^/magazzino/[^/]+/', route):
+            scripts.append(f'<script type="module" src="{a}nero/cursori.js"></script>')
         head = f"""<!doctype html>
 <html lang="it" data-lang-en-url="{en_url}">
 <head>

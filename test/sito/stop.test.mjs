@@ -35,3 +35,9 @@ test('passo: configurazione della pagina (tuo = 2), il sì è limitato a totale 
     assert.equal(j(stop.passo(s, 'scorri', 5, 2)), j({ attivo: 4, attesa: null }));
     assert.equal(j(stop.passo({ attivo: 4, attesa: 4 }, 'si', 5, 4)), j({ attivo: 4, attesa: null }));
 });
+
+test('senza JS il pulsante di stop sparisce (html:not(.js) .pk-stop)', async () => {
+    const { readFileSync } = await import('node:fs');
+    const css = readFileSync(new URL('../../assets/nero/nero.css', import.meta.url), 'utf8');
+    assert.match(css, /html:not\(\.js\) \.pk-stop \{ display: none; \}/);
+});

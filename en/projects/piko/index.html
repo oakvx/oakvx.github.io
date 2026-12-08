@@ -14,6 +14,7 @@
 <link rel="preload" href="/assets/nero/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/nero/nero.css">
 <script src="/assets/nero/calcoli.js" defer></script>
+<script src="/assets/nero/cursori-calcoli.js" defer></script>
 <script src="/assets/nero/matita.js" defer></script>
 <script src="/assets/nero/scia.js" defer></script>
 <script src="/assets/nero/menu-destro.js" defer></script>
@@ -21,6 +22,7 @@
 <script src="/assets/nero/gelatina.js" defer></script>
 <script src="/assets/nero/nero.js" defer></script>
 <script src="/assets/nero/stop.js" defer></script>
+<script type="module" src="/assets/nero/cursori.js"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>piko: a local agent that asks first | Gabriele Lucia</title>
 <meta name="description" content="piko looks at the foreground app, writes a plan with a local model and acts only after approval. Windows, Python, Tauri.">
@@ -102,6 +104,7 @@
                 </ul>
             </div>
             <button class="indice__animazioni t-meta" type="button" data-motion-toggle aria-pressed="false"><span data-motion-label>Pause animations</span></button>
+            <button class="indice__animazioni t-meta" type="button" data-cursori-toggle aria-pressed="false" hidden><span data-cursori-label data-i18n="cur.nascondi">Hide cursors</span></button>
         </div>
     </div>
 </div>

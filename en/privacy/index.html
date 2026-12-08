@@ -14,6 +14,7 @@
 <link rel="preload" href="/assets/nero/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/nero/nero.css">
 <script src="/assets/nero/calcoli.js" defer></script>
+<script src="/assets/nero/cursori-calcoli.js" defer></script>
 <script src="/assets/nero/matita.js" defer></script>
 <script src="/assets/nero/scia.js" defer></script>
 <script src="/assets/nero/menu-destro.js" defer></script>
@@ -21,6 +22,7 @@
 <script src="/assets/nero/gelatina.js" defer></script>
 <script src="/assets/nero/nero.js" defer></script>
 <script src="/assets/nero/vedo.js" defer></script>
+<script type="module" src="/assets/nero/cursori.js"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Privacy | Gabriele Lucia (oakvx)</title>
 <meta name="description" content="Gabriele Lucia’s site uses no cookies and no analytics: what stays in your browser, which services see your visit and what happens if you write.">
@@ -102,6 +104,7 @@
                 </ul>
             </div>
             <button class="indice__animazioni t-meta" type="button" data-motion-toggle aria-pressed="false"><span data-motion-label>Pause animations</span></button>
+            <button class="indice__animazioni t-meta" type="button" data-cursori-toggle aria-pressed="false" hidden><span data-cursori-label data-i18n="cur.nascondi">Hide cursors</span></button>
         </div>
     </div>
 </div>
@@ -130,6 +133,7 @@
                 <li data-i18n-html="pv.store3"><code>motion</code>: whether you stopped the animations.</li>
                 <li data-i18n-html="pv.store4"><code>oakvx-api-…</code>: a copy, valid for one hour, of the public GitHub and weather data, so they are not fetched on every page.</li>
                 <li data-i18n-html="pv.store5"><code>gioco-…</code> and the fake chip balance: language, audio and settings of the 3D game and of the Warehouse games.</li>
+                <li data-i18n-html="pv.store8"><code>cursori</code>: whether you hid the other visitors’ cursors.</li>
                 <li data-i18n-html="pv.store6"><code>nero-sparo</code>, only while the tab is open: whether you have already seen the page transition.</li>
             </ul>
             <p data-i18n="pv.store7">You can delete all of it from your browser settings: the site keeps working.</p>
@@ -141,6 +145,15 @@
         <div class="voce-crediti__corpo">
             <p data-i18n-html="pv.third1">The site is hosted on GitHub Pages: like any server, GitHub receives your IP address and the technical details of the request (<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>).</p>
             <p data-i18n-html="pv.third2">Some public data is requested straight from your browser: <code>api.github.com</code> for commits and statistics, <code>api.open-meteo.com</code> for the Sassuolo weather at the top and, in the Warehouse, <code>api.listenbrainz.org</code> and <code>coverartarchive.org</code> for the record showing the last track played. These services also see your IP address and browser, but not your location: the coordinates sent are Sassuolo’s.</p>
+        </div>
+    </section>
+
+    <section class="voce-crediti" id="cursori">
+        <h2 data-i18n="pv.curTitle">Other visitors’ cursors</h2>
+        <div class="voce-crediti__corpo">
+            <p data-i18n="pv.cur1">With a mouse, on pages that are not games, you see the pointers of whoever is looking at the same page as small arrows. To them, yours is just an identical arrow.</p>
+            <p data-i18n="pv.cur2">To do that your browser sends, at most twelve times a second, the pointer position as two numbers between 0 and 1 (how far across the window you are), the page path and a random code that lasts as long as the tab stays open. No name, no account, nothing else. It goes through Supabase’s Realtime service, which runs separately and also sees your IP address like any server: messages are relayed to the other connected visitors and are not stored, neither by me nor in the database.</p>
+            <p data-i18n="pv.cur3">Nothing is sent on touch screens or without a mouse, with animations paused, in the games and in hidden tabs. To switch them off completely use “Hide cursors” in the top menu or in the right-click menu: the choice stays on your device and from then on the browser no longer connects to the channel.</p>
         </div>
     </section>
 
@@ -173,7 +186,7 @@
         <h2 data-i18n="pv.mailTitle">If you write to me</h2>
         <div class="voce-crediti__corpo">
             <p data-i18n="pv.mail1">Your address and message stay in my inbox and I use them only to reply. If you want them deleted, just ask.</p>
-            <p class="t-meta" data-i18n="pv.updated">Updated 4 December 2026</p>
+            <p class="t-meta" data-i18n="pv.updated">Updated 8 December 2026</p>
         </div>
     </section>
 </div>

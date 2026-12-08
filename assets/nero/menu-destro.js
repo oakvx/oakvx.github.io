@@ -6,8 +6,8 @@
 
     const MARGINE = 8;
     const ETICHETTE = {
-        it: { 'copia-email': 'Copia email', cv: 'Scarica CV', magazzino: 'Vai al Magazzino', fermo: 'Ferma animazioni', riavvio: 'Riavvia animazioni', copiata: 'Copiata', menu: 'Menu rapido' },
-        en: { 'copia-email': 'Copy email', cv: 'Download CV', magazzino: 'Go to the Warehouse', fermo: 'Pause animations', riavvio: 'Restart animations', copiata: 'Copied', menu: 'Quick menu' }
+        it: { 'copia-email': 'Copia email', cv: 'Scarica CV', magazzino: 'Vai al Magazzino', fermo: 'Ferma animazioni', riavvio: 'Riavvia animazioni', copiata: 'Copiata', menu: 'Menu rapido', nascondi: 'Nascondi i cursori', mostra: 'Mostra i cursori' },
+        en: { 'copia-email': 'Copy email', cv: 'Download CV', magazzino: 'Go to the Warehouse', fermo: 'Pause animations', riavvio: 'Restart animations', copiata: 'Copied', menu: 'Quick menu', nascondi: 'Hide cursors', mostra: 'Show cursors' }
     };
 
     /* porta il menu (w × h) dentro la finestra: se non entra va a sinistra o sopra il clic */
@@ -17,15 +17,18 @@
         return { x: Math.max(MARGINE, x), y: Math.max(MARGINE, y) };
     }
 
-    function voci(lingua, calmo) {
+    /* cursori: null = nessun comando (pagina senza cursori), 'nascondi' o 'mostra' secondo lo stato */
+    function voci(lingua, calmo, cursori) {
         const e = ETICHETTE[lingua] || ETICHETTE.it;
-        return [
+        const lista = [
             { id: 'copia-email', etichetta: e['copia-email'] },
             { id: 'cv', etichetta: e.cv },
             { id: 'magazzino', etichetta: e.magazzino },
             { id: 'lingua', etichetta: lingua === 'en' ? 'Italiano' : 'English' },
             { id: 'animazioni', etichetta: calmo ? e.riavvio : e.fermo }
         ];
+        if (cursori === 'nascondi' || cursori === 'mostra') lista.push({ id: 'cursori', etichetta: e[cursori] });
+        return lista;
     }
 
     function avvia() {
@@ -38,6 +41,10 @@
         const emailPagina = () => {
             const a = document.querySelector('a[href^="mailto:"]');
             return a ? a.getAttribute('href').replace(/^mailto:/i, '').split('?')[0] : '';
+        };
+        const bottoneCursori = () => {
+            const b = document.querySelector('[data-cursori-toggle]');
+            return b && !b.hidden ? b : null;
         };
         const radice = () => document.querySelector('.testata__marchio')?.href || location.href;
 
@@ -80,6 +87,10 @@
             animazioni() {
                 chiudi();
                 document.querySelector('[data-motion-toggle]')?.click();
+            },
+            cursori() {
+                chiudi();
+                bottoneCursori()?.click();
             }
         };
 
@@ -90,7 +101,7 @@
             menu.className = 'menu-destro';
             menu.setAttribute('role', 'menu');
             menu.setAttribute('aria-label', ETICHETTE[lingua()].menu);
-            for (const v of voci(lingua(), calmo())) {
+            for (const v of voci(lingua(), calmo(), (b => b ? (b.getAttribute('aria-pressed') === 'true' ? 'mostra' : 'nascondi') : null)(bottoneCursori()))) {
                 const b = document.createElement('button');
                 b.type = 'button';
                 b.setAttribute('role', 'menuitem');

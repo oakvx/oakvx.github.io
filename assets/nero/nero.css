@@ -370,6 +370,8 @@ a:hover .freccia--giu { transform: rotate(135deg) translate(.1em, -.1em); }
     background: var(--cremisi);
     box-shadow: 0 0 0 3px rgb(200 16 53 / .2);
 }
+.indice__animazioni[hidden] { display: none; }
+.indice__animazioni[data-cursori-toggle][aria-pressed="true"]::before { background: transparent; box-shadow: inset 0 0 0 1px var(--bianco-60); }
 .paused .indice__animazioni::before { background: transparent; box-shadow: inset 0 0 0 1px var(--bianco-60); }
 @media (max-width: 900px) {
     .indice__voci, .indice__lato { grid-column: 1 / -1; }
@@ -2975,3 +2977,11 @@ html.calm .crediti__coda, html.calm .crediti__scorre { animation: none; display:
 html.calm .lume--attiva { opacity: .5; -webkit-mask-image: none; mask-image: none; }
 /* il livello sta solo dove sopra il titolo c'è posto davvero */
 @media (max-width: 900px), (max-height: 859px) { .lume { display: none; } }
+
+/* Cursori condivisi (cursori.js): frecce anonime degli altri visitatori. Sopra il contenuto, sotto testata, menu e dialoghi;
+   in calma e senza mouse non esistono. */
+.cursori { position: fixed; inset: 0; z-index: 800; pointer-events: none; overflow: hidden; }
+.cursore { position: absolute; left: 0; top: 0; transition: transform .09s linear; will-change: transform; }
+.cursore svg { display: block; fill: var(--cremisi); stroke: #050505; stroke-width: 1.2; stroke-linejoin: round; opacity: .85; }
+.calm .cursori, .paused .cursori { display: none; }
+@media (hover: none), (pointer: coarse) { .cursori { display: none; } }

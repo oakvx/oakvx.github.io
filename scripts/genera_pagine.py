@@ -340,7 +340,7 @@ def main():
         a = R + 'assets/'
         if file.startswith('assets/'):
             a = ''
-        scripts = [f'<script src="{a}nero/calcoli.js" defer></script>', f'<script src="{a}nero/matita.js" defer></script>', f'<script src="{a}nero/scia.js" defer></script>', f'<script src="{a}nero/menu-destro.js" defer></script>', f'<script src="{a}nero/proiettile.js" defer></script>', f'<script src="{a}nero/gelatina.js" defer></script>', f'<script src="{a}nero/nero.js" defer></script>']
+        scripts = [f'<script src="{a}nero/calcoli.js" defer></script>', f'<script src="{a}nero/cursori-calcoli.js" defer></script>', f'<script src="{a}nero/matita.js" defer></script>', f'<script src="{a}nero/scia.js" defer></script>', f'<script src="{a}nero/menu-destro.js" defer></script>', f'<script src="{a}nero/proiettile.js" defer></script>', f'<script src="{a}nero/gelatina.js" defer></script>', f'<script src="{a}nero/nero.js" defer></script>']
         if campo:
             scripts.append(f'<script src="{a}nero/campo.js" defer></script>')
         for x in extra.split():
@@ -353,6 +353,8 @@ def main():
                 scripts.insert(0, f'<link rel="stylesheet" href="{a}{x}">')
             else:
                 scripts.append(f'<script src="{a}{x}" defer></script>')
+        # cursori condivisi: ultimo modulo, dopo gli extra (sul Magazzino il client Supabase c'è già)
+        scripts.append(f'<script type="module" src="{a}nero/cursori.js"></script>')
         head = f"""<!doctype html>
 <html lang="it" data-lang-en-url="{en_url}">
 <head>

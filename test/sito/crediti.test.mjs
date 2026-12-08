@@ -32,3 +32,17 @@ test('pagina generata presente in italiano e inglese', () => {
         assert.match(readFileSync(f, 'utf8'), /crediti__coda/);
     }
 });
+
+test('la coda è fuori dal flusso e svanisce senza toccare il layout', () => {
+    assert.match(css, /\.js \.crediti__coda \{[^}]*position: absolute/);
+    const kf = css.match(/@keyframes coda \{[^\n]*/)[0];
+    assert.doesNotMatch(kf, /height|padding|margin/);
+    assert.match(kf, /100% \{ opacity: 0/);
+});
+
+test('le chiavi inglesi cr.coda* esistono per ogni testo della coda', () => {
+    const en = readFileSync('assets/nero/i18n-en.js', 'utf8');
+    const chiavi = [...corpo.matchAll(/data-i18n="(cr\.coda[^"]+)"/g)].map(m => m[1]);
+    assert.equal(chiavi.length, 6);
+    for (const k of chiavi) assert.ok(en.includes("'" + k + "'"), k);
+});

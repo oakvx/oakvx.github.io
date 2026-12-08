@@ -2936,40 +2936,18 @@ html.calm .aereo.parte { animation: none; }
 .vedo__lista dt { font: 400 .8rem/1.4 var(--mono); color: var(--bianco-80); text-transform: uppercase; letter-spacing: .06em; }
 .vedo__lista dd { margin: 0; color: var(--bianco); overflow-wrap: anywhere; }
 
-/* Crediti: titoli di coda. Copia decorativa che scorre una volta in cima e poi
-   si chiude (altezza a 0, niente vuoto); l'elenco vero resta nel DOM sotto.
-   Solo con JS acceso, e mai in calma. */
+/* Crediti: titoli di coda. Copia decorativa in sovrimpressione (fuori dal flusso:
+   la pagina non si muove mai) sulla fascia vuota sotto la testata, sopra
+   l'apertura; scorre una volta e svanisce a testo già uscito. Solo con JS acceso,
+   mai in calma. L'elenco vero resta nel DOM sotto. */
 .crediti__coda { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-    .js .crediti__coda { display: block; box-sizing: border-box; height: min(60vh, 22rem); padding-top: var(--testata); overflow: hidden; text-align: center; -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); animation: coda 14s linear 1 forwards; }
-    .js .crediti__scorre { display: grid; gap: .4rem; justify-items: center; animation: codaTesto 14s linear 1 forwards; }
+    .js .crediti__coda { display: block; position: absolute; top: var(--testata); left: var(--bordo); right: var(--bordo); height: clamp(4rem, calc(var(--u) * 10), 6.08rem); overflow: hidden; text-align: center; pointer-events: none; -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent); mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent); animation: coda 14s linear 1 forwards; }
+    .js .crediti__scorre { display: grid; gap: .3rem; justify-items: center; animation: codaTesto 14s linear 1 forwards; }
 }
-.crediti__ruolo { font: 400 .8rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--bianco-60); margin-top: 1.6rem; }
-.crediti__nome { font: 900 expanded 1.6rem/1 var(--sans); letter-spacing: -.02em; color: var(--bianco); }
-@keyframes codaTesto { from { transform: translateY(min(60vh, 22rem)); } to { transform: translateY(-110%); } }
-@keyframes coda { 0%, 92% { height: min(60vh, 22rem); opacity: 1; } 100% { height: 0; opacity: 0; } }
+.crediti__ruolo { font: 400 .8rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--bianco-60); margin-top: 1rem; }
+.crediti__nome { font: 900 expanded 1.3rem/1 var(--sans); letter-spacing: -.02em; color: var(--bianco); }
+@keyframes codaTesto { from { transform: translateY(6rem); } to { transform: translateY(-125%); } }
+@keyframes coda { 0%, 94% { opacity: 1; } 100% { opacity: 0; } }
 html.calm .crediti__coda, html.calm .crediti__scorre { animation: none; display: none; }
-
-/* ==========================================================================
-   Fuori orario: la torcia che scopre le note a matita (torcia.js).
-   Livello decorativo negli spazi vuoti in alto; senza mouse, in calma o senza JS
-   le note restano visibili a bassa opacità.
-   -------------------------------------------------------------------------- */
-.torcia {
-    position: absolute; inset: 0;   /* stesso riquadro della sezione: la maschera usa le sue coordinate */
-    pointer-events: none; opacity: .5;
-}
-.torcia__nota {
-    position: absolute; margin: calc(var(--testata) + 2rem) 0 0; white-space: nowrap;
-    font: 400 1.7rem/1 "Nero Mano", "Bradley Hand", "Segoe Print", cursive;
-    color: var(--bianco-80); rotate: -2deg;
-}
-.torcia__nota:nth-child(even) { rotate: 1.5deg; }
-.torcia--attiva {
-    opacity: 1;
-    -webkit-mask-image: radial-gradient(circle var(--tr, 150px) at var(--tx, -9999px) var(--ty, -9999px), #000 0, rgb(0 0 0 / .9) 40%, transparent 100%);
-    mask-image: radial-gradient(circle var(--tr, 150px) at var(--tx, -9999px) var(--ty, -9999px), #000 0, rgb(0 0 0 / .9) 40%, transparent 100%);
-}
-html.calm .torcia--attiva { opacity: .5; -webkit-mask-image: none; mask-image: none; }
-/* il livello sta solo dove sopra il titolo c'è posto davvero */
-@media (max-width: 900px), (max-height: 759px) { .torcia { display: none; } }
+@media (max-width: 480px) { .crediti__coda { display: none !important; } }

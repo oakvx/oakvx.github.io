@@ -42,3 +42,23 @@ test('gli asset della pagina esistono anche per en/', () => {
         }
     }
 });
+
+test('i due strati hanno le stesse chiavi data-i18n e lo stesso testo (IT ed EN)', () => {
+    const strato = (html, nome) => {
+        const m = html.match(new RegExp(`<div class="maschera__${nome}"[^>]*>([\\s\\S]*?)</div>`));
+        assert.ok(m, nome);
+        return [...m[1].matchAll(/<p [^>]*data-i18n="([^"]+)"[^>]*>([^<]*)<\/p>/g)].map(([, k, t]) => [k, t.trim()]);
+    };
+    for (const p of ['com-era/index.html', 'en/com-era/index.html']) {
+        const html = leggi(p);
+        const v = strato(html, 'vecchio'), n = strato(html, 'nuovo');
+        assert.ok(v.length >= 3, p);
+        assert.equal(JSON.stringify(v), JSON.stringify(n), p);
+    }
+});
+
+test('su touch il cerchio non si sposta al solo pointerdown; col mouse torna al centro', () => {
+    const js = leggi('assets/nero/maschera.js');
+    assert.match(js, /pointerType === 'touch'/);
+    assert.match(js, /addEventListener\('pointerleave'/);
+});

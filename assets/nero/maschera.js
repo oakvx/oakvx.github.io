@@ -17,7 +17,7 @@
         let w = 0, h = 0;
         let x = 0, y = 0, r = 0;      /* stato disegnato */
         let tx = 0, ty = 0, tr = 0;   /* meta */
-        let sopra = false, premuto = false;
+        let sopra = false, partito = false, premuto = false;
         let raf = 0, ultimo = 0, visibile = true;
 
         function misura() {
@@ -51,21 +51,42 @@
             if (calmo()) { if (raf) cancelAnimationFrame(raf); raf = 0; ultimo = 0; pulisci(); return; }
             if (!raf && visibile && !document.hidden) raf = requestAnimationFrame(passo);
         }
+        let inizio = null; /* dito appoggiato: si muove solo se il gesto è orizzontale */
         function punta(e) {
             const b = el.getBoundingClientRect();
             tx = e.clientX - b.left;
             ty = e.clientY - b.top;
-            if (!sopra) { sopra = true; x = tx; y = ty; r = tr; } /* la prima volta il cerchio parte dal punto */
+            sopra = true;
+            if (!partito) { partito = true; x = tx; y = ty; r = tr; } /* la prima volta il cerchio parte dal punto */
             sveglia();
+        }
+        function mossa(e) {
+            if (e.pointerType === 'touch') {
+                if (!inizio) return;
+                if (!premuto) {
+                    if (Math.abs(e.clientX - inizio.x) < 8 || Math.abs(e.clientX - inizio.x) < Math.abs(e.clientY - inizio.y)) return;
+                    premuto = true; tr = raggio(true, BASE * Math.min(w, h));
+                }
+            }
+            punta(e);
+        }
+        function giu(e) {
+            if (e.pointerType === 'touch') { inizio = { x: e.clientX, y: e.clientY }; return; }
+            premuto = true; tr = raggio(true, BASE * Math.min(w, h)); punta(e);
+        }
+        function esce(e) {
+            if (e.pointerType === 'touch') return;
+            sopra = false; tx = w / 2; ty = h / 2; sveglia();
         }
 
         misura();
         x = tx; y = ty; r = tr;
         if (!calmo()) scrivi();
 
-        el.addEventListener('pointermove', punta);
-        el.addEventListener('pointerdown', e => { premuto = true; tr = raggio(true, BASE * Math.min(w, h)); punta(e); });
-        const su = () => { premuto = false; tr = raggio(false, BASE * Math.min(w, h)); sveglia(); };
+        el.addEventListener('pointermove', mossa);
+        el.addEventListener('pointerdown', giu);
+        el.addEventListener('pointerleave', esce);
+        const su = () => { inizio = null; premuto = false; tr = raggio(false, BASE * Math.min(w, h)); sveglia(); };
         el.addEventListener('pointerup', su);
         el.addEventListener('pointercancel', su);
         if ('ResizeObserver' in window) new ResizeObserver(() => { misura(); sveglia(); }).observe(el);

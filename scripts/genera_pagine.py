@@ -14,7 +14,7 @@ HERE = SITE / 'scripts' / 'pagine'
 
 PAGES = [
     # file, corpo, R, route, numero, chiave titolo, titolo, campo, extra script
-    ('index.html', 'index', './', '/', '01', 'nav.home', 'Ingresso', False, 'muro/muro.css module:muro/home.js'),
+    ('index.html', 'index', './', '/', '01', 'nav.home', 'Ingresso', False, 'muro/muro.css module:muro/home.js nero/skyline-calcoli.js module:nero/skyline.js'),
     ('chi-sono/index.html', 'chi-sono', '../', '/chi-sono/', '03', 'nav.about', 'Chi sono', False, 'module:nero/fogli.js'),
     ('projects/brat-animator/index.html', 'brat', '../../', '/projects/brat-animator/', '02.1', 'seg.brat', 'Brat Animator', False, ''),
     ('projects/synk/index.html', 'synk', '../../', '/projects/synk/', '02.2', 'seg.synk', 'Synk', False, ''),

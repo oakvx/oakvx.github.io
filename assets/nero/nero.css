@@ -952,6 +952,16 @@ html.sparo-arrivo::after {
 .cantiere__barra.vuota { height: 3px; background: var(--grafite); }
 .js .cantiere__grafico .cantiere__barra { transform: scaleY(0); }
 .js .cantiere.visto-grafico .cantiere__barra, .calm .cantiere__barra { transform: none; }
+/* skyline 3D (skyline.js): quando la scena è pronta il grafico a barre esce dalla vista ma
+   resta nel DOM per i lettori di schermo; in calma torna lui */
+.cantiere__skyline { display: none; grid-column: 1 / -1; position: relative; height: clamp(20rem, calc(var(--u) * 38), 34rem); }
+.cantiere__skyline canvas { display: block; width: 100%; height: 100%; }
+:root:not(.calm) .cantiere[data-3d] .cantiere__skyline { display: block; }
+:root:not(.calm) .cantiere[data-3d] .cantiere__asse { display: none; } /* l'asse da sinistra a destra è delle barre */
+:root:not(.calm) .cantiere[data-3d] .cantiere__grafico {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap; border: 0;
+}
 .cantiere__asse { grid-column: 1 / -1; display: flex; justify-content: space-between; margin-top: -1.2rem; }
 .cantiere__stato { grid-column: 1 / -1; margin-top: -1rem; }
 @media (max-width: 900px) {

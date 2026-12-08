@@ -2752,4 +2752,4 @@ html.calm .rotta__linea { stroke-dasharray: none !important; stroke-dashoffset: 
 .anteprima--su { opacity: 1; }
 .anteprima img { display: block; width: 100%; height: 100%; object-fit: cover; }
 @media (hover: none) { .anteprima { display: none; } }
-.calm .anteprima, .anteprima[hidden] { display: none; }
+.calm .anteprima { display: none; }

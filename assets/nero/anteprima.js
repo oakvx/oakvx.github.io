@@ -37,10 +37,10 @@
         const bersaglio = () => posto(puntatore.x - scheda.offsetWidth / 2, puntatore.y - scheda.offsetHeight - 24,
             scheda.offsetWidth, scheda.offsetHeight, window.innerWidth, window.innerHeight);
 
-        function disegna(t, b) {
+        function disegna(b) {
             const w = scheda.offsetWidth, h = scheda.offsetHeight;
             /* il ritardo sposta il punto di riferimento: più la scheda arranca, più si piega */
-            const r = calcoli.inclinazione(pos.x + w / 2 + (b.x - pos.x), pos.y + h / 2 + (b.y - pos.y),
+            const r = calcoli.inclinazione(b.x + w / 2, b.y + h / 2,
                 { left: pos.x, top: pos.y, width: w, height: h }, 12);
             scheda.style.transform = 'translate3d(' + pos.x.toFixed(1) + 'px,' + pos.y.toFixed(1) + 'px,0) perspective(800px) rotateX(' +
                 r.rx.toFixed(2) + 'deg) rotateY(' + r.ry.toFixed(2) + 'deg)';
@@ -53,22 +53,27 @@
             ultimo = t;
             const b = bersaglio();
             pos = { x: calcoli.smorza(pos.x, b.x, dt, 9), y: calcoli.smorza(pos.y, b.y, dt, 9) };
-            disegna(t, b);
+            disegna(b);
             giro = requestAnimationFrame(ciclo);
         }
 
+        let pronta = false;
+        img.addEventListener('load', function () { pronta = true; if (su) scheda.classList.add('anteprima--su'); });
+
         function mostra(e) {
-            if (calmo()) return;
+            if (calmo() || e.pointerType === 'touch') return;
             const src = e.currentTarget.getAttribute('data-anteprima');
-            if (img.getAttribute('src') !== src) img.src = src;
+            if (img.getAttribute('src') !== src) { pronta = false; img.src = src; }
+            else if (img.complete && img.naturalWidth) pronta = true;
             puntatore = { x: e.clientX, y: e.clientY };
             if (!su) {
                 su = true;
                 pos = bersaglio();     /* parte già sotto il cursore: niente volo da un angolo */
                 ultimo = performance.now();
-                disegna(0, pos);
+                disegna(pos);
             }
-            scheda.classList.add('anteprima--su');
+            /* la scheda compare solo a immagine caricata: niente cornice vuota */
+            if (pronta) scheda.classList.add('anteprima--su');
             if (!giro) giro = requestAnimationFrame(ciclo);
         }
         function nascondi() {
@@ -76,7 +81,10 @@
             scheda.classList.remove('anteprima--su');
             if (giro) { cancelAnimationFrame(giro); giro = 0; }
         }
-        function muovi(e) { puntatore = { x: e.clientX, y: e.clientY }; }
+        function muovi(e) {
+            if (!su) mostra(e);     /* dopo lo scroll la scheda torna al primo movimento */
+            else puntatore = { x: e.clientX, y: e.clientY };
+        }
 
         righe.forEach(function (riga) {
             riga.addEventListener('pointerenter', mostra);

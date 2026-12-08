@@ -25,7 +25,7 @@ PAGES = [
     ('404.html', '404', '/', '/404.html', '—', 'seg.404', 'Pagina non trovata', True, ''),
     ('crediti/index.html', 'crediti', '../', '/crediti/', 'N.2', 'foot.credits', 'Crediti dei materiali', False, ''),
     ('privacy/index.html', 'privacy', '../', '/privacy/', 'N.1', 'foot.privacy', 'Privacy', False, ''),
-    ('com-era/index.html', 'com-era', '../', '/com-era/', 'N.3', 'foot.before', 'Com’era', False, ''),
+    ('com-era/index.html', 'com-era', '../', '/com-era/', 'N.3', 'foot.before', 'Com’era', False, 'nero/maschera.js'),
     ('metodo/index.html', 'metodo', '../', '/metodo/', '05', 'nav.method', 'Metodo', False, ''),
     ('lavori/index.html', 'lavori', '../', '/lavori/', '02', 'nav.archive', 'Tutti i lavori', False, 'nero/anteprima.js'),
     ('projects/piko/index.html', 'piko', '../../', '/projects/piko/', '02.5', 'seg.piko', 'piko', False, 'nero/stop.js'),

@@ -2407,6 +2407,39 @@ body:has(.pagina--contatti) .colophon__corpo { display: none; }
 .tavola__foglio { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
 .tavola__foglio img { display: block; max-width: none; box-shadow: 0 30px 80px rgb(0 0 0 / .55), 0 0 0 1px var(--linea-forte); }
 .tavola__aiuto { color: var(--bianco-40); }
+
+/* Com'era: la maschera di luce. Sopra il nero nuovo, sotto l'azzurro vecchio;
+   il cerchio scopre l'azzurro. Senza script o in calma il cerchio sta fermo al centro. */
+.maschera-sez { padding: 0 var(--bordo) clamp(3rem, calc(var(--u) * 6), 4.5rem); display: grid; gap: 1rem; }
+.maschera-sez > h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, calc(var(--u) * 3), 2.6rem); }
+.maschera-sez > p { color: var(--bianco-60); }
+.maschera {
+    --x: 50%; --y: 50%; --r: 12rem;
+    position: relative; display: grid; aspect-ratio: 16 / 9; min-height: 16rem; overflow: hidden;
+    border: 1px solid var(--linea-forte);
+    touch-action: pan-y; cursor: crosshair;
+    container-type: size;
+}
+@supports (width: 1cqmin) { .maschera { --r: 30cqmin; } }
+.maschera__vecchio, .maschera__nuovo {
+    grid-area: 1 / 1; display: grid; align-content: center; justify-items: start; gap: .6rem;
+    padding: 0 clamp(1.2rem, 6cqw, 5rem);
+}
+.maschera__vecchio { background: #eef4f8; color: #2c3e50; font-family: Nunito, ui-rounded, "Segoe UI", system-ui, sans-serif; user-select: none; -webkit-user-select: none; }
+.maschera__nuovo {
+    background: var(--nero); color: var(--bianco);
+    -webkit-mask-image: radial-gradient(circle at var(--x) var(--y), transparent var(--r), #000 calc(var(--r) + 1px));
+    mask-image: radial-gradient(circle at var(--x) var(--y), transparent var(--r), #000 calc(var(--r) + 1px));
+}
+.maschera p { margin: 0; }
+.maschera__riga { font-family: var(--mono); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
+.maschera__vecchio .maschera__riga { color: #3d4f5f; font-family: inherit; }
+.maschera__titolo { font-size: clamp(3rem, 14cqw, 9rem); line-height: 1; letter-spacing: -.02em; }
+.maschera__nuovo .maschera__titolo { font-family: var(--serif); font-weight: 400; }
+.maschera__vecchio .maschera__titolo { font-weight: 900; color: #0a6a8a; }
+.maschera__sotto { font-size: clamp(1rem, 2.6cqw, 1.6rem); }
+.maschera__nuovo .maschera__sotto { font-family: var(--sans); color: var(--bianco-80); }
+html.calm .maschera { --x: 50% !important; --y: 50% !important; --r: 30cqmin !important; cursor: auto; }
 .cartiglio {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
     border-top: 1px solid var(--linea-forte); border-left: 1px solid var(--linea-forte);

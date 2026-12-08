@@ -1,5 +1,5 @@
 /* La torcia di Fuori orario: un cerchio che segue il cursore scopre le note a matita
-   del livello [data-torcia]. Il livello è decorativo; solo avvia() tocca il DOM. */
+   del livello [data-lume]. Il livello è decorativo; solo avvia() tocca il DOM. */
 (function () {
     'use strict';
 
@@ -16,7 +16,7 @@
     }
 
     function avvia(radice = document) {
-        const livello = radice.querySelector('[data-torcia]');
+        const livello = radice.querySelector('[data-lume]');
         const zona = livello && livello.parentElement;
         if (!zona || !window.matchMedia) return;
         const mouse = window.matchMedia('(hover: hover)');
@@ -38,7 +38,7 @@
         };
         const aggiorna = () => {
             attiva = mouse.matches && !html.classList.contains('calm');
-            livello.classList.toggle('torcia--attiva', attiva);
+            livello.classList.toggle('lume--attiva', attiva);
             if (!attiva) spegni();
         };
         zona.addEventListener('pointermove', e => {
@@ -47,6 +47,8 @@
             if (!quadro) quadro = requestAnimationFrame(posa);
         });
         zona.addEventListener('pointerleave', spegni);
+        // scorrendo la sezione si sposta sotto il cursore fermo: si ricalcola dall'ultimo punto
+        addEventListener('scroll', () => { if (attiva && ultimo && !quadro) quadro = requestAnimationFrame(posa); }, { passive: true });
         if ('MutationObserver' in window) new MutationObserver(aggiorna).observe(html, { attributes: true, attributeFilter: ['class'] });
         mouse.addEventListener?.('change', aggiorna);
         aggiorna();

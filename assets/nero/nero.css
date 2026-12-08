@@ -2951,3 +2951,27 @@ html.calm .aereo.parte { animation: none; }
 @keyframes coda { 0%, 94% { opacity: 1; } 100% { opacity: 0; } }
 html.calm .crediti__coda, html.calm .crediti__scorre { animation: none; display: none; }
 @media (max-width: 480px) { .crediti__coda { display: none !important; } }
+
+/* ==========================================================================
+   Fuori orario: le note a matita scoperte dal cursore (torcia.js). Nomi `lume`:
+   `.torcia` è la torcia segreta (Alt). Livello decorativo negli spazi vuoti in alto;
+   senza mouse, in calma o senza JS le note restano visibili a bassa opacità.
+   -------------------------------------------------------------------------- */
+.lume {
+    position: absolute; inset: 0;   /* stesso riquadro della sezione: la maschera usa le sue coordinate */
+    pointer-events: none; opacity: .5;
+}
+.lume__nota {
+    position: absolute; margin: calc(var(--testata) + 2rem) 0 0; white-space: nowrap;
+    font: 400 1.7rem/1 "Nero Mano", "Bradley Hand", "Segoe Print", cursive;
+    color: var(--bianco-80); rotate: -2deg;
+}
+.lume__nota:nth-child(even) { rotate: 1.5deg; }
+.lume--attiva {
+    opacity: 1;
+    -webkit-mask-image: radial-gradient(circle var(--tr, 150px) at var(--tx, -9999px) var(--ty, -9999px), #000 0, rgb(0 0 0 / .9) 40%, transparent 100%);
+    mask-image: radial-gradient(circle var(--tr, 150px) at var(--tx, -9999px) var(--ty, -9999px), #000 0, rgb(0 0 0 / .9) 40%, transparent 100%);
+}
+html.calm .lume--attiva { opacity: .5; -webkit-mask-image: none; mask-image: none; }
+/* il livello sta solo dove sopra il titolo c'è posto davvero */
+@media (max-width: 900px), (max-height: 859px) { .lume { display: none; } }

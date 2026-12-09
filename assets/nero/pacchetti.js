@@ -67,7 +67,7 @@
         if (!canvas || !canvas.getContext) return;
         const ctx = canvas.getContext('2d');
         if (!ctx) return;
-        const colori = { linea: 'rgba(232,230,225,.55)', punto: '#E8E6E1', rosso: '#E5243B' };
+        const colori = { linea: 'rgba(232,230,225,.55)', punto: '#E8E6E1', rosso: '#EE6B9B' };
         let w = 0, h = 0, t = 0, ultimo = 0, raf = 0, visibile = true;
         const html = document.documentElement;
         const calmo = () => html.classList.contains('calm') ||

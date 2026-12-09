@@ -13,12 +13,12 @@ const RAGGIO = 1.3;                     // dal perno in basso al bordo inferiore
 const BORDO = 0.016;                     // filo d'inchiostro attorno alla carta
 const ALZATA = 0.26, INCLINA = 8, APRI = 0.9;
 const DEG = Math.PI / 180;
-const NERO = '#050505', CREMISI = '#E5243B';
+const NERO = '#050505', CREMISI = '#EE6B9B';
 const SFONDI = [
-    { sfondo: '#B3132A', testo: '#E8E6E1', segno: '#E8E6E1', pannello: '#0c0c0c' },
-    { sfondo: '#E8E6E1', testo: '#0c0c0c', segno: '#B3132A', pannello: '#0c0c0c' },
+    { sfondo: '#A3325F', testo: '#E8E6E1', segno: '#E8E6E1', pannello: '#0c0c0c' },
+    { sfondo: '#E8E6E1', testo: '#0c0c0c', segno: '#A3325F', pannello: '#0c0c0c' },
     { sfondo: '#292929', testo: '#E8E6E1', segno: CREMISI, pannello: '#0c0c0c' },
-    { sfondo: '#0c0c0c', testo: '#E8E6E1', segno: CREMISI, pannello: '#B3132A' },
+    { sfondo: '#0c0c0c', testo: '#E8E6E1', segno: CREMISI, pannello: '#A3325F' },
 ];
 const SANS = '"Nero Sans", "Helvetica Neue", Arial, sans-serif';
 const MONO = '"Nero Mono", ui-monospace, Menlo, monospace';
@@ -74,7 +74,7 @@ function copertinaTesto(g, x, y, w, h, titolo, c) {
     const passo = corpo * 0.86, altezza = passo * parole.length;
     let by = y + (h - altezza) / 2 + corpo * 0.74;
     parole.forEach((p, i) => {
-        g.fillStyle = i === parole.length - 1 ? (c.pannello === '#B3132A' ? '#0c0c0c' : CREMISI) : '#E8E6E1';
+        g.fillStyle = i === parole.length - 1 ? (c.pannello === '#A3325F' ? '#0c0c0c' : CREMISI) : '#E8E6E1';
         g.fillText(p, x + 22, by);
         by += passo;
     });
@@ -392,7 +392,7 @@ async function avviaVentaglio(radice) {
     const fuoco = () => {
         const i = bottoni.indexOf(document.activeElement);
         focus = i >= 0 && bottoni[i].matches(':focus-visible') ? i : -1;
-        carte.forEach((c, k) => c.filo.material.color.set(k === focus ? '#FF5A68' : NERO));
+        carte.forEach((c, k) => c.filo.material.color.set(k === focus ? '#F7A1C2' : NERO));
         if (calmo()) { applica(1); s.ridisegna(); }
     };
     radice.addEventListener('keydown', tasti);

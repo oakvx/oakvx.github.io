@@ -8,7 +8,7 @@
    una sola scena WebGL viva per volta. Senza WebGL o in calma resta il grafico a barre. */
 import { creaScena, inchiostro, webgl, calmo, inquadra as inquadraScena, avvioPigro, collega } from './scena.js';
 
-const CREMISI = '#E5243B', GRAFITE = '#3a3a3a', CREMA = '#e8e6e1', LASTRA = '#1c1c1c';
+const CREMISI = '#EE6B9B', GRAFITE = '#3a3a3a', CREMA = '#e8e6e1', LASTRA = '#1c1c1c';
 const PASSO = 1, LATO = 0.72;          // cella e base della colonna
 const H_MAX = 5, CEPPO = 0.07;         // colonna del giorno record, gradino di ogni giorno
 const BORDO = 0.026;                   // filo d'inchiostro, in unità di scena

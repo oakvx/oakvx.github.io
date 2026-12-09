@@ -49,7 +49,7 @@ assets/
   nero/                    sistema "Nero": nero.css, nero.js, campo.js (WebGL),
                            i18n-en.js (dizionario inglese), fonts/
   muro/                    home: caricamento, apertura, indice dei progetti
-  lago/                    home: il laghetto (three.js) e i suoi asset Poly Haven
+  lago/                    il laghetto (three.js): scena, sfondo di tutte le pagine e asset Poly Haven
   avatars/                 primi fotogrammi del Mii (-still.webp)
   work/, fuori-orario/     immagini dei progetti e di Fuori orario
   github-stats.js          contatore di commit pubblici
@@ -70,7 +70,9 @@ La home non ha più il menu Sito/Gioco: il gioco si raggiunge dal Magazzino. Car
 
 - **Caricamento** (`home.js`): lettere a caso che si fermano una alla volta su "oakvx", con la percentuale e la bandiera di Porto Rico (`bandiera-pr.svg`). Dura almeno 1,8 s la prima volta nella sessione (0,7 s dopo, `sessionStorage` `oakvx-carica`) e al massimo 7 s.
 - **Laghetto** (`assets/lago/lago.js`, three.js): dietro al nome c'è un laghetto visto dall'alto. L'acqua si increspa sotto il cursore (una simulazione d'onda su due texture che si alternano). Per ogni punto lo shader segue due raggi, come un ray tracing finto: quello rifratto (Snell) scende fino al fondo, più basso al centro, e prende assorbimento e caustiche (anche quelle delle onde, dalla curvatura della superficie); quello riflesso sale verso cielo, stelle, nuvole, la luna che si spezza in luccichii e le chiome degli alberi. Papere, ninfee e fiori si specchiano davvero: vengono disegnati capovolti in una texture a parte (solo su computer). Fresnel decide quanto pesa ciascun raggio; la camera è inclinata di 15° perché i riflessi si vedano. Sotto nuotano i koi (geometria e macchie fatte nel codice), che si avvicinano al cursore fermo e scappano a un clic; sopra galleggiano papere di gomma che lasciano la scia, ninfee con i fiori di loto e petali. Una papera toccata salta e dice "qua!". Lo scorrimento resta libero e il laghetto si ferma quando esce dallo schermo.
-- **Apertura**: finito il caricamento il nome si assesta (scala e spaziatura), il punto rosso cade al suo posto e le righe salgono da una maschera. Nell’indice dei progetti (nomi enormi, una riga di descrizione, loghi) le lettere dei nomi scorrono su e tornano al passaggio del cursore e un’anteprima segue il mouse. Sono tutte trasformazioni: nessuna riga cambia larghezza.
+- **Apertura**: finito il caricamento il nome si assesta (scala e spaziatura), il punto rosa cade al suo posto e le righe salgono da una maschera. Nell’indice dei progetti (nomi enormi, una riga di descrizione, loghi) le lettere dei nomi scorrono su e tornano al passaggio del cursore e un’anteprima segue il mouse. Sono tutte trasformazioni: nessuna riga cambia larghezza.
+- **Ninfee** fatte nel codice: ogni foglia ha una texture disegnata al caricamento (chiazze di verde, venature che si biforcano dal picciolo, bordo rossiccio sulle foglie vecchie, morsi, gocce d'acqua) e un rilievo ricavato dalle venature; crescono a colonie. I fiori hanno sepali, quattro corone di petali appuntiti sempre più dritti e un ciuffo di stami; qualche bocciolo chiuso spunta dall'acqua.
+- **Sfondo di tutto il sito** (`assets/lago/sfondo.js`): il laghetto sta in uno strato fisso dietro alla pagina con un velo scuro sopra. L'acqua ascolta il cursore su tutta la pagina e un clic fuori dai link fa un cerchio. In home il velo si apre sull'apertura e si chiude scorrendo; nelle altre pagine resta chiuso, e sotto il velo il laghetto va a 30 fotogrammi senza riflessi a specchio. I tavoli dei giochi del Magazzino non lo caricano.
 - Asset Poly Haven (CC0) ridotti per il web in `assets/lago/`: `papera.gltf` (Rubber Duck Toy), `pervinca.gltf` (due piante di Periwinkle Plant) e `sassi.jpg` (River Small Rocks). L'ambiente delle papere usa `RoomEnvironment`, copiato in `gioco/vendor/three/addons/environments/`.
 - Con movimento ridotto o "Ferma animazioni" il laghetto è una foto ferma; senza WebGL o per i crawler resta solo l'apertura su carta, senza caricamento. Se il computer fatica, il laghetto scende da solo a risoluzione 1×.
 - Font delle scritte: Permanent Marker (`assets/muro/permanent-marker.woff2`, Apache 2.0, licenza accanto).
@@ -84,7 +86,7 @@ python3 scripts/genera_pagine.py   # riscrive le pagine italiane, conservando i 
 python3 scripts/build_static.py    # rigenera en/ e sitemap.xml
 ```
 
-Tutte le pagine (home, chi-sono, casi studio, fuori-orario, 404, crediti) usano lo stesso sistema "Nero": nero `#050505`, bianco caldo `#E8E6E1`, accento cremisi `#C81035`, grafite `#292929`. Direzione e regole sono descritte in `docs/superpowers/specs/2026-11-26-sito-nero-design.md`.
+Tutte le pagine (home, chi-sono, casi studio, fuori-orario, 404, crediti) usano lo stesso sistema "Nero": nero `#050505`, bianco caldo `#E8E6E1`, accento rosa ninfea `#EE6B9B` (`--loto`, più chiaro `#F7A1C2` per il testo piccolo), grafite `#292929`. Dietro a ogni pagina, tranne i tavoli dei giochi, c'è il laghetto della home velato di scuro. Direzione e regole sono descritte in `docs/superpowers/specs/2026-11-26-sito-nero-design.md`.
 
 - `assets/nero/nero.css` contiene token, tipografia, testata, indice, colophon e le composizioni di ogni pagina. Ogni caso studio ha la propria impaginazione (`[data-progetto]`).
 - `assets/nero/nero.js` gestisce lingua, ora di Sassuolo, indice a tutto schermo, sipario tra le pagine, cursore, rivelazioni, anteprime dei lavori, copia dell'email, terminale `portfolio.sh` e i momenti interattivi dei casi studio (lyric video, flusso di Synk, orari di Beautify, luce di Spinotto Felice). Ogni modulo parte solo se trova il proprio markup.

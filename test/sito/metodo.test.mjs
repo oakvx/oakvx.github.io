@@ -21,7 +21,7 @@ for (const file of ['metodo/index.html', 'en/metodo/index.html']) {
 test('il CSS: verde, calma e niente testo nascosto senza JS', () => {
     assert.ok(css.includes('html.calm .diff'));
     assert.ok(css.includes('#2fbf71'));
-    assert.ok(css.includes('var(--cremisi-testo)'));
+    assert.ok(css.includes('var(--loto-testo)'));
     assert.ok(css.includes('steps('));
     // il ritaglio esiste solo sotto .js
     for (const m of css.matchAll(/^([^{}\n]*)\{[^}]*clip-path:\s*inset\(0 100% 0 0\)/gm)) {

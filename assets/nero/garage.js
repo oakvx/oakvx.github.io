@@ -8,7 +8,7 @@
    pulizia stanno in creaScena (scena.js). Senza WebGL o in calma resta l'auto in SVG. */
 import { creaScena, inchiostro, webgl, calmo, inquadra as inquadraScena, avvioPigro, collega } from './scena.js';
 
-const CREMISI = '#E5243B', NERO = '#0c0c0c', GRAFITE = '#2a2a2a', GOMMA = '#151515', CERCHIO = '#4a4a4a';
+const CREMISI = '#EE6B9B', NERO = '#0c0c0c', GRAFITE = '#2a2a2a', GOMMA = '#151515', CERCHIO = '#4a4a4a';
 const LUNGO = 2.4, ALTO = 0.5, LARGO = 1.1;  // carrozzeria
 const SOTTO = 0.25;                           // da terra al fondo della carrozzeria
 const RUOTA = 0.3, GOMMA_L = 0.22;            // raggio e larghezza delle ruote

@@ -15,7 +15,7 @@ Sito portfolio statico di Gabriele Lucia, pubblicato su GitHub Pages: <https://o
 
 - [Stack](#stack)
 - [Struttura del repository](#struttura-del-repository)
-- [Home: caricamento e muro](#home-caricamento-e-muro)
+- [Home: caricamento e laghetto](#home-caricamento-e-laghetto)
 - [Sistema di pagine](#sistema-di-pagine)
 - [Internazionalizzazione](#internazionalizzazione)
 - [Sculture di punti e movimento ridotto](#sculture-di-punti-e-movimento-ridotto)
@@ -28,9 +28,9 @@ Sito portfolio statico di Gabriele Lucia, pubblicato su GitHub Pages: <https://o
 
 | Area | Scelta |
 | --- | --- |
-| Markup, stile, script | HTML5, CSS3, JavaScript ES (vanilla), WebGL 1 senza librerie; three.js (vendorizzato in `gioco/vendor/`) per il muro della home, la pistola e il gioco |
+| Markup, stile, script | HTML5, CSS3, JavaScript ES (vanilla), WebGL 1 senza librerie; three.js (vendorizzato in `gioco/vendor/`) per il laghetto della home, la pistola e il gioco |
 | Hosting | GitHub Pages (`.nojekyll`, nessuna build Jekyll) |
-| Font | Archivo variabile con asse di larghezza (titoli a 900, larghezza 125%, e testo), Permanent Marker (scritte sul muro), Cascadia Code (metadati), self-hosted in `.woff2` |
+| Font | Archivo variabile con asse di larghezza (titoli a 900, larghezza 125%, e testo), Permanent Marker (scritte a mano), Cascadia Code (metadati), self-hosted in `.woff2` |
 | Strumenti | Python 3 (generazione e controlli, solo libreria standard), Node.js 22 in CI |
 | Accessibilità | `prefers-reduced-motion`, comando "Ferma animazioni", focus visibile, menu con focus intrappolato, ripieghi senza WebGL |
 | SEO | Metadati Person, anteprime social per pagina e lingua, `sitemap.xml`, `robots.txt` |
@@ -48,7 +48,8 @@ en/                        pagine inglesi GENERATE: non modificare a mano
 assets/
   nero/                    sistema "Nero": nero.css, nero.js, campo.js (WebGL),
                            i18n-en.js (dizionario inglese), fonts/
-  muro/                    home: caricamento, muro di mattoni (three.js), indice dei progetti
+  muro/                    home: caricamento, apertura, indice dei progetti
+  lago/                    home: il laghetto (three.js) e i suoi asset Poly Haven
   avatars/                 primi fotogrammi del Mii (-still.webp)
   work/, fuori-orario/     immagini dei progetti e di Fuori orario
   github-stats.js          contatore di commit pubblici
@@ -63,16 +64,15 @@ scripts/
 .github/workflows/site-check.yml
 ```
 
-## Home: caricamento e muro
+## Home: caricamento e laghetto
 
-La home non ha più il menu Sito/Gioco: il gioco si raggiunge dal Magazzino. Tutto sta in `assets/muro/`.
+La home non ha più il menu Sito/Gioco: il gioco si raggiunge dal Magazzino. Caricamento e apertura stanno in `assets/muro/`, il laghetto in `assets/lago/`.
 
 - **Caricamento** (`home.js`): lettere a caso che si fermano una alla volta su "oakvx", con la percentuale e la bandiera di Porto Rico (`bandiera-pr.svg`). Dura almeno 1,8 s la prima volta nella sessione (0,7 s dopo, `sessionStorage` `oakvx-carica`) e al massimo 7 s.
-- **Muro** (`muro.js`, three.js): un muro di mattoni (texture Poly Haven CC0 in `gioco/asset/texture/mattoni/`) su cui una bomboletta scrive "oakvx" seguendo i tratti delle lettere; finito il pezzo, il nome resta chiaro con contorno e ombra neri, leggibile sul rosso dei mattoni. Al primo gesto verso il basso (rotella, dito, tastiera, "Cinque progetti") il muro viene preso a martellate da dietro e crolla da solo in circa tre secondi, con lo scorrimento fermo; poi la scena viene smontata e il muro non torna.
-- **Apertura**: si vede già dai buchi; quando il muro cade il nome si assesta (scala e spaziatura), il punto rosso cade al suo posto e le righe salgono da una maschera. Nell’indice dei progetti (nomi enormi, una riga di descrizione, loghi) le lettere dei nomi scorrono su e tornano al passaggio del cursore e un’anteprima segue il mouse. Sono tutte trasformazioni: nessuna riga cambia larghezza.
-- Arrivando con un'ancora (`#lavori`) o già scorsi in basso, il muro non compare.
-- I mattoni sono due `InstancedMesh` tagliati lungo i giunti della texture; l'ambiente usa `RoomEnvironment`, copiato in `gioco/vendor/three/addons/environments/`.
-- Senza WebGL, con movimento ridotto o per i crawler resta solo l'apertura, senza muro e senza caricamento.
+- **Laghetto** (`assets/lago/lago.js`, three.js): dietro al nome c'è un laghetto visto dall'alto. L'acqua si increspa sotto il cursore (una simulazione d'onda su due texture che si alternano). Per ogni punto lo shader segue due raggi, come un ray tracing finto: quello rifratto (Snell) scende fino al fondo, più basso al centro, e prende assorbimento e caustiche (anche quelle delle onde, dalla curvatura della superficie); quello riflesso sale verso cielo, stelle, nuvole, la luna che si spezza in luccichii e le chiome degli alberi. Papere, ninfee e fiori si specchiano davvero: vengono disegnati capovolti in una texture a parte (solo su computer). Fresnel decide quanto pesa ciascun raggio; la camera è inclinata di 15° perché i riflessi si vedano. Sotto nuotano i koi (geometria e macchie fatte nel codice), che si avvicinano al cursore fermo e scappano a un clic; sopra galleggiano papere di gomma che lasciano la scia, ninfee con i fiori di loto e petali. Una papera toccata salta e dice "qua!". Lo scorrimento resta libero e il laghetto si ferma quando esce dallo schermo.
+- **Apertura**: finito il caricamento il nome si assesta (scala e spaziatura), il punto rosso cade al suo posto e le righe salgono da una maschera. Nell’indice dei progetti (nomi enormi, una riga di descrizione, loghi) le lettere dei nomi scorrono su e tornano al passaggio del cursore e un’anteprima segue il mouse. Sono tutte trasformazioni: nessuna riga cambia larghezza.
+- Asset Poly Haven (CC0) ridotti per il web in `assets/lago/`: `papera.gltf` (Rubber Duck Toy), `pervinca.gltf` (due piante di Periwinkle Plant) e `sassi.jpg` (River Small Rocks). L'ambiente delle papere usa `RoomEnvironment`, copiato in `gioco/vendor/three/addons/environments/`.
+- Con movimento ridotto o "Ferma animazioni" il laghetto è una foto ferma; senza WebGL o per i crawler resta solo l'apertura su carta, senza caricamento. Se il computer fatica, il laghetto scende da solo a risoluzione 1×.
 - Font delle scritte: Permanent Marker (`assets/muro/permanent-marker.woff2`, Apache 2.0, licenza accanto).
 
 ## Sistema di pagine

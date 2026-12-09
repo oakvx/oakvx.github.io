@@ -2188,6 +2188,11 @@ html:not(.js) .pk-stop { display: none; }
     .stile__campione-testo { font-size: 3.4rem; }
 }
 .pagina--contatti .scrivimi__elenco b { overflow-wrap: anywhere; font-size: clamp(1.4rem, 8.2vw, 3.2rem); }
+/* su telefono il nome prende tutta la riga e la nota va sotto: l'email va a capo solo prima della @ */
+@media (max-width: 600px) {
+    .pagina--contatti .scrivimi__elenco b { grid-column: 1 / -1; font-size: clamp(1.4rem, 7.4vw, 3.2rem); }
+    .pagina--contatti .scrivimi__elenco span { grid-column: 1 / -1; text-align: left; margin-top: .35rem; }
+}
 body:has(.pagina--contatti) .colophon__testa,
 body:has(.pagina--contatti) .colophon__corpo { display: none; }
 

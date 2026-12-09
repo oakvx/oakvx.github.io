@@ -303,60 +303,257 @@ function texturaOmbra() {
     return new THREE.CanvasTexture(c);
 }
 
-function texturaNinfea() {
-    const S = 256, c = document.createElement('canvas'); c.width = c.height = S;
-    const x = c.getContext('2d');
-    const gr = x.createRadialGradient(S / 2, S / 2, 4, S / 2, S / 2, S / 2);
-    gr.addColorStop(0, '#4b7d34'); gr.addColorStop(0.7, '#2f5f2a'); gr.addColorStop(0.92, '#244b22'); gr.addColorStop(1, '#5b8740');
-    x.fillStyle = gr; x.fillRect(0, 0, S, S);
-    x.strokeStyle = 'rgba(170,205,120,.22)'; x.lineWidth = 1.4;
-    for (let i = 0; i < 22; i++) {
-        const a = (i / 22) * Math.PI * 2;
-        x.beginPath(); x.moveTo(S / 2, S / 2);
-        x.quadraticCurveTo(S / 2 + Math.cos(a + 0.12) * S * 0.25, S / 2 + Math.sin(a + 0.12) * S * 0.25, S / 2 + Math.cos(a) * S * 0.49, S / 2 + Math.sin(a) * S * 0.49);
-        x.stroke();
-    }
-    const t = new THREE.CanvasTexture(c);
-    t.colorSpace = THREE.SRGBColorSpace;
-    return t;
+/* ------------------------------------------------------- ninfee vere
+   Una foglia di ninfea vista dall'alto: verde cerato e a chiazze, venature che partono dal
+   picciolo al centro e si biforcano verso il bordo, un margine rossiccio sulle foglie più
+   vecchie, qualche morso e qualche goccia d'acqua. Dalle venature viene anche il rilievo. */
+function rumore2D(seme) {
+    // valore pseudo-casuale liscio su una griglia, abbastanza per macchie e rilievi
+    const P = new Uint8Array(512);
+    for (let i = 0; i < 256; i++) P[i] = i;
+    let s = seme * 9301 + 49297;
+    const r = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+    for (let i = 255; i > 0; i--) { const j = (r() * (i + 1)) | 0; [P[i], P[j]] = [P[j], P[i]]; }
+    for (let i = 0; i < 256; i++) P[i + 256] = P[i];
+    const f = t => t * t * (3 - 2 * t);
+    return (x, y) => {
+        const X = Math.floor(x) & 255, Y = Math.floor(y) & 255, fx = x - Math.floor(x), fy = y - Math.floor(y);
+        const a = P[P[X] + Y] / 255, b = P[P[X + 1] + Y] / 255, c = P[P[X] + Y + 1] / 255, d = P[P[X + 1] + Y + 1] / 255;
+        const u = f(fx), v = f(fy);
+        return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+    };
 }
 
-function geometriaNinfea(r) {
-    const tacca = rand(0.35, 0.6);
-    const g = new THREE.CircleGeometry(r, 40, tacca / 2, Math.PI * 2 - tacca);
-    g.rotateX(-Math.PI / 2);
-    const p = g.attributes.position;
-    for (let i = 0; i < p.count; i++) {
-        const d = Math.hypot(p.getX(i), p.getZ(i)) / r;
-        p.setY(i, Math.pow(d, 6) * 0.025);
+const TIPI_NINFEA = [
+    { base: [30, 78, 26], scuro: [14, 44, 16], chiaro: [62, 112, 36], margine: [96, 34, 30], rosso: 0.3, vecchia: 0.1 },
+    { base: [26, 70, 30], scuro: [12, 38, 18], chiaro: [56, 102, 40], margine: [92, 30, 30], rosso: 0.75, vecchia: 0.15 },
+    { base: [52, 88, 28], scuro: [30, 58, 18], chiaro: [98, 124, 46], margine: [120, 80, 30], rosso: 0.45, vecchia: 0.6 },
+];
+
+function textureNinfea(tipo, seme) {
+    const S = 512, C = S / 2, R = S / 2 - 2;
+    const n = rumore2D(seme), n2 = rumore2D(seme + 17);
+    const colore = new Uint8ClampedArray(S * S * 4);
+    const alto = new Float32Array(S * S);
+    // venature: raggi dal centro che curvano un poco e si biforcano due volte
+    const vene = document.createElement('canvas'); vene.width = vene.height = S;
+    const vx = vene.getContext('2d');
+    vx.lineCap = 'round';
+    const nVene = 26 + (seme % 6);
+    const ramo = (x, y, a, lung, largo, passi, liv) => {
+        vx.lineWidth = largo;
+        vx.beginPath(); vx.moveTo(x, y);
+        for (let i = 0; i < passi; i++) {
+            a += (n(x * 0.015 + liv * 9, y * 0.015) - 0.5) * 0.05;
+            x += Math.cos(a) * lung / passi; y += Math.sin(a) * lung / passi;
+            vx.lineTo(x, y);
+            if (Math.hypot(x - C, y - C) > R * 0.97) break;
+        }
+        vx.stroke();
+        if (liv < 2 && Math.hypot(x - C, y - C) < R * 0.9) {
+            const resto = R - Math.hypot(x - C, y - C);
+            ramo(x, y, a - 0.11, resto * 1.05, largo * 0.75, 10, liv + 1);
+            ramo(x, y, a + 0.11, resto * 1.05, largo * 0.75, 10, liv + 1);
+        }
+    };
+    vx.strokeStyle = '#fff';
+    vx.filter = 'blur(1.3px)';
+    for (let i = 0; i < nVene; i++) {
+        const a = (i / nVene) * Math.PI * 2 + (n(i, 3) - 0.5) * 0.15;
+        ramo(C, C, a, R * (0.5 + n(i, 7) * 0.25), 1.7, 14, 0);
     }
+    const vd = vx.getImageData(0, 0, S, S).data;
+    // morsi sul bordo e qualche buco
+    const morsi = [];
+    for (let i = 0; i < 2 + (seme % 3); i++) morsi.push([rand(0, Math.PI * 2), rand(0.03, 0.07) * R]);
+    const buchi = [];
+    for (let i = 0; i < (seme % 4 === 0 ? 2 : 0); i++) { const a = rand(0, 6.28), d = rand(0.3, 0.75) * R; buchi.push([C + Math.cos(a) * d, C + Math.sin(a) * d, rand(3, 7)]); }
+    const gocce = [];
+    for (let i = 0; i < 3 + (seme % 4); i++) { const a = rand(0, 6.28), d = rand(0.15, 0.8) * R; gocce.push([C + Math.cos(a) * d, C + Math.sin(a) * d, rand(2.5, 6)]); }
+
+    const mix = (a, b, t) => a + (b - a) * t;
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+        const i = y * S + x, dx = x - C, dy = y - C, d = Math.hypot(dx, dy) / R, ang = Math.atan2(dy, dx);
+        let r = R * (1 + (n(ang * 3 + 10, 1.5) - 0.5) * 0.025);
+        for (const [ma, mr] of morsi) {
+            const da = Math.atan2(Math.sin(ang - ma), Math.cos(ang - ma)) * R;
+            const dentro = mr * mr - da * da;
+            if (dentro > 0) r = Math.min(r, R - Math.sqrt(dentro) * 1.1);
+        }
+        let a = Math.hypot(dx, dy) < r ? 255 : 0;
+        for (const [bx, by, br] of buchi) {
+            const q = Math.hypot(x - bx, y - by) / (br * (1 + (n(x * 0.3, y * 0.3) - 0.5) * 0.6));
+            if (q < 1) a = 0;
+        }
+        // macchie: grandi chiazze di verde chiaro e scuro, più una grana fine
+        const m = n(x * 0.012, y * 0.012) * 0.6 + n(x * 0.04, y * 0.04) * 0.3 + n2(x * 0.15, y * 0.15) * 0.1;
+        const vena = vd[i * 4] / 255;
+        let cr = mix(tipo.scuro[0], tipo.chiaro[0], m), cg = mix(tipo.scuro[1], tipo.chiaro[1], m), cb = mix(tipo.scuro[2], tipo.chiaro[2], m);
+        cr = mix(cr, tipo.base[0], 0.45); cg = mix(cg, tipo.base[1], 0.45); cb = mix(cb, tipo.base[2], 0.45);
+        // il bordo si scurisce e, sulle foglie più vecchie, arrossa o ingiallisce
+        const bordo = Math.max(0, Math.min(1, (d - 0.88) / 0.11)) * (0.5 + n2(ang * 4, 2) * 0.8);
+        const rossore = Math.min(1, bordo * tipo.rosso);
+        cr = mix(cr, tipo.margine[0], rossore); cg = mix(cg, tipo.margine[1], rossore); cb = mix(cb, tipo.margine[2], rossore);
+        // chiazze marroni sparse sulle vecchie
+        const marrone = Math.max(0, n(x * 0.05 + 40, y * 0.05) - 0.82) * 5 * tipo.vecchia;
+        cr = mix(cr, 96, marrone); cg = mix(cg, 70, marrone); cb = mix(cb, 34, marrone);
+        // venature più chiare
+        cr = mix(cr, tipo.chiaro[0] * 1.2, vena * 0.22); cg = mix(cg, tipo.chiaro[1] * 1.15, vena * 0.22); cb = mix(cb, tipo.chiaro[2] * 1.05, vena * 0.16);
+        // il punto del picciolo
+        const centro = Math.max(0, 1 - Math.hypot(dx, dy) / 7);
+        cr = mix(cr, 160, centro * 0.6); cg = mix(cg, 170, centro * 0.6); cb = mix(cb, 90, centro * 0.6);
+        // gocce d'acqua: bordo scuro, centro chiaro, un punto di luce
+        let h = -vena * 0.12 + (m - 0.5) * 0.35 + Math.pow(d, 10) * 1.2;
+        for (const [gx, gy, gr] of gocce) {
+            const q = Math.hypot(x - gx, y - gy) / gr;
+            if (q < 1) {
+                const anello = Math.pow(q, 6);
+                cr = mix(cr, cr * 0.55, anello); cg = mix(cg, cg * 0.6, anello); cb = mix(cb, cb * 0.65, anello);
+                const luce = Math.max(0, 1 - Math.hypot(x - gx + gr * 0.35, y - gy + gr * 0.35) / (gr * 0.32));
+                cr = mix(cr, 255, luce); cg = mix(cg, 255, luce); cb = mix(cb, 250, luce);
+                h += Math.sqrt(1 - q * q) * 2;
+            }
+        }
+        colore[i * 4] = cr; colore[i * 4 + 1] = cg; colore[i * 4 + 2] = cb; colore[i * 4 + 3] = a;
+        alto[i] = h;
+    }
+    const tela = document.createElement('canvas'); tela.width = tela.height = S;
+    tela.getContext('2d').putImageData(new ImageData(colore, S, S), 0, 0);
+    const mappa = new THREE.CanvasTexture(tela);
+    mappa.colorSpace = THREE.SRGBColorSpace;
+    mappa.anisotropy = 4;
+    // rilievo: normali dalle differenze di altezza
+    const nor = new Uint8ClampedArray(S * S * 4);
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+        const i = y * S + x;
+        const sx = alto[y * S + Math.min(S - 1, x + 1)] - alto[y * S + Math.max(0, x - 1)];
+        const sy = alto[Math.min(S - 1, y + 1) * S + x] - alto[Math.max(0, y - 1) * S + x];
+        const k = 1.6, l = Math.hypot(sx * k, sy * k, 1);
+        nor[i * 4] = (-sx * k / l * 0.5 + 0.5) * 255;
+        nor[i * 4 + 1] = (sy * k / l * 0.5 + 0.5) * 255;
+        nor[i * 4 + 2] = (1 / l * 0.5 + 0.5) * 255;
+        nor[i * 4 + 3] = 255;
+    }
+    const telaN = document.createElement('canvas'); telaN.width = telaN.height = S;
+    telaN.getContext('2d').putImageData(new ImageData(nor, S, S), 0, 0);
+    const normali = new THREE.CanvasTexture(telaN);
+    return new THREE.MeshStandardMaterial({
+        map: mappa, normalMap: normali, normalScale: new THREE.Vector2(0.9, 0.9),
+        color: '#c4c4c4', alphaTest: 0.5, roughness: 0.48, metalness: 0, side: THREE.DoubleSide, envMapIntensity: 0.6,
+    });
+}
+
+/* la foglia: un disco con il taglio fino al centro, il bordo appena rialzato e ondulato */
+function geometriaNinfea(r) {
+    const tacca = rand(0.12, 0.26), inizio = rand(0, Math.PI * 2), giri = 72, anelli = 10;
+    const pos = [], uv = [], idx = [];
+    const seme = rand(0, 100);
+    for (let j = 0; j <= anelli; j++) {
+        const d = j / anelli;
+        for (let i = 0; i <= giri; i++) {
+            // l'apertura del taglio si stringe verso il centro
+            const t = i / giri, ap = tacca * Math.pow(d, 0.5);
+            const a = inizio + ap / 2 + t * (Math.PI * 2 - ap);
+            const onda = 1 + Math.sin(a * 5 + seme) * 0.012 + Math.sin(a * 11 + seme * 2) * 0.006;
+            const x = Math.cos(a) * d * r * onda, z = Math.sin(a) * d * r * onda;
+            const y = Math.pow(d, 7) * r * 0.08 + Math.sin(a * 3 + seme) * Math.pow(d, 3) * r * 0.012;
+            pos.push(x, y, z);
+            uv.push(0.5 + Math.cos(a) * d * 0.5 * onda, 0.5 - Math.sin(a) * d * 0.5 * onda);
+        }
+    }
+    for (let j = 0; j < anelli; j++) for (let i = 0; i < giri; i++) {
+        const a = j * (giri + 1) + i, b = a + giri + 1;
+        idx.push(a, b, a + 1, a + 1, b, b + 1);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    g.setIndex(idx);
     g.computeVertexNormals();
     return g;
 }
 
-function fiorDiLoto() {
+/* il fiore di ninfea: sepali verdi e rosati sotto, poi corone di petali appuntiti
+   sempre più dritti verso il centro, e un ciuffo di stami gialli */
+function geometriaPetalo(lung, largo, coppa, piega, punta, base) {
+    const g = new THREE.PlaneGeometry(1, 1, 6, 10);
+    const p = g.attributes.position, col = [];
+    for (let i = 0; i < p.count; i++) {
+        const u = p.getX(i) + 0.5, v = p.getY(i) + 0.5;         // u attraverso, v lungo il petalo
+        const w = Math.pow(Math.sin(Math.PI * Math.min(1, v * 0.92 + 0.04)), 0.75) * (1 - v * 0.35) * largo;
+        const x = (u - 0.5) * w;
+        const along = v * lung;
+        // la coppa trasversale e la piega che porta la punta verso l'alto
+        const y = Math.pow((u - 0.5) * 2, 2) * coppa * w + Math.pow(v, 2) * piega * lung;
+        p.setXYZ(i, along, y, x);
+        const k = Math.pow(v, 1.6);
+        col.push(base[0] + (punta[0] - base[0]) * k, base[1] + (punta[1] - base[1]) * k, base[2] + (punta[2] - base[2]) * k);
+    }
+    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    g.computeVertexNormals();
+    return g;
+}
+
+const TINTE_FIORE = [
+    { base: [1, 0.97, 0.9], punta: [0.95, 0.55, 0.72] },
+    { base: [0.98, 0.78, 0.86], punta: [0.86, 0.32, 0.55] },
+    { base: [1, 0.99, 0.95], punta: [0.98, 0.92, 0.9] },
+];
+
+function fioreDiNinfea(tinta) {
     const fiore = new THREE.Group();
-    const petalo = new THREE.SphereGeometry(1, 14, 8);
-    petalo.scale(0.1, 0.025, 0.045);
-    petalo.translate(0.09, 0, 0);
-    const fuori = new THREE.MeshStandardMaterial({ color: '#f3a6c4', roughness: 0.55 });
-    const dentro = new THREE.MeshStandardMaterial({ color: '#fde2ec', roughness: 0.5 });
-    const anello = (n, mat, alza, scala, giro) => {
+    const lin = c => c.map(v => Math.pow(v, 2.2));
+    const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, side: THREE.DoubleSide, emissive: '#3a1a24', emissiveIntensity: 0.25 });
+    const corona = (n, lung, largo, alza, coppa, giro, base, punta) => {
         for (let i = 0; i < n; i++) {
-            const m = new THREE.Mesh(petalo, mat);
+            const m = new THREE.Mesh(geometriaPetalo(lung * rand(0.92, 1.06), largo, coppa, 0.12, lin(punta), lin(base)), mat);
             const piv = new THREE.Group();
-            piv.rotation.y = (i / n) * Math.PI * 2 + giro;
-            m.rotation.z = alza;
-            m.scale.setScalar(scala);
+            piv.rotation.y = (i / n) * Math.PI * 2 + giro + rand(-0.05, 0.05);
+            m.rotation.z = alza + rand(-0.06, 0.06);
             piv.add(m); fiore.add(piv);
         }
     };
-    anello(9, fuori, 0.35, 1, 0);
-    anello(7, dentro, 0.8, 0.78, 0.3);
-    const cuore = new THREE.Mesh(new THREE.SphereGeometry(0.035, 12, 8), new THREE.MeshStandardMaterial({ color: '#f2c230', roughness: 0.6 }));
-    cuore.position.y = 0.03;
+    // sepali: più scuri fuori, quasi distesi sull'acqua
+    corona(4, 0.2, 0.075, 0.08, 0.25, 0.4, [0.35, 0.45, 0.22], [0.55, 0.42, 0.4]);
+    corona(9, 0.2, 0.068, 0.22, 0.35, 0, tinta.base, tinta.punta);
+    corona(9, 0.18, 0.062, 0.5, 0.4, 0.35, tinta.base, tinta.punta);
+    corona(8, 0.15, 0.055, 0.85, 0.45, 0.1, tinta.base, tinta.punta);
+    corona(6, 0.11, 0.045, 1.15, 0.5, 0.5, [1, 0.95, 0.75], tinta.punta);
+    // stami: tanti bastoncini gialli piegati verso l'interno, con la punta più chiara
+    const stame = new THREE.CylinderGeometry(0.0035, 0.005, 0.07, 4).translate(0, 0.035, 0);
+    const stami = new THREE.InstancedMesh(stame, new THREE.MeshStandardMaterial({ color: '#f2b52a', roughness: 0.7, emissive: '#5a3a00', emissiveIntensity: 0.3 }), 34);
+    const o = new THREE.Object3D();
+    for (let i = 0; i < 34; i++) {
+        const a = i * 2.399, rr = 0.012 + (i % 3) * 0.008;
+        o.position.set(Math.cos(a) * rr, 0, Math.sin(a) * rr);
+        o.rotation.set(0, -a, 0);
+        o.rotateZ(-0.35 - (i % 3) * 0.15);
+        o.updateMatrix();
+        stami.setMatrixAt(i, o.matrix);
+    }
+    fiore.add(stami);
+    const cuore = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.022, 0.02, 14), new THREE.MeshStandardMaterial({ color: '#e7c64a', roughness: 0.8 }));
+    cuore.position.y = 0.01;
     fiore.add(cuore);
     return fiore;
+}
+
+/* un bocciolo chiuso, appuntito, che spunta dall'acqua */
+function bocciolo(tinta) {
+    const g = new THREE.SphereGeometry(0.05, 14, 10);
+    const p = g.attributes.position, col = [];
+    const lin = c => c.map(v => Math.pow(v, 2.2));
+    const b = lin([0.35, 0.48, 0.22]), t = lin(tinta.punta);
+    for (let i = 0; i < p.count; i++) {
+        let y = p.getY(i) / 0.05;
+        const s = y > 0 ? 1 - Math.pow(y, 1.5) * 0.75 : 1;
+        p.setXYZ(i, p.getX(i) * s * 0.8, (y > 0 ? y * 2.2 : y * 0.6) * 0.05 + 0.02, p.getZ(i) * s * 0.8);
+        const k = Math.max(0, Math.min(1, (y + 0.2) / 1.2));
+        col.push(b[0] + (t[0] - b[0]) * k, b[1] + (t[1] - b[1]) * k, b[2] + (t[2] - b[2]) * k);
+    }
+    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    g.computeVertexNormals();
+    return new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5 }));
 }
 
 /* =============================================================== montaggio */
@@ -467,19 +664,34 @@ export function mount(canvas, opts = {}) {
         pesci[i].voglia = pesci[i].ang;
     }
 
-    /* ------------------------------------------------ ninfee e loti */
-    const ninfeaTex = texturaNinfea();
-    const ninfeaMat = new THREE.MeshStandardMaterial({ map: ninfeaTex, roughness: 0.45, side: THREE.DoubleSide, envMapIntensity: 0.6 });
+    /* ------------------------------------------------ ninfee e fiori */
+    // tre tipi di foglia (giovane, con il bordo rosso, vecchia), ciascuno con la sua texture
+    const matNinfee = TIPI_NINFEA.map((t, i) => textureNinfea(t, i * 7 + 3));
     const ninfee = [];
-    const nNinfee = lite ? 5 : 8;
-    for (let i = 0; i < nNinfee; i++) {
-        const r = rand(0.28, 0.48);
-        const m = new THREE.Mesh(geometriaNinfea(r), ninfeaMat);
-        const g = new THREE.Group();
-        g.add(m);
-        if (i % 3 === 0) { const f = fiorDiLoto(); f.scale.setScalar(r * 2.2); f.position.set(rand(-0.1, 0.1) * r, 0.01, rand(-0.1, 0.1) * r); g.add(f); }
-        galleggianti.add(g);
-        ninfee.push({ g, r, ux: rand(-1, 1), uz: rand(-1, 1), x: 0, z: 0, rot: rand(0, 6.28), vr: rand(-0.04, 0.04), ombra: ombra(r * 2.2, 0.28) });
+    // a gruppi, come crescono davvero: qualche colonia vicino ai bordi
+    const nColonie = lite ? 3 : 4, perColonia = lite ? 3 : 4;
+    for (let c = 0; c < nColonie; c++) {
+        const cu = [rand(-1, 1), rand(-1, 1)];
+        for (let k = 0; k < perColonia; k++) {
+            const r = k === 0 ? rand(0.36, 0.46) : rand(0.2, 0.36);
+            const m = new THREE.Mesh(geometriaNinfea(r), matNinfee[(c + k) % matNinfee.length]);
+            const g = new THREE.Group();
+            g.add(m);
+            const tinta = TINTE_FIORE[(c + k) % TINTE_FIORE.length];
+            if (k === 0 || (k === 2 && c % 2)) {
+                const f = fioreDiNinfea(tinta);
+                f.scale.setScalar(r * 1.9);
+                f.position.set(rand(-0.15, 0.15) * r, 0.012, rand(-0.15, 0.15) * r);
+                g.add(f);
+            } else if (k === 1 && c % 2 === 0) {
+                const b = bocciolo(tinta);
+                b.position.set(r * 1.15, 0, 0);
+                b.scale.setScalar(r * 2.4);
+                g.add(b);
+            }
+            galleggianti.add(g);
+            ninfee.push({ g, r, ux: Math.max(-1, Math.min(1, cu[0] + rand(-0.18, 0.18))), uz: Math.max(-1, Math.min(1, cu[1] + rand(-0.2, 0.2))), x: 0, z: 0, rot: rand(0, 6.28), vr: rand(-0.03, 0.03), ombra: ombra(r * 2.2, 0.3) });
+        }
     }
 
     /* ------------------------------------------------------ petali */
@@ -570,7 +782,7 @@ export function mount(canvas, opts = {}) {
             sotto: { value: null }, sim: { value: null }, ris: { value: new THREE.Vector2() }, simPx: { value: new THREE.Vector2() },
             rett: { value: new THREE.Vector4() }, t: { value: 0 }, haSim: { value: galleggia ? 1 : 0 },
             lampada: { value: luce }, bagliore: { value: new THREE.Vector3() }, raggioBagliore: { value: 2 },
-            riflessi: { value: null }, haRiflessi: { value: lite ? 0 : 1 }, fondoY: { value: FONDO },
+            riflessi: { value: null }, haRiflessi: { value: lite || opts.riflessi === false ? 0 : 1 }, fondoY: { value: FONDO },
             cella: { value: 0.05 }, foglie: { value: 1 }, vasca: { value: new THREE.Vector2(1, 1) }, vp: { value: new THREE.Matrix4() }
         },
         vertexShader: ACQUA_VERT, fragmentShader: ACQUA_FRAG
@@ -591,7 +803,7 @@ export function mount(canvas, opts = {}) {
         rtSotto = new THREE.WebGLRenderTarget(Math.round(W * dpr * 0.6), Math.round(Hh * dpr * 0.6), { type: tipoRT });
         acquaMat.uniforms.sotto.value = rtSotto.texture;
         rtRiflessi?.dispose(); rtRiflessi = null;
-        if (!lite) {
+        if (!lite && opts.riflessi !== false) {
             rtRiflessi = new THREE.WebGLRenderTarget(Math.round(W * dpr * 0.5), Math.round(Hh * dpr * 0.5), { type: tipoRT });
             acquaMat.uniforms.riflessi.value = rtRiflessi.texture;
         }
@@ -632,7 +844,7 @@ export function mount(canvas, opts = {}) {
         // nessuna sopra l'altra
         for (let k = 0; k < 20; k++) for (const a of ninfee) for (const b of ninfee) {
             if (a === b) continue;
-            const dx = a.x - b.x, dz = a.z - b.z, d = Math.hypot(dx, dz) || 0.01, min = a.r + b.r + 0.15;
+            const dx = a.x - b.x, dz = a.z - b.z, d = Math.hypot(dx, dz) || 0.01, min = a.r + b.r + 0.01;
             if (d < min) { a.x += dx / d * (min - d) * 0.5; a.z += dz / d * (min - d) * 0.5; }
         }
         for (const p of datiPetali) { p.x = p.ux * hx; p.z = p.uz * hz; }
@@ -681,7 +893,8 @@ export function mount(canvas, opts = {}) {
         ray.setFromCamera(ndc, camera);
         return ray.ray.intersectPlane(piano, punto) ? [punto.x, punto.z] : null;
     }
-    const host = opts.host || canvas;
+    // chi ascolta il cursore: la pagina intera quando il laghetto fa da sfondo
+    const host = opts.eventi || opts.host || canvas;
     const muovi = e => {
         if (e.pointerType === 'touch') return;
         const m = mondo(e.clientX, e.clientY);
@@ -700,7 +913,7 @@ export function mount(canvas, opts = {}) {
     };
     const esci = () => { cursore.attivo = false; };
     const tocca = e => {
-        if (e.button > 0 || e.target.closest?.('a, button')) return;
+        if (e.button > 0 || e.target.closest?.('a, button, input, textarea, select, label, summary, [contenteditable], [role="button"], .indice')) return;
         const m = mondo(e.clientX, e.clientY);
         if (!m) return;
         const [x, z] = m;
@@ -888,12 +1101,13 @@ export function mount(canvas, opts = {}) {
     }
 
     const cc = new THREE.Color();
+    let usaRiflessi = opts.riflessi !== false;
     function disegna() {
         acquaMat.uniforms.sim.value = simA ? simA.texture : null;
         acquaMat.uniforms.t.value = ora;
         renderer.setRenderTarget(rtSotto);
         renderer.render(sotto, camera);
-        if (rtRiflessi) {
+        if (rtRiflessi && usaRiflessi) {
             // papere, ninfee e fiori capovolti sotto il pelo dell'acqua: il loro riflesso
             const colore = renderer.getClearColor(cc), alfa = renderer.getClearAlpha();
             acqua.visible = false;
@@ -913,6 +1127,7 @@ export function mount(canvas, opts = {}) {
     const campioni = [];
     let alleggerito = false;
     let fermo = !!opts.still, pausa = false, via = false, raf = 0, prima = 0, accumulo = 0, partito = false;
+    let minimo = 0, scorso = 0;   // sotto il velo bastano 30 fotogrammi al secondo
     function aggiorna(dt) {
         aggiornaPesci(dt);
         aggiornaPapere(dt);
@@ -922,6 +1137,8 @@ export function mount(canvas, opts = {}) {
     function giro(tms) {
         raf = 0;
         if (via || pausa || fermo) return;
+        if (minimo && prima && tms - scorso < minimo - 2) { raf = requestAnimationFrame(giro); return; }
+        scorso = tms;
         const dt = Math.min(0.05, prima ? (tms - prima) / 1000 : 0.016);
         prima = tms;
         // se il computer fatica, si disegna a risoluzione più bassa (una volta sola)
@@ -967,6 +1184,8 @@ export function mount(canvas, opts = {}) {
         start() { partito = true; if (fermo) disegnaSeFermo(); else riparti(); },
         resize,
         pause(si) { pausa = !!si; if (!pausa) riparti(); },
+        fps(n) { minimo = n ? 1000 / n : 0; },
+        riflessi(si) { usaRiflessi = !!si; acquaMat.uniforms.haRiflessi.value = si && rtRiflessi ? 1 : 0; },
         still(si) { fermo = !!si; if (fermo) { cancelAnimationFrame(raf); raf = 0; disegnaSeFermo(); } else riparti(); },
         dispose() {
             via = true;

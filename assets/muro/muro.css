@@ -43,33 +43,13 @@
     height: 100vh; height: 100svh;
     overflow: hidden;
 }
-.muro__tela {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%;
-    display: none;
-}
-.muro--vivo .muro__tela { display: block; }
 
-/* Laghetto: la tela sta sotto il testo, che diventa chiaro sull'acqua */
-.muro--lago { --carta: #0B1A20; --inchiostro: #F2EEE4; }
-.muro--lago .muro__tela { z-index: 0; touch-action: pan-y; }
+/* Laghetto: l'acqua è lo sfondo fisso del sito (sfondo.js), qui si vede senza velo */
+.muro--lago { --carta: transparent; --inchiostro: #F2EEE4; }
 .muro--lago .muro__dietro { z-index: 1; pointer-events: none; text-shadow: 0 2px 22px rgb(2 12 18 / .6); }
 .muro--lago .muro__dietro a { pointer-events: auto; }
 .muro--lago .muro__chi { color: rgb(242 238 228 / .8); }
 .muro--lago .muro__frase em { text-shadow: none; }
-.lago__qua {
-    position: absolute; z-index: 2;
-    font: 400 clamp(1.3rem, 2.4vw, 2rem)/1 "Muro Marker", cursive;
-    color: #FFE36A; text-shadow: 0 2px 6px rgb(2 12 18 / .7);
-    pointer-events: none;
-    animation: lago-qua 1.25s cubic-bezier(.16, 1, .3, 1) forwards;
-}
-@keyframes lago-qua {
-    from { opacity: 0; transform: translate(-50%, -60%) rotate(-8deg) scale(.6); }
-    20% { opacity: 1; transform: translate(-50%, -140%) rotate(-4deg) scale(1); }
-    to { opacity: 0; transform: translate(-50%, -260%) rotate(3deg) scale(1); }
-}
-
 /* --------------------------------------------------------------------------
    Apertura che entra quando il muro cade: il nome si assesta (scala e spaziatura),
    il punto rosso cade al suo posto, le righe salgono da una maschera.
@@ -110,7 +90,7 @@
     letter-spacing: -.055em;
     white-space: nowrap;
 }
-.muro__titolo .cremisi { color: var(--cremisi); }
+.muro__titolo .cremisi { color: var(--loto); }
 .muro__piede {
     display: grid; grid-template-columns: 1.3fr 1fr auto;
     gap: clamp(1.2rem, 4vw, 3rem);
@@ -127,7 +107,7 @@
     font: 900 .9rem/1 var(--sans); font-stretch: 125%;
     letter-spacing: .08em; text-transform: uppercase;
 }
-.muro__giu:hover { color: var(--cremisi); }
+.muro__giu:hover { color: var(--loto); }
 .muro a:focus-visible { outline-color: var(--inchiostro); }
 @media (max-width: 820px) {
     .muro__piede { grid-template-columns: 1fr; gap: 1rem; }
@@ -169,7 +149,7 @@
 }
 .progetto__link::before {
     content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
-    background: var(--cremisi); transform: scaleX(0); transform-origin: right;
+    background: var(--loto); transform: scaleX(0); transform-origin: right;
     transition: transform .9s cubic-bezier(.16, 1, .3, 1);
 }
 .progetto__link:hover::before, .progetto__link:focus-visible::before { transform: scaleX(1); transform-origin: left; }
@@ -184,13 +164,13 @@
 .progetto__area {
     font: 900 .7rem/1 var(--sans); font-stretch: 125%;
     letter-spacing: .06em; text-transform: uppercase;
-    background: var(--cremisi); color: #fff;
+    background: var(--loto); color: #fff;
     padding: .42rem .55rem; transform: rotate(-2deg);
 }
 .progetto__desc { color: var(--bianco-60); font-size: .95rem; line-height: 1.45; transition: color .4s; }
 .progetto__link:hover .progetto__desc { color: var(--bianco); }
 .progetto__freccia { justify-self: end; width: 1.1rem; height: 1.1rem; transition: transform .6s cubic-bezier(.16, 1, .3, 1), color .3s; }
-.progetto__link:hover .progetto__freccia { transform: translate(.2rem, -.2rem); color: var(--cremisi-testo); }
+.progetto__link:hover .progetto__freccia { transform: translate(.2rem, -.2rem); color: var(--loto-testo); }
 
 /* loghi: piccoli e bianchi, senza riquadri; prendono il colore del marchio al passaggio */
 .progetto__stack { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .8rem; margin-top: .15rem; }
@@ -284,7 +264,7 @@
 /* nomi dei progetti: ogni lettera scorre su e torna, una dopo l'altra */
 .rullo { display: inline-block; clip-path: inset(-.08em -.2em -.14em); vertical-align: top; }
 .rullo__in { display: inline-block; position: relative; transition: transform .55s cubic-bezier(.65, 0, .35, 1); transition-delay: calc(var(--i) * 28ms); }
-.rullo__in::after { content: attr(data-c); position: absolute; left: 0; top: 130%; color: var(--cremisi-testo); }
+.rullo__in::after { content: attr(data-c); position: absolute; left: 0; top: 130%; color: var(--loto-testo); }
 .progetto__link:hover .rullo__in, .progetto__link:focus-visible .rullo__in { transform: translateY(-130%); }
 .calm .rullo__in { transition: none; }
 .calm .progetto__link:hover .rullo__in { transform: none; }

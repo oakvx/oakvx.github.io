@@ -101,8 +101,8 @@ SEO_NUOVE = {
                   'Services: websites, software and graphics | Gabriele Lucia', 'What Gabriele Lucia, a developer in Sassuolo, Italy, does for the people who write to him: websites, software and backend, graphics, IT support.', 'servizi'),
     '/sicurezza/': ('Sicurezza | Gabriele Lucia (oakvx)', 'Come Gabriele Lucia tratta dati e sicurezza nei suoi progetti, con le prove dal codice, e cosa non promette.',
                     'Security | Gabriele Lucia (oakvx)', 'How Gabriele Lucia handles data and security in his projects, with evidence from the code, and what he does not promise.', 'sicurezza'),
-    '/stile/': ('Stile: la guida grafica del sito | Gabriele Lucia', 'La guida grafica di questo sito: palette nero e cremisi, caratteri Fraunces, Archivo e Cascadia Code, griglia, componenti e movimento.',
-                'Style: the design guide of this site | Gabriele Lucia', 'The style guide of this site: a black and crimson palette, Fraunces, Archivo and Cascadia Code type, grid, components and motion.', 'stile'),
+    '/stile/': ('Stile: la guida grafica del sito | Gabriele Lucia', 'La guida grafica di questo sito: palette nera e rosa ninfea, caratteri Fraunces, Archivo e Cascadia Code, griglia, componenti e movimento.',
+                'Style: the design guide of this site | Gabriele Lucia', 'The style guide of this site: a black and water-lily pink palette, Fraunces, Archivo and Cascadia Code type, grid, components and motion.', 'stile'),
     '/magazzino/blackjack/': ('Blackjack online gratis con gettoni finti | oakvx', 'Blackjack gratis nel browser contro il banco, con gettoni finti: sei mazzi, il banco sta su 17, il blackjack paga 3 a 2.',
                     'Free online blackjack with fake chips | oakvx', 'Free blackjack in the browser against the dealer, with fake chips: six decks, dealer stands on 17, blackjack pays 3 to 2.', 'blackjack'),
     '/magazzino/briscola/': ('Briscola online gratis contro il computer | oakvx', 'Gioca a briscola online gratis con le carte siciliane, uno contro il computer: 120 punti in palio, vince chi ne fa più di 60. Senza registrarsi.',
@@ -356,6 +356,8 @@ def main():
         # cursori condivisi: ultimo modulo, dopo gli extra; non nelle pagine dei giochi (il modulo ci esce comunque)
         if not re.match(r'^/magazzino/[^/]+/', route):
             scripts.append(f'<script type="module" src="{a}nero/cursori.js"></script>')
+            # il laghetto di sfondo: ovunque tranne ai tavoli dei giochi, che hanno già il loro panno
+            scripts.append(f'<script type="module" src="{a}lago/sfondo.js"></script>')
         head = f"""<!doctype html>
 <html lang="it" data-lang-en-url="{en_url}">
 <head>

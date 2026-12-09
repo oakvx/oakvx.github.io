@@ -7,7 +7,7 @@
     const FERMO = 1200;      // ms senza movimento prima di spegnere il ciclo
     const ALFA_MAX = .55;
     const LARGO = 6, STRETTO = .5;
-    const COLORE = '229 36 59';
+    const COLORE = '238 107 155';
 
     /* tiene i punti non scaduti, dal più vecchio al più nuovo, con opacità a ∈ (0, 1] */
     function punti(storia, ora, durata) {

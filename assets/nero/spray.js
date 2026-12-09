@@ -58,7 +58,7 @@
             const visibili = righe.slice(-Math.max(1, Math.floor((h - 24) / alt)));
             visibili.forEach((r, k) => mc.fillText(r, 16, 24 + corpo + k * alt));
             const px = mc.getImageData(0, 0, w, h).data;
-            const colore = getComputedStyle(radice).getPropertyValue('--cremisi').trim() || '#E5243B';
+            const colore = getComputedStyle(radice).getPropertyValue('--loto').trim() || '#EE6B9B';
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             ctx.fillStyle = colore;
             const passo = 3;

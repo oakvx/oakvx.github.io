@@ -1,22 +1,16 @@
 /* Home: caricamento con le lettere che si compongono in "oakvx", poi il laghetto.
-   Dietro al nome c'è un laghetto visto dall'alto (assets/lago/lago.js): l'acqua si increspa
-   sotto il cursore, i koi nuotano, le papere galleggiano. Lo scorrimento resta libero.
+   Dietro al nome c'è il laghetto visto dall'alto (assets/lago/lago.js), lo stesso che fa da
+   sfondo a tutto il sito (assets/lago/sfondo.js): qui è pulito, scorrendo si vela di scuro.
+   L'acqua si increspa sotto il cursore, i koi nuotano, le papere galleggiano.
    Con il movimento ridotto il laghetto è una foto ferma; senza WebGL o per i crawler resta
    solo l'apertura su carta. */
-import { mount } from '../lago/lago.js';
+import { sfondo } from '../lago/sfondo.js';
 
 const root = document.documentElement;
 const sec = document.querySelector('[data-muro]');
 const carica = document.querySelector('[data-carica]');
 const calm = () => root.classList.contains('calm');
 const bot = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);
-
-function webgl() {
-    try {
-        const c = document.createElement('canvas');
-        return !!(c.getContext('webgl2') || c.getContext('webgl'));
-    } catch { return false; }
-}
 
 /* lettere a caso che si fermano una alla volta sul nome */
 function caricamento(pronto) {
@@ -131,24 +125,12 @@ function semplice() {
 function avvia() {
     rulli();
     anteprime();
-    if (!sec || bot || !webgl()) return semplice();
-    const tela = sec.querySelector('[data-muro-tela]');
+    if (!sec || bot) return semplice();
     const guida = sec.querySelector('[data-muro-guida]');
-    const telefono = matchMedia('(max-width: 820px), (pointer: coarse)').matches;
-    let ctl = null, pronto = false;
-    try {
-        ctl = mount(tela, {
-            host: sec,
-            width: innerWidth, height: innerHeight,
-            lite: telefono,
-            still: calm(),
-            maxDpr: telefono ? 1.5 : 1.75,
-            onReady: () => { pronto = true; },
-        });
-    } catch (e) {
-        console.warn('lago: niente WebGL', e);
-        return semplice();
-    }
+    let pronto = false;
+    const lago = sfondo({ home: true, onReady: () => { pronto = true; } });
+    if (!lago) return semplice();
+    const { ctl } = lago;
     muroSu = true; chiaro();
     sec.classList.add('muro--vivo', 'muro--lago', 'muro--attesa');
     caricamento(() => pronto).then(() => {
@@ -162,13 +144,15 @@ function avvia() {
         setTimeout(basta, 9000);
     });
 
-    // fuori schermo o in un'altra scheda il laghetto si ferma
-    let visibile = true;
-    const ferma = () => ctl.pause(!visibile || document.hidden);
-    new IntersectionObserver(([v]) => { visibile = v.isIntersecting; ferma(); }).observe(sec);
-    document.addEventListener('visibilitychange', ferma);
-    addEventListener('resize', () => ctl.resize(innerWidth, innerHeight));
-    addEventListener('nero:movimento', () => ctl.still(calm()));
+    // scorrendo oltre l'apertura il laghetto si vela, come nelle altre pagine
+    let giro = 0;
+    const vela = () => {
+        giro = 0;
+        const k = Math.min(1, Math.max(0, scrollY / (sec.offsetHeight * 0.85)));
+        lago.velo(k * k * (3 - 2 * k) * 0.8);
+    };
+    addEventListener('scroll', () => { if (!giro) giro = requestAnimationFrame(vela); }, { passive: true });
+    vela();
 }
 
 avvia();

@@ -67,8 +67,8 @@
         const colori = {
             linea: colore(box, '--bianco-40', 'rgba(232,230,225,.55)'),
             nodo: colore(box, '--bianco-40', 'rgba(232,230,225,.55)'),
-            punto: colore(box, '--cremisi', '#E5243B'),
-            accento: colore(box, '--cremisi', '#E5243B'),
+            punto: colore(box, '--loto', '#EE6B9B'),
+            accento: colore(box, '--loto', '#EE6B9B'),
             sfondo: 'rgba(5,5,5,1)'
         };
         let w = 0, h = 0, t = 0, ultimo = 0, raf = 0, visibile = true;

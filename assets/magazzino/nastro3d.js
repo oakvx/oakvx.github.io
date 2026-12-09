@@ -4,7 +4,7 @@
    Chi la chiama (scopa.js) tiene il nastro CSS come riserva: senza WebGL o con la modalità calma. */
 import * as THREE from 'three';
 
-const ROSSO = { alto: '#e3223f', medio: '#c8102e', basso: '#8f0a20', coda: '#7a0819', ombra: '#5e0614' };
+const ROSSO = { alto: '#EE6B9B', medio: '#c8102e', basso: '#8f0a20', coda: '#7a0819', ombra: '#5e0614' };
 const NERO = { alto: '#33373f', medio: '#22252b', basso: '#121418', coda: '#0b0c0f', ombra: '#000000' };
 const ORO = '#d8b45a';
 
@@ -97,7 +97,7 @@ export async function festa3d({ mia, titolo = 'Scopa!', sotto }) {
     const misura = () => Math.min(1.3, visibile().w * .94 / (LUNGO + 1.2));
 
     // coriandoli: quadratini e listelle che esplodono dal centro e poi cadono girando
-    const N = 180, colori = mia ? ['#c8102e', '#d8b45a', '#f4f1ea', '#1f6f3f', '#e3223f'] : ['#d8b45a', '#f4f1ea', '#5a5f69', '#2b2f36', '#c8102e'];
+    const N = 180, colori = mia ? ['#c8102e', '#d8b45a', '#f4f1ea', '#1f6f3f', '#EE6B9B'] : ['#d8b45a', '#f4f1ea', '#5a5f69', '#2b2f36', '#c8102e'];
     const cori = new THREE.InstancedMesh(new THREE.PlaneGeometry(.09, .15), new THREE.MeshStandardMaterial({ roughness: .5, metalness: .25, side: THREE.DoubleSide }), N);
     const P = Array.from({ length: N }, (_, i) => {
         const ang = Math.random() * Math.PI * 2, forza = 2.5 + Math.random() * 4.5;

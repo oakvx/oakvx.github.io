@@ -9,7 +9,7 @@
    lo copre il lucchetto si spegne, il testo resta sempre davanti e leggibile. */
 import { creaScena, inchiostro, webgl, calmo, inquadra as inquadraScena, avvioPigro, collega } from './scena.js';
 
-const CREMISI = '#E5243B', GRAFITE = '#4a4a4a', BUCO = '#0c0c0c';
+const CREMISI = '#EE6B9B', GRAFITE = '#4a4a4a', BUCO = '#0c0c0c';
 const LARGO = 1.5, ALTO = 1.2, FONDO = 0.56, SMUSSO = 0.09;  // corpo
 const R = 0.47, TUBO = 0.105;          // arco: raggio della curva e del tubo
 const FUORI = 0.44;                    // gambe sopra il corpo, ad arco chiuso

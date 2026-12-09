@@ -5,7 +5,7 @@
    Senza WebGL non parte e resta la versione piatta in CSS. */
 import { creaScena, inchiostro, webgl, calmo } from '../nero/scena.js';
 
-const NERO = '#050505', VINILE = '#161616', CREMISI = '#E5243B', CREMA = '#e8e6e1', GRAFITE = '#3a3a3a';
+const NERO = '#050505', VINILE = '#161616', CREMISI = '#EE6B9B', CREMA = '#e8e6e1', GRAFITE = '#3a3a3a';
 const SPESSORE = 0.045, GIRO = 1.05, PUNTATORE = 0.12;
 const LATO = 1024;
 

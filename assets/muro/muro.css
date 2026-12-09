@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Home: caricamento, muro di mattoni e indice dei progetti.
+   Home: caricamento, laghetto dietro al nome e indice dei progetti.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -49,8 +49,26 @@
     display: none;
 }
 .muro--vivo .muro__tela { display: block; }
-.muro__tela { transition: opacity .7s cubic-bezier(.4, 0, .2, 1); }
-.muro--crollato .muro__tela { opacity: 0; }
+
+/* Laghetto: la tela sta sotto il testo, che diventa chiaro sull'acqua */
+.muro--lago { --carta: #0B1A20; --inchiostro: #F2EEE4; }
+.muro--lago .muro__tela { z-index: 0; touch-action: pan-y; }
+.muro--lago .muro__dietro { z-index: 1; pointer-events: none; text-shadow: 0 2px 22px rgb(2 12 18 / .6); }
+.muro--lago .muro__dietro a { pointer-events: auto; }
+.muro--lago .muro__chi { color: rgb(242 238 228 / .8); }
+.muro--lago .muro__frase em { text-shadow: none; }
+.lago__qua {
+    position: absolute; z-index: 2;
+    font: 400 clamp(1.3rem, 2.4vw, 2rem)/1 "Muro Marker", cursive;
+    color: #FFE36A; text-shadow: 0 2px 6px rgb(2 12 18 / .7);
+    pointer-events: none;
+    animation: lago-qua 1.25s cubic-bezier(.16, 1, .3, 1) forwards;
+}
+@keyframes lago-qua {
+    from { opacity: 0; transform: translate(-50%, -60%) rotate(-8deg) scale(.6); }
+    20% { opacity: 1; transform: translate(-50%, -140%) rotate(-4deg) scale(1); }
+    to { opacity: 0; transform: translate(-50%, -260%) rotate(3deg) scale(1); }
+}
 
 /* --------------------------------------------------------------------------
    Apertura che entra quando il muro cade: il nome si assesta (scala e spaziatura),
@@ -117,17 +135,14 @@
 }
 
 .muro__guida {
-    position: absolute; left: var(--bordo); bottom: clamp(1.2rem, 4vh, 2rem);
-    display: grid; gap: .6rem; width: min(16rem, 60vw);
+    position: absolute; z-index: 1; right: var(--bordo); top: calc(var(--testata) + 3vh);
     font: 700 .75rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase;
-    color: var(--bianco); text-shadow: 0 1px 3px rgb(0 0 0 / .85);
-    opacity: 0; transition: opacity .6s;
+    color: var(--inchiostro); text-shadow: 0 1px 4px rgb(0 0 0 / .8);
+    opacity: 0; transition: opacity .8s;
     pointer-events: none;
 }
-.muro--vivo .muro__guida.vista { opacity: 1; }
+.muro--vivo .muro__guida.vista { opacity: .85; }
 .muro--vivo .muro__guida.via { opacity: 0; }
-.muro__barra { display: block; height: 3px; background: rgb(232 230 225 / .3); }
-.muro__barra i { display: block; height: 100%; background: var(--cremisi); transform: scaleX(0); transform-origin: left; }
 
 /* testata leggibile sulla carta quando il muro è giù */
 .su-chiaro .testata {

@@ -1,18 +1,15 @@
-/* Home: caricamento con le lettere che si compongono in "oakvx", poi il muro.
-   La bomboletta scrive il nome seguendo i tratti delle lettere. Al primo gesto verso
-   il basso (rotella, dito, tastiera, freccia) il muro viene preso a martellate da dietro
-   e crolla da solo in meno di quattro secondi: niente da trascinare. Sotto resta il sito,
-   che entra con una rivelazione a maschera. Il muro non torna: risalendo c'è il sito, e nemmeno ricaricando o tornando
-   dalle altre pagine nella stessa visita (sessionStorage).
-   Senza WebGL, con il movimento ridotto o per i crawler resta solo l'apertura. */
-import { mount } from './muro.js';
+/* Home: caricamento con le lettere che si compongono in "oakvx", poi il laghetto.
+   Dietro al nome c'è un laghetto visto dall'alto (assets/lago/lago.js): l'acqua si increspa
+   sotto il cursore, i koi nuotano, le papere galleggiano. Lo scorrimento resta libero.
+   Con il movimento ridotto il laghetto è una foto ferma; senza WebGL o per i crawler resta
+   solo l'apertura su carta. */
+import { mount } from '../lago/lago.js';
 
 const root = document.documentElement;
 const sec = document.querySelector('[data-muro]');
 const carica = document.querySelector('[data-carica]');
 const calm = () => root.classList.contains('calm');
 const bot = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);
-const DURATA = 2800;
 
 function webgl() {
     try {
@@ -56,7 +53,7 @@ function caricamento(pronto) {
     });
 }
 
-/* testata scura finché sotto c'è la carta dell'apertura e il muro non la copre */
+/* testata chiara sulla carta dell'apertura, scura sul laghetto */
 let muroSu = false;
 function chiaro() {
     if (!sec) return;
@@ -134,117 +131,44 @@ function semplice() {
 function avvia() {
     rulli();
     anteprime();
-    // arrivati da un link a una sezione, o già più in basso: niente muro
-    // e se il muro è già stato abbattuto in questa visita (ricarica, torna indietro da un'altra pagina): niente muro
-    let rotto = false;
-    try { rotto = sessionStorage.getItem('oakvx-muro-rotto') === '1'; } catch {}
-    const giaGiu = location.hash.length > 1 || scrollY > 40 || rotto;
-    if (!sec || calm() || bot || giaGiu || !webgl()) return semplice();
+    if (!sec || bot || !webgl()) return semplice();
     const tela = sec.querySelector('[data-muro-tela]');
     const guida = sec.querySelector('[data-muro-guida]');
-    const barra = sec.querySelector('[data-muro-barra]');
-    const giu = sec.querySelector('.muro__giu');
     const telefono = matchMedia('(max-width: 820px), (pointer: coarse)').matches;
-    let ctl = null, pronto = false, stato = 'muro', dopo = null, y0 = null;
+    let ctl = null, pronto = false;
+    try {
+        ctl = mount(tela, {
+            host: sec,
+            width: innerWidth, height: innerHeight,
+            lite: telefono,
+            still: calm(),
+            maxDpr: telefono ? 1.5 : 1.75,
+            onReady: () => { pronto = true; },
+        });
+    } catch (e) {
+        console.warn('lago: niente WebGL', e);
+        return semplice();
+    }
+    muroSu = true; chiaro();
+    sec.classList.add('muro--vivo', 'muro--lago', 'muro--attesa');
+    caricamento(() => pronto).then(() => {
+        ctl.start();
+        requestAnimationFrame(apri);
+        if (calm() || !guida) return;
+        // il suggerimento compare dopo l'apertura e se ne va al primo tocco
+        setTimeout(() => guida.classList.add('vista'), 2200);
+        const basta = () => guida.classList.add('via');
+        sec.addEventListener('pointerdown', basta, { once: true });
+        setTimeout(basta, 9000);
+    });
 
-    const blocca = e => { e.preventDefault(); e.stopPropagation(); };
-    const rompi = () => {
-        if (stato !== 'muro' || !ctl) return;
-        stato = 'rompe';
-        try { sessionStorage.setItem('oakvx-muro-rotto', '1'); } catch {}
-        guida?.classList.add('via');
-        ctl.play(DURATA);
-        // il sito si vede già dai buchi; quando crolla il resto, entra
-        setTimeout(apri, DURATA * .86);
-        setTimeout(() => sec.classList.add('muro--crollato'), DURATA + 900);
-        setTimeout(() => {
-            stato = 'fatto';
-            muroSu = false; chiaro();
-            togli();
-            ctl.dispose(); ctl = null;
-            tela.remove();
-            sec.classList.remove('muro--vivo');
-            if (dopo) { const f = dopo; dopo = null; f(); }
-        }, DURATA + 1600);
-    };
-    const intento = e => {
-        if (stato === 'fatto') return;
-        if (stato === 'rompe' || (carica?.isConnected && !carica.classList.contains('via'))) return blocca(e);
-        blocca(e); rompi();
-    };
-    const ruota = e => { if (e.deltaY > 2 || stato === 'rompe') intento(e); else if (e.deltaY < 0) blocca(e); };
-    const tocco0 = e => { y0 = e.touches[0]?.clientY ?? null; };
-    const tocco = e => {
-        if (y0 == null) return;
-        const dy = y0 - (e.touches[0]?.clientY ?? y0);
-        if (stato === 'rompe' || dy > 10) intento(e); else blocca(e);
-    };
-    const tasto = e => {
-        if (!['ArrowDown', 'PageDown', ' ', 'End', 'ArrowUp', 'PageUp', 'Home'].includes(e.key)) return;
-        if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;
-        if (['ArrowUp', 'PageUp', 'Home'].includes(e.key) && stato === 'muro') return blocca(e);
-        intento(e);
-    };
-    // se lo scorrimento arriva da altre strade (barra laterale, ancore), si torna su e si rompe
-    const scorre = () => { if (stato !== 'fatto' && scrollY > 0) { scrollTo(0, 0); rompi(); } };
-    const clicGiu = e => {
-        if (stato === 'fatto') return;
-        e.preventDefault();
-        dopo = () => document.querySelector('#lavori')?.scrollIntoView({ behavior: 'smooth' });
-        rompi();
-    };
-    const togli = () => {
-        removeEventListener('wheel', ruota, true);
-        removeEventListener('touchstart', tocco0, true);
-        removeEventListener('touchmove', tocco, true);
-        removeEventListener('keydown', tasto, true);
-        removeEventListener('scroll', scorre);
-        giu?.removeEventListener('click', clicGiu);
-    };
-
-    const avviaScena = () => {
-        try {
-            ctl = mount(tela, {
-                host: sec,
-                width: innerWidth, height: innerHeight,
-                externalScroll: true,
-                lite: telefono,
-                maxDpr: telefono ? 1.5 : 1.75,
-                fontDisplay: '"Nero Sans"',
-                fontTag: '"Muro Marker"',
-                urls: {
-                    diff: '/gioco/asset/texture/mattoni/diff.jpg',
-                    nor: '/gioco/asset/texture/mattoni/nor.jpg',
-                    arm: '/gioco/asset/texture/mattoni/arm.jpg',
-                },
-                onReady: () => { pronto = true; },
-                onSprayed: () => { if (stato === 'muro') guida?.classList.add('vista'); },
-                onProgress: p => { if (barra) barra.style.transform = `scaleX(${p.toFixed(3)})`; },
-            });
-        } catch (e) {
-            console.warn('muro: niente WebGL', e);
-            return semplice();
-        }
-        muroSu = true; chiaro();
-        sec.classList.add('muro--vivo', 'muro--attesa');
-        scrollTo(0, 0);
-        addEventListener('wheel', ruota, { capture: true, passive: false });
-        addEventListener('touchstart', tocco0, { capture: true, passive: true });
-        addEventListener('touchmove', tocco, { capture: true, passive: false });
-        addEventListener('keydown', tasto, true);
-        addEventListener('scroll', scorre, { passive: true });
-        giu?.addEventListener('click', clicGiu);
-        caricamento(() => pronto).then(() => { if (ctl && stato === 'muro') ctl.start(); });
-
-        addEventListener('resize', () => ctl?.resize(innerWidth, innerHeight));
-        document.addEventListener('visibilitychange', () => ctl?.pause(document.hidden));
-        addEventListener('nero:movimento', () => { if (calm() && stato !== 'fatto') location.reload(); });
-    };
-
-    // i caratteri devono essere pronti prima di disegnare nome e scritte sul muro
-    const font = ['900 100px "Nero Sans"', '700 30px "Nero Sans"', '40px "Muro Marker"'];
-    const attesa = document.fonts ? Promise.all(font.map(f => document.fonts.load(f).catch(() => {}))) : Promise.resolve();
-    Promise.race([attesa, new Promise(r => setTimeout(r, 2500))]).then(avviaScena);
+    // fuori schermo o in un'altra scheda il laghetto si ferma
+    let visibile = true;
+    const ferma = () => ctl.pause(!visibile || document.hidden);
+    new IntersectionObserver(([v]) => { visibile = v.isIntersecting; ferma(); }).observe(sec);
+    document.addEventListener('visibilitychange', ferma);
+    addEventListener('resize', () => ctl.resize(innerWidth, innerHeight));
+    addEventListener('nero:movimento', () => ctl.still(calm()));
 }
 
 avvia();

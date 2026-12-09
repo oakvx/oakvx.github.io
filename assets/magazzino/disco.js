@@ -184,7 +184,7 @@
         window.addEventListener('resize', schiva);
 
         carica();
-        if (utente && chiave) setInterval(() => { if (!doc.hidden) carica(); }, OGNI);
+        if (utente) setInterval(() => { if (!doc.hidden) carica(); }, OGNI);
     }
 
     const OAKVX = window.OAKVX || (window.OAKVX = {});

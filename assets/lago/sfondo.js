@@ -166,7 +166,8 @@ export function sfondo({ home = false, onReady } = {}) {
     // prima dello sparo: dove sono tutti, e una foto piccola per la pagina dopo
     let salvatoIl = 0;
     const salva = conFoto => {
-        if (Date.now() - salvatoIl < 1500) return;
+        // all'uscita della pagina basta lo stato salvato allo sparo, con la sua foto
+        if (Date.now() - salvatoIl < (conFoto ? 1500 : 15000)) return;
         salvatoIl = Date.now();
         const dati = { t: Date.now(), stato: ctl.stato() };
         if (conFoto && !calm()) dati.foto = ctl.istantanea(telefono ? 0.4 : 0.55);

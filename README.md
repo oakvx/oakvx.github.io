@@ -30,7 +30,7 @@ Sito portfolio statico di Gabriele Lucia, pubblicato su GitHub Pages: <https://o
 | --- | --- |
 | Markup, stile, script | HTML5, CSS3, JavaScript ES (vanilla), WebGL 1 senza librerie; three.js (vendorizzato in `gioco/vendor/`) per il laghetto della home, la pistola e il gioco |
 | Hosting | GitHub Pages (`.nojekyll`, nessuna build Jekyll) |
-| Font | Archivo variabile con asse di larghezza (titoli a 900, larghezza 125%, e testo), Permanent Marker (scritte a mano), Cascadia Code (metadati), self-hosted in `.woff2` |
+| Font | Archivo variabile con asse di larghezza (titoli a 900, larghezza 125%, e testo), Reenie Beanie (note a matita), Permanent Marker (pochi accenti a pennarello), Cascadia Code (metadati), self-hosted in `.woff2`. Nessun serif sul sito |
 | Strumenti | Python 3 (generazione e controlli, solo libreria standard), Node.js 22 in CI |
 | Accessibilità | `prefers-reduced-motion`, comando "Ferma animazioni", focus visibile, menu con focus intrappolato, ripieghi senza WebGL |
 | SEO | Metadati Person, anteprime social per pagina e lingua, `sitemap.xml`, `robots.txt` |
@@ -47,7 +47,8 @@ en/                        pagine inglesi GENERATE: non modificare a mano
 404.html
 assets/
   nero/                    sistema "Nero": nero.css, nero.js, campo.js (WebGL),
-                           i18n-en.js (dizionario inglese), fonts/
+                           i18n-en.js (dizionario inglese), fonts/;
+                           carta.css e carta.js (pannelli di carta e d'inchiostro), macchie/
   muro/                    home: caricamento, apertura, indice dei progetti
   lago/                    il laghetto (three.js): scena, sfondo di tutte le pagine e asset Poly Haven
   avatars/                 primi fotogrammi del Mii (-still.webp)
@@ -72,6 +73,9 @@ La home non ha più il menu Sito/Gioco: il gioco si raggiunge dal Magazzino. Car
 - **Laghetto** (`assets/lago/lago.js`, three.js): dietro al nome c'è un laghetto visto dall'alto. L'acqua si increspa sotto il cursore (una simulazione d'onda su due texture che si alternano). Per ogni punto lo shader segue due raggi, come un ray tracing finto: quello rifratto (Snell) scende fino al fondo, più basso al centro, e prende assorbimento e caustiche (anche quelle delle onde, dalla curvatura della superficie); quello riflesso sale verso cielo, stelle, nuvole, la luna che si spezza in luccichii e le chiome degli alberi. Papere, ninfee e fiori si specchiano davvero: vengono disegnati capovolti in una texture a parte (solo su computer). Fresnel decide quanto pesa ciascun raggio; la camera è inclinata di 15° perché i riflessi si vedano. Sotto nuotano i koi (geometria e macchie fatte nel codice), che si avvicinano al cursore fermo e scappano a un clic; sopra galleggiano papere di gomma che lasciano la scia, ninfee con i fiori di loto e petali. Una papera toccata salta e dice "qua!". Lo scorrimento resta libero e il laghetto si ferma quando esce dallo schermo.
 - **Apertura**: finito il caricamento il nome si assesta (scala e spaziatura), il punto rosa cade al suo posto e le righe salgono da una maschera. Nell’indice dei progetti (nomi enormi, una riga di descrizione, loghi) le lettere dei nomi scorrono su e tornano al passaggio del cursore e un’anteprima segue il mouse. Sono tutte trasformazioni: nessuna riga cambia larghezza.
 - **Ninfee** fatte nel codice: ogni foglia ha una texture disegnata al caricamento (chiazze di verde, venature che si biforcano dal picciolo, bordo rossiccio sulle foglie vecchie, morsi, gocce d'acqua) e un rilievo ricavato dalle venature; crescono a colonie. I fiori hanno sepali, quattro corone di petali appuntiti sempre più dritti e un ciuffo di stami; qualche bocciolo chiuso spunta dall'acqua.
+- **Luce dell'ora** (`assets/lago/giorno.js`): alba (luce bassa da sinistra, rosa), giorno (dall'alto), tramonto (da destra, ambra) e notte (la luna dietro al laghetto), secondo l'ora di Sassuolo, con passaggi morbidi. Cambiano direzione e colore della luce, cielo riflesso, nebbia, numero di lucciole e pollini. `?ora=19:30` nell'indirizzo fissa l'ora per provarla.
+- **Atmosfera**: un velo di nebbia che scorre sopra l'acqua (più fitto all'alba e di notte), pollini controluce, lucciole. Le lucciole vagano o attraversano lo schermo a gruppi (più spesso quando si scorre), scegliendo la strada che passa meno sopra i testi; accendono l'acqua sotto di sé e si ridisegnano anche sopra il velo (`.lago__luci`), quindi si vedono attraverso le parti scure della pagina.
+- **Continuità tra le pagine**: allo sparo (`nero:sparo`) `sfondo.js` salva in `sessionStorage` (`oakvx-lago`) dove sono pesci, papere e ninfee e una foto piccola del laghetto; la pagina nuova mostra la foto finché l'acqua non è pronta e rimette tutti dov'erano. Ogni pagina resta un documento HTML a sé: il canvas si ricrea, ma riparte da dove era.
 - **Sfondo di tutto il sito** (`assets/lago/sfondo.js`): il laghetto sta in uno strato fisso dietro alla pagina con un velo scuro sopra. L'acqua ascolta il cursore su tutta la pagina e un clic fuori dai link fa un cerchio. In home il velo si apre sull'apertura e si chiude scorrendo; nelle altre pagine resta chiuso, e sotto il velo il laghetto va a 30 fotogrammi senza riflessi a specchio. I tavoli dei giochi del Magazzino non lo caricano.
 - Asset Poly Haven (CC0) ridotti per il web in `assets/lago/`: `papera.gltf` (Rubber Duck Toy), `pervinca.gltf` (due piante di Periwinkle Plant) e `sassi.jpg` (River Small Rocks). L'ambiente delle papere usa `RoomEnvironment`, copiato in `gioco/vendor/three/addons/environments/`.
 - Con movimento ridotto o "Ferma animazioni" il laghetto è una foto ferma; senza WebGL o per i crawler resta solo l'apertura su carta, senza caricamento. Se il computer fatica, il laghetto scende da solo a risoluzione 1×.
@@ -93,7 +97,7 @@ Tutte le pagine (home, chi-sono, casi studio, fuori-orario, 404, crediti) usano 
 - Testata, indice e colophon stanno una volta sola in `scripts/pagine/`.
 - Il sipario usa `sessionStorage` (`nero-velo`) per mostrare numero e titolo della pagina di arrivo.
 - Le misure fluide usano l'unità `--u = min(1vw, 1.9vh)`: su un monitor largo e basso seguono l'altezza, così titoli e spazi restano in proporzione; oltre 1680px il contenuto resta centrato.
-- **Banco di lavoro**: griglia fissa a 1px sotto ogni pagina (`body::after`), croci agli angoli delle aperture, tacche d'angolo al posto dei riquadri pieni (`.term`, `.lyric`, `.flusso`, `.orari`, `.profilo`, `.tecnologie`, `.oggetto__luce`, `.gioco__copertina`). In home la scultura sta dentro un cerchio di misura con mirino cremisi, accanto a una colonna di numeri dal vivo (commit del sito, follower TikTok, ora, ultimo commit).
+- **Carta e inchiostro** (`assets/nero/carta.css`, `assets/nero/carta.js`): al posto della griglia di lavoro, i blocchi di testo galleggiano sul laghetto come pezzi d'inchiostro (fondo scuro semitrasparente, bordo morbido, ogni tanto una macchia che sborda, `assets/nero/macchie/`) o di carta strappata (etichette di sezione, note a matita, schede brevi: avorio con le fibre, testo scuro). `carta.js` marca i blocchi con `.pezzo--inchiostro` o `.pezzo--carta` e calcola il bordo strappato con un seme fisso (`--strappo`, usato come `clip-path` di `::before`); il fondo sborda dal blocco, quindi l'impaginazione non cambia. I testi piccoli rimasti sull'acqua hanno un ritaglio d'inchiostro sotto, i titoli delle aperture una nuvola d'inchiostro sciolta. In home la scultura sta dentro un cerchio di misura con mirino cremisi, accanto a una colonna di numeri dal vivo (commit del sito, follower TikTok, ora, ultimo commit).
 - **Transizione tra le pagine**: `assets/nero/proiettile.js` intercetta i clic sui link interni (non con Ctrl/Cmd, nuove schede, download, ancore nella stessa pagina o movimento ridotto) e disegna lampo, proiettile e un fascio di luce con "oakvx." che copre la pagina; la successiva si apre dalla stessa banda. Su computer `assets/nero/pistola.js` carica dopo la pagina la pistola 3D (`assets/nero/pistola/pistola.glb`, Poly Haven, CC0) con three.js del gioco, tramite la import map `three` presente in ogni pagina. Regole e tempi hanno test in `test/sito/` (`node --test 'test/sito/*.test.mjs'`).
 - Esperienza in home: scroll morbido con inerzia (solo rotella), apertura che si scompone scorrendo (`--uscita`), nastro di testo legato alla velocità dello scroll. Tutto si spegne con movimento ridotto o "Ferma animazioni".
 
@@ -143,12 +147,14 @@ python3 scripts/build_static.py   # rigenera en/ e sitemap.xml
 python3 scripts/check_site.py     # nessuna dipendenza aggiuntiva
 ```
 
+`node scripts/controlla_contrasto.cjs` (Playwright, solo in locale) misura il contrasto dei testi sopra il laghetto in quattro ore del giorno, a 1440×900 e 390×844, contro il 5% di pixel di fondo peggiori: 4,5:1 per il testo normale, 3:1 per quello grande.
+
 `check_site.py` verifica: sintassi JavaScript, link e immagini locali, testi alternativi e nomi accessibili dei controlli, metadati SEO, sitemap e presenza delle pagine IT/EN.
 
 La CI ([`site-check.yml`](.github/workflows/site-check.yml), su push, pull request e avvio manuale, permessi `contents: read`) esegue gli stessi controlli e inoltre rigenera `en/` e `sitemap.xml`, fallendo se `git status` mostra differenze: le pagine generate devono essere committate.
 
 ## Crediti
 
-Provenienza e descrizione dei materiali: [`assets/CREDITS.html`](assets/CREDITS.html). Font con licenza OFL (`assets/nero/fonts/Archivo-OFL.txt`, `assets/nero/fonts/Fraunces-OFL.txt`, `assets/CascadiaCode-OFL.txt`) e Apache 2.0 (`assets/muro/PermanentMarker-Apache.txt`). Grafiche, avatar e sculture di punti sono opera dell'autore.
+Provenienza e descrizione dei materiali: [`assets/CREDITS.html`](assets/CREDITS.html). Font con licenza OFL (`assets/nero/fonts/Archivo-OFL.txt`, `assets/nero/fonts/Fraunces-OFL.txt` (Fraunces resta solo per il curriculum in `scripts/cv/`), `assets/CascadiaCode-OFL.txt`) e Apache 2.0 (`assets/muro/PermanentMarker-Apache.txt`). Grafiche, avatar e sculture di punti sono opera dell'autore.
 
 Chiamate di rete a runtime: `api.github.com` (commit e repository) e `api.open-meteo.com` (meteo nel menu, senza chiavi né cookie).

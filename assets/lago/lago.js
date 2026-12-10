@@ -513,9 +513,11 @@ function textureNinfea(tipo, seme) {
     const telaN = document.createElement('canvas'); telaN.width = telaN.height = S;
     telaN.getContext('2d').putImageData(new ImageData(nor, S, S), 0, 0);
     const normali = new THREE.CanvasTexture(telaN);
-    return new THREE.MeshStandardMaterial({
-        map: mappa, normalMap: normali, normalScale: new THREE.Vector2(0.9, 0.9),
-        color: '#c4c4c4', alphaTest: 0.5, roughness: 0.48, metalness: 0, side: THREE.DoubleSide, envMapIntensity: 0.6,
+    // la foglia vera è cerata: sopra al verde c'è uno strato lucido che prende la luce del cielo
+    return new THREE.MeshPhysicalMaterial({
+        map: mappa, normalMap: normali, normalScale: new THREE.Vector2(1.15, 1.15),
+        color: '#b9bdb5', alphaTest: 0.5, roughness: 0.46, metalness: 0, side: THREE.DoubleSide, envMapIntensity: 0.55,
+        clearcoat: 0.4, clearcoatRoughness: 0.32,
     });
 }
 
@@ -571,15 +573,17 @@ function geometriaPetalo(lung, largo, coppa, piega, punta, base) {
 }
 
 const TINTE_FIORE = [
-    { base: [1, 0.97, 0.9], punta: [0.95, 0.55, 0.72] },
-    { base: [0.98, 0.78, 0.86], punta: [0.86, 0.32, 0.55] },
-    { base: [1, 0.99, 0.95], punta: [0.98, 0.92, 0.9] },
+    { base: [1, 0.95, 0.92], punta: [0.93, 0.42, 0.62] },
+    { base: [0.98, 0.72, 0.82], punta: [0.82, 0.22, 0.48] },
+    { base: [1, 1, 0.97], punta: [0.98, 0.86, 0.9] },
 ];
 
 function fioreDiNinfea(tinta) {
     const fiore = new THREE.Group();
     const lin = c => c.map(v => Math.pow(v, 2.2));
-    const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, side: THREE.DoubleSide, emissive: '#3a1a24', emissiveIntensity: 0.25 });
+    // petali vellutati: la luce radente li fa brillare sul bordo, come quelli veri
+    const mat = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.5, side: THREE.DoubleSide, emissive: '#3a1a24', emissiveIntensity: 0.3,
+        sheen: 1, sheenColor: new THREE.Color('#ffd6e4'), sheenRoughness: 0.45 });
     const corona = (n, lung, largo, alza, coppa, giro, base, punta) => {
         for (let i = 0; i < n; i++) {
             const m = new THREE.Mesh(geometriaPetalo(lung * rand(0.92, 1.06), largo, coppa, 0.12, lin(punta), lin(base)), mat);
@@ -591,10 +595,11 @@ function fioreDiNinfea(tinta) {
     };
     // sepali: più scuri fuori, quasi distesi sull'acqua
     corona(4, 0.2, 0.075, 0.08, 0.25, 0.4, [0.35, 0.45, 0.22], [0.55, 0.42, 0.4]);
-    corona(9, 0.2, 0.068, 0.22, 0.35, 0, tinta.base, tinta.punta);
-    corona(9, 0.18, 0.062, 0.5, 0.4, 0.35, tinta.base, tinta.punta);
-    corona(8, 0.15, 0.055, 0.85, 0.45, 0.1, tinta.base, tinta.punta);
-    corona(6, 0.11, 0.045, 1.15, 0.5, 0.5, [1, 0.95, 0.75], tinta.punta);
+    corona(10, 0.21, 0.07, 0.2, 0.35, 0, tinta.base, tinta.punta);
+    corona(10, 0.19, 0.064, 0.46, 0.4, 0.31, tinta.base, tinta.punta);
+    corona(9, 0.16, 0.057, 0.78, 0.45, 0.12, tinta.base, tinta.punta);
+    corona(7, 0.125, 0.048, 1.08, 0.5, 0.5, tinta.base, tinta.punta);
+    corona(5, 0.09, 0.04, 1.3, 0.55, 0.2, [1, 0.95, 0.75], tinta.punta);
     // stami: tanti bastoncini gialli piegati verso l'interno, con la punta più chiara
     const stame = new THREE.CylinderGeometry(0.0035, 0.005, 0.07, 4).translate(0, 0.035, 0);
     const stami = new THREE.InstancedMesh(stame, new THREE.MeshStandardMaterial({ color: '#f2b52a', roughness: 0.7, emissive: '#5a3a00', emissiveIntensity: 0.3 }), 34);
@@ -759,7 +764,7 @@ export function mount(canvas, opts = {}) {
             const tinta = TINTE_FIORE[(c + k) % TINTE_FIORE.length];
             if (k === 0 || (k === 2 && c % 2)) {
                 const f = fioreDiNinfea(tinta);
-                f.scale.setScalar(r * 1.9);
+                f.scale.setScalar(r * 2.25);
                 f.position.set(rand(-0.15, 0.15) * r, 0.012, rand(-0.15, 0.15) * r);
                 g.add(f);
             } else if (k === 1 && c % 2 === 0) {

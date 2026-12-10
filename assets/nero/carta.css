@@ -1,0 +1,189 @@
+/* ==========================================================================
+   oakvx — "Carta e inchiostro", sopra il sistema Nero.
+   Il laghetto vive sotto ogni pagina; sopra galleggiano pezzi di carta strappata
+   e macchie d'inchiostro. Le texture stanno sui pannelli, mai sul testo.
+   Archivo resta per il nome e i titoli, Reenie Beanie per le note a matita,
+   Cascadia per i metadati. Niente serif.
+   ========================================================================== */
+
+:root {
+    --foglio: #EFE8D8;
+    --foglio-ombra: #D9CFB9;
+    --china: #0B1A1C;
+    --china-velo: rgb(6 16 18 / .7);
+    --loto-carta: #A8325E;          /* il rosa ninfea su carta: 5,6:1 */
+    --lucciola: #FFE36A;
+    --mano: "Nero Mano", "Reenie Beanie", cursive;
+    /* quanto il laghetto si scurisce nelle pagine interne: meno di prima, i testi stanno sui pannelli */
+    --velo-pagina: .62;
+}
+
+/* --------------------------------------------------------------------------
+   Il laghetto: foto d'attesa tra una pagina e l'altra, lucciole sopra il velo
+   -------------------------------------------------------------------------- */
+.lago__foto {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+    filter: saturate(1.05);
+    transition: opacity .6s ease;
+}
+.lago__foto--via { opacity: 0; }
+.lago__luci {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    mix-blend-mode: screen;
+}
+/* il velo: più leggero di prima e con un respiro verso il centro, dove galleggiano i pannelli */
+.lago__velo {
+    background:
+        radial-gradient(120% 95% at 50% 45%, rgb(3 12 14 / .78), rgb(2 8 10 / .96) 88%);
+}
+/* di giorno l'acqua è chiara: il velo stringe un po', così i titoli rosa restano leggibili */
+html:is([data-momento="giorno"], [data-momento="alba"]) .lago__velo { background: radial-gradient(120% 95% at 50% 45%, rgb(4 16 20 / .86), rgb(2 9 11 / .97) 88%); }
+html.calm .lago__luci { display: none; }
+
+/* la testata, scorrendo, non è più una fascia nera piena: un velo d'inchiostro sull'acqua */
+.con-lago .testata::before {
+    background: linear-gradient(rgb(3 11 13 / .82) 0 55%, rgb(3 11 13 / 0));
+}
+@supports (backdrop-filter: blur(4px)) {
+    .con-lago .testata::before {
+        backdrop-filter: blur(6px);
+        -webkit-mask-image: linear-gradient(#000 0 60%, transparent);
+        mask-image: linear-gradient(#000 0 60%, transparent);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Pannelli (carta.js li marca e calcola il bordo strappato in --strappo).
+   Il fondo sta in ::before e sborda di --fuori-x/--fuori-y: l'impaginazione non si muove.
+   -------------------------------------------------------------------------- */
+.pezzo { isolation: isolate; --fuori-x: 18px; --fuori-y: 14px; }
+/* dentro l'inchiostro le scritte più tenui restano leggibili */
+.pezzo--inchiostro { --bianco-40: rgb(232 230 225 / .78); --bianco-60: rgb(232 230 225 / .86); }
+.pezzo--rel { position: relative; }
+.pezzo::before {
+    content: ""; position: absolute; z-index: -1; pointer-events: none;
+    inset: calc(-1 * var(--fuori-y)) calc(-1 * var(--fuori-x));
+    clip-path: var(--strappo, inset(0 round 3px));
+}
+
+/* inchiostro: fondo scuro che lascia intravedere l'acqua, con la grana di un inchiostro steso */
+.pezzo--inchiostro::before {
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .7 0 0 0 0 .8 0 0 0 0 .82 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+        radial-gradient(130% 120% at 28% 18%, rgb(10 25 28 / .8), rgb(4 12 14 / .9) 70%);
+}
+@supports (backdrop-filter: blur(2px)) {
+    @media (min-width: 821px) and (pointer: fine) {
+        .pezzo--inchiostro::before { backdrop-filter: blur(2.5px) saturate(1.08); }
+    }
+}
+/* ogni tanto una macchia che sborda: l'inchiostro è colato un po' fuori */
+.pezzo--macchia::after {
+    content: ""; position: absolute; z-index: -2; pointer-events: none;
+    width: clamp(70px, 9vw, 140px); aspect-ratio: 1;
+    right: calc(-1 * var(--fuori-x) - 2.2rem); top: calc(-1 * var(--fuori-y) - 1.8rem);
+    background: var(--macchia) center / contain no-repeat;
+    opacity: .85;
+}
+.pezzo--macchia:nth-of-type(even)::after { right: auto; left: calc(-1 * var(--fuori-x) - 2rem); top: auto; bottom: calc(-1 * var(--fuori-y) - 1.6rem); transform: rotate(140deg); }
+
+/* carta: avorio caldo con le fibre, ombra morbida sull'acqua, testo d'inchiostro */
+.pezzo--carta {
+    --fuori-x: 12px; --fuori-y: 8px;
+    --bianco: var(--china);
+    --bianco-80: rgb(11 26 28 / .88);
+    --bianco-60: rgb(11 26 28 / .78);
+    --bianco-40: rgb(11 26 28 / .7);
+    --linea: rgb(11 26 28 / .16);
+    --linea-forte: rgb(11 26 28 / .3);
+    --loto: var(--loto-carta);
+    --loto-testo: var(--loto-carta);
+    --matita-colore: rgb(11 26 28 / .55);
+    color: var(--china);
+    text-shadow: none;
+    filter: drop-shadow(0 10px 14px rgb(0 0 0 / .42));
+}
+.pezzo--carta::before {
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .04' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .26 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+        radial-gradient(120% 140% at 70% 0%, #F5F0E3, var(--foglio) 55%, var(--foglio-ombra));
+}
+.pezzo--carta a { color: var(--china); }
+
+/* etichette di sezione: da nastro adesivo rosa a pezzetto di carta */
+.sezione-testa > .t-meta.pezzo--carta {
+    background: none; color: var(--china);
+    transform: rotate(var(--giro, -1.5deg));
+}
+.sezione-testa > .t-meta.pezzo--carta :is(b, strong) { color: var(--loto-carta); }
+
+/* le note a matita sui loro pezzi di carta */
+.muro__nota.pezzo--carta, .chi-apertura__nota.pezzo--carta, .lume__nota.pezzo--carta, .ventaglio__nota.pezzo--carta {
+    --fuori-x: 14px; --fuori-y: 10px;
+    rotate: var(--giro, -3deg);
+}
+.muro__nota.pezzo--carta { color: #8E1420; }
+.chi-apertura__nota.pezzo--carta, .lume__nota.pezzo--carta, .ventaglio__nota.pezzo--carta { color: var(--china); }
+
+/* le schede di carta dentro una griglia restano dritte: si legge prima di tutto */
+.aperta.pezzo--carta, .caso-scheda.pezzo--carta { border-bottom-color: transparent; }
+/* un pannello che riempie una cella più alta di sé resta lungo quanto il suo testo */
+.caso-apertura__intro.pezzo, .chi-apertura__coda.pezzo, .fo-apertura__testo.pezzo { align-self: start; }
+
+/* --------------------------------------------------------------------------
+   Leggibilità dei testi grandi che restano sull'acqua: un alone scuro morbido
+   -------------------------------------------------------------------------- */
+.con-lago :is(h1, h2, .sezione-titolo, .muro__titolo, .manifesto__testo, .chi-apertura__titolo, .caso-apertura__titolo, .fo-apertura__titolo, .prossimo__nome) {
+    text-shadow: 0 2px 22px rgb(2 9 11 / .55), 0 0 2px rgb(2 9 11 / .35);
+}
+.con-lago .pezzo--carta :is(h1, h2, h3) { text-shadow: none; }
+.con-lago .muro__titolo { text-shadow: 0 4px 34px rgb(2 9 11 / .35); }
+
+/* "Di solito." nella hero: era una parola evidenziata a inchiostro sulla carta; sull'acqua le due
+   variabili di muro.css si scambiavano e la parola restava una barra bianca senza testo */
+.con-lago .muro--lago .muro__frase em { background: #F2EEE4; color: #0B1A1C; text-shadow: none; }
+
+/* i titoli grandi delle aperture galleggiano su una nuvola d'inchiostro sciolta nell'acqua */
+.con-lago :is(.chi-apertura__titolo, .caso-apertura__titolo, .fo-apertura__titolo) { position: relative; isolation: isolate; }
+.con-lago :is(.chi-apertura__titolo, .caso-apertura__titolo, .fo-apertura__titolo)::before {
+    content: ""; position: absolute; z-index: -1; pointer-events: none;
+    inset: -3.5rem -5rem;
+    background: radial-gradient(closest-side, rgb(3 10 12 / .78), rgb(3 10 12 / .55) 55%, rgb(3 10 12 / 0));
+}
+
+/* le scritte piccole che stanno sull'acqua senza pannello: un ritaglio d'inchiostro sotto */
+.con-lago :is(.chi-apertura, .caso-apertura, .fo-apertura, .crediti-apertura, .vuoto) > .t-meta > span,
+.con-lago :is(.caso-apertura__meta, .caso-apertura__piede) > *,
+.con-lago .muro__sopra, .con-lago .muro__guida, .con-lago .testata__ora, .con-lago .muro__giu {
+    background: rgb(4 13 15 / .8);
+    padding: .22em .55em;
+    border-radius: 2px;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.con-lago .muro__sopra { width: fit-content; }
+/* la testata sull'acqua: le pillole a matita hanno un fondo d'inchiostro */
+.con-lago :is(.testata__marchio, .lingue, .testata__indice, .testata__magazzino) {
+    background: rgb(4 13 15 / .82);
+    border-radius: 999px;
+    /* il fondo arriva fin dove la matita disegna la pillola */
+    box-shadow: 0 0 0 .4rem rgb(4 13 15 / .82);
+}
+@supports (backdrop-filter: blur(4px)) {
+    .con-lago :is(.testata__marchio, .lingue, .testata__indice, .testata__magazzino) { backdrop-filter: blur(5px); }
+}
+
+/* sul telefono l'invito a toccare l'acqua scende sotto la riga dei mestieri, invece di coprirla */
+@media (max-width: 600px) {
+    .con-lago .muro__guida { top: calc(var(--testata) + 3vh + 2.4rem); }
+}
+
+@media (max-width: 820px) {
+    .pezzo { --fuori-x: 12px; --fuori-y: 10px; }
+    .pezzo--macchia::after { display: none; }
+}
+@media print {
+    .pezzo::before, .pezzo::after { display: none; }
+    .pezzo--carta { filter: none; }
+}

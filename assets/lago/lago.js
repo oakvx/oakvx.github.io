@@ -12,11 +12,19 @@
       quello riflesso sale verso cielo, stelle, lampada e chiome degli alberi, o incontra
       il riflesso di papere e fiori. Fresnel decide quanto pesa ciascuno.
 
+   5. sopra l'acqua: un velo di nebbia che scorre, pollini controluce e lucciole che si
+      accendono e si specchiano sulla superficie.
+
+   La luce segue l'ora di Sassuolo (giorno.js): alba da sinistra, giorno dall'alto,
+   tramonto da destra, di notte la luna dietro al laghetto. Cielo, nebbia, quante lucciole
+   e quanti pollini cambiano con lei.
+
    Asset Poly Haven (CC0), ridotti per il web: papera.gltf (Rubber Duck Toy),
    pervinca.gltf (Periwinkle Plant), sassi.jpg (River Small Rocks). Tutto il resto è codice. */
 import * as THREE from 'three';
 import { GLTFLoader } from '../../gioco/vendor/three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from '../../gioco/vendor/three/addons/environments/RoomEnvironment.js';
+import { luceDelGiorno, minutiASassuolo } from './giorno.js';
 
 const FOV = 40;
 const INCLINA = THREE.MathUtils.degToRad(15);   // la camera guarda un po' in avanti: i riflessi si vedono
@@ -85,7 +93,13 @@ const ACQUA_FRAG = /* glsl */`
     uniform vec2 ris, simPx;
     uniform vec4 rett;        // x0, z0, larghezza, profondità del rettangolo simulato
     uniform float t, haSim, haRiflessi, fondoY, cella, foglie;
-    uniform vec3 lampada;     // verso la lampada calda che si specchia al centro
+    uniform vec3 lampada;     // verso la luce (sole o luna) che si specchia nell'acqua
+    uniform vec3 lampadaCol;
+    uniform float lampadaForza;
+    uniform vec3 cieloOr, cieloZen, nuvoleCol, diffusione;
+    uniform float stelle, forzaBagliore;
+    uniform vec4 lucci[12];   // lucciole sopra l'acqua: x, y, z, intensità
+    uniform vec3 lucciCol;
     uniform vec3 bagliore;
     uniform float raggioBagliore;
     uniform vec2 vasca;       // mezze misure del laghetto: più basso sui bordi
@@ -125,15 +139,15 @@ const ACQUA_FRAG = /* glsl */`
     /* quello che sta sopra il laghetto, visto riflesso: cielo, stelle, lampada, chiome */
     vec3 cielo(vec3 R) {
         float e = clamp(R.y, 0.0, 1.0);
-        vec3 c = mix(vec3(0.22, 0.4, 0.62), vec3(0.04, 0.09, 0.2), pow(e, 0.7));
+        vec3 c = mix(cieloOr, cieloZen, pow(e, 0.7));
         vec2 q = R.xz / (R.y + 0.3);
         float nub = smoothstep(0.5, 0.85, fbm(q * 1.4 + vec2(t * 0.012, 0.0)));
-        c = mix(c, vec3(0.3, 0.4, 0.52), nub * 0.45);
+        c = mix(c, nuvoleCol, nub * 0.45);
         vec2 sq = floor(q * 70.0);
         float st = step(0.996, hash(sq)) * (0.55 + 0.45 * sin(t * 1.7 + hash(sq + 3.0) * 40.0));
-        c += st * 0.9 * (1.0 - nub);
+        c += st * 0.9 * (1.0 - nub) * stelle;
         float l = max(dot(R, lampada), 0.0);
-        c += vec3(1.0, 0.85, 0.62) * (pow(l, 3000.0) * 1.5 + pow(l, 60.0) * 0.1);
+        c += lampadaCol * lampadaForza * (pow(l, 3000.0) * 1.5 + pow(l, 60.0) * 0.1);
         // rami e foglie che si sporgono sull'acqua, scuri contro il cielo
         float lato = smoothstep(0.18, 0.7, length(R.xz));
         float fo = fbm(q * 2.4 + 3.0) + fbm(q * 7.0) * 0.25;
@@ -182,13 +196,13 @@ const ACQUA_FRAG = /* glsl */`
         }
         vec2 dg = (B.xz - bagliore.xz) / raggioBagliore;
         float bg = exp(-dot(dg, dg));
-        fondo *= 0.6 + ca * (0.55 + bg * 0.7) + cs;
-        fondo += vec3(1.0, 0.5, 0.16) * bg * (0.05 + ca * 0.12 + max(cs, 0.0) * 0.15);
+        fondo *= 0.6 + ca * (0.55 + bg * 0.7 * forzaBagliore) + cs;
+        fondo += mix(vec3(1.0, 0.5, 0.16), lampadaCol, 0.4) * bg * forzaBagliore * (0.05 + ca * 0.12 + max(cs, 0.0) * 0.15);
 
         /* l'acqua assorbe: il rosso sparisce per primo, il fondo diventa blu e verde */
         float L = length(B - vW);
         vec3 assorbe = exp(-vec3(0.5, 0.21, 0.07) * L);
-        vec3 sottoCol = fondo * assorbe + vec3(0.015, 0.085, 0.17) * (1.0 - assorbe);
+        vec3 sottoCol = fondo * assorbe + diffusione * (1.0 - assorbe);
 
         /* riflessione: il raggio rimbalza verso il cielo, o verso papere e fiori */
         vec3 R = reflect(-V, n);
@@ -202,7 +216,18 @@ const ACQUA_FRAG = /* glsl */`
         vec3 col = mix(sottoCol, rif, fr);
 
         float sp = max(dot(R, lampada), 0.0);
-        col += vec3(1.0, 0.9, 0.72) * pow(sp, 6000.0) * 1.4;
+        col += lampadaCol * lampadaForza * pow(sp, 6000.0) * 1.4;
+
+        /* le lucciole accendono l'acqua sotto di sé: un punto vivo e un alone largo */
+        for (int i = 0; i < 12; i++) {
+            vec4 lu = lucci[i];
+            if (lu.w > 0.001) {
+                vec2 d = p - lu.xz;
+                float r2 = dot(d, d);
+                float alto = 0.1 + lu.y;
+                col += lucciCol * lu.w * (exp(-r2 / (0.0025 + alto * 0.006)) * 0.55 + exp(-r2 / (0.06 + alto * 0.16)) * 0.16);
+            }
+        }
 
         vec2 vg = gl_FragCoord.xy / ris - 0.5;
         col *= 1.0 - dot(vg, vg) * 0.8;
@@ -243,6 +268,57 @@ const KOI_FRAG = /* glsl */`
         if (pinna > 0.5) col = mix(cB, cA, 0.45) * 1.08;
         gl_FragColor = vec4(col, pinna > 0.5 ? 0.62 : 1.0);
         #include <colorspace_fragment>
+    }
+`;
+
+/* --------------------------------------------- nebbia, pollini, lucciole */
+const NEBBIA_VERT = /* glsl */`
+    varying vec3 vW;
+    void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }
+`;
+const NEBBIA_FRAG = /* glsl */`
+    uniform float t, nebbia;
+    uniform vec3 nebbiaCol;
+    uniform vec2 ris;
+    varying vec3 vW;
+    ${GLSL_RUMORE}
+    void main() {
+        vec2 p = vW.xz;
+        // due strati che scorrono in direzioni diverse: la nebbia si apre e si richiude
+        float a = fbm(p * 0.28 + vec2(t * 0.022, -t * 0.009));
+        float b = fbm(p * 0.6 - vec2(t * 0.014, t * 0.019) + 11.0);
+        float f = smoothstep(0.3, 0.82, a * 0.65 + b * 0.45);
+        // più fitta verso i bordi dello schermo, più rada al centro dove si legge
+        vec2 s = gl_FragCoord.xy / ris - 0.5;
+        float bordo = 0.55 + 0.45 * smoothstep(0.05, 0.5, length(s * vec2(1.0, 1.3)));
+        gl_FragColor = vec4(nebbiaCol, nebbia * (0.25 + 0.75 * f) * bordo);
+    }
+`;
+/* punti luminosi morbidi: un nucleo e un alone, sommati alla luce che c'è già */
+const LUCI_VERT = /* glsl */`
+    attribute float aLuce;
+    attribute float aTaglia;
+    uniform float scala;
+    varying float vL;
+    void main() {
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        gl_Position = projectionMatrix * mv;
+        gl_PointSize = aTaglia * scala / -mv.z;
+        vL = aLuce;
+    }
+`;
+const LUCI_FRAG = /* glsl */`
+    uniform vec3 colore;
+    uniform float nucleo, alone;
+    varying float vL;
+    void main() {
+        vec2 q = gl_PointCoord - 0.5;
+        float r2 = dot(q, q) * 4.0;
+        float c = exp(-r2 * nucleo);
+        float h = exp(-r2 * 3.2) * alone;
+        float a = (c + h) * vL;
+        if (a < 0.004) discard;
+        gl_FragColor = vec4(colore * (c * 1.3 + h) * vL, 1.0);
     }
 `;
 
@@ -437,9 +513,11 @@ function textureNinfea(tipo, seme) {
     const telaN = document.createElement('canvas'); telaN.width = telaN.height = S;
     telaN.getContext('2d').putImageData(new ImageData(nor, S, S), 0, 0);
     const normali = new THREE.CanvasTexture(telaN);
-    return new THREE.MeshStandardMaterial({
-        map: mappa, normalMap: normali, normalScale: new THREE.Vector2(0.9, 0.9),
-        color: '#c4c4c4', alphaTest: 0.5, roughness: 0.48, metalness: 0, side: THREE.DoubleSide, envMapIntensity: 0.6,
+    // la foglia vera è cerata: sopra al verde c'è uno strato lucido che prende la luce del cielo
+    return new THREE.MeshPhysicalMaterial({
+        map: mappa, normalMap: normali, normalScale: new THREE.Vector2(1.15, 1.15),
+        color: '#b9bdb5', alphaTest: 0.5, roughness: 0.46, metalness: 0, side: THREE.DoubleSide, envMapIntensity: 0.55,
+        clearcoat: 0.4, clearcoatRoughness: 0.32,
     });
 }
 
@@ -495,15 +573,17 @@ function geometriaPetalo(lung, largo, coppa, piega, punta, base) {
 }
 
 const TINTE_FIORE = [
-    { base: [1, 0.97, 0.9], punta: [0.95, 0.55, 0.72] },
-    { base: [0.98, 0.78, 0.86], punta: [0.86, 0.32, 0.55] },
-    { base: [1, 0.99, 0.95], punta: [0.98, 0.92, 0.9] },
+    { base: [1, 0.95, 0.92], punta: [0.93, 0.42, 0.62] },
+    { base: [0.98, 0.72, 0.82], punta: [0.82, 0.22, 0.48] },
+    { base: [1, 1, 0.97], punta: [0.98, 0.86, 0.9] },
 ];
 
 function fioreDiNinfea(tinta) {
     const fiore = new THREE.Group();
     const lin = c => c.map(v => Math.pow(v, 2.2));
-    const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, side: THREE.DoubleSide, emissive: '#3a1a24', emissiveIntensity: 0.25 });
+    // petali vellutati: la luce radente li fa brillare sul bordo, come quelli veri
+    const mat = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.5, side: THREE.DoubleSide, emissive: '#3a1a24', emissiveIntensity: 0.3,
+        sheen: 1, sheenColor: new THREE.Color('#ffd6e4'), sheenRoughness: 0.45 });
     const corona = (n, lung, largo, alza, coppa, giro, base, punta) => {
         for (let i = 0; i < n; i++) {
             const m = new THREE.Mesh(geometriaPetalo(lung * rand(0.92, 1.06), largo, coppa, 0.12, lin(punta), lin(base)), mat);
@@ -515,10 +595,11 @@ function fioreDiNinfea(tinta) {
     };
     // sepali: più scuri fuori, quasi distesi sull'acqua
     corona(4, 0.2, 0.075, 0.08, 0.25, 0.4, [0.35, 0.45, 0.22], [0.55, 0.42, 0.4]);
-    corona(9, 0.2, 0.068, 0.22, 0.35, 0, tinta.base, tinta.punta);
-    corona(9, 0.18, 0.062, 0.5, 0.4, 0.35, tinta.base, tinta.punta);
-    corona(8, 0.15, 0.055, 0.85, 0.45, 0.1, tinta.base, tinta.punta);
-    corona(6, 0.11, 0.045, 1.15, 0.5, 0.5, [1, 0.95, 0.75], tinta.punta);
+    corona(10, 0.21, 0.07, 0.2, 0.35, 0, tinta.base, tinta.punta);
+    corona(10, 0.19, 0.064, 0.46, 0.4, 0.31, tinta.base, tinta.punta);
+    corona(9, 0.16, 0.057, 0.78, 0.45, 0.12, tinta.base, tinta.punta);
+    corona(7, 0.125, 0.048, 1.08, 0.5, 0.5, tinta.base, tinta.punta);
+    corona(5, 0.09, 0.04, 1.3, 0.55, 0.2, [1, 0.95, 0.75], tinta.punta);
     // stami: tanti bastoncini gialli piegati verso l'interno, con la punta più chiara
     const stame = new THREE.CylinderGeometry(0.0035, 0.005, 0.07, 4).translate(0, 0.035, 0);
     const stami = new THREE.InstancedMesh(stame, new THREE.MeshStandardMaterial({ color: '#f2b52a', roughness: 0.7, emissive: '#5a3a00', emissiveIntensity: 0.3 }), 34);
@@ -584,13 +665,16 @@ export function mount(canvas, opts = {}) {
     sopra.environmentIntensity = 0.35;
     pmrem.dispose();
 
-    // la luna sta dietro al laghetto: il suo riflesso cade in alto, sopra il nome, e le onde lo spezzano
+    // da dove viene la luce: di notte la luna sta dietro al laghetto e il suo riflesso cade in alto,
+    // sopra il nome; di giorno il sole gira da sinistra (alba) a destra (tramonto). Vedi applicaLuce().
     const luce = new THREE.Vector3(0.06, Math.cos(INCLINA), -Math.sin(INCLINA) - 0.3).normalize();
-    sopra.add(new THREE.HemisphereLight('#a9c8e8', '#0d2a2a', 1.1));
+    const emi = new THREE.HemisphereLight('#a9c8e8', '#0d2a2a', 1.1);
+    sopra.add(emi);
     const sole = new THREE.DirectionalLight('#ffd09a', 2.4);
     sole.position.copy(luce).multiplyScalar(10);
     sopra.add(sole);
-    sotto.add(new THREE.HemisphereLight('#bfe6f2', '#123a44', 1.5));
+    const emiSotto = new THREE.HemisphereLight('#bfe6f2', '#123a44', 1.5);
+    sotto.add(emiSotto);
     const soleSotto = new THREE.DirectionalLight('#ffe2b8', 1.4);
     soleSotto.position.copy(luce).multiplyScalar(10);
     sotto.add(soleSotto);
@@ -680,7 +764,7 @@ export function mount(canvas, opts = {}) {
             const tinta = TINTE_FIORE[(c + k) % TINTE_FIORE.length];
             if (k === 0 || (k === 2 && c % 2)) {
                 const f = fioreDiNinfea(tinta);
-                f.scale.setScalar(r * 1.9);
+                f.scale.setScalar(r * 2.25);
                 f.position.set(rand(-0.15, 0.15) * r, 0.012, rand(-0.15, 0.15) * r);
                 g.add(f);
             } else if (k === 1 && c % 2 === 0) {
@@ -706,6 +790,53 @@ export function mount(canvas, opts = {}) {
     }
     galleggianti.add(petali);
 
+    /* ------------------------------------------------------ nebbia
+       un piano poco sopra l'acqua: copre anche ninfee e papere, non entra nel riflesso */
+    const nebbiaMat = new THREE.ShaderMaterial({
+        uniforms: { t: { value: 0 }, nebbia: { value: 0.2 }, nebbiaCol: { value: new THREE.Color() }, ris: { value: new THREE.Vector2(1, 1) } },
+        vertexShader: NEBBIA_VERT, fragmentShader: NEBBIA_FRAG,
+        transparent: true, depthWrite: false, depthTest: false
+    });
+    const nebbiaPiano = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), nebbiaMat);
+    nebbiaPiano.position.y = 0.32;
+    nebbiaPiano.renderOrder = 20;
+    sopra.add(nebbiaPiano);
+
+    /* ------------------------------------------------ punti di luce */
+    function nuvolaDiLuci(n, colore, nucleo, alone) {
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3).setUsage(THREE.DynamicDrawUsage));
+        geo.setAttribute('aLuce', new THREE.BufferAttribute(new Float32Array(n), 1).setUsage(THREE.DynamicDrawUsage));
+        geo.setAttribute('aTaglia', new THREE.BufferAttribute(new Float32Array(n), 1));
+        const mat = new THREE.ShaderMaterial({
+            uniforms: { colore: { value: new THREE.Color(colore) }, scala: { value: 1 }, nucleo: { value: nucleo }, alone: { value: alone } },
+            vertexShader: LUCI_VERT, fragmentShader: LUCI_FRAG,
+            transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending
+        });
+        const punti = new THREE.Points(geo, mat);
+        punti.frustumCulled = false;
+        punti.renderOrder = 30;
+        sopra.add(punti);
+        return punti;
+    }
+
+    // pollini: granelli minuscoli e lenti, accesi dalla luce
+    const nPollini = lite ? 28 : 64;
+    const pollini = nuvolaDiLuci(nPollini, '#fff4dc', 22, 0.25);
+    const datiPollini = [];
+    for (let i = 0; i < nPollini; i++) {
+        datiPollini.push({ ux: rand(-1, 1), uz: rand(-1, 1), y: rand(0.15, 1.5), x: 0, z: 0, fase: rand(0, 6.28), vel: rand(0.5, 1.4), s: rand(0.6, 1.5) });
+        pollini.geometry.attributes.aTaglia.array[i] = rand(9, 18);
+    }
+
+    // lucciole: alcune vagano per conto loro, altre attraversano lo schermo a gruppi
+    const MAX_LUCCIOLE = lite ? 14 : 40;
+    const lucciole = nuvolaDiLuci(MAX_LUCCIOLE, '#ffe36a', 16, 0.55);
+    const datiLucciole = Array.from({ length: MAX_LUCCIOLE }, () => ({ attiva: false }));
+    for (let i = 0; i < MAX_LUCCIOLE; i++) lucciole.geometry.attributes.aTaglia.array[i] = rand(58, 86);
+    const luccioleAcqua = Array.from({ length: 12 }, () => new THREE.Vector4());
+    let forzaLucciole = 1, forzaPollini = 0.5, energia = 0, attesaGruppo = rand(2, 4), freddo = 0;
+
     /* ------------------------------------------- papere e pervinche */
     const papere = [];
     const piante = [];
@@ -714,7 +845,7 @@ export function mount(canvas, opts = {}) {
     const qui = (f) => new URL(f, import.meta.url).href;
     let pronti = 0;
     const totale = 3;
-    const fatto = () => { if (++pronti === totale) { disponi(); opts.onReady?.(); disegnaSeFermo(); } };
+    const fatto = () => { if (++pronti === totale) { disponi(); applicaGalleggianti(); opts.onReady?.(); disegnaSeFermo(); } };
 
     new THREE.TextureLoader().load(qui('sassi.jpg'), tex => {
         tex.colorSpace = THREE.SRGBColorSpace;
@@ -783,7 +914,11 @@ export function mount(canvas, opts = {}) {
             rett: { value: new THREE.Vector4() }, t: { value: 0 }, haSim: { value: galleggia ? 1 : 0 },
             lampada: { value: luce }, bagliore: { value: new THREE.Vector3() }, raggioBagliore: { value: 2 },
             riflessi: { value: null }, haRiflessi: { value: lite || opts.riflessi === false ? 0 : 1 }, fondoY: { value: FONDO },
-            cella: { value: 0.05 }, foglie: { value: 1 }, vasca: { value: new THREE.Vector2(1, 1) }, vp: { value: new THREE.Matrix4() }
+            cella: { value: 0.05 }, foglie: { value: 1 }, vasca: { value: new THREE.Vector2(1, 1) }, vp: { value: new THREE.Matrix4() },
+            lampadaCol: { value: new THREE.Vector3(1, 0.85, 0.62) }, lampadaForza: { value: 1 },
+            cieloOr: { value: new THREE.Vector3() }, cieloZen: { value: new THREE.Vector3() }, nuvoleCol: { value: new THREE.Vector3() },
+            diffusione: { value: new THREE.Vector3() }, stelle: { value: 1 }, forzaBagliore: { value: 1 },
+            lucci: { value: luccioleAcqua }, lucciCol: { value: new THREE.Vector3(1, 0.82, 0.32) }
         },
         vertexShader: ACQUA_VERT, fragmentShader: ACQUA_FRAG
     });
@@ -810,6 +945,10 @@ export function mount(canvas, opts = {}) {
         acquaMat.uniforms.vp.value.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
         acquaMat.uniforms.vasca.value.set(Math.max(xSu, xGiu), Math.max(-zSu, zGiu));
         acquaMat.uniforms.ris.value.set(W * dpr, Hh * dpr);
+        nebbiaMat.uniforms.ris.value.set(W * dpr, Hh * dpr);
+        nebbiaPiano.scale.set(RX * 2.4, 1, RZ * 2.4);
+        pollini.material.uniforms.scala.value = Hh * dpr / 170;
+        lucciole.material.uniforms.scala.value = Hh * dpr / 170;
 
         const nx = lite ? 200 : 384, nz = Math.max(32, Math.round(nx * RZ / RX));
         simN = [nx, nz];
@@ -848,6 +987,7 @@ export function mount(canvas, opts = {}) {
             if (d < min) { a.x += dx / d * (min - d) * 0.5; a.z += dz / d * (min - d) * 0.5; }
         }
         for (const p of datiPetali) { p.x = p.ux * hx; p.z = p.uz * hz; }
+        for (const p of datiPollini) { p.x = p.ux * RX; p.z = p.uz * RZ; }
         for (const pi of piante) {
             const [ux, uz, s] = POSTI_PIANTE[pi.k % POSTI_PIANTE.length];
             const corto = Math.min(hx, hz);
@@ -1087,6 +1227,220 @@ export function mount(canvas, opts = {}) {
         petali.instanceMatrix.needsUpdate = true;
     }
 
+    /* ------------------------------------------------------ pollini */
+    function aggiornaPollini(dt) {
+        const pos = pollini.geometry.attributes.position.array, luci = pollini.geometry.attributes.aLuce.array;
+        for (let i = 0; i < datiPollini.length; i++) {
+            const p = datiPollini[i];
+            p.x += (Math.sin(ora * 0.11 + p.fase) * 0.04 + 0.025) * p.vel * dt;
+            p.z += Math.cos(ora * 0.09 + p.fase * 1.3) * 0.035 * p.vel * dt;
+            p.y += Math.sin(ora * 0.3 + p.fase) * 0.02 * dt;
+            if (p.x > RX) p.x = -RX;
+            if (p.z > RZ) p.z = -RZ; else if (p.z < -RZ) p.z = RZ;
+            pos[i * 3] = p.x; pos[i * 3 + 1] = p.y; pos[i * 3 + 2] = p.z;
+            luci[i] = forzaPollini * 0.55 * (0.3 + 0.7 * Math.pow(Math.max(0, Math.sin(ora * p.vel * 1.3 + p.fase)), 2)) * p.s;
+        }
+        pollini.geometry.attributes.position.needsUpdate = true;
+        pollini.geometry.attributes.aLuce.needsUpdate = true;
+    }
+
+    /* ----------------------------------------------------- lucciole
+       Le vaganti girano piano dove capita, quante dipende dall'ora. I gruppi attraversano lo
+       schermo da un lato all'altro: partono da soli ogni tanto, e più spesso quando si scorre.
+       La strada di un gruppo è scelta tra alcune a caso: vince quella che passa meno sui testi. */
+    const pianoH = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), vv = new THREE.Vector3();
+    function daSchermo(sx, sy, h) {
+        ndc.set(sx * 2 - 1, -(sy * 2 - 1));
+        ray.setFromCamera(ndc, camera);
+        pianoH.constant = -h;
+        return ray.ray.intersectPlane(pianoH, vv) ? [vv.x, vv.z] : [(sx - 0.5) * hx * 2, (sy - 0.5) * hz * 2];
+    }
+    function zone() {
+        try {
+            const r = opts.zoneTesto?.();
+            if (!r || !r.length) return [];
+            return r.map(z => [z.left / W - 0.015, z.top / Hh - 0.02, z.right / W + 0.015, z.bottom / Hh + 0.02]);
+        } catch { return []; }
+    }
+    const sopraTesto = (z, sx, sy) => z.some(([l, t, r, b]) => sx > l && sx < r && sy > t && sy < b);
+    function liberi(n) {
+        const out = [];
+        for (let i = 0; i < datiLucciole.length && out.length < n; i++) if (!datiLucciole[i].attiva) out.push(i);
+        return out;
+    }
+    function nuovaVagante(i) {
+        const z = zone();
+        let sx = 0.5, sy = 0.5;
+        for (let k = 0; k < 6; k++) {
+            sx = rand(0.04, 0.96); sy = rand(0.08, 0.96);
+            if (!sopraTesto(z, sx, sy)) break;
+        }
+        const y = rand(0.25, 0.95);
+        const [x, zz] = daSchermo(sx, sy, y);
+        datiLucciole[i] = { attiva: true, tipo: 0, x, z: zz, y, ang: rand(0, 6.28), vel: rand(0.07, 0.17), seme: rand(0, 50),
+            fase: rand(0, 6.28), ritmo: rand(0.7, 1.5), vita: 0, durata: rand(7, 15), luce: 0 };
+    }
+    function nuovoGruppo() {
+        const n = lite ? 3 + ((Math.random() * 3) | 0) : 5 + ((Math.random() * 4) | 0);
+        const posti = liberi(n);
+        if (posti.length < 2) return;
+        const z = zone();
+        let migliore = null, punteggio = Infinity;
+        for (let k = 0; k < 7; k++) {
+            let a, b;
+            if (Math.random() < 0.72) {
+                const sx = Math.random() < 0.5 ? -0.06 : 1.06, sy = rand(0.12, 0.92);
+                a = [sx, sy]; b = [1 - sx, Math.min(0.97, Math.max(0.05, sy + rand(-0.45, 0.45)))];
+            } else {
+                const sy = Math.random() < 0.5 ? -0.06 : 1.06, sx = rand(0.08, 0.92);
+                a = [sx, sy]; b = [Math.min(0.96, Math.max(0.04, sx + rand(-0.5, 0.5))), 1 - sy];
+            }
+            let s = 0;
+            for (let j = 1; j < 14; j++) { const u = j / 14; if (sopraTesto(z, a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u)) s++; }
+            if (s < punteggio || (s === punteggio && Math.random() < 0.4)) { punteggio = s; migliore = [a, b]; }
+        }
+        const [a, b] = migliore;
+        const durata = rand(6, 9) * (lite ? 0.85 : 1);
+        posti.forEach((i, j) => {
+            datiLucciole[i] = { attiva: true, tipo: 1, a, b, t: -j * rand(0.2, 0.45), durata, lato: rand(-0.035, 0.035),
+                y: rand(0.35, 1.05), seme: rand(0, 50), fase: rand(0, 6.28), ritmo: rand(0.9, 1.6), x: 0, z: 0, luce: 0 };
+        });
+    }
+    let popolate = false;
+    function aggiornaLucciole(dt) {
+        if (!popolate) {
+            // al primo giro le vaganti ci sono già, a metà della loro vita
+            popolate = true;
+            const n = Math.round(MAX_LUCCIOLE * 0.4 * forzaLucciole);
+            for (const i of liberi(n)) { nuovaVagante(i); datiLucciole[i].vita = rand(1.2, datiLucciole[i].durata * 0.6); }
+        }
+        energia *= Math.exp(-dt * 0.5);
+        freddo -= dt; attesaGruppo -= dt;
+        if ((energia > 0.45 && freddo <= 0) || attesaGruppo <= 0) {
+            nuovoGruppo();
+            energia = 0; freddo = 2.2;
+            attesaGruppo = rand(7, 12) / Math.max(0.5, forzaLucciole);
+        }
+        let vaganti = 0;
+        for (const d of datiLucciole) if (d.attiva && d.tipo === 0) vaganti++;
+        if (vaganti < Math.round(MAX_LUCCIOLE * 0.4 * forzaLucciole) && Math.random() < dt * 1.5) {
+            const [i] = liberi(1);
+            if (i !== undefined) nuovaVagante(i);
+        }
+        const pos = lucciole.geometry.attributes.position.array, luci = lucciole.geometry.attributes.aLuce.array;
+        let acqua = 0;
+        for (let i = 0; i < datiLucciole.length; i++) {
+            const d = datiLucciole[i];
+            let l = 0;
+            if (d.attiva) {
+                d.fase += d.ritmo * dt * 2.4;
+                const pulsa = 0.22 + 0.78 * Math.pow(Math.max(0, Math.sin(d.fase)), 2.5);
+                if (d.tipo === 0) {
+                    d.vita += dt;
+                    d.ang += Math.sin(ora * 0.6 + d.seme) * 0.9 * dt;
+                    if (fuori(d.x, d.z, 1.02)) d.ang = Math.atan2(-d.z, -d.x);
+                    d.x += Math.cos(d.ang) * d.vel * dt;
+                    d.z += Math.sin(d.ang) * d.vel * dt;
+                    d.y += Math.sin(ora * 0.9 + d.seme) * 0.05 * dt;
+                    const env = Math.min(1, d.vita / 1.2, (d.durata - d.vita) / 1.2);
+                    if (d.vita > d.durata) d.attiva = false;
+                    l = Math.max(0, env) * pulsa * forzaLucciole;
+                } else {
+                    d.t += dt;
+                    const u = d.t / d.durata;
+                    if (u > 1) d.attiva = false;
+                    else if (u >= 0) {
+                        const dx = d.b[0] - d.a[0], dy = d.b[1] - d.a[1], lung = Math.hypot(dx, dy) || 1;
+                        const onda = Math.sin(u * Math.PI * 2.2 + d.seme) * 0.035 + d.lato;
+                        const sx = d.a[0] + dx * u - dy / lung * onda, sy = d.a[1] + dy * u + dx / lung * onda;
+                        [d.x, d.z] = daSchermo(sx, sy, d.y);
+                        const env = Math.min(1, u / 0.12, (1 - u) / 0.12);
+                        l = env * pulsa * Math.max(0.65, forzaLucciole);
+                    }
+                }
+            }
+            d.luce = l;
+            pos[i * 3] = d.x || 0; pos[i * 3 + 1] = d.y || 0; pos[i * 3 + 2] = d.z || 0;
+            luci[i] = l;
+            if (l > 0.05 && acqua < 12) luccioleAcqua[acqua++].set(d.x, d.y, d.z, l * 0.9);
+        }
+        for (let k = acqua; k < 12; k++) luccioleAcqua[k].w = 0;
+        lucciole.geometry.attributes.position.needsUpdate = true;
+        lucciole.geometry.attributes.aLuce.needsUpdate = true;
+    }
+
+    /* ------------------------------------------------------- la luce dell'ora */
+    const SRGB = THREE.SRGBColorSpace;
+    let momento = 'notte';
+    function applicaLuce(minuti) {
+        const L = luceDelGiorno(minuti);
+        momento = L.momento;
+        luce.set(L.dir[0], L.dir[1], L.dir[2]);
+        const u = acquaMat.uniforms;
+        u.lampadaCol.value.set(...L.lampada); u.lampadaForza.value = L.lampadaForza;
+        u.cieloOr.value.set(...L.cieloOrizzonte); u.cieloZen.value.set(...L.cieloZenit); u.nuvoleCol.value.set(...L.nuvole);
+        u.stelle.value = L.stelle; u.diffusione.value.set(...L.diffusione); u.forzaBagliore.value = L.bagliore;
+        sole.color.setRGB(...L.sole, SRGB); sole.intensity = L.soleForza; sole.position.copy(luce).multiplyScalar(10);
+        soleSotto.color.setRGB(...L.soleSotto, SRGB); soleSotto.intensity = L.soleSottoForza; soleSotto.position.copy(luce).multiplyScalar(10);
+        emi.color.setRGB(...L.emiCielo, SRGB); emi.groundColor.setRGB(...L.emiTerra, SRGB); emi.intensity = L.emiForza;
+        emiSotto.color.setRGB(...L.sottoCielo, SRGB); emiSotto.groundColor.setRGB(...L.sottoTerra, SRGB); emiSotto.intensity = L.sottoForza;
+        sotto.background.setRGB(...L.sfondo, SRGB);
+        renderer.setClearColor(sotto.background);
+        renderer.toneMappingExposure = L.esposizione;
+        nebbiaMat.uniforms.nebbia.value = L.nebbia * (opts.nebbia ?? 1);
+        nebbiaMat.uniforms.nebbiaCol.value.setRGB(...L.nebbiaColore, SRGB);
+        forzaLucciole = L.lucciole; forzaPollini = L.pollini;
+        for (const p of pesci) ombreggia(p.ombra, p.x, p.g.position.y, p.z);
+    }
+    applicaLuce(opts.minuti ?? minutiASassuolo());
+
+    /* -------------------------------------------- continuità tra le pagine
+       Prima di cambiare pagina si salva dove sono pesci, papere e ninfee; la pagina nuova
+       riparte da lì, così il laghetto sembra lo stesso che continua. */
+    let daRiprendere = null;
+    function stato() {
+        return {
+            v: 1, ora, w: W, h: Hh,
+            pesci: pesci.map(p => [p.x, p.z, p.ang, p.g.position.y, p.v, p.voglia, p.bacio]),
+            papere: papere.map(p => [p.x, p.z, p.ang]),
+            ninfee: ninfee.map(n => [n.x, n.z, n.rot])
+        };
+    }
+    function applicaGalleggianti() {
+        const s = daRiprendere;
+        if (!s || pronti < totale) return;
+        daRiprendere = null;
+        if (Math.abs(s.w - W) > 2 || Math.abs(s.h - Hh) > 2) return;   // schermo diverso: ninfee e papere al loro posto
+        papere.forEach((p, i) => { const q = s.papere?.[i]; if (q) { [p.x, p.z, p.ang] = q; p.voglia = p.ang; } });
+        ninfee.forEach((n, i) => { const q = s.ninfee?.[i]; if (q) [n.x, n.z, n.rot] = q; });
+    }
+    function riprendi(s) {
+        if (!s || s.v !== 1) return;
+        ora = Number(s.ora) || 0;
+        pesci.forEach((p, i) => {
+            const q = s.pesci?.[i];
+            if (!q) return;
+            [p.x, p.z, p.ang] = q;
+            p.v = q[4]; p.voglia = q[5]; p.bacio = q[6] ?? p.bacio;
+            p.g.position.set(p.x, q[3], p.z);
+            p.g.rotation.y = -p.ang;
+            ombreggia(p.ombra, p.x, q[3], p.z);
+        });
+        daRiprendere = s;
+        applicaGalleggianti();
+    }
+    /* una foto del laghetto, piccola: la pagina nuova la mostra finché l'acqua non è pronta */
+    function istantanea(scala = 0.6) {
+        try {
+            disegna();
+            const c = document.createElement('canvas');
+            c.width = Math.max(1, Math.round(canvas.width * scala));
+            c.height = Math.max(1, Math.round(canvas.height * scala));
+            c.getContext('2d').drawImage(canvas, 0, 0, c.width, c.height);
+            return c.toDataURL('image/jpeg', 0.72);
+        } catch { return null; }
+    }
+
     /* --------------------------------------------------------- disegno */
     function passoSim() {
         if (!galleggia || !simA) { inCoda.length = 0; return; }
@@ -1105,23 +1459,44 @@ export function mount(canvas, opts = {}) {
     function disegna() {
         acquaMat.uniforms.sim.value = simA ? simA.texture : null;
         acquaMat.uniforms.t.value = ora;
+        nebbiaMat.uniforms.t.value = ora;
         renderer.setRenderTarget(rtSotto);
         renderer.render(sotto, camera);
         if (rtRiflessi && usaRiflessi) {
             // papere, ninfee e fiori capovolti sotto il pelo dell'acqua: il loro riflesso
             const colore = renderer.getClearColor(cc), alfa = renderer.getClearAlpha();
             acqua.visible = false;
+            nebbiaPiano.visible = false;
             galleggianti.scale.y = -1;
+            lucciole.scale.y = -1; pollini.scale.y = -1;
             renderer.setClearColor(0x000000, 0);
             renderer.setRenderTarget(rtRiflessi);
             renderer.clear();
             renderer.render(sopra, camera);
             renderer.setClearColor(colore, alfa);
             galleggianti.scale.y = 1;
+            lucciole.scale.y = 1; pollini.scale.y = 1;
+            nebbiaPiano.visible = true;
             acqua.visible = true;
         }
         renderer.setRenderTarget(null);
         renderer.render(sopra, camera);
+        opts.dopoDisegno?.();
+    }
+
+    /* dove stanno le lucciole sullo schermo (0..1), per chi le ridisegna sopra il velo */
+    const proiettata = new THREE.Vector3();
+    function luciSchermo() {
+        const out = [];
+        const scala = lucciole.material.uniforms.scala.value / renderer.getPixelRatio();
+        const att = lucciole.geometry.attributes.aTaglia.array;
+        datiLucciole.forEach((d, i) => {
+            if (!d.attiva || d.luce < 0.02) return;
+            proiettata.set(d.x, d.y, d.z).project(camera);
+            const dist = camera.position.distanceTo(vv.set(d.x, d.y, d.z));
+            out.push([proiettata.x * 0.5 + 0.5, 0.5 - proiettata.y * 0.5, d.luce, att[i] * scala / dist]);
+        });
+        return out;
     }
 
     const campioni = [];
@@ -1133,6 +1508,8 @@ export function mount(canvas, opts = {}) {
         aggiornaPapere(dt);
         aggiornaNinfee(dt);
         aggiornaPetali(dt);
+        aggiornaPollini(dt);
+        aggiornaLucciole(dt);
     }
     function giro(tms) {
         raf = 0;
@@ -1187,6 +1564,12 @@ export function mount(canvas, opts = {}) {
         fps(n) { minimo = n ? 1000 / n : 0; },
         riflessi(si) { usaRiflessi = !!si; acquaMat.uniforms.haRiflessi.value = si && rtRiflessi ? 1 : 0; },
         still(si) { fermo = !!si; if (fermo) { cancelAnimationFrame(raf); raf = 0; disegnaSeFermo(); } else riparti(); },
+        /** minuti dalla mezzanotte: sposta la luce a quell'ora */
+        luce(minuti) { applicaLuce(minuti); if (fermo && partito) disegna(); },
+        get momento() { return momento; },
+        /** pixel scorsi dalla pagina: le lucciole arrivano più spesso */
+        scorri(px) { energia += Math.abs(px) / Math.max(1, Hh); },
+        stato, riprendi, istantanea, luciSchermo,
         dispose() {
             via = true;
             cancelAnimationFrame(raf);

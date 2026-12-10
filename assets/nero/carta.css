@@ -141,8 +141,11 @@ html.calm .lago__luci { display: none; }
 .con-lago :is(.chi-apertura__titolo, .caso-apertura__titolo, .fo-apertura__titolo)::before {
     content: ""; position: absolute; z-index: -1; pointer-events: none;
     inset: -3.5rem -5rem;
-    background: radial-gradient(closest-side, rgb(3 10 12 / .78), rgb(3 10 12 / .55) 55%, rgb(3 10 12 / 0));
+    background: radial-gradient(closest-side, rgb(3 10 12 / .86), rgb(3 10 12 / .66) 55%, rgb(3 10 12 / 0));
 }
+
+/* la riga di stato in Contatti: dentro l'inchiostro, scritta più chiara */
+.chi-apertura__stato.pezzo--inchiostro { color: rgb(232 230 225 / .9); }
 
 /* le scritte piccole che stanno sull'acqua senza pannello: un ritaglio d'inchiostro sotto */
 .con-lago :is(.chi-apertura, .caso-apertura, .fo-apertura, .crediti-apertura, .vuoto) > .t-meta > span,

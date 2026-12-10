@@ -46,13 +46,7 @@ html.calm .lago__luci { display: none; }
 .con-lago .testata::before {
     background: linear-gradient(rgb(3 11 13 / .82) 0 55%, rgb(3 11 13 / 0));
 }
-@supports (backdrop-filter: blur(4px)) {
-    .con-lago .testata::before {
-        backdrop-filter: blur(6px);
-        -webkit-mask-image: linear-gradient(#000 0 60%, transparent);
-        mask-image: linear-gradient(#000 0 60%, transparent);
-    }
-}
+
 
 /* --------------------------------------------------------------------------
    Pannelli (carta.js li marca e calcola il bordo strappato in --strappo).
@@ -72,13 +66,10 @@ html.calm .lago__luci { display: none; }
 .pezzo--inchiostro::before {
     background:
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .7 0 0 0 0 .8 0 0 0 0 .82 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
-        radial-gradient(130% 120% at 28% 18%, rgb(10 25 28 / .8), rgb(4 12 14 / .9) 70%);
+        radial-gradient(130% 120% at 28% 18%, rgb(9 23 26 / .84), rgb(4 12 14 / .92) 70%);
 }
-@supports (backdrop-filter: blur(2px)) {
-    @media (min-width: 821px) and (pointer: fine) {
-        .pezzo--inchiostro::before { backdrop-filter: blur(2.5px) saturate(1.08); }
-    }
-}
+/* niente sfocatura dietro i pannelli: con l'acqua che si muove sotto andrebbe ricalcolata a ogni
+   fotogramma, per ogni pannello, ed è la prima causa di scatti scorrendo */
 /* ogni tanto una macchia che sborda: l'inchiostro è colato un po' fuori */
 .pezzo--macchia::after {
     content: ""; position: absolute; z-index: -2; pointer-events: none;
@@ -150,8 +141,11 @@ html.calm .lago__luci { display: none; }
 .con-lago :is(.chi-apertura__titolo, .caso-apertura__titolo, .fo-apertura__titolo)::before {
     content: ""; position: absolute; z-index: -1; pointer-events: none;
     inset: -3.5rem -5rem;
-    background: radial-gradient(closest-side, rgb(3 10 12 / .78), rgb(3 10 12 / .55) 55%, rgb(3 10 12 / 0));
+    background: radial-gradient(closest-side, rgb(3 10 12 / .86), rgb(3 10 12 / .66) 55%, rgb(3 10 12 / 0));
 }
+
+/* la riga di stato in Contatti: dentro l'inchiostro, scritta più chiara */
+.chi-apertura__stato.pezzo--inchiostro { color: rgb(232 230 225 / .9); }
 
 /* le scritte piccole che stanno sull'acqua senza pannello: un ritaglio d'inchiostro sotto */
 .con-lago :is(.chi-apertura, .caso-apertura, .fo-apertura, .crediti-apertura, .vuoto) > .t-meta > span,
@@ -170,8 +164,75 @@ html.calm .lago__luci { display: none; }
     /* il fondo arriva fin dove la matita disegna la pillola */
     box-shadow: 0 0 0 .4rem rgb(4 13 15 / .82);
 }
-@supports (backdrop-filter: blur(4px)) {
-    .con-lago :is(.testata__marchio, .lingue, .testata__indice, .testata__magazzino) { backdrop-filter: blur(5px); }
+
+/* --------------------------------------------------------------------------
+   Il menu a tendina (Indice): non più una tenda nera piena, ma una macchia d'inchiostro
+   che si allarga dal pulsante e lascia vedere il laghetto, con le lucciole, sotto.
+   -------------------------------------------------------------------------- */
+.con-lago .indice {
+    --da: calc(100% - var(--bordo) - 2.5rem) calc(var(--testata) / 2);
+    background:
+        radial-gradient(120% 90% at 85% 0%, rgb(6 18 21 / .9), rgb(2 8 10 / .95) 70%);
+    clip-path: circle(0 at var(--da));
+    transition: clip-path .85s var(--morbido), visibility 0s .85s;
+}
+.con-lago.indice-aperto .indice {
+    clip-path: circle(150vmax at var(--da));
+    transition: clip-path .85s var(--morbido), visibility 0s;
+}
+/* la pagina sotto si spegne: il menu è sopra l'acqua, non sopra i testi */
+.con-lago :is(main, .colophon, .muro, .pannelli-indice) { transition: opacity .45s ease; }
+.con-lago.indice-aperto :is(main, .colophon, .muro, .pannelli-indice) { opacity: 0; }
+/* le righe tra le voci: un tratto a matita, non un filo da tecnigrafo */
+.con-lago .indice__voci li { border-top: 0; position: relative; }
+.con-lago .indice__voci li::before, .con-lago .indice__voci li:last-child::after {
+    content: ""; position: absolute; left: 0; right: 0; height: 6px; top: -3px; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='6' preserveAspectRatio='none'%3E%3Cpath d='M0 3.2 C40 2.1 80 4.1 120 3 S200 2.2 240 3.4 S330 4 400 2.8' fill='none' stroke='%23E8E6E1' stroke-opacity='.22' stroke-width='1.1'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+}
+.con-lago .indice__voci li:last-child { border-bottom: 0; }
+.con-lago .indice__voci li:last-child::after { top: auto; bottom: -3px; }
+.con-lago .indice__n { font-family: var(--mano); font-size: 1.35rem; letter-spacing: 0; color: var(--bianco-60); }
+/* la pagina in cui sei: su un pezzo di carta, scritta a inchiostro (nero.js segna aria-current dopo
+   il caricamento, quindi qui il bordo strappato è disegnato in CSS) */
+.con-lago .indice__voci a[aria-current="page"] .indice__nome {
+    position: relative; isolation: isolate; justify-self: start;
+    color: var(--loto-carta); font-style: normal;
+    rotate: -1.2deg;
+    filter: drop-shadow(0 8px 12px rgb(0 0 0 / .45));
+}
+.con-lago .indice__voci a[aria-current="page"] .indice__nome::before {
+    content: ""; position: absolute; z-index: -1; inset: .02em -.3em -.04em;
+    background: radial-gradient(120% 140% at 70% 0%, #F5F0E3, var(--foglio) 55%, var(--foglio-ombra));
+    clip-path: polygon(0% 6%, 6% 2%, 11% 5%, 18% 1%, 26% 4%, 33% 0%, 41% 3%, 49% 1%, 57% 4%, 64% 0%, 72% 3%, 80% 1%, 87% 4%, 94% 1%, 100% 5%,
+        99% 30%, 100% 55%, 98% 78%, 100% 96%, 93% 100%, 85% 97%, 77% 100%, 69% 96%, 60% 99%, 52% 96%, 44% 100%, 35% 97%, 27% 100%, 19% 96%, 11% 99%, 4% 96%, 0% 100%,
+        1% 72%, 0% 48%, 2% 25%);
+}
+/* il foglietto a lato: alto quanto quello che c'è scritto */
+.indice__lato.pezzo--carta {
+    --fuori-x: 1.6rem; --fuori-y: 1.4rem;
+    align-self: end;
+    rotate: 1.2deg;
+}
+.indice__lato.pezzo--carta a { color: var(--china); }
+.indice__lato.pezzo--carta a:hover { color: var(--loto-carta); }
+.indice__lato.pezzo--carta .indice__animazioni::before { box-shadow: 0 0 0 3px rgb(168 50 94 / .2); }
+/* una macchia d'inchiostro grande, in fondo al menu, dietro le voci */
+.con-lago .indice::after {
+    content: ""; position: fixed; z-index: -1; pointer-events: none;
+    width: min(70vw, 900px); aspect-ratio: 1; left: -12vw; bottom: -22vw;
+    background: url("macchie/macchia-2.svg") center / contain no-repeat;
+    opacity: .5; transform: rotate(-20deg);
+}
+.indice { isolation: isolate; }
+
+/* sul telefono la testata non sborda: pillole più vicine */
+/* sul telefono niente scorre di lato: un contorno a matita che sbordava di pochi pixel allargava
+   tutta la pagina, e il pulsante dell'Indice finiva fuori dallo schermo */
+@media (max-width: 820px) { html { overflow-x: clip; } }
+@media (max-width: 480px) {
+    .testata__azioni, .testata__azioni:has([data-matita-pronta]) { gap: .8rem; }
+    :is(.testata__magazzino, .lingue, .testata__indice) { letter-spacing: .04em; }
+    .testata__indice-segno { display: none; }
 }
 
 /* sul telefono l'invito a toccare l'acqua scende sotto la riga dei mestieri, invece di coprirla */

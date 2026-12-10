@@ -12,7 +12,9 @@
     /* pezzi di carta: etichette, note, schede brevi */
     const CARTA = [
         '.sezione-testa > .t-meta', '.muro__nota', '.chi-apertura__nota', '.lume__nota', '.ventaglio__nota',
-        '.aperta', '.parola-giorno', '.caso-scheda'
+        '.aperta', '.parola-giorno', '.caso-scheda',
+        // nel menu: il foglietto con casi studio e altri link
+        '.indice__lato'
     ];
     /* macchie d'inchiostro: i blocchi di testo che stanno sopra l'acqua */
     const INCHIOSTRO = [
@@ -94,7 +96,7 @@
         const visti = new Set();
         const marca = (sel, tipo) => {
             document.querySelectorAll(sel).forEach(el => {
-                if (visti.has(el) || el.closest('.indice, .lago, .sparo, [data-no-carta]')) return;
+                if (visti.has(el) || el.closest('.lago, .sparo, [data-no-carta]')) return;
                 // un pannello dentro un altro pannello dello stesso tipo resta nudo
                 if (el.parentElement && el.parentElement.closest('.pezzo--' + tipo)) return;
                 visti.add(el);

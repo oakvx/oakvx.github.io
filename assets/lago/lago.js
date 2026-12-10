@@ -400,13 +400,15 @@ function rumore2D(seme) {
     };
 }
 
-const TIPI_NINFEA = [
+export const TIPI_NINFEA = [
     { base: [30, 78, 26], scuro: [14, 44, 16], chiaro: [62, 112, 36], margine: [96, 34, 30], rosso: 0.3, vecchia: 0.1 },
     { base: [26, 70, 30], scuro: [12, 38, 18], chiaro: [56, 102, 40], margine: [92, 30, 30], rosso: 0.75, vecchia: 0.15 },
     { base: [52, 88, 28], scuro: [30, 58, 18], chiaro: [98, 124, 46], margine: [120, 80, 30], rosso: 0.45, vecchia: 0.6 },
 ];
 
-function textureNinfea(tipo, seme) {
+/* la foglia disegnata pixel per pixel: costa centinaia di millisecondi, quindi si fa una volta sola,
+   con scripts/prepara_ninfee.cjs, e il sito carica le immagini pronte (ninfea-N.webp, ninfea-N-nor.webp) */
+export function disegnaFogliaNinfea(tipo, seme) {
     const S = 512, C = S / 2, R = S / 2 - 2;
     const n = rumore2D(seme), n2 = rumore2D(seme + 17);
     const colore = new Uint8ClampedArray(S * S * 4);
@@ -495,9 +497,6 @@ function textureNinfea(tipo, seme) {
     }
     const tela = document.createElement('canvas'); tela.width = tela.height = S;
     tela.getContext('2d').putImageData(new ImageData(colore, S, S), 0, 0);
-    const mappa = new THREE.CanvasTexture(tela);
-    mappa.colorSpace = THREE.SRGBColorSpace;
-    mappa.anisotropy = 4;
     // rilievo: normali dalle differenze di altezza
     const nor = new Uint8ClampedArray(S * S * 4);
     for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
@@ -512,13 +511,39 @@ function textureNinfea(tipo, seme) {
     }
     const telaN = document.createElement('canvas'); telaN.width = telaN.height = S;
     telaN.getContext('2d').putImageData(new ImageData(nor, S, S), 0, 0);
-    const normali = new THREE.CanvasTexture(telaN);
-    // la foglia vera è cerata: sopra al verde c'è uno strato lucido che prende la luce del cielo
-    return new THREE.MeshPhysicalMaterial({
-        map: mappa, normalMap: normali, normalScale: new THREE.Vector2(1.15, 1.15),
-        color: '#b9bdb5', alphaTest: 0.5, roughness: 0.46, metalness: 0, side: THREE.DoubleSide, envMapIntensity: 0.55,
-        clearcoat: 0.4, clearcoatRoughness: 0.32,
+    return { colore: tela, normali: telaN };
+}
+
+/* il materiale della foglia: le texture arrivano pronte da file; se mancano, si disegnano qui.
+   Lucida ma senza clearcoat: un materiale standard si compila molto più in fretta. */
+function materialeNinfea(i, fatto) {
+    const mat = new THREE.MeshStandardMaterial({
+        normalScale: new THREE.Vector2(1.15, 1.15),
+        color: '#b9bdb5', alphaTest: 0.5, roughness: 0.36, metalness: 0, side: THREE.DoubleSide, envMapIntensity: 0.75,
     });
+    const usa = (colore, normali) => {
+        colore.colorSpace = THREE.SRGBColorSpace;
+        colore.anisotropy = 4;
+        mat.map = colore; mat.normalMap = normali; mat.needsUpdate = true;
+    };
+    const disegna = () => {
+        const { colore, normali } = disegnaFogliaNinfea(TIPI_NINFEA[i], i * 7 + 3);
+        usa(new THREE.CanvasTexture(colore), new THREE.CanvasTexture(normali));
+    };
+    const caricatore = new THREE.TextureLoader();
+    const qui = f => new URL(f, import.meta.url).href;
+    let pronte = 0, errore = false;
+    const mappe = [];
+    const una = (k, tex) => {
+        mappe[k] = tex;
+        if (++pronte < 2) return;
+        if (errore) disegna(); else usa(mappe[0], mappe[1]);
+        fatto();
+    };
+    const sbaglia = k => { errore = true; una(k, null); };
+    caricatore.load(qui(`ninfea-${i + 1}.webp`), t => una(0, t), undefined, () => sbaglia(0));
+    caricatore.load(qui(`ninfea-${i + 1}-nor.webp`), t => una(1, t), undefined, () => sbaglia(1));
+    return mat;
 }
 
 /* la foglia: un disco con il taglio fino al centro, il bordo appena rialzato e ondulato */
@@ -578,12 +603,12 @@ const TINTE_FIORE = [
     { base: [1, 1, 0.97], punta: [0.98, 0.86, 0.9] },
 ];
 
+let MATERIALE_PETALI = null;   // uno solo per tutti i fiori: un programma da compilare invece di sei
 function fioreDiNinfea(tinta) {
     const fiore = new THREE.Group();
     const lin = c => c.map(v => Math.pow(v, 2.2));
     // petali vellutati: la luce radente li fa brillare sul bordo, come quelli veri
-    const mat = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.5, side: THREE.DoubleSide, emissive: '#3a1a24', emissiveIntensity: 0.3,
-        sheen: 1, sheenColor: new THREE.Color('#ffd6e4'), sheenRoughness: 0.45 });
+    const mat = MATERIALE_PETALI || (MATERIALE_PETALI = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, side: THREE.DoubleSide, emissive: '#4a2030', emissiveIntensity: 0.35 }));
     const corona = (n, lung, largo, alza, coppa, giro, base, punta) => {
         for (let i = 0; i < n; i++) {
             const m = new THREE.Mesh(geometriaPetalo(lung * rand(0.92, 1.06), largo, coppa, 0.12, lin(punta), lin(base)), mat);
@@ -750,7 +775,8 @@ export function mount(canvas, opts = {}) {
 
     /* ------------------------------------------------ ninfee e fiori */
     // tre tipi di foglia (giovane, con il bordo rosso, vecchia), ciascuno con la sua texture
-    const matNinfee = TIPI_NINFEA.map((t, i) => textureNinfea(t, i * 7 + 3));
+    // fatto() arriva più sotto: lo si chiama solo quando le immagini sono caricate
+    const matNinfee = TIPI_NINFEA.map((t, i) => materialeNinfea(i, () => fatto()));
     const ninfee = [];
     // a gruppi, come crescono davvero: qualche colonia vicino ai bordi
     const nColonie = lite ? 3 : 4, perColonia = lite ? 3 : 4;
@@ -844,8 +870,19 @@ export function mount(canvas, opts = {}) {
     const caricatore = new GLTFLoader();
     const qui = (f) => new URL(f, import.meta.url).href;
     let pronti = 0;
-    const totale = 3;
-    const fatto = () => { if (++pronti === totale) { disponi(); applicaGalleggianti(); opts.onReady?.(); disegnaSeFermo(); } };
+    const totale = 3 + TIPI_NINFEA.length;   // sassi, papera, pervinca e le texture delle foglie
+    // a carico completo si compilano tutti gli shader in parallelo, senza bloccare la pagina;
+    // solo dopo il laghetto disegna (fino ad allora resta la foto della pagina prima, o il caricamento)
+    let caldo = false;
+    const fatto = () => {
+        if (++pronti !== totale) return;
+        disponi(); applicaGalleggianti();
+        const scaldati = () => { caldo = true; opts.onReady?.(); disegnaSeFermo(); };
+        try {
+            Promise.all([renderer.compileAsync(sopra, camera), renderer.compileAsync(sotto, camera), renderer.compileAsync(simScena, simCam)])
+                .then(scaldati, scaldati);
+        } catch { scaldati(); }
+    };
 
     new THREE.TextureLoader().load(qui('sassi.jpg'), tex => {
         tex.colorSpace = THREE.SRGBColorSpace;
@@ -880,6 +917,9 @@ export function mount(canvas, opts = {}) {
         for (let i = 0; i < n; i++) {
             const base = pezzi[i % pezzi.length];
             const m = new THREE.Mesh(base.geometry, base.material);
+            // il modello è quantizzato: scala e spostamento che riportano i vertici alle misure vere stanno sul nodo
+            base.updateWorldMatrix(true, false);
+            m.applyMatrix4(base.matrixWorld);
             const g = new THREE.Group();
             g.add(m);
             g.rotation.y = rand(0, 6.28);
@@ -950,7 +990,8 @@ export function mount(canvas, opts = {}) {
         pollini.material.uniforms.scala.value = Hh * dpr / 170;
         lucciole.material.uniforms.scala.value = Hh * dpr / 170;
 
-        const nx = lite ? 200 : 384, nz = Math.max(32, Math.round(nx * RZ / RX));
+        // sotto il velo i dettagli fini delle onde non si vedono: basta una simulazione più piccola
+        const nx = lite ? 200 : (opts.simRis || 384), nz = Math.max(32, Math.round(nx * RZ / RX));
         simN = [nx, nz];
         simA?.dispose(); simB?.dispose();
         if (galleggia) {
@@ -1529,6 +1570,7 @@ export function mount(canvas, opts = {}) {
         }
         ora += dt;
         aggiorna(dt);
+        if (!caldo) { raf = requestAnimationFrame(giro); return; }
         accumulo += dt;
         let n = 0;
         while (accumulo > 1 / 60 && n < 3) { passoSim(); accumulo -= 1 / 60; n++; }
@@ -1537,7 +1579,7 @@ export function mount(canvas, opts = {}) {
         raf = requestAnimationFrame(giro);
     }
     function disegnaSeFermo() {
-        if (!fermo || via) return;
+        if (!fermo || via || !caldo) return;
         // un istante qualunque, come una foto
         for (let i = 0; i < 40; i++) { ora += 0.05; aggiorna(0.05); }
         recenti.length = 0;

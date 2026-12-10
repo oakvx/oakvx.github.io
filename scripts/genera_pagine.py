@@ -101,8 +101,8 @@ SEO_NUOVE = {
                   'Services: websites, software and graphics | Gabriele Lucia', 'What Gabriele Lucia, a developer in Sassuolo, Italy, does for the people who write to him: websites, software and backend, graphics, IT support.', 'servizi'),
     '/sicurezza/': ('Sicurezza | Gabriele Lucia (oakvx)', 'Come Gabriele Lucia tratta dati e sicurezza nei suoi progetti, con le prove dal codice, e cosa non promette.',
                     'Security | Gabriele Lucia (oakvx)', 'How Gabriele Lucia handles data and security in his projects, with evidence from the code, and what he does not promise.', 'sicurezza'),
-    '/stile/': ('Stile: la guida grafica del sito | Gabriele Lucia', 'La guida grafica di questo sito: palette nera e rosa ninfea, caratteri Fraunces, Archivo e Cascadia Code, griglia, componenti e movimento.',
-                'Style: the design guide of this site | Gabriele Lucia', 'The style guide of this site: a black and water-lily pink palette, Fraunces, Archivo and Cascadia Code type, grid, components and motion.', 'stile'),
+    '/stile/': ('Stile: la guida grafica del sito | Gabriele Lucia', 'La guida grafica di questo sito: palette nera e rosa ninfea, caratteri Archivo, Cascadia Code e Reenie Beanie, carta, inchiostro, componenti e movimento.',
+                'Style: the design guide of this site | Gabriele Lucia', 'The style guide of this site: a black and water-lily pink palette, Archivo, Cascadia Code and Reenie Beanie type, paper, ink, components and motion.', 'stile'),
     '/magazzino/blackjack/': ('Blackjack online gratis con gettoni finti | oakvx', 'Blackjack gratis nel browser contro il banco, con gettoni finti: sei mazzi, il banco sta su 17, il blackjack paga 3 a 2.',
                     'Free online blackjack with fake chips | oakvx', 'Free blackjack in the browser against the dealer, with fake chips: six decks, dealer stands on 17, blackjack pays 3 to 2.', 'blackjack'),
     '/magazzino/briscola/': ('Briscola online gratis contro il computer | oakvx', 'Gioca a briscola online gratis con le carte siciliane, uno contro il computer: 120 punti in palio, vince chi ne fa più di 60. Senza registrarsi.',
@@ -340,7 +340,7 @@ def main():
         a = R + 'assets/'
         if file.startswith('assets/'):
             a = ''
-        scripts = [f'<script src="{a}nero/calcoli.js" defer></script>', f'<script src="{a}nero/cursori-calcoli.js" defer></script>', f'<script src="{a}nero/matita.js" defer></script>', f'<script src="{a}nero/scia.js" defer></script>', f'<script src="{a}nero/menu-destro.js" defer></script>', f'<script src="{a}nero/proiettile.js" defer></script>', f'<script src="{a}nero/gelatina.js" defer></script>', f'<script src="{a}nero/nero.js" defer></script>']
+        scripts = [f'<script src="{a}nero/calcoli.js" defer></script>', f'<script src="{a}nero/cursori-calcoli.js" defer></script>', f'<script src="{a}nero/matita.js" defer></script>', f'<script src="{a}nero/carta.js" defer></script>', f'<script src="{a}nero/scia.js" defer></script>', f'<script src="{a}nero/menu-destro.js" defer></script>', f'<script src="{a}nero/proiettile.js" defer></script>', f'<script src="{a}nero/gelatina.js" defer></script>', f'<script src="{a}nero/nero.js" defer></script>']
         if campo:
             scripts.append(f'<script src="{a}nero/campo.js" defer></script>')
         for x in extra.split():
@@ -373,6 +373,7 @@ def main():
 <link rel="apple-touch-icon" href="{a}apple-touch-icon.png">
 {font_preload(a, route)}
 <link rel="stylesheet" href="{a}nero/nero.css">
+<link rel="stylesheet" href="{a}nero/carta.css">
 {chr(10).join(scripts)}
 {seo_nuova(route) if route in SEO_NUOVE else seo_block(old)}
 </head>

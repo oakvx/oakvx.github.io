@@ -231,7 +231,7 @@ function disegnaAtlante() {
             while (x < fine) { x += 6; g.lineTo(x, y - 3 + Math.sin(x * .55) * 4 + Math.random() * 2); }
             g.stroke();
         }
-        g.font = 'italic 34px Fraunces, Georgia, serif';
+        g.font = '40px "Nero Mano", "Reenie Beanie", cursive';
         g.fillStyle = k === 3 ? '#E8E6E1' : '#C81035';
         g.fillText('oakvx', x0 + 52, 40);
         g.restore();

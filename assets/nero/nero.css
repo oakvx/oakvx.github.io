@@ -1,19 +1,10 @@
 /* ==========================================================================
    oakvx — sistema "Nero"
    Nero opaco, bianco caldo, un solo accento cremisi.
-   Fraunces (display), Archivo (testo, asse di larghezza), Cascadia (metadati).
+   Archivo (titoli e testo, asse di larghezza), Cascadia (metadati), Reenie Beanie (note a mano).
+   Lo strato "Carta e inchiostro" (carta.css) sta sopra a questo file.
    ========================================================================== */
 
-@font-face {
-    font-family: "Nero Serif";
-    src: url('fonts/fraunces.woff2') format('woff2');
-    font-weight: 100 900; font-style: normal; font-display: swap;
-}
-@font-face {
-    font-family: "Nero Serif";
-    src: url('fonts/fraunces-italic.woff2') format('woff2');
-    font-weight: 100 900; font-style: italic; font-display: swap;
-}
 @font-face {
     font-family: "Nero Sans";
     src: url('fonts/archivo.woff2') format('woff2');
@@ -50,7 +41,8 @@
     --linea-forte: rgb(232 230 225 / .28);
     --superficie: #0c0c0c;
 
-    --serif: "Nero Serif", "Times New Roman", serif;
+    /* niente serif: chi chiedeva --serif ora riceve Archivo */
+    --serif: "Nero Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
     --sans: "Nero Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
     --mono: "Nero Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
@@ -107,19 +99,6 @@ body::before {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
-/* Griglia di lavoro: ferma sotto il contenuto, allineata al margine della pagina. */
-body::after {
-    content: "";
-    position: fixed; inset: 0; z-index: 0;
-    pointer-events: none;
-    --passo: 120px;
-    background-image:
-        linear-gradient(rgb(232 230 225 / .05) 1px, transparent 1px),
-        linear-gradient(90deg, rgb(232 230 225 / .05) 1px, transparent 1px);
-    background-size: var(--passo) var(--passo);
-    background-position: var(--bordo) calc(var(--testata) - 1px);
-}
-@media (max-width: 900px) { body::after { --passo: 80px; } }
 
 /* Il laghetto di sfondo (assets/lago/sfondo.js): ancora più dietro della scia.
    Il velo scuro sopra l'acqua lascia leggere il testo; in home si apre sull'apertura. */
@@ -2016,49 +1995,10 @@ html:not(.js) .pk-stop { display: none; }
     html, body { background: #fff; color: #000; }
 }
 
-/* --------------------------------------------------------------------------
-   Tacche: quattro angoli segnati a 1px al posto dei riquadri pieni.
-   I componenti si aggiungono all'elenco; il loro bordo pieno sparisce.
-   -------------------------------------------------------------------------- */
-.term, .lyric, .flusso, .orari, .profilo, .tecnologie, .oggetto__luce {
-    --tacca: 12px;
-    --tacca-colore: rgb(232 230 225 / .5);
-    border-color: transparent;
-    background-image:
-        linear-gradient(var(--tacca-colore), var(--tacca-colore)), linear-gradient(var(--tacca-colore), var(--tacca-colore)),
-        linear-gradient(var(--tacca-colore), var(--tacca-colore)), linear-gradient(var(--tacca-colore), var(--tacca-colore)),
-        linear-gradient(var(--tacca-colore), var(--tacca-colore)), linear-gradient(var(--tacca-colore), var(--tacca-colore)),
-        linear-gradient(var(--tacca-colore), var(--tacca-colore)), linear-gradient(var(--tacca-colore), var(--tacca-colore));
-    background-size:
-        var(--tacca) 1px, 1px var(--tacca), var(--tacca) 1px, 1px var(--tacca),
-        var(--tacca) 1px, 1px var(--tacca), var(--tacca) 1px, 1px var(--tacca);
-    background-position:
-        left top, left top, right top, right top,
-        left bottom, left bottom, right bottom, right bottom;
-    background-repeat: no-repeat;
-}
-
-/* Croci di riferimento ai quattro angoli delle aperture (non in home), sul filo del margine. */
+/* Le tacche agli angoli e le croci di riferimento del "banco di lavoro" non ci sono più:
+   i riquadri sono pezzi di carta o d'inchiostro (carta.css). Le aperture restano il riferimento
+   per gli elementi posizionati al loro interno. */
 .apertura, .chi-apertura, .caso-apertura, .fo-apertura, .vuoto, .crediti-apertura { position: relative; }
-.chi-apertura::after, .caso-apertura::after, .fo-apertura::after, .vuoto::after, .crediti-apertura::after {
-    --croce: rgb(232 230 225 / .45);
-    --b: calc(var(--bordo) - 7px);
-    content: ""; position: absolute; z-index: 0; pointer-events: none;
-    inset: calc(var(--testata) + .5rem) 0 .75rem;
-    background-image:
-        linear-gradient(var(--croce), var(--croce)), linear-gradient(var(--croce), var(--croce)),
-        linear-gradient(var(--croce), var(--croce)), linear-gradient(var(--croce), var(--croce)),
-        linear-gradient(var(--croce), var(--croce)), linear-gradient(var(--croce), var(--croce)),
-        linear-gradient(var(--croce), var(--croce)), linear-gradient(var(--croce), var(--croce));
-    background-size: 15px 1px, 1px 15px, 15px 1px, 1px 15px, 15px 1px, 1px 15px, 15px 1px, 1px 15px;
-    background-position:
-        var(--b) 7px, calc(var(--b) + 7px) 0,
-        calc(100% - var(--b)) 7px, calc(100% - var(--b) - 7px) 0,
-        var(--b) calc(100% - 7px), calc(var(--b) + 7px) 100%,
-        calc(100% - var(--b)) calc(100% - 7px), calc(100% - var(--b) - 7px) 100%;
-    background-repeat: no-repeat;
-}
-@media (max-width: 600px) { .chi-apertura::after, .caso-apertura::after, .fo-apertura::after, .vuoto::after, .crediti-apertura::after { display: none; } }
 
 /* --------------------------------------------------------------------------
    Lavori in colonne: quattro progetti separati da filetti verticali
@@ -2173,7 +2113,7 @@ html:not(.js) .pk-stop { display: none; }
     /* Sette casi studio su tre colonne: due schede larghe danno il ritmo e chiudono la griglia senza buchi. */
     .archivio__elenco--casi .repo:nth-child(1), .archivio__elenco--casi .repo:nth-child(4) { grid-column: span 2; }
 }
-/* Casi studio in Lavori: il nome in Fraunces, come le schede dei lavori in home. I repository restano in Cascadia. */
+/* Casi studio in Lavori: il nome in Archivo, come le schede dei lavori in home. I repository restano in Cascadia. */
 .archivio__elenco--casi .repo__nome {
     font: 900 expanded calc(clamp(1.9rem, calc(var(--u) * 3.2), 2.9rem) * .7)/1 var(--sans);
     letter-spacing: -.028em;

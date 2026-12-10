@@ -97,6 +97,9 @@
         const marca = (sel, tipo) => {
             document.querySelectorAll(sel).forEach(el => {
                 if (visti.has(el) || el.closest('.lago, .sparo, [data-no-carta]')) return;
+                // una sezione intera non diventa un pannello: sarebbe un muro, e nelle pagine a nastro
+                // il fondo che sborda la farebbe sembrare più alta dello schermo
+                if (el.tagName === 'SECTION' || el.tagName === 'MAIN') return;
                 // un pannello dentro un altro pannello dello stesso tipo resta nudo
                 if (el.parentElement && el.parentElement.closest('.pezzo--' + tipo)) return;
                 visti.add(el);

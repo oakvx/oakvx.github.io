@@ -1911,6 +1911,7 @@ html:not(.js) .pk-stop { display: none; }
 .commit__testa a { color: var(--bianco); }
 .commit__matrice-box { grid-column: 5 / span 8; }
 .fo-git__matrix {
+    contain: layout paint; /* 2880 puntini: un cambio qui dentro non ricalcola il resto della pagina */
     display: grid; grid-template-columns: repeat(var(--git-columns, 72), 1fr); gap: 2px;
     -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%);
     mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%);

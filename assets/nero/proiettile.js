@@ -309,10 +309,11 @@
             calmo: calmo()
         });
         if (!ok) return;
-        // quando il browser è libero: non ruba banda e CPU al primo disegno della pagina
-        const dopo = () => 'requestIdleCallback' in window
-            ? requestIdleCallback(caricaPistola, { timeout: 2500 })
-            : setTimeout(caricaPistola, 1200);
+        // molto dopo il caricamento e quando il browser è libero: prima vengono il laghetto e le
+        // scene della pagina, la pistola serve solo al primo clic (e un clic la carica comunque)
+        const dopo = () => setTimeout(() => ('requestIdleCallback' in window
+            ? requestIdleCallback(caricaPistola, { timeout: 6000 })
+            : caricaPistola()), 4000);
         if (document.readyState === 'complete') dopo(); else addEventListener('load', dopo, { once: true });
         // chi punta subito un link non deve aspettare l'inattività
         document.addEventListener('pointerover', e => {

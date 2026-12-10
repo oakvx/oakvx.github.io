@@ -62,6 +62,12 @@ html.calm .lago__luci { display: none; }
     clip-path: var(--strappo, inset(0 round 3px));
 }
 
+/* nero.js misura le sezioni delle pagine a nastro con la classe .misura: il fondo e le macchie
+   che sbordano non devono contare, o una sezione sembra più alta dello schermo e finisce in colonne */
+.pagina.misura .pezzo::before, .pagina.misura .pezzo::after { display: none; }
+/* e la matrice dei commit resta una matrice anche quando la sua sezione va in colonne */
+.pagina.orizzontale .nastro-una.fo-git__matrix { grid-template-columns: repeat(var(--git-columns, 72), 1fr) !important; }
+
 /* inchiostro: fondo scuro che lascia intravedere l'acqua, con la grana di un inchiostro steso */
 .pezzo--inchiostro::before {
     background:

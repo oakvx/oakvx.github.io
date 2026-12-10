@@ -4,7 +4,7 @@
    qui si leggono i <button> e si chiama .click(). Renderer, ciclo, pause, calma e pulizia
    stanno in creaScena (scena.js). In calma il ventaglio si disegna aperto, una volta sola.
    Senza WebGL non parte e resta il ventaglio piatto in CSS. */
-import { creaScena, inchiostro, webgl, calmo } from './scena.js';
+import { creaScena, inchiostro, webgl, calmo, avvioPigro } from './scena.js';
 
 const W = 512, H = 720;                  // tela di ogni carta, in px
 const LARGO = 1, ALTO = H / W;           // carta, in unità di scena
@@ -456,9 +456,14 @@ async function avviaVentaglio(radice) {
     };
 }
 
+/* parte solo quando il ventaglio si avvicina: al caricamento la pagina ha già il laghetto da
+   preparare, e tre scene WebGL che partono insieme la tengono ferma per secondi */
 const radice = document.querySelector('[data-ventaglio]');
 if (radice && webgl()) {
-    avviaVentaglio(radice).then((v) => {
-        if (v) { window.OAKVX = window.OAKVX || {}; window.OAKVX.ventaglio3d = v; }
-    });
+    avvioPigro(radice, () => {
+        avviaVentaglio(radice).then((v) => {
+            if (v) { window.OAKVX = window.OAKVX || {}; window.OAKVX.ventaglio3d = v; }
+        });
+        return true;
+    }, { rootMargin: '500px 900px' });
 }

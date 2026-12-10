@@ -278,9 +278,10 @@ export async function creaPistola(contenitore) {
     dimensiona();
     addEventListener('resize', dimensiona);
 
-    // Prepara tutto subito (shader compilati, texture caricate sulla GPU) disegnando una volta
+    // Prepara tutto prima del clic (shader compilati, texture caricate sulla GPU) disegnando una volta
     // con la pistola fuori campo: al clic il primo fotogramma non deve aspettare nulla.
-    renderer.compile(scena, camera);
+    // La compilazione è asincrona: la pagina non si ferma mentre il browser prepara gli shader.
+    try { await renderer.compileAsync(scena, camera); } catch { renderer.compile(scena, camera); }
     gruppo.position.x = riposo.x - 6;
     renderer.render(scena, camera);
     gruppo.position.copy(riposo);

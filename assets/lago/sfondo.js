@@ -125,6 +125,7 @@ export function sfondo({ home = false, onReady } = {}) {
             still: calm(),
             riflessi: home && !telefono,
             maxDpr: home ? (telefono ? 1.5 : 1.75) : 1.25,
+            simRis: home ? 384 : 256,
             minuti: fissata ?? minutiASassuolo(),
             zoneTesto,
             dopoDisegno: ridisegnaLuci,

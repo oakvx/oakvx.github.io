@@ -64,7 +64,7 @@ Schema del JSON (versione 1):
                   "parole": {"it": ["carte", "mazzo"], "en": ["cards", "deck"]} }],
   "posizioni": [{ "codice": "A-01", "corsia": "A", "campata": 1, "livello": 0, "posto": 1 }],
   "giochi": [{ "id": "briscola", "codice": "A-02", "cartella": "briscola/", "categoria": "cards",
-               "stato": "aperta", "nome": {"it": "Briscola", "en": "Briscola"},
+               "stato": "aperta", "mazzo": "siciliano", "nome": {"it": "Briscola", "en": "Briscola"},
                "riga": {"it": "Carte siciliane, uno contro uno. …", "en": "…"},
                "copertina": "copertine/briscola.webp", "emblema": "carta-asso",
                "giocatori": [1, 2], "gettoni": false, "aggiunto": "2026-11-27",
@@ -74,9 +74,22 @@ Schema del JSON (versione 1):
                     "riga": {"it": "…", "en": "…"}, "cartella": null, "tecnologie": [], "aggiunto": null }]
 }
 ```
-Stati di una cassa: `aperta` | `in-arrivo` | `manutenzione`. Categorie iniziali (id in inglese perché sono anche
-valori SQL, come nell'esempio del brief): `cards` (carte francesi), `sicilian` (carte siciliane), `casino`,
-`puzzle`, `music`. Un gioco ha una sola categoria; la ricerca usa anche le parole della categoria.
+Stati di una cassa: `aperta` | `in-arrivo` | `manutenzione`. Categorie (id in inglese perché sono anche
+valori SQL, come nell'esempio del brief), separate per decisione di oakvx (2026-12-11), perché Scala 40 non si gioca
+con le siciliane:
+
+| categoria | giochi |
+| --- | --- |
+| `sicilian` (carte siciliane) | briscola, scopa |
+| `cards` (carte francesi) | scala-40, solitario |
+| `casino` | blackjack, roulette, texas |
+| `puzzle` | campo-minato, sudoku |
+| `board` (da tavolo) | dama, forza-4 |
+| `music` | wrapped |
+
+Ogni gioco ha anche `mazzo`: `"siciliano"` | `"francese"` | `null` (blackjack e texas: francese; roulette: null).
+Così «giochi di carte» trova tutti quelli con un mazzo, casinò compreso, e nessun gioco siciliano finisce con le
+francesi. In SQL è la colonna `games.deck` (`'sicilian'`, `'french'` o `NULL`).
 I testi `riga` attuali (`mg.bj`, `mg.br`, …) si spostano nel JSON **senza riscriverli**.
 
 ### D2 — Navigazione a cinque sezioni sulla tablist esistente
@@ -132,7 +145,7 @@ L'interfaccia evidenzia le casse trovate (le altre si oscurano, la prima va in v
   categories(id TEXT PRIMARY KEY, name TEXT, name_en TEXT)
   locations(code TEXT PRIMARY KEY, aisle TEXT, bay INTEGER, level INTEGER, slot INTEGER)
   games(id TEXT PRIMARY KEY, code TEXT UNIQUE, name TEXT, name_en TEXT, category TEXT REFERENCES categories(id),
-        description TEXT, description_en TEXT, status TEXT, players_min INTEGER, players_max INTEGER,
+        description TEXT, description_en TEXT, status TEXT, deck TEXT, players_min INTEGER, players_max INTEGER,
         uses_chips INTEGER, url TEXT, added_on TEXT)
   inventory(crate_code TEXT PRIMARY KEY REFERENCES locations(code), game_id TEXT UNIQUE REFERENCES games(id),
             label TEXT)

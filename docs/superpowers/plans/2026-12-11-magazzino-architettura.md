@@ -67,6 +67,8 @@ test('inventario: dodici casse, codici e posizioni coerenti', () => {
     for (const g of inv.giochi) {
         assert.ok(codici.has(g.codice), g.id);
         assert.ok(inv.categorie.some(c => c.id === g.categoria), g.id);
+        if (g.categoria === 'sicilian') assert.equal(g.mazzo, 'siciliano', g.id);
+        if (g.categoria === 'cards') assert.equal(g.mazzo, 'francese', g.id);
         assert.ok(g.nome.it && g.nome.en && g.riga.it && g.riga.en, g.id);
         if (g.stato === 'aperta') assert.ok(existsSync(new URL(`../../magazzino/${g.cartella}index.html`, import.meta.url)), g.id);
     }
@@ -301,7 +303,9 @@ test('worker: player_stats contiene le statistiche passate in apri', async () =>
 const ids = (q, l = 'it') => cerca(q, inv, l).map(r => r.id);
 test('esempi del brief', () => {
     assert.equal(ids('Scopa')[0], 'scopa');
-    assert.deepEqual(new Set(ids('Giochi di carte')), new Set(inv.giochi.filter(g => ['cards','sicilian'].includes(g.categoria) && g.stato === 'aperta').map(g => g.id)));
+    assert.deepEqual(new Set(ids('Giochi di carte')), new Set(inv.giochi.filter(g => g.mazzo && g.stato === 'aperta').map(g => g.id)));
+    assert.deepEqual(new Set(ids('carte siciliane')), new Set(['briscola', 'scopa']));
+    assert.ok(!ids('carte siciliane').includes('scala-40'));
     assert.equal(ids('Voglio giocare a briscola')[0], 'briscola');
 });
 test('refusi e prefissi', () => {
@@ -315,7 +319,7 @@ test('sinonimi e inglese', () => {
 });
 test('niente rumore', () => {
     assert.deepEqual(ids(''), []); assert.deepEqual(ids('voglio giocare'), []); assert.deepEqual(ids('xqzw'), []);
-    assert.ok(!ids('carte').includes('sudoku'));
+    assert.ok(!ids('carte').includes('sudoku')); assert.ok(!ids('carte').includes('roulette'));
 });
 test('le casse in arrivo si trovano ma dopo le aperte', () => { assert.equal(ids('dama')[0], 'dama'); });
 ```
@@ -409,5 +413,5 @@ test('le casse in arrivo si trovano ma dopo le aperte', () => { assert.equal(ids
 ## Domande aperte per oakvx (con la scelta che farei)
 
 1. ~~Capannone WebGL~~ — deciso: easter egg fuori dalla vista principale (cordino nascosto, ricerca «capannone», `SELECT * FROM capannone;`).
-2. **Categorie:** separare `cards` (francesi) e `sicilian` (siciliane), come proposto, o una sola `cards`?
+2. ~~Categorie~~ — deciso: `cards` (francesi) e `sicilian` (siciliane) separate, più il campo `mazzo`/`deck`; Scala 40 sta con le francesi.
 3. **Classifica:** solo saldo dei gettoni (dati che ci sono già, scelta mia) o anche classifiche per gioco, che richiederebbero una tabella nuova su Supabase (fuori da questo piano)?

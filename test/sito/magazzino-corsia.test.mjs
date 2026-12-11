@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { carica } from './carica.mjs';
 
-const { corsia: C } = await carica('assets/magazzino/corsia.js');
+const { corsia: C } = await carica(['assets/magazzino/dati/inventario.js', 'assets/magazzino/corsia.js']);
 const j = x => JSON.parse(JSON.stringify(x));
 
 test('CASSE: 12 casse, i giochi aperti in basso con il loro indirizzo, gli altri chiusi in alto, id e codici unici', () => {

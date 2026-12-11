@@ -368,6 +368,7 @@
         const cambio = prima.fase !== s.fase || prima.tavolo.length !== s.tavolo.length;
         rilancio = 0;
         occupato = true;
+        if (s.fase === 'fine' && prima.fase !== 'fine' && seduto) { try { const v = (s.esito && s.esito.vinte[0]) || 0; window.OAKVX.statistiche && window.OAKVX.statistiche.partita('texas', { vinta: v > 0, gettoni: v }); } catch {} }
         if (s.fase === 'fine') {
             nota = esito();
             if (seduto && s.giocatori[0].gettoni <= 0) { nota += ' ' + T.rotto; seduto = false; }

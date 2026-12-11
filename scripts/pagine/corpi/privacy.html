@@ -22,6 +22,8 @@
                 <li data-i18n-html="pv.store3"><code>motion</code>: se hai fermato le animazioni.</li>
                 <li data-i18n-html="pv.store4"><code>oakvx-api-…</code>: una copia, valida un’ora, dei dati pubblici di GitHub e del meteo, per non richiederli a ogni pagina.</li>
                 <li data-i18n-html="pv.store5"><code>gioco-…</code> e il saldo dei gettoni finti: lingua, audio e impostazioni del gioco in 3D e dei giochi del Magazzino.</li>
+                <li data-i18n-html="pv.store9"><code>oakvx-statistiche-v1</code>: quante partite hai giocato e vinto ai giochi del Magazzino, e i tuoi tempi migliori.</li>
+                <li data-i18n-html="pv.store10"><code>oakvx-sql-storico-v1</code>: le ultime query che hai scritto nella Modalità avanzata.</li>
                 <li data-i18n-html="pv.store8"><code>cursori</code>: se hai nascosto i cursori degli altri visitatori.</li>
                 <li data-i18n-html="pv.store6"><code>nero-sparo</code>, solo finché la scheda resta aperta: se hai già visto la transizione fra le pagine.</li>
             </ul>
@@ -43,6 +45,14 @@
             <p data-i18n="pv.cur1">Con il mouse, sulle pagine che non sono giochi, vedi come piccole frecce i puntatori di chi sta guardando la tua stessa pagina. Il tuo, per loro, è una freccia uguale.</p>
             <p data-i18n="pv.cur2">Per farlo il tuo browser manda la posizione del puntatore come due numeri fra 0 e 1 (a che punto della finestra sei), il percorso della pagina e un codice a caso che cambia a ogni pagina che apri. Il ritmo è al massimo dieci invii al secondo, e solo se in quel momento c’è un altro visitatore sulla stessa pagina; da solo ne parte uno ogni cinque secondi circa. Niente nome, niente conto, niente altro. Passa dal servizio Realtime di Supabase, che gira a parte e vede anche il tuo indirizzo IP come ogni server: i messaggi vengono inoltrati agli altri visitatori collegati e non vengono salvati, né da me né nel database.</p>
             <p data-i18n="pv.cur3">Non parte niente su schermi touch o senza mouse, con le animazioni ferme, nei giochi e nelle schede nascoste. Per spegnerli del tutto usa «Nascondi i cursori» nel menu in alto o nel menu col tasto destro: la scelta resta sul tuo dispositivo e, da quel momento, il browser non si collega più al canale.</p>
+        </div>
+    </section>
+
+    <section class="voce-crediti" id="conto">
+        <h2 data-i18n="pv.contoTitle">Il conto del Magazzino</h2>
+        <div class="voce-crediti__corpo">
+            <p data-i18n="pv.conto1">Il conto è facoltativo: senza, si gioca lo stesso e i numeri restano nel tuo browser. Se lo apri, Supabase conserva l’email (o il collegamento a Discord), il nome che scegli, l’avatar, il saldo dei gettoni e, per ogni gioco, partite giocate, vinte e tempo migliore.</p>
+            <p data-i18n="pv.conto2">Nome, avatar, gettoni e risultati per gioco compaiono nelle classifiche, che chiunque può vedere. L’email no. Per cancellare il conto scrivimi dalla pagina dei contatti.</p>
         </div>
     </section>
 

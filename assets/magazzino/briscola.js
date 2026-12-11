@@ -94,7 +94,8 @@
     let livello = 'difficile', s = dep.riprendi('briscola') || nuova(Date.now() >>> 0), nota = '', attesa = 0;
     const tavolo = window.OAKVX.tavolo.monta(radice, { onGioca, onAzione });
 
-    function salva() { dep.salva('briscola', s); }
+    // a fine partita una riga alle statistiche (s.contata la segna, così ricaricando non si conta due volte)
+    function salva() { if (s.fase === 'finita' && !s.contata) { s.contata = true; try { window.OAKVX.statistiche && window.OAKVX.statistiche.partita('briscola', { vinta: punti(s.prese[0]) > punti(s.prese[1]) }); } catch {} } dep.salva('briscola', s); }
     function dopoPresa(prima) {
         if (s.ultimaPresa && s.ultimaPresa !== prima && !s.tavolo.length) {
             const n = punti(s.ultimaPresa.carte);

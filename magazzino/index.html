@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="../assets/nero/nero.css">
 <link rel="stylesheet" href="../assets/nero/carta.css">
 <link rel="stylesheet" href="../assets/magazzino/disco.css">
+<link rel="stylesheet" href="../assets/magazzino/sql.css">
 <link rel="stylesheet" href="../assets/magazzino/mgp.css">
 <link rel="stylesheet" href="../assets/magazzino/magazzino.css">
 <script src="../assets/nero/calcoli.js" defer></script>
@@ -37,6 +38,7 @@
 <script src="../assets/magazzino/classifica.js" defer></script>
 <script src="../assets/magazzino/saracinesca.js" defer></script>
 <script src="../assets/magazzino/scaffale.js" defer></script>
+<script src="../assets/magazzino/sql/porta.js" defer></script>
 <script src="../assets/magazzino/invito.js" defer></script>
 <script src="../assets/magazzino/piastrelle.js" defer></script>
 <script src="../assets/magazzino/magazzino.js" defer></script>
@@ -443,7 +445,39 @@
             <h2 class="mgp-sezione__titolo" data-i18n-html="sql.title">Modalità avanzata</h2>
             <p class="mgp-sezione__coda" data-i18n="sql.coda">L’inventario del magazzino è un database SQLite vero, che gira nel tuo browser. Fai le domande in SQL.</p>
         </header>
-        <p class="conto__stato" data-sql-presto data-i18n="sql.soon">Il bancone è in allestimento.</p>
+        <div class="sql__porta" data-sql-porta>
+            <p class="sql__intro" data-i18n="sql.intro">Sei tabelle: giochi, categorie, casse, posti sullo scaffale, esperimenti del laboratorio e le tue partite. Si legge soltanto, e tutto resta nel tuo browser.</p>
+            <button class="mgv-bottone" type="button" data-sql-apri hidden><span data-i18n="sql.open">Apri la console</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <p class="conto__stato" data-sql-presto data-i18n="sql.nojs">Per la console serve JavaScript.</p>
+            <p class="conto__stato" data-sql-senza data-i18n="sql.nowasm" hidden>Per la console serve un browser con WebAssembly. I giochi funzionano lo stesso.</p>
+        </div>
+        <p class="sql__stato t-meta" data-sql-stato aria-live="polite"></p>
+        <div class="sql__banco" data-sql-banco hidden>
+            <aside class="sql__lato">
+                <details class="sql__blocco" open>
+                    <summary data-i18n="sql.schema">Schema</summary>
+                    <ul class="sql-schema" data-sql-schema></ul>
+                </details>
+                <details class="sql__blocco" open>
+                    <summary data-i18n="sql.examples">Esempi</summary>
+                    <ul class="sql-esempi" data-sql-esempi></ul>
+                </details>
+                <details class="sql__blocco">
+                    <summary data-i18n="sql.history">Storico</summary>
+                    <ol class="sql-storico" data-sql-storico></ol>
+                    <button class="mgv-collegamento" type="button" data-sql-svuota data-i18n="sql.clear" hidden>Svuota storico</button>
+                </details>
+            </aside>
+            <div class="sql__lavoro">
+                <div class="sql__editor" data-sql-editor></div>
+                <div class="sql__azioni">
+                    <button class="sql__esegui" type="button" data-sql-esegui><span data-i18n="sql.run">Esegui</span> <kbd>Ctrl</kbd>+<kbd>↵</kbd></button>
+                    <button class="mgv-collegamento" type="button" data-sql-trova data-i18n="sql.find" hidden>Trova sullo scaffale</button>
+                </div>
+                <div class="sql__errore" data-sql-errore role="alert" hidden><strong></strong><p></p></div>
+                <div class="sql__risultato" data-sql-risultato tabindex="0" role="region" aria-label="Risultato" data-i18n-aria="sql.result"></div>
+            </div>
+        </div>
     </div>
 
     <div class="mgp-sezione conto" role="tabpanel" id="pannello-conto" aria-labelledby="scheda-conto" tabindex="0" hidden data-conto>

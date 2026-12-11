@@ -39,7 +39,7 @@ def q(s):
 def aggiungi(g):
     """g: id, cartella (url), numero (M.5…), chiave (gm.x), nome, nomeEn, genere ('Gioco di carte'…),
     script (lista di file in assets/), seo: [titolo_it, descr_it, titolo_en, descr_en],
-    social: [titolo_it_html, titolo_en_html, sotto_it, sotto_en], scaffale: [riga_it, chiave_i18n],
+    social: [titolo_it_html, titolo_en_html, sotto_it, sotto_en], scaffale: [riga_it, chiave_i18n], categoria (id in inventario.json),
     i18n: {chiave: testo_en} (titolo, regole, riga dello scaffale…)."""
     gid, cart = g['id'], g['cartella']
     pagina = f"magazzino/{cart}/index.html"
@@ -112,20 +112,29 @@ def aggiungi(g):
         en = re.sub(r"('mgv\.t2': \")\d+ crates open", lambda m: f'{m.group(1)}{aperte} crates open', en)
         scrivi('assets/nero/i18n-en.js', en)
 
-    # la cassa nel capannone: aperta, con il suo indirizzo, scende sul ripiano basso dei giochi pronti
-    t = leggi('assets/magazzino/corsia.js')
-    m = re.search(r"        \{ id: '" + re.escape(gid) + r"',[^\n]*aperta: false[^\n]*\n", t)
-    if m:
-        t = t[:m.start()] + t[m.end():]
-        basse = list(re.finditer(r"        \{ id: [^\n]*livello: 0 \},?\n", t))
-        riga = m.group(0)
-        riga = re.sub(r"codice: '[^']*'", f"codice: 'A-{len(basse) + 1:02d}'", riga)
-        riga = riga.replace("aperta: false, href: null", f"aperta: true, href: '{cart}/'").replace("livello: 1", "livello: 0")
-        if not riga.rstrip().endswith(','):
-            riga = riga.rstrip('\n') + ',\n'
-        j = basse[-1].end()
-        t = t[:j] + riga + t[j:]
-        scrivi('assets/magazzino/corsia.js', t)
+    # l'inventario (fonte unica di scaffale, capannone, ricerca e database SQL): la cassa diventa aperta
+    # e scende sul ripiano basso; se non c'era, si aggiunge. Poi si rigenerano i file derivati.
+    p = SITE / 'assets/magazzino/dati/inventario.json'
+    inv = json.loads(p.read_text(encoding='utf-8'))
+    basse = [x for x in inv['giochi'] if x['codice'].startswith('A-')]
+    voce = next((x for x in inv['giochi'] if x['id'] == gid), None)
+    if voce is None or voce['stato'] != 'aperta':
+        codice = f"A-{len(basse) + 1:02d}"
+        if not any(x['codice'] == codice for x in inv['posizioni']):
+            n = len(basse) + 1
+            inv['posizioni'].append({'codice': codice, 'corsia': 'A', 'campata': (n - 1) // 4 + 1, 'livello': 0, 'posto': (n - 1) % 4 + 1})
+        nuova = voce or {'id': gid, 'emblema': gid, 'giocatori': [1, 1], 'gettoni': False, 'battuta': None,
+                         'parole': {'it': [], 'en': []}, 'mazzo': None}
+        nuova.update({'codice': codice, 'cartella': f'{cart}/', 'stato': 'aperta', 'copertina': f'copertine/{cart}.webp',
+                      'categoria': g.get('categoria', nuova.get('categoria', 'puzzle')),
+                      'nome': {'it': g['nome'], 'en': g['nomeEn']},
+                      'riga': {'it': riga, 'en': g['i18n'].get(chiave, riga)}})
+        nuova.setdefault('aggiunto', None)
+        if voce is None:
+            inv['giochi'].append(nuova)
+        p.write_text(json.dumps(inv, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+        import subprocess
+        subprocess.run([sys.executable, str(SITE / 'scripts/genera_inventario.py')], check=True)
     print('registrato', gid)
 
 

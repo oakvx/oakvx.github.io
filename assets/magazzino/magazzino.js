@@ -13,24 +13,16 @@
     const BATTUTE = en ? {
         luce: 'Finally. The light.',
         idle: ['Come and play. It’s free anyway.', 'Go on, pick one. I’m not going anywhere.', 'Nothing to pay. Think about it.', 'Those boxes won’t open themselves.'],
-        chiusa: 'That one’s still packed. Come back later.',
-        casse: {
-            blackjack: 'The dealer is in no hurry. Neither am I.', briscola: 'Briscola. Keep an eye on the trump.', scopa: 'Everyone wants the settebello.',
-            'scala-40': 'Forty to open. Always forty.', solitario: 'Just you and the deck. Nobody to blame.',
-            'campo-minato': 'Count to eight. Then click.', sudoku: 'Nine numbers. Plenty of time.',
-            roulette: 'The ball doesn’t remember. You do.', texas: 'Three of them, and they don’t bluff well. Mostly.'
-        }
+        chiusa: 'That one’s still packed. Come back later.'
     } : {
         luce: 'Eh. Finalmente la luce.',
         idle: ['Venite a giocare. Tanto è gratis.', 'Scegliete pure. Io sto qui.', 'Non si paga niente. Pensateci.', 'Le casse non si aprono da sole.'],
-        chiusa: 'Quella è ancora imballata. Torna dopo.',
-        casse: {
-            blackjack: 'Il banco non ha fretta. Io nemmeno.', briscola: 'Briscola. Occhio alla briscola.', scopa: 'Il settebello lo vogliono tutti.',
-            'scala-40': 'Quaranta per aprire. Sempre quaranta.', solitario: 'Tu e il mazzo. Nessuno a cui dare la colpa.',
-            'campo-minato': 'Conta fino a otto. Poi clicca.', sudoku: 'Nove numeri. Tutto il tempo che vuoi.',
-            roulette: 'La pallina non si ricorda niente. Tu sì.', texas: 'Sono in tre e bluffano male. Quasi sempre.'
-        }
+        chiusa: 'Quella è ancora imballata. Torna dopo.'
     };
+
+    // la battuta di ogni cassa sta nell'inventario (assets/magazzino/dati/inventario.json)
+    BATTUTE.casse = {};
+    ((window.OAKVX && window.OAKVX.inventario && window.OAKVX.inventario.giochi) || []).forEach(g => { if (g.battuta) BATTUTE.casse[g.id] = g.battuta[lingua]; });
 
     function webgl() { try { const c = doc.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } }
     if (!webgl() || !qui || /[?&]tavolo=2d/.test(location.search)) return;

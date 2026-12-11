@@ -7,21 +7,14 @@
 
     const LARGHEZZA_CASSA = .52, PROFONDITA_CASSA = .38, ALTEZZA_CASSA = .34, PASSO = .72, Y_RIPIANO_ALTO = 1.02;
 
-    // le casse: i giochi pronti sul ripiano basso, quelli ancora negli scatoloni sul ripiano alto (chiusi)
-    const CASSE = [
-        { id: 'blackjack', codice: 'A-01', nome: 'Blackjack', nomeEn: 'Blackjack', emblema: 'fiche', aperta: true, href: 'blackjack/', livello: 0 },
-        { id: 'briscola', codice: 'A-02', nome: 'Briscola', nomeEn: 'Briscola', emblema: 'carta-asso', aperta: true, href: 'briscola/', livello: 0 },
-        { id: 'scopa', codice: 'A-03', nome: 'Scopa', nomeEn: 'Scopa', emblema: 'scopa', aperta: true, href: 'scopa/', livello: 0 },
-        { id: 'scala-40', codice: 'A-04', nome: 'Scala 40', nomeEn: 'Scala 40', emblema: 'scala', aperta: true, href: 'scala-40/', livello: 0 },
-        { id: 'solitario', codice: 'A-05', nome: 'Solitario', nomeEn: 'Solitaire', emblema: 'carta-sola', aperta: true, href: 'solitario/', livello: 0 },
-        { id: 'campo-minato', codice: 'A-06', nome: 'Campo minato', nomeEn: 'Minesweeper', emblema: 'mina', aperta: true, href: 'campo-minato/', livello: 0 },
-        { id: 'sudoku', codice: 'A-07', nome: 'Sudoku', nomeEn: 'Sudoku', emblema: 'blocco-sudoku', aperta: true, href: 'sudoku/', livello: 0 },
-        { id: 'roulette', codice: 'A-08', nome: 'Roulette', nomeEn: 'Roulette', emblema: 'ruota', aperta: true, href: 'roulette/', livello: 0 },
-        { id: 'texas', codice: 'A-09', nome: 'Texas hold’em', nomeEn: 'Texas hold’em', emblema: 'cappello', aperta: true, href: 'texas-holdem/', livello: 0 },
-        { id: 'wrapped', codice: 'A-10', nome: 'Wrapped', nomeEn: 'Wrapped', emblema: 'vinile', aperta: true, href: 'wrapped/', livello: 0 },
-        { id: 'dama', codice: 'B-06', nome: 'Dama', nomeEn: 'Draughts', emblema: 'pedina', aperta: false, href: null, livello: 1 },
-        { id: 'forza-4', codice: 'B-07', nome: 'Forza 4', nomeEn: 'Four in a row', emblema: 'disco-forza-4', aperta: false, href: null, livello: 1 }
-    ];
+    // le casse vengono dall'inventario (assets/magazzino/dati/inventario.js, generato da inventario.json):
+    // i giochi pronti sul ripiano basso, quelli ancora negli scatoloni sul ripiano alto (chiusi)
+    const INV = (window.OAKVX && window.OAKVX.inventario) || { giochi: [], posizioni: [] };
+    const LIVELLO = Object.fromEntries(INV.posizioni.map(p => [p.codice, p.livello]));
+    const CASSE = INV.giochi.map(g => ({
+        id: g.id, codice: g.codice, nome: g.nome.it, nomeEn: g.nome.en, emblema: g.emblema,
+        aperta: g.stato === 'aperta', href: g.stato === 'aperta' ? g.cartella : null, livello: LIVELLO[g.codice] ?? 0
+    }));
 
     /** Dove sta la cassa i: stesso passo per tutte, il livello decide l'altezza. */
     function postoCassa(i) {

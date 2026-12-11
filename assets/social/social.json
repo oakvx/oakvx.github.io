@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-11T00:04:57.397Z",
+ "aggiornato": "2026-12-11T14:58:33.068Z",
  "account": {
   "tiktok:oakvx.sh": {
    "piattaforma": "tiktok",
@@ -60,16 +60,20 @@
     [
      "2026-12-11T00:04:57.397Z",
      17203
+    ],
+    [
+     "2026-12-11T14:58:33.068Z",
+     17201
     ]
    ],
    "nome": "γκαμπρή! 🎏",
-   "follower": 17203,
+   "follower": 17201,
    "seguiti": 209,
-   "miPiace": 3538728,
+   "miPiace": 3538740,
    "video": 27,
    "privato": false,
    "avatar": "assets/social/avatar-oakvx-sh.jpg",
-   "aggiornato": "2026-12-11T00:04:57.397Z",
+   "aggiornato": "2026-12-11T14:58:33.068Z",
    "errore": null
   },
   "tiktok:uvst.oakvx": {
@@ -88,11 +92,11 @@
    "nome": "γκαμπρή 🦅‼️",
    "follower": 116,
    "seguiti": 43,
-   "miPiace": 37332,
+   "miPiace": 37334,
    "video": 14,
    "privato": false,
    "avatar": "assets/social/avatar-uvst-oakvx.jpg",
-   "aggiornato": "2026-12-11T00:04:57.397Z",
+   "aggiornato": "2026-12-11T14:58:33.068Z",
    "errore": null
   }
  }

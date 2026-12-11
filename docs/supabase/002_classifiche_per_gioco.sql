@@ -1,4 +1,4 @@
--- DA APPLICARE (dopo conferma di oakvx) al progetto oakvx-magazzino, migrazione "classifiche_per_gioco".
+-- Applicato l'11-12-2026 al progetto oakvx-magazzino (migrazioni "classifiche_per_gioco" e "classifiche_per_gioco_correzione").
 -- Classifiche per gioco: partite giocate, vinte e tempo migliore. Solo additiva: profili, movimenti,
 -- amicizie e le funzioni dei gettoni non cambiano.
 -- Limite: senza la logica dei giochi sul server un punteggio si può falsificare chiamando registra_partita
@@ -35,7 +35,7 @@ begin
   end if;
   insert into public.punteggi as p (utente, gioco, livello, giocate, vinte, miglior_tempo, ultima)
     values (io, registra_partita.gioco, l, 1, case when vinta then 1 else 0 end, t, now())
-  on conflict (utente, gioco, livello) do update set
+  on conflict on constraint punteggi_pkey do update set
     giocate = p.giocate + 1,
     vinte = p.vinte + case when vinta then 1 else 0 end,
     miglior_tempo = case when t is null then p.miglior_tempo else least(coalesce(p.miglior_tempo, t), t) end,

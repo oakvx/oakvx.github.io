@@ -33,7 +33,7 @@ fiche, carte siciliane, polaroid del magazziniere, `disco.js` (ascolti), font Br
 - `localStorage`: `oakvx-gettoni-v1`, `oakvx-partita-<gioco>-v1` (incl. `campo-minato-record`, `sudoku-record`),
   `lang`, `motion`; `sessionStorage`: `oakvx-saracinesca`, `oakvx-magazzino-luce`.
 - Supabase (`docs/supabase/001_profili_e_gettoni.sql`): `profili`, `movimenti`, `amicizie`, RPC `punta/incassa/ricarica`.
-  Nessuna modifica allo schema remoto in questo progetto.
+  Unica modifica allo schema remoto: la migrazione additiva `002_classifiche_per_gioco.sql` (D7).
 
 **Criticità.** Dati duplicati (sopra); carosello unico metodo di esplorazione; WebGL avviato senza richiesta;
 classifica sepolta dentro «Il tuo conto»; nessuna statistica per gioco oltre ai due record locali;
@@ -176,7 +176,31 @@ in `docs/componenti.md`; `scripts/aggiungi_gioco.py` impara `--esperimento`. Qua
 importa i record esistenti (`campo-minato-record`, `sudoku-record`) senza cancellarli, ascolta `oakvx:movimento`.
 I giochi chiamano `window.OAKVX.statistiche?.partita(id, esito)` a fine partita (una riga per gioco, opzionale:
 se lo script non c'è non cambia nulla). La scheda Classifica mostra la top 10 dei saldi (query Supabase già in
-`conto.js`, spostata), le tue statistiche per gioco, e per gli ospiti un invito a farsi il conto.
+`conto.js`, spostata), le classifiche per gioco, le tue statistiche, e per gli ospiti un invito a farsi il conto.
+
+**Classifiche per gioco (decisione di oakvx, 2026-12-11: «fai anche una nuova tabella»).** Migrazione
+`docs/supabase/002_classifiche_per_gioco.sql`, additiva (non tocca `profili`, `movimenti`, `amicizie`):
+```sql
+create table public.punteggi (
+  utente uuid not null references public.profili(id) on delete cascade,
+  gioco text not null check (gioco in ('blackjack','briscola','scopa','scala-40','solitario','campo-minato',
+                                       'sudoku','roulette','texas')),
+  livello text not null default '' check (length(livello) <= 16),   -- 'facile'/'medio'/… per sudoku e campo minato
+  giocate integer not null default 0, vinte integer not null default 0,
+  miglior_tempo integer,                                             -- secondi, solo giochi a tempo
+  ultima timestamptz not null default now(),
+  primary key (utente, gioco, livello)
+);
+```
+RLS: lettura per tutti (serve alla classifica, come `profili`), nessuna scrittura diretta dal browser. Unica porta
+d'ingresso la funzione `security definer` `registra_partita(gioco text, livello text, vinta boolean, tempo integer)`:
+utente = `auth.uid()` (ospiti esclusi), al massimo una chiamata ogni 5 s per utente e gioco, tempo minimo plausibile
+(sudoku ≥ 30 s, campo minato ≥ 1 s, altri `null`), `miglior_tempo = least(...)` solo se `vinta`.
+Viste di lettura `classifica_vittorie(gioco)` e `classifica_tempi(gioco, livello)` (top 10 con `profili.nome`, `avatar`).
+Limite dichiarato: senza logica di gioco sul server un punteggio si può falsificare chiamando la funzione a mano;
+i limiti sopra rendono la cosa noiosa, non impossibile. Accettabile per gettoni che non valgono niente; la pagina
+Privacy dice che nome e punteggi sono pubblici. Il saldo continua a muoversi solo con `punta/incassa/ricarica`.
+
 
 ### D8 — Prestazioni e qualità adattiva
 `OAKVX.qualita` (`'alta' | 'media' | 'bassa'`) da `deviceMemory`, `hardwareConcurrency`, `saveData`, `calm`:

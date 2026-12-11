@@ -15,7 +15,8 @@
 - Solo GitHub Pages: nessun backend obbligatorio, nessuna API a pagamento, nessuna chiave nel frontend (la chiave pubblicabile Supabase esistente resta com'è).
 - Nessun bundler, nessuna dipendenza npm a runtime; librerie esterne solo vendorizzate in `assets/vendor/<nome>/` con `LICENSE` e `LEGGIMI.md`, e citate in `assets/CREDITS.html` e `crediti/`.
 - Pagine italiane generate: si modificano `scripts/pagine/corpi/*.html` e si lancia `python3 scripts/genera_pagine.py`; `en/` e `sitemap.xml` solo via `python3 scripts/build_static.py`. Mai a mano.
-- Chiavi di storage invariate: `oakvx-gettoni-v1`, `oakvx-partita-<gioco>-v1`, `lang`, `motion`, `oakvx-saracinesca`, `oakvx-magazzino-luce`. Chiavi nuove: `oakvx-statistiche-v1`, `oakvx-sql-storico-v1`, `oakvx-scaffale-salta-v1`. Nessuna modifica allo schema Supabase.
+- Supabase: solo la migrazione additiva `002_classifiche_per_gioco.sql`; `profili`, `movimenti`, `amicizie` e le funzioni dei gettoni restano intatte.
+- Chiavi di storage invariate: `oakvx-gettoni-v1`, `oakvx-partita-<gioco>-v1`, `lang`, `motion`, `oakvx-saracinesca`, `oakvx-magazzino-luce`. Chiavi nuove: `oakvx-statistiche-v1`, `oakvx-sql-storico-v1`, `oakvx-scaffale-salta-v1`.
 - Ogni pagina gioco (`magazzino/<gioco>/`) deve funzionare identica a prima; i loro test esistenti restano verdi senza modifiche alle asserzioni.
 - `prefers-reduced-motion` e «Ferma animazioni» (`html.calm`) disattivano ogni animazione nuova; tutto si usa col touch e da tastiera; focus visibile.
 - Si mantengono font (Bricolage, Caveat, Special Elite, Archivo, Cascadia Code), colori, texture (maiolica, lamiera, cartone, nastro), `.cassa3d`, profilo Discord, saracinesca, disco.
@@ -147,6 +148,20 @@ test('inventario.sql crea le sei tabelle e una riga per gioco', () => {
 - [ ] **Step 1:** test: storage con solo `oakvx-partita-sudoku-record-v1 = {"facile":312}` → `tutte().sudoku.migliorTempo === 312` e la chiave vecchia esiste ancora; `partita('briscola',{vinta:true})` due volte → `giocate 2, vinte 2`; `perSql()` ordina per id; storage bloccato → funziona in memoria (come `deposito.js`); ogni pagina gioco IT/EN include `statistiche.js` prima dello script del gioco.
 - [ ] **Step 2–4:** FAIL → implementare → PASS; tutta la suite (in particolare `magazzino-<gioco>.test.mjs`) verde senza toccare asserzioni.
 - [ ] **Step 5:** classifica.js: top 10 saldi (se Supabase non risponde: «Classifica non raggiungibile», senza bloccare), «Le tue partite» da `tutte()` con nomi dall'inventario, invito al conto per gli ospiti. Test con `conto.classifica` finto. Commit `Magazzino: statistiche locali e sezione Classifica`.
+
+### Task 2.4: classifiche per gioco su Supabase
+
+**Files:**
+- Create: `docs/supabase/002_classifiche_per_gioco.sql` (tabella `punteggi`, RLS, `registra_partita`, viste `classifica_vittorie`, `classifica_tempi`, come in spec D7), `test/sito/magazzino-classifiche.test.mjs`
+- Modify: `assets/magazzino/statistiche.js` (con un conto attivo `partita()` chiama anche `sb.rpc('registra_partita', {gioco, livello, vinta, tempo})`; errori ignorati in silenzio, la statistica locale resta), `assets/magazzino/conto.js` (espone `OAKVX.conto.rpc(nome, args)` e `OAKVX.conto.classificaGioco(gioco, tipo: 'vittorie'|'tempi', livello?)`), `assets/magazzino/classifica.js` (selettore del gioco con i nomi dall'inventario, schede «Vittorie» / «Tempi» per sudoku e campo minato con il livello), `docs/supabase/LEGGIMI.md`, `scripts/pagine/corpi/privacy.html` (nome e punteggi pubblici in classifica), `i18n-en.js`
+
+**Interfaces:**
+- Consumes: `OAKVX.statistiche.partita` (2.3), client Supabase di `conto.js`.
+- Produces: `OAKVX.conto.classificaGioco(gioco: string, tipo: 'vittorie'|'tempi', livello?: string) → Promise<Array<{nome, avatar, giocate, vinte, miglior_tempo}>>`.
+
+- [ ] **Step 1:** test JS con client Supabase finto: da ospite `partita()` non chiama `rpc`; con conto chiama `registra_partita` con `{gioco:'sudoku', livello:'facile', vinta:true, tempo:312}`; se `rpc` rifiuta la statistica locale è aggiornata lo stesso; `classifica.js` mostra «Nessuno ha ancora vinto qui.» con lista vuota; i nomi dei giochi vengono dall'inventario. Test SQL statico: il file contiene `enable row level security`, nessuna policy `for insert`/`for update` su `punteggi`, `security definer` e `set search_path = ''` su `registra_partita`.
+- [ ] **Step 2–4:** FAIL → implementare → PASS.
+- [ ] **Step 5:** applicare la migrazione al progetto `oakvx-magazzino` **solo dopo conferma di oakvx** (strumento Supabase `apply_migration`, oppure incollata da lui nel SQL editor); poi `get_advisors` (security) senza nuovi avvisi; prova reale: due partite a Sudoku con un conto di prova → una riga in `punteggi`, la classifica la mostra; una terza chiamata entro 5 s → rifiutata. Commit `Magazzino: classifiche per gioco`.
 
 ---
 
@@ -390,6 +405,8 @@ test('le casse in arrivo si trovano ma dopo le aperte', () => { assert.equal(ids
 
 | Rischio | Effetto | Mitigazione |
 | --- | --- | --- |
+| Punteggi falsificati chiamando `registra_partita` a mano | classifica per gioco poco affidabile | un solo ingresso, 5 s tra chiamate, tempi minimi plausibili; dichiarato nella spec; il saldo resta protetto dalle sue funzioni |
+| Migrazione applicata al database vero | dati di produzione | solo additiva, applicata dopo conferma esplicita, advisors controllati |
 | Peso di sql.js (~1 MB tra wasm e js) | carico su 4G | solo dopo «Apri la console», cache del browser, `wasm` servito da Pages con `application/wasm` (verificato da Playwright: `instantiateStreaming` senza errore di MIME, altrimenti ripiego su `instantiate`) |
 | Query infinita o pesante | tab bloccata | Worker + `terminate()` a 3 s, `hard_heap_limit`, 1000 righe |
 | Regressione nei giochi per la riga delle statistiche | partite rotte | chiamata con `?.`, dentro `try`, aggiunta dopo la chiusura della mano; suite dei giochi e giro Playwright per ogni gioco |
@@ -414,4 +431,4 @@ test('le casse in arrivo si trovano ma dopo le aperte', () => { assert.equal(ids
 
 1. ~~Capannone WebGL~~ — deciso: easter egg fuori dalla vista principale (cordino nascosto, ricerca «capannone», `SELECT * FROM capannone;`).
 2. ~~Categorie~~ — deciso: `cards` (francesi) e `sicilian` (siciliane) separate, più il campo `mazzo`/`deck`; Scala 40 sta con le francesi.
-3. **Classifica:** solo saldo dei gettoni (dati che ci sono già, scelta mia) o anche classifiche per gioco, che richiederebbero una tabella nuova su Supabase (fuori da questo piano)?
+3. ~~Classifica~~ — deciso: anche classifiche per gioco, tabella nuova `punteggi` su Supabase (task 2.4).

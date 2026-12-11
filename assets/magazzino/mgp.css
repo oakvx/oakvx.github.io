@@ -1143,3 +1143,26 @@ html:not(.js) .mgv-frecce { display: none; }
 .classifica-gioco__scelte label { display: grid; gap: .25rem; }
 .classifica-gioco__scelte select { min-height: 40px; padding: .3rem .6rem; border: 2px solid var(--inchiostro); border-radius: 10px; background: var(--carta); color: var(--inchiostro); font: inherit; }
 .scaffale__cordino:hover, .scaffale__cordino:focus-visible { animation-play-state: paused; }
+
+/* la ricerca sugli scaffali */
+.scaffale__cerca { display: grid; gap: .45rem; max-width: 40rem; margin: 0 0 1.2rem; }
+.scaffale__cerca-etichetta { font: 700 .8rem/1 var(--sans); text-transform: uppercase; letter-spacing: .08em; }
+.scaffale__cerca-riga { display: flex; gap: .5rem; }
+.scaffale__cerca input {
+    flex: 1; min-width: 0; min-height: 48px; padding: .6rem .9rem; border: 2px solid var(--inchiostro); border-radius: 12px;
+    background: #fffdf7; color: var(--inchiostro); font: 400 1rem/1.2 var(--sans);
+}
+.scaffale__cerca input:focus-visible { outline: 3px solid var(--giallo); outline-offset: 2px; }
+.scaffale__cerca-vai { min-height: 48px; padding: .6rem 1.1rem; border: 0; border-radius: 12px; background: var(--inchiostro); color: var(--carta); font: 700 1rem/1 var(--sans); cursor: pointer; }
+.scaffale__cerca-esempi { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: 0; font-size: .85rem; color: var(--inchiostro-60); }
+.scaffale__cerca-esempi button { min-height: 32px; padding: .2rem .7rem; border: 1px dashed var(--inchiostro); border-radius: 999px; background: none; color: var(--inchiostro); font: 400 .85rem/1 var(--sans); cursor: pointer; }
+.scaffale__cerca-esempi button:hover, .scaffale__cerca-esempi button:focus-visible { background: rgb(242 194 48 / .35); border-style: solid; }
+.scaffale__cerca-esito { min-height: 1.2em; margin: 0; font: 400 .85rem/1.3 var(--macchina); }
+.scaffale__cerca-apri { justify-self: start; }
+.scaffale__cerca-apri[hidden] { display: none; }
+@media (max-width: 719px) { .scaffale__cerca input { font-size: 16px; } }
+@media (max-width: 600px) {
+    .scaffale__filtri { flex-wrap: nowrap; overflow-x: auto; margin-inline: -.2rem; padding: .2rem .2rem .5rem; scrollbar-width: none; }
+    .scaffale__filtri::-webkit-scrollbar { display: none; }
+    .scaffale__filtro { flex: none; min-height: 36px; padding: .3rem .75rem; font-size: .85rem; }
+}

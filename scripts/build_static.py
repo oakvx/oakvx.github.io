@@ -464,6 +464,9 @@ def translate_document(doc: Element, source_file: str, en: dict[str, str], dyn: 
         alt_key = node.get("data-i18n-alt")
         if alt_key and alt_key in en:
             node.set("alt", str(en[alt_key]))
+        placeholder_key = node.get("data-i18n-placeholder")
+        if placeholder_key and placeholder_key in en:
+            node.set("placeholder", str(en[placeholder_key]))
         if node.has("data-burger-label"):
             set_text(node, str(dyn.get("menuOpen", "Open menu")))
         if node.has("data-motion-label"):
@@ -610,7 +613,7 @@ def main() -> int:
             raise FileNotFoundError(source_path)
         document = parse_html(source_path.read_text(encoding="utf-8"))
         for node in walk(document):
-            for attr in ("data-i18n", "data-i18n-html", "data-i18n-aria", "data-i18n-alt"):
+            for attr in ("data-i18n", "data-i18n-html", "data-i18n-aria", "data-i18n-alt", "data-i18n-placeholder"):
                 key = node.get(attr)
                 if key and key not in en:
                     missing.add(key)

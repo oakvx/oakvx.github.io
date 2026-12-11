@@ -1,6 +1,6 @@
 /* Dizionario inglese del sito "Nero".
    L'italiano sta nell'HTML; scripts/build_static.py usa queste voci
-   (chiavi data-i18n, data-i18n-html, data-i18n-aria, data-i18n-alt)
+   (chiavi data-i18n, data-i18n-html, data-i18n-aria, data-i18n-alt, data-i18n-placeholder)
    per generare le pagine indicizzabili in /en/. */
 window.OAKVX_EN = {
     /* interfaccia condivisa */
@@ -1261,6 +1261,14 @@ window.OAKVX_EN = {
     'sql.run': "Run",
     'sql.result': "Result",
     'sql.find': "Find on the shelf",
+    'cerca.label': "Search the shelves",
+    'cerca.ph': "I want to play solitaire",
+    'cerca.go': "Search",
+    'cerca.try': "Try:",
+    'cerca.open': "Open the crate",
+    'cerca.e1': "Scopa",
+    'cerca.e2': "Card games",
+    'cerca.e3': "I want to play briscola",
     'scf.hint': "Tap a crate to take it down from the shelf.",
     'scf.go': "To the shelves",
     'scf.cord': "Light cord",

@@ -134,6 +134,16 @@
                     </form>
                 </div>
             </div>
+            <form class="scaffale__cerca" role="search" data-ricerca action="#casse">
+                <label class="scaffale__cerca-etichetta" for="cerca-casse" data-i18n="cerca.label">Cerca sugli scaffali</label>
+                <div class="scaffale__cerca-riga">
+                    <input id="cerca-casse" name="cerca" type="search" autocomplete="off" enterkeyhint="search" placeholder="Voglio giocare a briscola" data-i18n-placeholder="cerca.ph">
+                    <button type="submit" class="scaffale__cerca-vai" data-i18n="cerca.go">Cerca</button>
+                </div>
+                <p class="scaffale__cerca-esempi"><span data-i18n="cerca.try">Prova:</span> <button type="button" data-ricerca-esempio data-i18n="cerca.e1">Scopa</button> <button type="button" data-ricerca-esempio data-i18n="cerca.e2">Giochi di carte</button> <button type="button" data-ricerca-esempio data-i18n="cerca.e3">Voglio giocare a briscola</button></p>
+                <p class="scaffale__cerca-esito" data-ricerca-esito aria-live="polite"></p>
+                <button type="button" class="banco__gioca scaffale__cerca-apri" data-ricerca-apri data-i18n="cerca.open" hidden>Apri la cassa</button>
+            </form>
             <div class="scaffale__corpo">
             <button class="scaffale__cordino" type="button" data-capannone-cordino aria-label="Cordino della luce" data-i18n-aria="scf.cord" hidden><span class="scaffale__cordino-filo"></span><span class="scaffale__cordino-pomo"></span></button>
             <!-- scaffale:inizio -->

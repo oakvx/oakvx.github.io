@@ -136,6 +136,7 @@
                 <li data-i18n-html="pv.store3"><code>motion</code>: whether you stopped the animations.</li>
                 <li data-i18n-html="pv.store4"><code>oakvx-api-…</code>: a copy, valid for one hour, of the public GitHub and weather data, so they are not fetched on every page.</li>
                 <li data-i18n-html="pv.store5"><code>gioco-…</code> and the fake chip balance: language, audio and settings of the 3D game and of the Warehouse games.</li>
+                <li data-i18n-html="pv.store9"><code>oakvx-statistiche-v1</code>: how many Warehouse games you played and won, and your best times.</li>
                 <li data-i18n-html="pv.store8"><code>cursori</code>: whether you hid the other visitors’ cursors.</li>
                 <li data-i18n-html="pv.store6"><code>nero-sparo</code>, only while the tab is open: whether you have already seen the page transition.</li>
             </ul>
@@ -157,6 +158,14 @@
             <p data-i18n="pv.cur1">With a mouse, on pages that are not games, you see the pointers of whoever is looking at the same page as small arrows. To them, yours is just an identical arrow.</p>
             <p data-i18n="pv.cur2">To do that your browser sends the pointer position as two numbers between 0 and 1 (how far across the window you are), the page path and a random code that changes on every page you open. The pace is at most ten sends a second, and only while another visitor is on the same page; on your own, about one goes out every five seconds. No name, no account, nothing else. It goes through Supabase’s Realtime service, which runs separately and also sees your IP address like any server: messages are relayed to the other connected visitors and are not stored, neither by me nor in the database.</p>
             <p data-i18n="pv.cur3">Nothing is sent on touch screens or without a mouse, with animations paused, in the games and in hidden tabs. To switch them off completely use “Hide cursors” in the top menu or in the right-click menu: the choice stays on your device and from then on the browser no longer connects to the channel.</p>
+        </div>
+    </section>
+
+    <section class="voce-crediti" id="conto">
+        <h2 data-i18n="pv.contoTitle">The Warehouse account</h2>
+        <div class="voce-crediti__corpo">
+            <p data-i18n="pv.conto1">The account is optional: without one you can still play, and your numbers stay in your browser. If you open one, Supabase keeps your email (or the Discord link), the name you pick, your avatar, your chip balance and, for each game, games played, won and your best time.</p>
+            <p data-i18n="pv.conto2">Name, avatar, chips and per-game results show up on the leaderboards, which anyone can see. Your email does not. To delete the account, write to me from the contact page.</p>
         </div>
     </section>
 

@@ -87,30 +87,8 @@ def aggiungi(g):
         t = t[:j] + righe + t[j:]
         scrivi('assets/nero/i18n-en.js', t)
 
-    # scaffale del Magazzino
+    # scaffale del Magazzino: lo genera scripts/genera_inventario.py dall'inventario (sotto)
     riga, chiave = g['scaffale']
-    t = leggi('scripts/pagine/corpi/magazzino.html')
-    if f'data-cassa="{gid}"' not in t:
-        card = (f'            <li class="gioco-card" data-cassa="{gid}"><a href="{cart}/" data-velo-n="{g["numero"]}">\n'
-                f'                <span class="cassa3d" aria-hidden="true"><span class="cassa3d__f cassa3d__retro"></span><span class="cassa3d__f cassa3d__sotto"></span><span class="cassa3d__f cassa3d__sx"></span><span class="cassa3d__f cassa3d__dx"></span><span class="cassa3d__f cassa3d__sopra"></span><span class="cassa3d__f cassa3d__fronte"><img src="%R%assets/magazzino/copertine/{cart}.webp" width="800" height="413" alt="" loading="lazy"><span class="cassa3d__etichetta"><span>{g["numero"]}</span><span>FRAGILE</span></span></span><span class="cassa3d__ombra"></span></span>\n'
-                f'                <span class="gioco-card__testo"><span class="gioco-card__nome" data-velo-nome>{g["nome"]}</span><span class="gioco-card__riga" data-i18n="{chiave}">{riga}</span></span>\n'
-                f'                <span class="gioco-card__gioca" data-i18n="mg.play">Gioca</span>\n'
-                f'            </a></li>\n')
-        # prima delle casse ancora chiuse, se ce ne sono
-        inizio = t.index('mgp-giochi__elenco')
-        fine = t.index('            </ul>', inizio)
-        chiusa = t.find('            <li class="gioco-card gioco-card--chiusa"', inizio, fine)
-        i = chiusa if chiusa != -1 else fine
-        t = t[:i] + card + t[i:]
-        # i conteggi del cartello e del nastro
-        aperte = t.count('data-cassa="')
-        t = re.sub(r'>\d+ aperte', f'>{aperte} aperte', t)
-        t = re.sub(r'>\d+ casse aperte', f'>{aperte} casse aperte', t)
-        scrivi('scripts/pagine/corpi/magazzino.html', t)
-        en = leggi('assets/nero/i18n-en.js')
-        en = re.sub(r"('mgv\.count': \")\d+ open", lambda m: f'{m.group(1)}{aperte} open', en)
-        en = re.sub(r"('mgv\.t2': \")\d+ crates open", lambda m: f'{m.group(1)}{aperte} crates open', en)
-        scrivi('assets/nero/i18n-en.js', en)
 
     # l'inventario (fonte unica di scaffale, capannone, ricerca e database SQL): la cassa diventa aperta
     # e scende sul ripiano basso; se non c'era, si aggiunge. Poi si rigenerano i file derivati.

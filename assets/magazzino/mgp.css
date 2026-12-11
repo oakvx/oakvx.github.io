@@ -975,3 +975,171 @@ html:not(.js) .mgv-frecce { display: none; }
     .disco { transition: bottom .3s var(--molla, ease); }
     body:has(.mgp-pannello:not(.fuori-vista)) .disco { bottom: calc(66px + env(safe-area-inset-bottom)); }
 }
+
+/* ------------------------------------------------------ lo scaffale (2026-12): montanti forati, traverse arancioni,
+   le casse di cartone sui ripiani con il cartellino del posto. Generato da scripts/genera_inventario.py. */
+.scaffale { position: relative; margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.scaffale__testa { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: flex-start; margin-bottom: 1.4rem; }
+.scaffale__testa .mgv-cartello { width: auto; max-width: 22rem; }
+.scaffale__testa .mgp-giochi__titolo { margin: 0 0 .8rem; font: 800 clamp(2.4rem, 4.5vw, 3.6rem)/.86 var(--sans); font-stretch: 75%; letter-spacing: -.04em; text-transform: none; }
+.scaffale__testa .mgv-sosta--codice { width: auto; max-width: 20rem; }
+
+.scaffale__filtri { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; }
+.scaffale__filtro {
+    display: inline-flex; align-items: center; gap: .4rem; min-height: 40px; padding: .4rem .9rem; border-radius: 999px; cursor: pointer;
+    border: 2px solid var(--inchiostro); background: var(--carta); color: var(--inchiostro); font: 600 .9rem/1 var(--sans); font-stretch: 100%;
+}
+.scaffale__filtro b { font: 400 .78rem/1 var(--macchina); opacity: .7; }
+.scaffale__filtro[aria-pressed="true"] { background: var(--inchiostro); color: var(--carta); }
+.scaffale__filtro:focus-visible { outline: 3px solid var(--loto); outline-offset: 2px; }
+
+.scaffale__corpo { position: relative; }
+.scaffale__struttura {
+    --montante: 18px;
+    position: relative; padding: 0 calc(var(--montante) + .6rem);
+}
+/* i due montanti forati */
+.scaffale__struttura::before, .scaffale__struttura::after {
+    content: ""; position: absolute; top: -.6rem; bottom: 0; width: var(--montante); border-radius: 3px;
+    background:
+        radial-gradient(circle at 50% 50%, rgb(20 24 30 / .85) 0 3px, transparent 3.5px) 0 0 / 100% 22px,
+        linear-gradient(90deg, #3b5f8a, #5a86b8 45%, #2e4c70);
+    box-shadow: 0 8px 18px -8px rgb(10 20 40 / .6);
+}
+.scaffale__struttura::before { left: 0; }
+.scaffale__struttura::after { right: 0; }
+.ripiano { position: relative; padding: 1.4rem 0 0; }
+.ripiano + .ripiano { margin-top: 1.2rem; }
+.ripiano[hidden] { display: none; }
+/* la traversa sotto le casse */
+.ripiano::after {
+    content: ""; position: absolute; left: calc(-1 * var(--montante) - .6rem); right: calc(-1 * var(--montante) - .6rem); bottom: 0; height: 16px;
+    background: linear-gradient(#f08a24, #d8691a 60%, #a84d10); border-radius: 2px;
+    box-shadow: 0 10px 16px -8px rgb(40 22 6 / .7), 0 2px 0 rgb(255 255 255 / .35) inset;
+}
+.ripiano__nome { position: absolute; left: 0; bottom: -.15rem; z-index: 1; margin: 0; padding: .1rem .45rem; background: #fff7d6; color: #3a2a17; font-size: .7rem; translate: 0 100%; rotate: -1deg; box-shadow: 0 2px 4px rgb(40 22 6 / .3); }
+.ripiano__casse {
+    list-style: none; margin: 0; padding: 0 0 1.6rem;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: 1.6rem 1rem; align-items: end;
+}
+
+.cassa { position: relative; min-width: 0; display: grid; justify-items: center; gap: .25rem; text-align: center; transition: opacity .35s ease, filter .35s ease; }
+.cassa[hidden] { display: none; }
+.cassa__presa {
+    display: grid; justify-items: center; gap: 1.6rem; width: 100%; padding: .4rem 0 0; border: 0; background: none; cursor: pointer;
+    color: var(--inchiostro); text-decoration: none; font: inherit; perspective: 900px;
+}
+.cassa__presa:focus-visible { outline: 3px solid var(--loto); outline-offset: 4px; border-radius: 10px; }
+.cassa .cassa3d { --w: 10.5rem; --h: 7.6rem; --d: 6.8rem; --rx: -10deg; --ry: -18deg; animation: none; }
+.cassa:nth-child(2n) .cassa3d { --ry: -10deg; }
+.cassa:nth-child(3n) .cassa3d { --ry: -24deg; }
+.cassa__presa:hover .cassa3d, .cassa__presa:focus-visible .cassa3d { --rx: -4deg; --ry: 0deg; scale: 1.06; translate: 0 -8px; }
+.cassa .cassa3d img, .banco .cassa3d img, .banco-volo .cassa3d img {
+    display: block; width: 100%; height: auto; aspect-ratio: 800 / 413; object-fit: cover;
+    border: 3px solid #fff; box-shadow: 0 4px 10px rgb(40 22 6 / .4); rotate: -1.5deg; background: #0d0a08;
+}
+.cassa .cassa3d__fronte { padding: .55rem; gap: .35rem; }
+.cassa .cassa3d__etichetta { font-size: .7rem; }
+.cassa .cassa3d__timbro { font-size: .9rem; border-width: 3px; }
+.cassa .gioco-card__nome { font: 800 1.3rem/1 var(--sans); font-stretch: 80%; letter-spacing: -.01em; }
+.cassa__cartellino { display: inline-flex; gap: .5rem; align-items: baseline; margin: .2rem 0 0; padding: .15rem .5rem; background: #fff; border: 1px solid rgb(22 18 14 / .25); font-size: .72rem; color: #3a2a17; }
+.cassa__cartellino { white-space: nowrap; }
+.scaffale .cassa__codice { padding: 0; background: none; color: #16120e !important; font: 400 .8rem/1 var(--macchina); letter-spacing: .06em; }
+.cassa__categoria { margin: 0; font-size: .72rem; color: var(--inchiostro-60); text-transform: uppercase; letter-spacing: .06em; }
+.cassa .gioco-card__riga { margin: 0; max-width: 15rem; font-size: .88rem; }
+.cassa__stato { margin: 0; font-size: .7rem; color: #1d6b43; text-transform: uppercase; letter-spacing: .06em; }
+.cassa[data-stato="in-arrivo"] .cassa__stato, .cassa[data-stato="manutenzione"] .cassa__stato { color: #8a5a12; }
+.cassa[data-stato="in-arrivo"] { opacity: .78; }
+.cassa--fuori .cassa3d { visibility: hidden; }
+
+/* ricerca e Modalità avanzata: le casse trovate si accendono, le altre si spengono */
+.scaffale--cerca .cassa[data-spenta] { opacity: .28; filter: grayscale(.8); }
+.cassa[data-trovata]::before {
+    content: ""; position: absolute; inset: -.4rem -.3rem auto; height: 9.4rem; z-index: -1; border-radius: 14px;
+    background: radial-gradient(ellipse at 50% 60%, rgb(242 194 48 / .75), transparent 70%);
+}
+
+/* qualità bassa: solo il fronte delle casse, niente prospettiva */
+.q-bassa .cassa .cassa3d { transform: none; transform-style: flat; height: auto; }
+.q-bassa .cassa .cassa3d__f:not(.cassa3d__fronte) { display: none; }
+.q-bassa .cassa .cassa3d__fronte { position: relative; transform: none; }
+
+@media (max-width: 600px) {
+    .ripiano__casse { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem .6rem; }
+    .cassa .cassa3d { --w: 7.2rem; --h: 5.3rem; --d: 4.6rem; }
+    .cassa__presa { gap: 1.1rem; }
+    .cassa .gioco-card__nome { font-size: 1.1rem; }
+    .cassa__cartellino { flex-wrap: wrap; justify-content: center; gap: 0 .3rem; padding: .1rem .35rem; font-size: .62rem; white-space: normal; }
+    .cassa .gioco-card__riga, .cassa__categoria { overflow-wrap: anywhere; }
+    .cassa__categoria { font-size: .62rem; }
+    .cassa .gioco-card__riga { font-size: .8rem; }
+    .scaffale__struttura { --montante: 12px; padding: 0 calc(var(--montante) + .3rem); }
+}
+
+/* il cordino della luce, appeso in cima allo scaffale: il capannone è un easter egg */
+.scaffale__cordino {
+    position: absolute; right: 2.2rem; top: -2.6rem; z-index: 2; width: 28px; height: 3.4rem; padding: 0; border: 0; background: none; cursor: pointer;
+    display: grid; justify-items: center; transform-origin: 50% 0; animation: scf-dondola 5s ease-in-out infinite;
+}
+.scaffale__cordino[hidden] { display: none; }
+.scaffale__cordino-filo { width: 2px; height: 2.6rem; background: linear-gradient(#8b8b8b, #d9d4c8); }
+.scaffale__cordino-pomo { width: 12px; height: 16px; border-radius: 6px 6px 8px 8px; background: radial-gradient(circle at 35% 30%, #fff 0 15%, #c9a45c 40%, #7d5e22); box-shadow: 0 2px 4px rgb(0 0 0 / .4); }
+.scaffale__cordino:focus-visible { outline: 2px solid var(--loto); outline-offset: 2px; }
+.scaffale__cordino.tirato { animation: scf-tira .6s var(--molla); }
+@keyframes scf-dondola { 50% { rotate: 4deg; } }
+@keyframes scf-tira { 40% { translate: 0 14px; } }
+
+/* il banco: la cassa aperta davanti a te */
+.banco {
+    width: min(34rem, 92vw); max-height: 92vh; padding: 0; border: 0; border-radius: 18px; overflow: visible;
+    background: var(--carta); color: var(--inchiostro); box-shadow: 0 30px 80px -20px rgb(0 0 0 / .7);
+}
+.banco::backdrop { background: rgb(10 8 6 / .62); }
+.banco__carta { position: relative; display: grid; justify-items: center; gap: .55rem; padding: 2rem 1.6rem 1.8rem; text-align: center; }
+.banco__chiudi { position: absolute; right: .7rem; top: .7rem; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgb(22 18 14 / .08); cursor: pointer; }
+.banco__chiudi svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.banco__cassa { margin: -5.5rem 0 1.4rem; perspective: 900px; }
+.banco__cassa .cassa3d { --w: 13rem; --h: 9.6rem; --d: 8.6rem; --rx: -16deg; --ry: -14deg; animation: none; }
+.banco__cassa .cassa3d__sopra { transform: rotateX(90deg) translateZ(calc(var(--h) / 2)) translateY(calc(var(--d) * -.5)) rotateX(-110deg) translateY(calc(var(--d) * .5)); }
+.banco__codice { margin: 0; font: 400 .85rem/1 var(--macchina); letter-spacing: .1em; }
+.banco__nome { margin: 0; font: 800 clamp(2rem, 6vw, 2.8rem)/.95 var(--sans); font-stretch: 78%; letter-spacing: -.02em; }
+.banco__riga { margin: 0; max-width: 28rem; color: var(--inchiostro-60); }
+.banco__dati { display: grid; grid-template-columns: auto auto; gap: .25rem 1rem; margin: .6rem 0 0; font-size: .82rem; text-align: left; }
+.banco__dati dt { color: var(--inchiostro-60); text-transform: uppercase; letter-spacing: .06em; }
+.banco__dati dd { margin: 0; }
+.banco__azioni { margin-top: .9rem; }
+.banco__gioca {
+    display: inline-flex; align-items: center; min-height: 52px; padding: .8rem 1.6rem; border-radius: 12px;
+    background: var(--inchiostro); color: var(--carta); font: 700 1.05rem/1 var(--sans); font-stretch: 100%; text-decoration: none;
+    box-shadow: 0 0 0 3px var(--giallo);
+}
+.banco__gioca:hover { background: #2b241d; }
+.banco__gioca[hidden], .banco__chiusa[hidden] { display: none; }
+.banco__chiusa { margin: 0; font: 400 1rem/1.3 var(--macchina); }
+.banco:not(.banco--diretto) .banco__carta { animation: scf-banco .35s var(--molla) both; }
+@keyframes scf-banco { from { opacity: 0; translate: 0 18px; } }
+
+/* il volo: una copia della cassa che esce dallo scaffale e si avvicina */
+.banco-volo { position: fixed; inset: 0; z-index: 2147483000; background: rgb(10 8 6 / .35); cursor: pointer; }
+.banco-volo[hidden] { display: none; }
+.banco-volo__cassa { position: fixed; perspective: 900px; will-change: transform; transform-origin: 50% 50%; }
+.banco-volo__salta {
+    position: fixed; left: 50%; bottom: calc(1.5rem + env(safe-area-inset-bottom)); translate: -50% 0; min-height: 44px; padding: .5rem 1rem;
+    border: 0; border-radius: 999px; background: var(--carta); color: var(--inchiostro); cursor: pointer;
+}
+
+/* il capannone, a tutto schermo */
+.capannone { width: min(72rem, 96vw); max-height: 94vh; padding: 0; border: 0; border-radius: 16px; overflow: hidden; background: #0d0a08; color: #f4f1ea; }
+.capannone::backdrop { background: rgb(0 0 0 / .8); }
+.capannone__chiudi { position: absolute; right: .7rem; top: .7rem; z-index: 3; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgb(244 241 234 / .9); color: #16120e; cursor: pointer; }
+.capannone__chiudi svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.pagina--magazzino .capannone .mg3d { margin: 0; }
+.pagina--magazzino .capannone .mg3d__scena { height: min(70vh, 620px); min-height: 18rem; }
+
+@media (prefers-reduced-motion: reduce) { .scaffale__cordino, .cassa .cassa3d, .banco__carta { animation: none !important; transition: none !important; } }
+:root.calm .scaffale__cordino, :root.calm .cassa .cassa3d, :root.calm .banco__carta { animation: none !important; transition: none !important; }
+
+.classifica-gioco__scelte { display: flex; flex-wrap: wrap; gap: .6rem 1rem; margin: 0 0 .8rem; font-size: .85rem; }
+.classifica-gioco__scelte label { display: grid; gap: .25rem; }
+.classifica-gioco__scelte select { min-height: 40px; padding: .3rem .6rem; border: 2px solid var(--inchiostro); border-radius: 10px; background: var(--carta); color: var(--inchiostro); font: inherit; }
+.scaffale__cordino:hover, .scaffale__cordino:focus-visible { animation-play-state: paused; }

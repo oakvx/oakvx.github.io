@@ -1,5 +1,8 @@
-/* Pagina del Magazzino: la scena 3D (magazzino3d.js) con la barra in HTML, la tastiera e le battute del
-   magazziniere. Senza WebGL, o se la scena non parte, resta l'elenco delle casse che c'è già nella pagina. */
+/* Il capannone del Magazzino, un easter egg: la scena 3D (magazzino3d.js) con la barra in HTML, la tastiera e le battute
+   del magazziniere. Non sta nella vista principale: si apre in un <dialog data-capannone> solo dal cordino nascosto
+   sullo scaffale, cercando «capannone» o «luce», o dalla Modalità avanzata (SELECT * FROM capannone).
+   three.js e i modelli si scaricano solo alla prima apertura; chiuso il dialog la scena smette di disegnare
+   (il suo IntersectionObserver la ferma). Senza WebGL, o con qualità bassa, il cordino non compare. */
 (() => {
     'use strict';
 
@@ -25,7 +28,10 @@
     ((window.OAKVX && window.OAKVX.inventario && window.OAKVX.inventario.giochi) || []).forEach(g => { if (g.battuta) BATTUTE.casse[g.id] = g.battuta[lingua]; });
 
     function webgl() { try { const c = doc.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } }
-    if (!webgl() || !qui || /[?&]tavolo=2d/.test(location.search)) return;
+    const dialogo = doc.querySelector('[data-capannone]');
+    const cordinoScaffale = doc.querySelector('[data-capannone-cordino]');
+    const OAKVX = window.OAKVX || (window.OAKVX = {});
+    if (!dialogo || !webgl() || !qui || /[?&]tavolo=2d/.test(location.search)) { OAKVX.capannone = { apri() { return false; } }; return; }
 
     // il testo di ogni cassa si legge dall'elenco in HTML, già nella lingua giusta
     const dalla = {};
@@ -42,16 +48,7 @@
     try { giaAcceso = sessionStorage.getItem(CHIAVE) !== '0'; } catch {}
     const calmo = () => doc.documentElement.classList.contains('calm');
 
-    // il capannone parte quando la saracinesca è aperta (o non c'è): prima sarebbe lavoro sprecato
-    const saracinesca = () => new Promise(ok => {
-        const s = doc.querySelector('[data-saracinesca]');
-        if (!s || s.hidden || window.OAKVX.saracinescaAperta) return ok();
-        doc.addEventListener('mgp:saracinesca-aperta', () => ok(), { once: true });
-        setTimeout(ok, 6000);
-    });
-
-    (async () => {
-        await saracinesca();
+    async function avvia() {
         const [{ creaMagazzino }] = await Promise.all([import(new URL('magazzino3d.js', qui).href)]);
         sezione.hidden = false;
         const K = window.OAKVX.corsia, CASSE = K.CASSE;
@@ -144,10 +141,27 @@
 
         // ogni tanto il magazziniere dice qualcosa, senza alzare la testa
         setInterval(() => {
-            if (doc.hidden || parlando || !scena.acceso() || Date.now() - ultimaBattuta < 12000) return;
+            if (doc.hidden || !dialogo.open || parlando || !scena.acceso() || Date.now() - ultimaBattuta < 12000) return;
             const r = scenaEl.getBoundingClientRect();
             if (r.bottom < 0 || r.top > innerHeight) return;
             dice(BATTUTE.idle[Math.floor(Math.random() * BATTUTE.idle.length)]);
         }, 3000);
-    })().catch(e => { console.warn('magazzino 3d non disponibile:', e); });
+    }
+
+    let pronta = null;
+    OAKVX.capannone = {
+        /** Apre il capannone (la prima volta lo costruisce). */
+        apri() {
+            if (!dialogo.open) dialogo.showModal();
+            if (!pronta) pronta = avvia().catch(e => { console.warn('capannone non disponibile:', e); dialogo.close(); pronta = null; });
+            return true;
+        },
+        chiudi() { if (dialogo.open) dialogo.close(); }
+    };
+    dialogo.querySelector('[data-capannone-chiudi]').addEventListener('click', () => OAKVX.capannone.chiudi());
+    dialogo.addEventListener('close', () => { if (cordinoScaffale) cordinoScaffale.focus({ preventScroll: true }); });
+    if (cordinoScaffale && !doc.documentElement.classList.contains('q-bassa')) {
+        cordinoScaffale.hidden = false;
+        cordinoScaffale.addEventListener('click', () => { cordinoScaffale.classList.add('tirato'); setTimeout(() => cordinoScaffale.classList.remove('tirato'), 600); OAKVX.capannone.apri(); });
+    }
 })();

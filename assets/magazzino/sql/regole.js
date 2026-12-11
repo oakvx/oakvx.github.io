@@ -47,7 +47,9 @@
         if (!parole.length) return { ok: false, codice: 'vuota' };
         if (dopo) return { ok: false, codice: 'multipla' };
         if (parole[0] === 'PRAGMA') return { ok: false, codice: 'pragma' };
-        if (!INIZI.has(parole[0]) || parole.some(p => SCRIVONO.has(p))) return { ok: false, codice: 'scrittura' };
+        if (SCRIVONO.has(parole[0]) || parole.some(p => SCRIVONO.has(p))) return { ok: false, codice: 'scrittura' };
+        // una prima parola sconosciuta («SELEC») è un refuso, non una scrittura
+        if (!INIZI.has(parole[0])) return { ok: false, codice: 'inizio', parola: parole[0] };
         return { ok: true, sql: fine >= 0 ? testo.slice(0, fine) : testo };
     }
 

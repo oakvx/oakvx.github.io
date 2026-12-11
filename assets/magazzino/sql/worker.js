@@ -39,6 +39,7 @@ async function apri({ dump, statistiche = [], wasm }) {
 
 function esegui(testo) {
     const c = self.OAKVX.sqlRegole.controlla(testo);
+    if (!c.ok && c.codice === 'inizio') return { tipo: 'errore', codice: 'sqlite', messaggio: `near "${c.parola}": syntax error` };
     if (!c.ok) return { tipo: 'errore', codice: c.codice, messaggio: '' };
     const t0 = performance.now();
     let st;

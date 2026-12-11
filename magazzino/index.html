@@ -480,12 +480,22 @@
                 </details>
             </aside>
             <div class="sql__lavoro">
-                <div class="sql__editor" data-sql-editor></div>
+                <div class="vdt" data-sql-terminale>
+                    <div class="vdt__vetro">
+                        <p class="vdt__testa"><span data-i18n="sql.term">Interrogazione inventario</span><span class="vdt__spia" data-sql-spia aria-live="polite"></span></p>
+                        <div class="sql__editor" data-sql-editor></div>
+                        <div class="sql__errore" data-sql-errore role="alert" hidden><strong></strong><p></p></div>
+                        <p class="vdt__tasti"><span><kbd>Ctrl</kbd><kbd>↵</kbd> <span data-i18n="sql.run">Esegui</span></span><span><kbd>Tab</kbd> <span data-i18n="sql.keyTab">Completa</span></span><span><kbd>Esc</kbd> <span data-i18n="sql.keyEsc">Chiudi i suggerimenti</span></span></p>
+                    </div>
+                    <div class="vdt__base">
+                        <span class="vdt__targa" aria-hidden="true">T-1 · oakvx</span>
+                        <span class="vdt__led" data-sql-led aria-hidden="true"></span>
+                        <button class="sql__esegui" type="button" data-sql-esegui data-i18n="sql.run">Esegui</button>
+                    </div>
+                </div>
                 <div class="sql__azioni">
-                    <button class="sql__esegui" type="button" data-sql-esegui><span data-i18n="sql.run">Esegui</span> <kbd>Ctrl</kbd>+<kbd>↵</kbd></button>
                     <button class="mgv-collegamento" type="button" data-sql-trova data-i18n="sql.find" hidden>Trova sullo scaffale</button>
                 </div>
-                <div class="sql__errore" data-sql-errore role="alert" hidden><strong></strong><p></p></div>
                 <div class="sql__risultato" data-sql-risultato tabindex="0" role="region" aria-label="Risultato" data-i18n-aria="sql.result"></div>
             </div>
         </div>

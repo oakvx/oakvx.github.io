@@ -108,6 +108,8 @@ export async function monta(radice, { apri = apriDatabase, storage = globalThis.
     function tabella(r) {
         const t = el('table', 'sql-tabella');
         const cap = el('caption', null, r.troncato ? `${T.prime(r.righe.length, r.contaFermata ? T.oltre : r.n.toLocaleString(L === 'en' ? 'en-GB' : 'it-IT'))} · ${T.ms(r.ms)}` : `${T.righe(r.n)} · ${T.ms(r.ms)}`);
+        // il conteggio si legge già sul terminale: la didascalia resta per i lettori di schermo, e si vede solo se il risultato è tagliato
+        if (!r.troncato) cap.className = 'sql-solo-lettori';
         const tr = el('tr'); tr.append(...r.colonne.map(c => { const th = el('th', null, c); th.scope = 'col'; return th; }));
         const thead = el('thead'); thead.append(tr);
         const tbody = el('tbody');

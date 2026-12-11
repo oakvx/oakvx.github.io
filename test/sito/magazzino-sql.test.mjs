@@ -31,6 +31,8 @@ test('regole: solo lettura, una istruzione', () => {
     assert.equal(controlla('SELECT 1; DROP TABLE games').codice, 'multipla');
     assert.equal(controlla('PRAGMA query_only=OFF').codice, 'pragma');
     assert.equal(controlla('ATTACH DATABASE x AS y').codice, 'scrittura');
+    assert.equal(controlla('SELEC name FROM games').codice, 'inizio');
+    assert.equal(controlla('SELEC name FROM games').parola, 'SELEC');
     assert.equal(controlla("SELECT ';' AS x").ok, true);
     assert.equal(controlla("SELECT 'drop table' AS x -- delete").ok, true);
     assert.equal(controlla('SELECT 1;').sql, 'SELECT 1');
@@ -78,6 +80,7 @@ test('worker: player_stats con le statistiche locali, solo giochi veri', async (
 
 test('worker: la scrittura non passa nemmeno aggirando le regole del client', async () => {
     await assert.rejects(db.esegui("INSERT INTO categories VALUES ('x','x','x')"), { codice: 'scrittura' });
+    await assert.rejects(db.esegui('SELEC name FROM games'), e => e.codice === 'sqlite' && e.message === 'near "SELEC": syntax error');
     await assert.rejects(db.esegui('SELECT * FROM tabella_che_non_ce'), e => e.codice === 'sqlite' && /no such table/.test(e.message));
     assert.equal((await db.esegui('SELECT count(*) FROM categories')).righe[0][0], inventario.categorie.length);
 });

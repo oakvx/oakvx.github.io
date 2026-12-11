@@ -29,12 +29,12 @@ export function aggiungiStorico(lista, sql, max = MAX_STORICO) {
 }
 
 const TESTI = {
-    it: { avvio: 'Accendo il database…', pronto: 'Pronto. Ctrl+Invio esegue.', esegue: 'Eseguo…', righe: n => (n === 1 ? '1 riga' : `${n.toLocaleString('it-IT')} righe`),
+    it: { avvio: 'Accendo il database…', pronto: 'Pronto', esegue: 'Eseguo…', righe: n => (n === 1 ? '1 riga' : `${n.toLocaleString('it-IT')} righe`),
         prime: (a, b) => `Mostro le prime ${a.toLocaleString('it-IT')} di ${b}`, oltre: 'più di 100.000', trova: n => `Trova sullo scaffale (${n})`,
-        vuoto: 'Nessuna riga.', vista: 'vista', editor: 'Query SQL', lista: 'Suggerimenti', inserisci: n => `Inserisci ${n}`, ms: x => `${x.toLocaleString('it-IT')} ms` },
-    en: { avvio: 'Starting the database…', pronto: 'Ready. Ctrl+Enter runs.', esegue: 'Running…', righe: n => (n === 1 ? '1 row' : `${n.toLocaleString('en-GB')} rows`),
+        vuoto: 'Nessuna riga.', fermata: 'Fermata', errore: 'Errore', vista: 'vista', editor: 'Query SQL', lista: 'Suggerimenti', inserisci: n => `Inserisci ${n}`, ms: x => `${x.toLocaleString('it-IT')} ms` },
+    en: { avvio: 'Starting the database…', pronto: 'Ready', esegue: 'Running…', righe: n => (n === 1 ? '1 row' : `${n.toLocaleString('en-GB')} rows`),
         prime: (a, b) => `Showing the first ${a.toLocaleString('en-GB')} of ${b}`, oltre: 'more than 100,000', trova: n => `Find on the shelf (${n})`,
-        vuoto: 'No rows.', vista: 'view', editor: 'SQL query', lista: 'Suggestions', inserisci: n => `Insert ${n}`, ms: x => `${x.toLocaleString('en-GB')} ms` }
+        vuoto: 'No rows.', fermata: 'Stopped', errore: 'Error', vista: 'view', editor: 'SQL query', lista: 'Suggestions', inserisci: n => `Insert ${n}`, ms: x => `${x.toLocaleString('en-GB')} ms` }
 };
 
 export async function monta(radice, { apri = apriDatabase, storage = globalThis.localStorage } = {}) {
@@ -46,6 +46,8 @@ export async function monta(radice, { apri = apriDatabase, storage = globalThis.
     const el = (tag, cls, testo) => { const e = doc.createElement(tag); if (cls) e.className = cls; if (testo != null) e.textContent = testo; return e; };
     const stato = $('[data-sql-stato]'), banco = $('[data-sql-banco]'), erroreBox = $('[data-sql-errore]');
     const risultato = $('[data-sql-risultato]'), trova = $('[data-sql-trova]'), esegui = $('[data-sql-esegui]');
+    const terminale = $('[data-sql-terminale]'), spia = $('[data-sql-spia]');
+    const segna = (testo, modo) => { if (spia) spia.textContent = testo; if (terminale) terminale.dataset.stato = modo; };
 
     stato.textContent = T.avvio;
     const statistiche = OAKVX.statistiche && OAKVX.statistiche.perSql ? OAKVX.statistiche.perSql() : [];
@@ -128,7 +130,7 @@ export async function monta(radice, { apri = apriDatabase, storage = globalThis.
     async function lancia(sql) {
         if (occupato) return;
         occupato = true; esegui.disabled = true;
-        stato.textContent = T.esegue; erroreBox.hidden = true; trova.hidden = true; ultime = [];
+        segna(T.esegue, 'lavora'); erroreBox.hidden = true; trova.hidden = true; ultime = [];
         storico = aggiungiStorico(storico, sql);
         try { storage.setItem(CHIAVE_STORICO, JSON.stringify(storico)); } catch {}
         disegnaStorico();
@@ -137,12 +139,12 @@ export async function monta(radice, { apri = apriDatabase, storage = globalThis.
             risultato.replaceChildren(...tabella(r));
             ultime = casseNelRisultato(r.colonne, r.righe, OAKVX.inventario);
             if (ultime.length) { trova.textContent = T.trova(ultime.length); trova.hidden = false; }
-            stato.textContent = '';
+            segna(`${T.righe(r.n)} · ${T.ms(r.ms)}`, 'pronto');
             // l'easter egg: SELECT * FROM capannone;
             if (r.colonne.includes('indizio') && r.colonne.includes('hint') && OAKVX.capannone) setTimeout(() => OAKVX.capannone.apri(), 900);
         } catch (e) {
             risultato.replaceChildren();
-            stato.textContent = '';
+            segna(e && e.codice === 'tempo' ? T.fermata : T.errore, 'errore');
             mostraErrore(e);
         } finally {
             occupato = false; esegui.disabled = false;
@@ -151,6 +153,7 @@ export async function monta(radice, { apri = apriDatabase, storage = globalThis.
     esegui.addEventListener('click', () => lancia(editor.valore()));
 
     editor.imposta(storico[0] || ESEMPI[0].sql);
-    stato.textContent = T.pronto;
+    stato.textContent = '';
+    segna(T.pronto, 'pronto');
     return { editor, lancia, db };
 }

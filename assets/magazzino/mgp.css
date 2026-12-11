@@ -88,6 +88,18 @@ html.calm .piastrella--crepata path { animation: none; stroke-dashoffset: 0; }
 /* ------------------------------------------------------- colonna social:
    la scheda profilo di Discord. I colori vengono dal profilo (--tema-1/2). */
 .mgp-social { min-width: 0; }
+/* su schermi larghi il profilo resta in vista per tutta la pagina: si ferma sotto la testata e, se è più alto della
+   finestra, quello che non ci sta scorre dentro la scheda */
+@media (min-width: 901px) {
+    .mgp-social {
+        position: sticky; top: calc(68px + 1rem);
+        max-height: calc(100vh - 68px - 2rem); max-height: calc(100dvh - 68px - 2rem);
+        overflow-y: auto; border-radius: 16px;
+        scrollbar-width: thin; scrollbar-color: rgb(46 42 37 / .28) transparent;
+    }
+    .mgp-social::-webkit-scrollbar { width: 6px; }
+    .mgp-social::-webkit-scrollbar-thumb { border-radius: 3px; background: rgb(46 42 37 / .28); }
+}
 .dc {
     --tema-1: #faedd9; --tema-2: #faedd9;
     --dc-testo: #2e2a25; --dc-tenue: #6b645b; --dc-velo: rgb(46 42 37 / .05); --dc-linea: rgb(46 42 37 / .12);

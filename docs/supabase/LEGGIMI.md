@@ -13,3 +13,9 @@ Lo schema applicato è in `001_profili_e_gettoni.sql`.
 ## Da impostare nella dashboard di Supabase
 - Authentication → URL Configuration: Site URL `https://oakvx.github.io`, Redirect URLs `https://oakvx.github.io/**`.
 - Authentication → Providers → Discord: Client ID e Secret di un'app su discord.com/developers (redirect: `https://zxqmjliflfwvddaburfw.supabase.co/auth/v1/callback`).
+
+## Classifiche per gioco (`002_classifiche_per_gioco.sql`, da applicare)
+- `punteggi`: per utente, gioco e livello: giocate, vinte, tempo migliore. Leggibile da tutti, nessuna scrittura dal browser.
+- `registra_partita(gioco, livello, vinta, tempo)`: unica funzione che scrive; una partita ogni 5 s per gioco, tempi minimi (sudoku 30 s, campo minato 1 s).
+- Viste `classifica_vittorie` e `classifica_tempi` per la sezione Classifica.
+- Un punteggio si può falsificare chiamando la funzione a mano: accettato, i gettoni restano finti.

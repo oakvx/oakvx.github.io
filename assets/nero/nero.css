@@ -894,8 +894,14 @@ html.sparo-arrivo::after {
     color: var(--bianco-40);
     transition: color .3s, font-stretch .5s var(--entra);
 }
-.strumenti__elenco li:hover { color: var(--bianco); font-stretch: 125%; }
+.strumenti__elenco li:hover { color: var(--bianco); font-stretch: 85%; }
 .strumenti__elenco li:not(:last-child)::after { content: "/"; margin-left: 1.3rem; color: var(--grafite); font-stretch: 100%; }
+/* ogni voce occupa da subito la larghezza della sua versione più stirata: stirandosi
+   non spinge le altre a capo. La barra sta fuori, nello spazio tra le voci */
+.strumenti__elenco { column-gap: 2.6rem; }
+.strumenti__elenco li { position: relative; display: inline-flex; flex-direction: column; }
+.strumenti__elenco li[data-t]::before { content: attr(data-t); font-stretch: 85%; height: 0; overflow: hidden; visibility: hidden; }
+.strumenti__elenco li:not(:last-child)::after { position: absolute; left: 100%; top: 0; margin-left: 1.05rem; }
 @media (max-width: 900px) {
     .area { grid-column: 1 / -1; margin-top: 0 !important; }
     .strumenti > .t-meta, .strumenti__elenco { grid-column: 1 / -1; }
@@ -1198,7 +1204,6 @@ html.sparo-arrivo::after {
 .pagina--chi.orizzontale .oriz-nastro > .ritratto { width: 86vw; }
 .pagina--chi.orizzontale .lato:nth-child(2) { margin-top: clamp(2rem, 8vh, 8rem); }
 .pagina--chi.orizzontale .lato:nth-child(3) { margin-top: clamp(4rem, 16vh, 16rem); }
-.pagina--chi.orizzontale .idiomi { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gola); }
 
 /* Il percorso: i sei capitoli in fila, uno dopo l'altro. */
 .pagina--chi.orizzontale .oriz-nastro > .nastro-blocco:has(.capitoli) {
@@ -1378,56 +1383,39 @@ html.sparo-arrivo::after {
 .principio p { color: var(--bianco-60); max-width: 24rem; }
 @media (max-width: 900px) { .principio { grid-column: 1 / -1; margin-bottom: 2.5rem; } }
 
-.idiomi { border-top: 1px solid var(--linea); }
+/* cinque lingue, cinque schede in fila: nome grande, livello sotto. Su schermi medi 3 + 2,
+   su telefono l'italiano da solo in cima e le altre a coppie */
+.idiomi { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gola); }
 .idioma {
-    display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gola);
-    align-items: baseline; border-bottom: 1px solid var(--linea);
-    padding: .5rem 0;
+    display: grid; align-content: space-between; gap: 1.6rem; min-width: 0;
+    padding: 1.3rem 1.2rem 1.1rem; border: 1px solid var(--linea); border-radius: .9rem;
+    background: rgb(5 5 5 / .55);
+    transition: border-color .4s;
 }
+.idioma:hover { border-color: var(--loto); }
 .idioma__nome {
-    grid-column: 1 / span 9;
-    font: 900 expanded calc(clamp(2.4rem, calc(var(--u) * 7), 5.78rem) * .7)/1.05 var(--sans);
-    letter-spacing: -.025em;
+    font: 900 expanded clamp(1.5rem, 2.6vw, 2.6rem)/1.05 var(--sans);
+    letter-spacing: -.025em; white-space: nowrap;
     transition: color .4s, transform .8s var(--entra);
 }
-.idioma:hover .idioma__nome { color: var(--loto); transform: translateX(.1em); font-style: italic; }
-.idioma__livello { grid-column: 10 / span 3; text-align: right; }
+.idioma:hover .idioma__nome { color: var(--loto); font-style: italic; }
+.idioma__livello { color: var(--bianco-60); }
+@media (max-width: 1000px) {
+    .idiomi { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .idioma { grid-column: span 2; }
+    .idioma:nth-child(n + 4) { grid-column: span 3; }
+}
+@media (max-width: 560px) {
+    .idiomi { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+    .idioma, .idioma:nth-child(n + 4) { grid-column: span 1; }
+    .idioma:first-child { grid-column: 1 / -1; }
+    .idioma { padding: 1.1rem .9rem .9rem; }
+    .idioma__nome { font-size: clamp(1.1rem, 5.2vw, 1.8rem); }
+}
 .idioma__nome[lang="zh"] { font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif; font-weight: 400; letter-spacing: 0; }
 .idioma__nome[lang="el"] { font-family: "Didot", "GFS Didot", "Noto Serif", Georgia, serif; }
 
 /* Terminale */
-.terminale {
-    display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gola); row-gap: 2rem;
-}
-.terminale__testa { grid-column: 1 / span 4; display: grid; gap: 1.2rem; align-content: start; }
-.terminale__testa h2 { font: 900 expanded calc(clamp(2.2rem, calc(var(--u) * 4), 3.04rem) * .7)/.95 var(--sans); letter-spacing: -.025em; }
-.terminale__testa p:not(.t-meta) { color: var(--bianco-60); }
-.term {
-    grid-column: 6 / span 7;
-    border: 1px solid var(--linea-forte);
-    background: var(--superficie);
-    font: 400 .9rem/1.6 var(--mono);
-}
-.term__barra { display: flex; justify-content: space-between; padding: .7rem 1rem; border-bottom: 1px solid var(--linea); }
-.term__out { height: 22rem; overflow-y: auto; padding: 1rem; color: var(--bianco-80); }
-.term__out p { white-space: pre-wrap; }
-.term__out p { margin: 0 0 .25rem; }
-.term__out b { color: var(--loto); font-weight: 400; }
-.term__out a { color: var(--bianco); text-decoration: underline; text-underline-offset: .2em; text-decoration-color: var(--loto); }
-.term__form { display: flex; align-items: center; gap: .6rem; padding: .8rem 1rem; border-top: 1px solid var(--linea); }
-.term__form label { color: var(--loto); white-space: nowrap; }
-.term__form input {
-    flex: 1; min-width: 0; background: none; border: 0; color: var(--bianco);
-    font: inherit; outline: none; caret-color: var(--loto);
-}
-.term__suggerimenti { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0 1rem 1rem; }
-.term__suggerimenti button {
-    padding: .35rem .6rem; border: 1px solid var(--linea-forte);
-    font: 400 .72rem/1 var(--mono); color: var(--bianco-60);
-    transition: border-color .3s, color .3s;
-}
-.term__suggerimenti button:hover { border-color: var(--loto); color: var(--bianco); }
-@media (max-width: 900px) { .terminale__testa, .term { grid-column: 1 / -1; } }
 
 /* ==========================================================================
    CASI STUDIO
@@ -1785,7 +1773,8 @@ html:not(.js) .pk-stop { display: none; }
 .aperta { grid-column: span 3; padding: 1.6rem 1.4rem 2rem 0; border-bottom: 1px solid var(--linea); display: grid; gap: .8rem; align-content: start; }
 .aperta h3 { font: 900 expanded calc(2rem * .7)/1 var(--sans); letter-spacing: -.03em; }
 .aperta p:not(.t-meta) { color: var(--bianco-60); font-size: .95rem; }
-@media (max-width: 900px) { .aperta { grid-column: span 6; } }
+.aperte--tre > .aperta { grid-column: span 4; }
+@media (max-width: 900px) { .aperta { grid-column: span 6; } .aperte--tre > .aperta { grid-column: 1 / -1; } }
 @media (max-width: 560px) { .aperta { grid-column: 1 / -1; } }
 .stato { margin-top: 2rem; display: flex; gap: .7rem; align-items: center; }
 .stato::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--loto); animation: pulsa 2.4s ease-in-out infinite; }
@@ -1932,6 +1921,8 @@ html:not(.js) .pk-stop { display: none; }
 .scrivimi__elenco b[lang="el"] { font-family: "Didot", "GFS Didot", "Noto Serif", Georgia, serif; }
 .scrivimi__elenco a:hover b, .scrivimi__elenco a:focus-visible b { color: var(--loto); font-style: italic; transform: translateX(.1em); }
 .scrivimi__elenco span { grid-column: 10 / span 3; text-align: right; }
+.scrivimi__elenco b > span { grid-column: auto; text-align: inherit; }
+.scrivimi__ico { display: inline-block; width: .78em; height: .78em; margin-right: .32em; vertical-align: -.04em; fill: var(--c, currentColor); flex: none; }
 .poliglotta { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gola); row-gap: 2rem; margin-top: clamp(3rem, calc(var(--u) * 6), 3.8rem); }
 .poliglotta p { grid-column: span 4; color: var(--bianco-60); font-size: .95rem; }
 .poliglotta p[lang="el"] { font-family: Georgia, "Noto Serif", serif; }
@@ -2153,6 +2144,8 @@ html:not(.js) .pk-stop { display: none; }
     .stile__campione-testo { font-size: 3.4rem; }
 }
 .pagina--contatti .scrivimi__elenco b { overflow-wrap: anywhere; font-size: clamp(1.4rem, 8.2vw, 3.2rem); }
+.pagina--contatti .scrivimi__elenco a { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1.4rem; row-gap: .3rem; }
+.pagina--contatti .scrivimi__elenco a > span { font-size: .78rem; color: var(--bianco-60); text-align: left; }
 /* su telefono il nome prende tutta la riga e la nota va sotto: l'email va a capo solo prima della @ */
 @media (max-width: 600px) {
     .pagina--contatti .scrivimi__elenco b { grid-column: 1 / -1; font-size: clamp(1.4rem, 7.4vw, 3.2rem); }
@@ -2169,8 +2162,8 @@ body:has(.pagina--contatti) .colophon__corpo { display: none; }
 
 /* Tecnologie: quadratini gelatinosi */
 /* una fila stretta, come le icone di un dock: i quadratini si toccano e si accavallano un poco */
-.gelatine { list-style: none; margin: 0; padding: 1rem 0 .4rem; display: flex; flex-wrap: wrap; gap: .5rem 0; }
-.gelatine li { position: relative; margin-right: -.3rem; }
+.gelatine { list-style: none; margin: 0 auto; padding: 1rem 0 .4rem; display: grid; grid-template-columns: repeat(10, auto); justify-content: center; gap: .55rem .25rem; }
+.gelatine li { position: relative; }
 .gelatine li:hover, .gelatine li:focus-within, .gelatine li.mostra { z-index: 6; }
 .gelatine__aiuto { margin: 1.2rem 0 4rem; color: var(--bianco-60, rgb(244 241 234 / .6)); }
 .gelatina {
@@ -2202,7 +2195,7 @@ body:has(.pagina--contatti) .colophon__corpo { display: none; }
 .gelatine li:hover .gelatina__nota,
 .gelatina:focus-visible + .gelatina__nota,
 .gelatine li.mostra .gelatina__nota { opacity: 1; transform: translate(-50%, 0); }
-@media (max-width: 760px) { .gelatine { gap: .45rem 0; } .gelatine li { margin-right: -.35rem; } }
+@media (max-width: 760px) { .gelatine { grid-template-columns: repeat(5, auto); gap: .45rem .2rem; } }
 
 /* Magazzino: tasto in testata */
 .testata__magazzino {
@@ -2226,7 +2219,7 @@ body:has(.pagina--contatti) .colophon__corpo { display: none; }
 
 .apertura__titolo { font-stretch: var(--stira, 62%); transform: scaleX(var(--stira-x, 1)); transform-origin: 0 50%; }
 .strumenti__elenco li { font-stretch: var(--stira, 62%); }
-.strumenti__elenco li:hover { font-stretch: 125%; }
+.strumenti__elenco li:hover { font-stretch: 85%; }
 
 .sciogli { position: absolute; pointer-events: none; z-index: 1; }
 @media (min-width: 901px) {
@@ -2530,8 +2523,8 @@ p em, li em, dd em { font-weight: 650; }
 .matita-filtri { position: absolute; width: 0; height: 0; overflow: hidden; }
 .matita path {
     fill: none;
-    stroke: var(--matita-colore, rgb(232 230 225 / .72));
-    stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round;
+    stroke: var(--matita-colore, rgb(232 230 225 / .86));
+    stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
     filter: url(#matita-grana);
 }
@@ -2638,7 +2631,7 @@ html.calm .matita path { animation: none; stroke-dasharray: none; stroke-dashoff
     transition: opacity .25s ease;
 }
 /* una scelta ci passa sopra: il lucchetto resta un'ombra, il testo bianco su quasi nero */
-.lucchetto--sotto .lucchetto__fermo { opacity: .14; }
+.lucchetto--sotto .lucchetto__fermo { opacity: .38; }
 .calm .lucchetto__fermo, .calm .pagina.orizzontale .sezione--lucchetto .lucchetto__fermo { transition: none; }
 /* mentre nero.js misura il nastro il lucchetto sta al suo posto: niente soste spurie */
 .pagina.orizzontale.misura .oriz-nastro > .sezione--lucchetto > .lucchetto { translate: none !important; }
@@ -2780,7 +2773,7 @@ html.calm .servizi__segno .s-unita:nth-child(n) .s-led { animation: none; }
 .rotta__punto { fill: var(--loto); }
 .rotta__luogo { position: absolute; margin: 0; white-space: nowrap; }
 .rotta__luogo--sud { left: 58%; top: 90%; }
-.rotta__luogo--nord { left: 44%; top: 17%; }
+.rotta__luogo--nord { left: 38%; top: 16%; }
 html.calm .rotta__linea { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; }
 
 /* Lavori: anteprima inclinata (assets/nero/anteprima.js) */
@@ -2883,7 +2876,17 @@ html.calm .diff.rivela .diff__riga { clip-path: none !important; transition: non
     border: 1px solid var(--bianco-60); border-radius: 2rem; padding: .6rem 1.4rem;
 }
 .spray-modulo__invia:focus-visible { outline: 2px solid var(--loto-testo); outline-offset: 2px; }
-@media (min-width: 900px) { .spray-griglia { grid-template-columns: 1fr 1fr; align-items: stretch; } }
+@media (min-width: 900px) { .spray-griglia { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(2.5rem, 5vw, 5rem); align-items: start; } }
+/* accanto al modulo, cosa scrivere: tre righe in fila, nome a sinistra e spiegazione a destra */
+.scrivi-guida { display: grid; gap: 1.3rem; align-content: start; }
+.scrivi-guida__titolo { margin: 0; font: 900 expanded calc(clamp(2rem, 3vw, 2.8rem) * .7)/1 var(--sans); letter-spacing: -.025em; }
+.scrivi-guida__titolo em { color: var(--loto); }
+.scrivi-guida__passi { list-style: none; margin: 0; padding: 0; display: grid; }
+.scrivi-guida__passi li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding: .9rem 0; border-top: 1px solid var(--linea); }
+.scrivi-guida__passi li:last-child { border-bottom: 1px solid var(--linea); }
+.scrivi-guida__passi b { font: 600 1.1rem/1.3 var(--sans); }
+.scrivi-guida__passi span { color: var(--bianco-60); }
+@media (max-width: 480px) { .scrivi-guida__passi li { grid-template-columns: 1fr; gap: .25rem; } }
 
 .aereo {
     display: inline-block; width: 1.1rem; height: .8rem; background: var(--bianco);

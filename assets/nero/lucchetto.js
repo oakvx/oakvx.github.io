@@ -189,7 +189,7 @@ function avviaLucchetto() {
             for (const z of [-FONDO / 2 - BORDO, FONDO / 2 + BORDO]) punto(x, y, z);
         }
         // l'arco chiuso e quello aperto, alzato e girato verso chi guarda
-        for (const [ang, alto] of [[0, 0], [K.arco(0), ALZATA]]) {
+        for (const [ang, alto] of [[0, 0], [-K.arco(0), ALZATA]]) {
             for (const lx of [-T, 2 * R + T]) for (const z of [-T, T]) {
                 punto(-R + lx * Math.cos(ang) + z * Math.sin(ang), CIMA + FUORI + alto + R + T, lx * Math.sin(ang) + z * Math.cos(ang));
                 punto(-R + lx * Math.cos(ang) + z * Math.sin(ang), CIMA, lx * Math.sin(ang) + z * Math.cos(ang));
@@ -215,7 +215,7 @@ function avviaLucchetto() {
         const aa = Math.max(0, a);
         // prima sale, poi gira: la gamba corta esce dal corpo prima di spostarsi
         perno.position.y = CIMA + FUORI + ALZATA * Math.min(1, aa / SALE) + forza * salto(dopo);
-        perno.rotation.y = -aa; // verso chi guarda
+        perno.rotation.y = aa; // all'indietro: l'arco aperto resta una U ben visibile, mai di taglio
         lucchetto.position.y = -0.035 * scossa;
         lucchetto.rotation.z = 0.025 * scossa;
         lucchetto.rotation.y = GIRATO + giro;

@@ -184,7 +184,9 @@
     function cambia(nuovo) {
         if (nuovo === s) return false;
         storia.push(s); if (storia.length > 80) storia.shift();
-        s = nuovo; dep.salva('solitario', s);
+        s = nuovo;
+        if (s.fase === 'vinta' && !s.contata) { s.contata = true; try { window.OAKVX.statistiche && window.OAKVX.statistiche.partita('solitario', { vinta: true }); } catch {} }
+        dep.salva('solitario', s);
         return true;
     }
     async function disegna(opz) {

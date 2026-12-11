@@ -148,6 +148,7 @@
             await vista.gira(n, puntate);
             const r = ritorno(puntate, n);
             dep.chiudiMano(r); aggiornaSaldo();
+            try { window.OAKVX.statistiche && window.OAKVX.statistiche.partita('roulette', { vinta: r > totale(puntate), gettoni: Math.max(0, r - totale(puntate)) }); } catch {}
             storia = [n, ...storia].slice(0, 12); ultime = puntate; salva();
             finale = T.esce(n, T.colori[colore(n)]) + ' ' + (r ? T.vinci(numero(r)) : T.perdi);
             const giocate = puntate;

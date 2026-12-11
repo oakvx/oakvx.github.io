@@ -4,12 +4,15 @@ da cui escono i file che la usano:
 
 - assets/magazzino/dati/inventario.js   window.OAKVX.inventario, per gli script della pagina
 - assets/magazzino/dati/inventario.sql  dump SQLite (schema + dati) per la Modalità avanzata
+- il blocco tra «inventario:inizio» e «inventario:fine» in assets/nero/i18n-en.js (testi inglesi, chiavi inv.*)
+- i blocchi tra <!-- laboratorio:inizio --> e <!-- laboratorio:fine --> in scripts/pagine/corpi/magazzino.html
 
 Uso: python3 scripts/genera_inventario.py            scrive i file
      python3 scripts/genera_inventario.py --controlla  esce con 1 se i file committati non sono aggiornati
 Solo libreria standard."""
 from __future__ import annotations
 
+import html
 import json
 import sys
 from pathlib import Path
@@ -172,10 +175,71 @@ def genera_js(inv: dict) -> str:
             + json.dumps(inv, ensure_ascii=False, indent=1) + ';\n')
 
 
+I18N = SITE / 'assets' / 'nero' / 'i18n-en.js'
+CORPO = SITE / 'scripts' / 'pagine' / 'corpi' / 'magazzino.html'
+
+
+def esc(s: str) -> str:
+    return html.escape(s, quote=True)
+
+
+def js_str(s: str) -> str:
+    return json.dumps(s, ensure_ascii=False)
+
+
+def sostituisci(testo: str, inizio: str, fine: str, nuovo: str, nome: str) -> str:
+    i, j = testo.find(inizio), testo.find(fine)
+    if i < 0 or j < i:
+        raise Errore(f'{nome}: mancano i marcatori {inizio!r} e {fine!r}')
+    return testo[:i + len(inizio)] + nuovo + testo[j:]
+
+
+def chiavi_en(inv: dict) -> list[tuple[str, str]]:
+    voci = []
+    for c in inv['categorie']:
+        voci.append((f"inv.cat.{c['id']}", c['nome']['en']))
+    for g in inv['giochi']:
+        voci += [(f"inv.{g['id']}.nome", g['nome']['en']), (f"inv.{g['id']}.riga", g['riga']['en'])]
+    for e in inv['esperimenti']:
+        voci += [(f"inv.esp.{e['id']}.nome", e['nome']['en']), (f"inv.esp.{e['id']}.riga", e['riga']['en'])]
+    return voci
+
+
+def genera_i18n(inv: dict, testo: str) -> str:
+    righe = ''.join(f"    {js_str(k)}: {js_str(v)},\n" for k, v in chiavi_en(inv))
+    return sostituisci(testo, '    /* inventario:inizio, generato da scripts/genera_inventario.py */\n',
+                       '    /* inventario:fine */', righe, 'i18n-en.js')
+
+
+STATO_ESP = {'in-preparazione': ('In preparazione', 'lab.stato.prep'), 'in-prova': ('In prova', 'lab.stato.prova'),
+             'aperto': ('Aperto', 'lab.stato.aperto')}
+
+
+def genera_laboratorio(inv: dict) -> str:
+    out = ['\n']
+    for e in inv['esperimenti']:
+        stato, chiave = STATO_ESP[e['stato']]
+        nome = f'<span data-i18n="inv.esp.{e["id"]}.nome">{esc(e["nome"]["it"])}</span>'
+        link = (f'<a class="banco-lab__apri" href="laboratorio/{esc(e["cartella"])}" data-i18n="lab.apri">Entra</a>'
+                if e.get('cartella') else '')
+        out.append(
+            f'            <li class="banco-lab" data-esperimento="{esc(e["id"])}" data-stato="{esc(e["stato"])}">\n'
+            f'                <p class="banco-lab__stato t-meta" data-i18n="{chiave}">{stato}</p>\n'
+            f'                <h3 class="banco-lab__nome">{nome}</h3>\n'
+            f'                <p class="banco-lab__riga" data-i18n="inv.esp.{e["id"]}.riga">{esc(e["riga"]["it"])}</p>\n'
+            + (f'                {link}\n' if link else '') +
+            '            </li>\n')
+    out.append('            ')
+    return ''.join(out)
+
+
 def prodotti() -> dict[Path, str]:
     inv = json.loads(SORGENTE.read_text(encoding='utf-8'))
     valida(inv)
-    return {DATI / 'inventario.js': genera_js(inv), DATI / 'inventario.sql': genera_sql(inv)}
+    corpo = sostituisci(CORPO.read_text(encoding='utf-8'), '<!-- laboratorio:inizio -->', '<!-- laboratorio:fine -->',
+                        genera_laboratorio(inv), 'corpi/magazzino.html')
+    return {DATI / 'inventario.js': genera_js(inv), DATI / 'inventario.sql': genera_sql(inv),
+            I18N: genera_i18n(inv, I18N.read_text(encoding='utf-8')), CORPO: corpo}
 
 
 def main(argv: list[str]) -> int:

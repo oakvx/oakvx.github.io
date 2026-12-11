@@ -159,7 +159,7 @@
     }
 
     async function caricaClassifica() {
-        const ol = box && $('[data-conto-classifica]', box);
+        const ol = $('[data-conto-classifica]');
         if (!ol) return;
         const { data, error } = await sb.from('profili').select('id, nome, avatar, saldo').order('saldo', { ascending: false }).limit(10);
         if (error) return;
@@ -370,5 +370,20 @@
         });
     }
 
-    window.OAKVX.conto = { sb, utente: () => utente, profilo: () => (profilo ? { id: profilo.id, nome: profilo.nome, avatar: A.normalizza(profilo.avatar) } : null), aggiungi, amici: amiciAccettati };
+    /* ---------- classifiche per gioco (tabella punteggi, docs/supabase/002_classifiche_per_gioco.sql) ---------- */
+    async function registraPartita(gioco, esito) {
+        if (!utente) return;
+        try {
+            await sb.rpc('registra_partita', { gioco, livello: esito.livello || '', vinta: !!esito.vinta, tempo: Number.isInteger(esito.tempo) ? esito.tempo : null });
+        } catch {}
+    }
+    async function classificaGioco(gioco, tipo = 'vittorie', livello = '') {
+        const vista = tipo === 'tempi' ? 'classifica_tempi' : 'classifica_vittorie';
+        let q = sb.from(vista).select('nome, avatar, giocate, vinte, miglior_tempo').eq('gioco', gioco);
+        if (tipo === 'tempi') q = q.eq('livello', livello);
+        const { data, error } = await q.limit(10);
+        return error ? null : data;
+    }
+
+    window.OAKVX.conto = { sb, registraPartita, classificaGioco, utente: () => utente, profilo: () => (profilo ? { id: profilo.id, nome: profilo.nome, avatar: A.normalizza(profilo.avatar) } : null), aggiungi, amici: amiciAccettati };
 })();

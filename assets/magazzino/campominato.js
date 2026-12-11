@@ -154,6 +154,7 @@
         if (nuovo === s) return false;
         const prima = s.fase;
         s = nuovo;
+        if (prima === 'gioco' && (s.fase === 'vinta' || s.fase === 'persa')) { try { window.OAKVX.statistiche && window.OAKVX.statistiche.partita('campo-minato', { vinta: s.fase === 'vinta', tempo: secondi(s, Date.now()), livello: s.livello }); } catch {} }
         if (prima === 'gioco' && s.fase === 'vinta') {
             const t = secondi(s, Date.now());
             nuovoRecord = record[s.livello] == null || t < record[s.livello];

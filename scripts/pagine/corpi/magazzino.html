@@ -75,9 +75,19 @@
 </aside>
 
 <div class="mgp-pannello">
+    <div class="mgp-barra">
     <div class="mgp-schede" role="tablist" aria-label="Sezioni" data-i18n-aria="mgp.tabsAria" data-schede>
-        <button class="mgp-scheda" type="button" role="tab" id="scheda-magazzino" aria-controls="pannello-magazzino" aria-selected="true" data-i18n="nav.warehouse">Magazzino</button>
-        <button class="mgp-scheda" type="button" role="tab" id="scheda-conto" aria-controls="pannello-conto" aria-selected="false" data-i18n="conto.tab">Il tuo conto</button>
+        <button class="mgp-scheda" type="button" role="tab" id="scheda-magazzino" aria-controls="pannello-magazzino" aria-selected="true"><svg class="mgp-scheda__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13M7 21v-8h10v8M7 17h10"/></svg><span data-i18n="nav.warehouse">Magazzino</span></button>
+        <button class="mgp-scheda" type="button" role="tab" id="scheda-laboratorio" aria-controls="pannello-laboratorio" aria-selected="false"><svg class="mgp-scheda__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 14h9"/></svg><span data-i18n="mgp.lab">Laboratorio</span></button>
+        <button class="mgp-scheda" type="button" role="tab" id="scheda-classifica" aria-controls="pannello-classifica" aria-selected="false"><svg class="mgp-scheda__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V12h4v9M10 21V5h4v16M16 21v-6h4v6"/></svg><span data-i18n="mgp.top">Classifica</span></button>
+        <button class="mgp-scheda" type="button" role="tab" id="scheda-sql" aria-controls="pannello-sql" aria-selected="false"><svg class="mgp-scheda__ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg><span data-i18n="mgp.sql">Modalità avanzata</span></button>
+        <button class="mgp-scheda" type="button" role="tab" id="scheda-conto" aria-controls="pannello-conto" aria-selected="false"><svg class="mgp-scheda__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span data-i18n="conto.tab">Il tuo conto</span></button>
+    </div>
+    <button class="mgp-distintivo" type="button" data-distintivo aria-label="Il tuo conto" data-i18n-aria="conto.tab">
+        <span class="mgp-distintivo__avatar" data-distintivo-avatar aria-hidden="true"></span>
+        <span class="mgp-distintivo__nome" data-distintivo-nome data-i18n="mgp.guest">Ospite</span>
+        <span class="mgp-distintivo__saldo"><img src="%R%assets/magazzino/arte/fiche-1000.svg" width="18" height="18" alt=""><b data-gettoni>1.000</b></span>
+    </button>
     </div>
 
     <div class="mgp-sezione" role="tabpanel" id="pannello-magazzino" aria-labelledby="scheda-magazzino" tabindex="0">
@@ -212,6 +222,52 @@
         </div>
     </div>
 
+    <div class="mgp-sezione laboratorio" role="tabpanel" id="pannello-laboratorio" aria-labelledby="scheda-laboratorio" tabindex="0" hidden>
+        <header class="mgp-sezione__testa">
+            <h2 class="mgp-sezione__titolo" data-i18n-html="lab.title">Il laboratorio</h2>
+            <p class="mgp-sezione__coda" data-i18n="lab.coda">Il banco dove provo le cose prima di metterle in uno scaffale. Qualcuna esplode, è il bello.</p>
+        </header>
+        <ul class="banchi-lab">
+            <!-- laboratorio:inizio -->
+            <li class="banco-lab" data-esperimento="quant-lab" data-stato="in-preparazione">
+                <p class="banco-lab__stato t-meta" data-i18n="lab.stato.prep">In preparazione</p>
+                <h3 class="banco-lab__nome"><span data-i18n="inv.esp.quant-lab.nome">Quant Lab</span></h3>
+                <p class="banco-lab__riga" data-i18n="inv.esp.quant-lab.riga">Un simulatore di trading autonomo con dati veri e capitale solo virtuale. Non ancora acceso.</p>
+            </li>
+            <!-- laboratorio:fine -->
+        </ul>
+    </div>
+
+    <div class="mgp-sezione classifica" role="tabpanel" id="pannello-classifica" aria-labelledby="scheda-classifica" tabindex="0" hidden data-classifica>
+        <header class="mgp-sezione__testa">
+            <h2 class="mgp-sezione__titolo" data-i18n-html="top.title">Classifica</h2>
+            <p class="mgp-sezione__coda" data-i18n="top.coda">Chi ha più gettoni, chi vince di più e i tuoi numeri. I gettoni restano finti, l’orgoglio no.</p>
+        </header>
+        <div class="conto__colonne">
+            <section class="conto__riquadro">
+                <h3 class="conto__titoletto" data-i18n="top.chips">Più gettoni</h3>
+                <ol class="conto-classifica" data-conto-classifica></ol>
+                <p class="conto__stato" data-classifica-ospite data-i18n="top.guest" hidden>Per entrare in classifica serve un conto.</p>
+            </section>
+            <section class="conto__riquadro">
+                <h3 class="conto__titoletto" data-i18n="top.mine">Le tue partite</h3>
+                <table class="classifica-mie" data-classifica-mie>
+                    <thead><tr><th scope="col" data-i18n="top.game">Gioco</th><th scope="col" data-i18n="top.played">Giocate</th><th scope="col" data-i18n="top.won">Vinte</th><th scope="col" data-i18n="top.best">Record</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+                <p class="conto__stato" data-classifica-vuota data-i18n="top.empty">Nessuna partita su questo browser, per ora.</p>
+            </section>
+        </div>
+    </div>
+
+    <div class="mgp-sezione sql" role="tabpanel" id="pannello-sql" aria-labelledby="scheda-sql" tabindex="0" hidden data-sql>
+        <header class="mgp-sezione__testa">
+            <h2 class="mgp-sezione__titolo" data-i18n-html="sql.title">Modalità avanzata</h2>
+            <p class="mgp-sezione__coda" data-i18n="sql.coda">L’inventario del magazzino è un database SQLite vero, che gira nel tuo browser. Fai le domande in SQL.</p>
+        </header>
+        <p class="conto__stato" data-sql-presto data-i18n="sql.soon">Il bancone è in allestimento.</p>
+    </div>
+
     <div class="mgp-sezione conto" role="tabpanel" id="pannello-conto" aria-labelledby="scheda-conto" tabindex="0" hidden data-conto>
         <div class="conto__fuori" data-conto-fuori>
             <h2 class="mgp-sezione__titolo" data-i18n-html="conto.title">Un conto tuo. <em>I gettoni non scappano più.</em></h2>
@@ -268,10 +324,6 @@
                     <p class="conto__saldo"><b data-conto-saldo>—</b> <span data-i18n="mg.chips">Gettoni</span></p>
                     <ul class="conto__movimenti" data-conto-movimenti></ul>
                     <p class="conto__stato" data-conto-sync aria-live="polite"></p>
-                </section>
-                <section class="conto__riquadro">
-                    <h3 class="conto__titoletto" data-i18n="conto.top">Classifica</h3>
-                    <ol class="conto-classifica" data-conto-classifica></ol>
                 </section>
             </div>
             <section class="conto__riquadro conto__amici">

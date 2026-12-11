@@ -275,7 +275,10 @@
     let giocatori = 2, s = dep.riprendi('scala-40') || nuova(Date.now() >>> 0, giocatori), scelte = [], pronti = [], nota = '', attesa = 0;
     const tavolo = window.OAKVX.tavolo.monta(radice, { onGioca, onAzione, onTavolo });
 
-    const salva = () => dep.salva('scala-40', s);
+    const salva = () => {
+        if (s.fase === 'finita' && !s.contata) { s.contata = true; try { window.OAKVX.statistiche && window.OAKVX.statistiche.partita('scala-40', { vinta: !s.eliminati[0] }); } catch {} }
+        dep.salva('scala-40', s);
+    };
     function turniComputer() {
         if ((s.fase !== 'pesca' && s.fase !== 'gioca') || s.turno === 0) return;
         clearTimeout(attesa);

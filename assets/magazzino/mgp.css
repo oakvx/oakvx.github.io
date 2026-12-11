@@ -906,3 +906,72 @@ html:not(.js) .mgv-frecce { display: none; }
 }
 :root.calm .mgv-invito[open], :root.calm .mgv-invito[open]::backdrop { animation: none; }
 :root.calm .mgv-invito__prova { transition: none; }
+
+/* ------------------------------------------------------ barra delle sezioni (2026-12):
+   cinque sezioni come un elenco di canali (icona + nome, pillola sulla scelta), il distintivo con avatar e gettoni a destra.
+   Sotto i 720 px la barra scende in fondo allo schermo, fissa, con icone grandi e nomi corti. */
+.mgp-barra { display: flex; align-items: center; gap: .75rem; border-bottom: 1px solid rgb(22 18 14 / .1); padding-right: clamp(.75rem, 2vw, 1.4rem); }
+.mgp-barra .mgp-schede { flex: 1 1 auto; min-width: 0; border-bottom: 0; gap: clamp(.4rem, 1.2vw, 1rem); }
+.mgp-scheda { display: inline-flex; align-items: center; gap: .45rem; padding: 0 .55rem; border-radius: 8px; }
+.mgp-scheda__ico { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
+.mgp-scheda[aria-selected="true"] .mgp-scheda__ico { opacity: 1; }
+.mgp-scheda:focus-visible { outline: 2px solid var(--inchiostro); outline-offset: -6px; }
+
+.mgp-distintivo {
+    flex: none; display: inline-flex; align-items: center; gap: .5rem; min-height: 40px; padding: 4px 10px 4px 4px;
+    border: 0; border-radius: 999px; background: rgb(22 18 14 / .07); color: var(--inchiostro);
+    font: 600 .88rem/1 var(--mg-font, "Magazzino", Arial, sans-serif); cursor: pointer;
+}
+.mgp-distintivo:hover { background: rgb(22 18 14 / .12); }
+.mgp-distintivo:focus-visible { outline: 2px solid var(--inchiostro); outline-offset: 2px; }
+.mgp-distintivo__avatar { width: 32px; height: 32px; border-radius: 50%; overflow: hidden; flex: none; background: #d8d0c4 center/60% no-repeat url("arte/adesivo-oakvx.svg"); }
+.mgp-distintivo__avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mgp-distintivo__nome { max-width: 10ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mgp-distintivo__saldo { display: inline-flex; align-items: center; gap: .3rem; font-variant-numeric: tabular-nums; }
+.mgp-distintivo__saldo img { width: 18px; height: 18px; }
+
+@media (max-width: 1500px) { .mgp-distintivo__nome { display: none; } }
+@media (max-width: 1100px) { .mgp-scheda > span { font-size: .92rem; } }
+@media (max-width: 719px) {
+    .mgp-barra { border-bottom: 0; padding: .6rem .8rem 0; justify-content: flex-end; }
+    .mgp-barra .mgp-schede {
+        position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; justify-content: space-around; gap: 0; padding: 0 0 env(safe-area-inset-bottom);
+        background: rgb(250 247 243 / .94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+        border-top: 1px solid rgb(22 18 14 / .12); overflow: visible;
+    }
+    .mgp-barra .mgp-schede.ha-cursore::before { bottom: auto; top: -1px; }
+    .mgp-scheda { flex: 1 1 0; flex-direction: column; justify-content: center; gap: 3px; min-height: 58px; padding: 6px 2px; border-radius: 0; font-size: .7rem; }
+    .mgp-scheda > span { font-size: .7rem; white-space: normal; text-align: center; line-height: 1.1; }
+    .mgp-scheda__ico { width: 24px; height: 24px; }
+    .mgp { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+    /* il filtro del pannello farebbe da contenitore alla barra fissa: su telefono il pannello è quasi pieno */
+    .mgp-pannello { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgb(250 247 243 / .93); }
+    .mgp-barra .mgp-schede { transition: transform .3s var(--molla, ease); }
+    .mgp-pannello.fuori-vista .mgp-barra .mgp-schede { transform: translateY(110%); }
+}
+:root.calm .mgp-barra .mgp-schede { transition: none; }
+
+/* ------------------------------------------------------ Laboratorio: un banco per esperimento */
+.banchi-lab { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 1rem; }
+.banco-lab {
+    position: relative; padding: 1.2rem 1.2rem 1.4rem; border-radius: 14px; background: #fff;
+    box-shadow: 0 0 0 1px rgb(22 18 14 / .08), 0 10px 24px -16px rgb(40 22 6 / .5);
+}
+.banco-lab::before { content: ""; position: absolute; inset: 0 0 auto; height: 8px; border-radius: 14px 14px 0 0; background: repeating-linear-gradient(135deg, var(--giallo) 0 12px, var(--inchiostro) 12px 24px); opacity: .85; }
+.banco-lab[data-stato="aperto"]::before { background: var(--inchiostro); }
+.banco-lab__stato { margin: .4rem 0 .5rem; color: var(--inchiostro-60); }
+.banco-lab__nome { margin: 0 0 .4rem; font: 700 1.5rem/1.05 var(--mg-font, "Magazzino", Arial, sans-serif); }
+.banco-lab__riga { margin: 0; max-width: 46ch; }
+.banco-lab__apri { display: inline-block; margin-top: .9rem; font-weight: 600; color: var(--inchiostro); }
+
+/* ------------------------------------------------------ Classifica: le tue partite */
+.classifica-mie { width: 100%; margin-top: .8rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.classifica-mie th, .classifica-mie td { padding: .4rem .3rem; text-align: right; border-bottom: 1px solid rgb(22 18 14 / .08); font-size: .92rem; }
+.classifica-mie th:first-child { text-align: left; }
+.classifica-mie thead th { font-weight: 600; color: var(--inchiostro-60); font-size: .8rem; }
+.classifica-mie[hidden] { display: none; }
+/* su telefono il giradischi sale sopra la barra delle sezioni, finché la barra è in vista */
+@media (max-width: 719px) {
+    .disco { transition: bottom .3s var(--molla, ease); }
+    body:has(.mgp-pannello:not(.fuori-vista)) .disco { bottom: calc(66px + env(safe-area-inset-bottom)); }
+}

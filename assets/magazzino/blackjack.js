@@ -171,6 +171,7 @@
         const bj = s.mani.length === 1 && punteggio(s.mani[0].carte).blackjack && e.vincita > puntato;
         finale = (bj ? T.bj + ' ' : '') + (e.vincita > puntato ? T.vinto(e.vincita - puntato) : e.vincita === puntato ? T.pari : T.perso);
         esitoUltimo = e.vincita > puntato ? 'vinto' : e.vincita === puntato ? 'pari' : 'perso';
+        try { window.OAKVX.statistiche && window.OAKVX.statistiche.partita('blackjack', { vinta: e.vincita > puntato, gettoni: Math.max(0, Math.round(e.vincita) - puntato) }); } catch {}
         const b = punteggio(s.banco).totale;
         if (bj) battute.push(T.dice.bj);
         else if (s.mani.some(m => punteggio(m.carte).totale <= 21)) battute.push(b > 21 ? T.dice.bancoSballa : T.dice.banco(b));

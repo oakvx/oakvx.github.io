@@ -177,7 +177,10 @@
     let livello = 'difficile', s = online ? vuota() : dep.riprendi('scopa') || nuova(Date.now() >>> 0), nota = '', scelta = null, segnate = [], attesa = 0;
     let vista = null, occupato = false;            // vista: il tavolo 2D o la scena 3D, scelta in fondo
 
-    function salva() { if (!online) dep.salva('scopa', s); }
+    function salva() {
+        if (!online && s.fase === 'finita' && !s.contata) { s.contata = true; try { window.OAKVX.statistiche && window.OAKVX.statistiche.partita('scopa', { vinta: s.punteggi[0] > s.punteggi[1] }); } catch {} }
+        if (!online) dep.salva('scopa', s);
+    }
     const attiva = () => s.fase === 'gioco' && s.turno === 0;
     function messaggio() {
         const [a, b] = s.punteggi;

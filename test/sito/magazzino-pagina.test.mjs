@@ -17,7 +17,10 @@ for (const file of ['magazzino/index.html', 'en/magazzino/index.html']) {
     test(`${file}: schede e sezione Magazzino con i giochi di carte`, () => {
         const html = leggi(file);
         const schede = html.slice(html.indexOf('data-schede'), html.indexOf('role="tabpanel"'));
-        assert.equal(schede.match(/role="tab"[ >]/g)?.length, 2, 'Magazzino e Il tuo conto');
+        assert.deepEqual(schede.match(/id="scheda-[a-z]+"/g), ['id="scheda-magazzino"', 'id="scheda-laboratorio"', 'id="scheda-classifica"', 'id="scheda-sql"', 'id="scheda-conto"']);
+        for (const id of ['magazzino', 'laboratorio', 'classifica', 'sql', 'conto']) assert.ok(html.includes(`id="pannello-${id}"`), id);
+        assert.ok(html.includes('data-distintivo') && html.includes('data-gettoni'), 'distintivo con i gettoni');
+        assert.ok(html.includes('data-esperimento="quant-lab"'), 'Quant Lab nel laboratorio');
         const i = html.indexOf('role="tabpanel"');
         assert.ok(i > 0);
         const pannello = html.slice(i, html.indexOf('id="pannello-conto"'));

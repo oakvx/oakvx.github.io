@@ -97,8 +97,15 @@ nome, riga, stato (timbro `IN ARRIVO` / `MANUTENZIONE`). Filtri per categoria co
 Selezione: la cassa scorre fuori dal ripiano (translateZ), vola al centro (FLIP verso un `<dialog>`), il coperchio
 `.cassa3d__sopra` si apre, compaiono dettagli e «Gioca». Durata totale ≤ 900 ms. «Salta» (bottone + `Esc` +
 secondo clic) e preferenza ricordata (`oakvx-scaffale-salta-v1`); con `html.calm` l'apertura è immediata.
-Il capannone WebGL (`magazzino3d.js`) resta come extra: parte solo col bottone «Accendi il capannone» e si
-distrugge quando si esce dalla scheda. `binario.js` (carosello) viene rimosso.
+Il capannone WebGL (`magazzino3d.js`) diventa un **easter egg** (decisione di oakvx, 2026-12-11): sparisce dalla
+vista principale (nessun bottone, nessun riquadro, niente nel testo della pagina) e si apre a tutto schermo, in un
+`<dialog>`, solo da tre accessi nascosti: (1) un cordino della luce piccolo e senza etichetta appeso in cima
+all'ultima campata dello scaffale (`aria-label` «Cordino della luce» per chi usa lo screen reader); (2) cercare
+«capannone» o «luce» nella ricerca; (3) in Modalità avanzata la query `SELECT * FROM capannone;` (una vista
+`capannone` nel dump, che restituisce una riga sola con il suggerimento). Si carica con `import()` solo lì, si
+distrugge alla chiusura; con `q-bassa` o senza WebGL il cordino non c'è. Il magazziniere e la presenza degli amici
+restano dentro il capannone.
+`binario.js` (carosello) viene rimosso.
 
 ### D4 — Ricerca locale, nessun LLM
 `assets/magazzino/ricerca.js`, funzioni pure: normalizza (minuscole, senza accenti, apostrofi), toglie le parole vuote

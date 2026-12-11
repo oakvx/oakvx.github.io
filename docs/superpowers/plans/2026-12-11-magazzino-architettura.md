@@ -190,15 +190,15 @@ test('inventario.sql crea le sei tabelle e una riga per gioco', () => {
 - [ ] **Step 2:** FAIL. **Step 3:** FLIP con `getBoundingClientRect` + `transform` e `Element.animate` (niente librerie): estrai (translateZ sul ripiano), vola (dal rettangolo della cassa al centro del dialog), apri (`.cassa3d__sopra` rotateX −110°). In `q-bassa` solo dissolvenza 150 ms.
 - [ ] **Step 4:** PASS. **Step 5:** commit `Magazzino: la cassa esce dallo scaffale e si apre`.
 
-### Task 3.4: capannone WebGL su richiesta e controllo nel browser
+### Task 3.4: capannone WebGL come easter egg e controllo nel browser
 
 **Files:**
-- Modify: `assets/magazzino/magazzino.js` (non parte più dopo la saracinesca: parte al clic su «Accendi il capannone», che fa `import()`; alla perdita della scheda Magazzino `scena.distruggi()`), `assets/magazzino/magazzino3d.js` (esporre `distruggi()` se manca, sul modello di `scena3d.js:333`), `scripts/controlla_browser.cjs` (scenario Magazzino)
+- Modify: `assets/magazzino/magazzino.js` (non parte più dopo la saracinesca: espone `OAKVX.capannone.apri()` che fa `import()` e monta la scena in un `<dialog class="capannone" data-capannone>` a tutto schermo; alla chiusura `scena.distruggi()`), `scripts/pagine/corpi/magazzino.html` (via generatore: `[data-magazzino-3d]` esce dalla vista principale e diventa il `<dialog>`; cordino `data-capannone-cordino` in cima all'ultima campata), `assets/magazzino/ricerca.js` («capannone»/«luce» → `OAKVX.capannone.apri()`, aggiunto nel task 5.2), `scripts/genera_inventario.py` (vista SQL `capannone` nel dump; la console 4.4 apre il capannone quando il risultato viene da quella vista), `assets/magazzino/magazzino3d.js` (esporre `distruggi()` se manca, sul modello di `scena3d.js:333`), `scripts/controlla_browser.cjs` (scenario Magazzino)
 - Test: `test/sito/magazzino-pagina.test.mjs`; Playwright
 
-- [ ] **Step 1:** test statico: la pagina non contiene più l'avvio automatico (`magazzino.js` non chiama `import('magazzino3d.js')` fuori dal gestore del bottone); `[data-magazzino-3d]` ha il bottone `data-capannone-accendi`.
+- [ ] **Step 1:** test: nella vista principale (IT ed EN) non c'è nessun testo o bottone del capannone visibile (il vecchio «Il capannone», «Tira il cordino» stanno solo dentro `<dialog data-capannone>`); `magazzino.js` non chiama `import('magazzino3d.js')` fuori da `OAKVX.capannone.apri`; c'è un solo `[data-capannone-cordino]` con `aria-label`; con `q-bassa` o senza WebGL il cordino è `hidden`; il dialog si chiude con `Esc` e riporta il focus sul cordino.
 - [ ] **Step 2–4:** FAIL → implementare → PASS.
-- [ ] **Step 5:** Playwright su `python3 -m http.server`: (a) desktop 1440 e `devices['iPhone 13']`: nessuna richiesta a `three.module.min.js` né `modelli/*.glb` finché non si tocca il bottone; (b) tap su una cassa → banco aperto, tap «Gioca» → pagina del gioco; (c) `reducedMotion:'reduce'`: banco aperto senza animazioni; (d) `document.documentElement.scrollWidth <= innerWidth`; (e) CPU throttling ×4 via CDP: apertura della cassa sotto 1 s. Screenshot a 1× in scratchpad, guardarli. Commit `Magazzino: capannone 3D solo su richiesta`.
+- [ ] **Step 5:** Playwright su `python3 -m http.server`: (a) desktop 1440 e `devices['iPhone 13']`: nessuna richiesta a `three.module.min.js` né `modelli/*.glb` finché non si tira il cordino; tirandolo il capannone si apre e chiudendolo il canvas WebGL sparisce dal DOM; (b) tap su una cassa → banco aperto, tap «Gioca» → pagina del gioco; (c) `reducedMotion:'reduce'`: banco aperto senza animazioni; (d) `document.documentElement.scrollWidth <= innerWidth`; (e) CPU throttling ×4 via CDP: apertura della cassa sotto 1 s. Screenshot a 1× in scratchpad, guardarli. Commit `Magazzino: il capannone 3D diventa un easter egg`.
 
 ---
 
@@ -332,7 +332,7 @@ test('le casse in arrivo si trovano ma dopo le aperte', () => { assert.equal(ids
 **Interfaces:**
 - Consumes: `OAKVX.scaffale.evidenzia/pulisci/apri` (3.2/3.3).
 
-- [ ] **Step 1:** test DOM: digitando (debounce 120 ms) «brisc» → `evidenzia(['briscola'])` e `aria-live` «1 cassa trovata»; un risultato con punteggio ≥ 100 mostra «Apri Briscola» che chiama `apri('briscola')`; nessun risultato → «Niente su questi scaffali. Prova con “carte” o “casinò”.» e nessuna cassa spenta; campo vuoto o `Esc` → `pulisci()`; `?cerca=scopa` nell'URL precompila; `Invio` con un solo risultato apre la cassa.
+- [ ] **Step 1:** test DOM: digitando (debounce 120 ms) «brisc» → `evidenzia(['briscola'])` e `aria-live` «1 cassa trovata»; un risultato con punteggio ≥ 100 mostra «Apri Briscola» che chiama `apri('briscola')`; nessun risultato → «Niente su questi scaffali. Prova con “carte” o “casinò”.» e nessuna cassa spenta; campo vuoto o `Esc` → `pulisci()`; `?cerca=scopa` nell'URL precompila; `Invio` con un solo risultato apre la cassa. «capannone» o «luce» chiamano `OAKVX.capannone.apri()` (spia) senza evidenziare casse e senza annunciare il perché.
 - [ ] **Step 2–4:** FAIL → implementare → PASS. **Step 5:** commit `Magazzino: campo di ricerca che illumina le casse`.
 
 ---
@@ -408,6 +408,6 @@ test('le casse in arrivo si trovano ma dopo le aperte', () => { assert.equal(ids
 
 ## Domande aperte per oakvx (con la scelta che farei)
 
-1. **Capannone WebGL:** tenerlo come extra «Accendi il capannone» (scelta mia) o toglierlo del tutto?
+1. ~~Capannone WebGL~~ — deciso: easter egg fuori dalla vista principale (cordino nascosto, ricerca «capannone», `SELECT * FROM capannone;`).
 2. **Categorie:** separare `cards` (francesi) e `sicilian` (siciliane), come proposto, o una sola `cards`?
 3. **Classifica:** solo saldo dei gettoni (dati che ci sono già, scelta mia) o anche classifiche per gioco, che richiederebbero una tabella nuova su Supabase (fuori da questo piano)?

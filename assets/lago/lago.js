@@ -1540,8 +1540,34 @@ export function mount(canvas, opts = {}) {
         return out;
     }
 
+    /* Risoluzione che segue il computer: se i fotogrammi arrivano tardi si disegna a una risoluzione
+       più bassa, e quando torna il margine si risale. Cambia solo il disegno, non la simulazione
+       delle onde, che resta com'è (costruisci() la azzererebbe). */
     const campioni = [];
-    let alleggerito = false;
+    let fattore = 1, buoni = 0;
+    const dprBase = renderer.getPixelRatio();
+    function risoluzione(f) {
+        fattore = f;
+        renderer.setPixelRatio(dprBase * f);
+        renderer.setSize(W, Hh, false);
+        const dpr = renderer.getPixelRatio();
+        rtSotto?.setSize(Math.round(W * dpr * 0.6), Math.round(Hh * dpr * 0.6));
+        rtRiflessi?.setSize(Math.round(W * dpr * 0.5), Math.round(Hh * dpr * 0.5));
+        acquaMat.uniforms.ris.value.set(W * dpr, Hh * dpr);
+        nebbiaMat.uniforms.ris.value.set(W * dpr, Hh * dpr);
+        pollini.material.uniforms.scala.value = Hh * dpr / 170;
+        lucciole.material.uniforms.scala.value = Hh * dpr / 170;
+    }
+    function regola(dt) {
+        campioni.push(dt);
+        if (campioni.length < 45) return;
+        campioni.sort((a, b) => a - b);
+        const tipico = campioni[Math.floor(campioni.length * 0.6)];    // un singhiozzo isolato non conta
+        campioni.length = 0;
+        const atteso = minimo ? minimo / 1000 : 1 / 60;
+        if (tipico > atteso * 1.3 && fattore > 0.5) { buoni = 0; risoluzione(Math.max(0.5, fattore * 0.82)); }
+        else if (tipico < atteso * 1.1 && fattore < 1 && ++buoni >= 6) { buoni = 0; risoluzione(Math.min(1, fattore * 1.12)); }
+    }
     let fermo = !!opts.still, pausa = false, via = false, raf = 0, prima = 0, accumulo = 0, partito = false;
     let minimo = 0, scorso = 0;   // sotto il velo bastano 30 fotogrammi al secondo
     function aggiorna(dt) {
@@ -1559,22 +1585,15 @@ export function mount(canvas, opts = {}) {
         scorso = tms;
         const dt = Math.min(0.05, prima ? (tms - prima) / 1000 : 0.016);
         prima = tms;
-        // se il computer fatica, si disegna a risoluzione più bassa (una volta sola)
-        if (!alleggerito) {
-            campioni.push(dt);
-            if (campioni.length >= 120) {
-                const media = campioni.reduce((a, b) => a + b, 0) / campioni.length;
-                campioni.length = 0;
-                if (media > 0.026) { alleggerito = true; renderer.setPixelRatio(1); resize(W, Hh); }
-            }
-        }
+        if (caldo && !document.hidden) regola(dt);
         ora += dt;
         aggiorna(dt);
         if (!caldo) { raf = requestAnimationFrame(giro); return; }
         accumulo += dt;
         let n = 0;
-        while (accumulo > 1 / 60 && n < 3) { passoSim(); accumulo -= 1 / 60; n++; }
-        if (accumulo > 1 / 20) accumulo = 0;
+        // un fotogramma lento non deve rincorrere con altri passi: al massimo due, il resto si lascia andare
+        while (accumulo > 1 / 60 && n < 2) { passoSim(); accumulo -= 1 / 60; n++; }
+        if (accumulo > 1 / 30) accumulo = 0;
         disegna();
         raf = requestAnimationFrame(giro);
     }
@@ -1592,6 +1611,7 @@ export function mount(canvas, opts = {}) {
     }
 
     function resize(w, h) {
+        renderer.setPixelRatio(dprBase * fattore);
         renderer.setSize(w, h, false);
         misura(w, h);
         costruisci();

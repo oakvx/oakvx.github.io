@@ -1178,3 +1178,17 @@ html:not(.js) .mgv-frecce { display: none; }
     .scaffale__filtri::-webkit-scrollbar { display: none; }
     .scaffale__filtro { flex: none; min-height: 36px; padding: .3rem .75rem; font-size: .85rem; }
 }
+
+/* Tessera del club */
+body:has(.mg-tessera[open]) { overflow: hidden; }
+.mg-tessera {
+    position: fixed; inset: 0; margin: auto; padding: 0; border: 0;
+    width: 100%; height: 100%; max-width: none; max-height: none;
+    background: #193958;
+}
+.mg-tessera iframe { display: block; width: 100%; height: 100%; border: 0; }
+.mg-tessera > button {
+    position: absolute; z-index: 1; top: max(8px, env(safe-area-inset-top)); right: 16px;
+    width: 44px; height: 44px; border-radius: 50%; border: 2px solid white;
+    background: #12355b; color: white; font: 30px/1 Arial; cursor: pointer;
+}

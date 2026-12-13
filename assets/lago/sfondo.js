@@ -177,10 +177,20 @@ export function sfondo({ home = false, onReady } = {}) {
         if (Date.now() - salvatoIl < (conFoto ? 1500 : 15000)) return;
         salvatoIl = Date.now();
         const dati = { t: Date.now(), stato: ctl.stato() };
-        if (conFoto && !calm()) dati.foto = ctl.istantanea(telefono ? 0.4 : 0.55);
+        // la foto, se possibile, è già stata fatta passando sopra il link: il clic non aspetta
+        if (conFoto && !calm()) dati.foto = Date.now() - pronta.il < 4000 && pronta.url ? pronta.url : ctl.istantanea(telefono ? 0.4 : 0.55);
         try { sessionStorage.setItem(CHIAVE, JSON.stringify(dati)); }
         catch { try { delete dati.foto; sessionStorage.setItem(CHIAVE, JSON.stringify(dati)); } catch {} }
     };
+    // passando sopra un link si prepara la foto per la pagina dopo, quando il browser è libero
+    const pronta = { url: null, il: 0 };
+    const quandoLibero = window.requestIdleCallback || (f => setTimeout(f, 60));
+    let inAttesa = false;
+    addEventListener('pointerover', e => {
+        if (calm() || inAttesa || Date.now() - pronta.il < 2500 || !e.target.closest?.('a[href]')) return;
+        inAttesa = true;
+        quandoLibero(() => { inAttesa = false; pronta.url = ctl.istantanea(telefono ? 0.4 : 0.55); pronta.il = Date.now(); }, { timeout: 300 });
+    }, { passive: true });
     addEventListener('nero:sparo', () => salva(true));
     addEventListener('pagehide', () => salva(false));
 

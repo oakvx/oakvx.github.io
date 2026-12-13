@@ -1212,18 +1212,19 @@ html.sparo-arrivo::after {
     padding-right: 8vw;
 }
 .pagina--chi.orizzontale section:has(.capitoli) > .sezione-testa {
-    flex: 0 0 min(32rem, 38vw);
+    flex: 0 0 min(32rem, 38vw); width: min(32rem, 38vw);
     display: grid; grid-template-columns: 1fr; margin: 0;
 }
 .pagina--chi.orizzontale section:has(.capitoli) > .sezione-testa > * { grid-column: 1 / -1; }
 .pagina--chi.orizzontale .capitoli { flex: none; display: flex; align-items: center; gap: 4vw; }
 .pagina--chi.orizzontale .capitolo {
-    flex: 0 0 min(30rem, 34vw);
+    /* anche width, non solo la base: Firefox misura la fila dal testo non andato a capo e la allunga di metri */
+    flex: 0 0 min(30rem, 34vw); width: min(30rem, 34vw);
     grid-template-columns: 1fr; row-gap: 1.1rem;
     padding: 0 0 0 2rem;
     border-top: 0; border-left: 1px solid var(--linea);
 }
-.pagina--chi.orizzontale .capitolo:last-child { flex-basis: min(38rem, 44vw); }
+.pagina--chi.orizzontale .capitolo:last-child { flex-basis: min(38rem, 44vw); width: min(38rem, 44vw); }
 .pagina--chi.orizzontale .capitolo > *,
 .pagina--chi.orizzontale .capitolo:nth-child(even) > * { grid-column: 1 / -1; grid-row: auto; text-align: left; }
 .pagina--chi.orizzontale .capitolo:nth-child(even) .capitolo__citazione {
@@ -2163,6 +2164,8 @@ body:has(.pagina--contatti) .colophon__corpo { display: none; }
     max-width: 82rem;
 }
 .gelatine li { position: relative; display: flex; align-items: center; gap: .85rem; min-width: 0; }
+/* la griglia degli strumenti e il suo titolo stanno nella stessa colonna, al centro del pannello */
+section:has(> .gelatine) > :is(.sezione-testa, .gelatine) { width: min(100%, 82rem); margin-inline: auto; align-self: center; }
 .gelatina {
     --dim: clamp(2.6rem, calc(var(--u) * 3.4), 3.2rem);
     flex: none; display: grid; place-items: center; width: var(--dim); height: var(--dim);

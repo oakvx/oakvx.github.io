@@ -78,9 +78,11 @@
 
 .muro__dietro {
     position: absolute; inset: 0;
-    display: grid; grid-template-rows: auto 1fr auto;
+    display: grid; grid-template-rows: 1fr auto;
     padding: calc(var(--testata) + 3vh) var(--bordo) clamp(1.5rem, 6vh, 3.5rem);
 }
+/* con la riga sopra il titolo (se c'è) il titolo resta comunque nel mezzo */
+.muro__dietro:has(> .muro__sopra) { grid-template-rows: auto 1fr auto; }
 .muro__sopra { color: var(--inchiostro); font-weight: 700; letter-spacing: .14em; }
 .muro__titolo {
     align-self: center;

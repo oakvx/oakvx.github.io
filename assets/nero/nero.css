@@ -2425,16 +2425,6 @@ p em, li em, dd em { font-weight: 650; }
     .scrivimi__elenco a:active, .lingue a:active { scale: none; opacity: .6; }
 }
 
-/* --------------------------------------------------------------------------
-   Passaggio tra pagine: dissolvenza breve, l'uscita più rapida dell'ingresso.
-   Dove View Transitions non esiste resta il taglio netto di prima.
-   -------------------------------------------------------------------------- */
-@media (prefers-reduced-motion: no-preference) {
-    @view-transition { navigation: auto; }
-    ::view-transition-old(root) { animation: pagina-esce .14s ease-in both; }
-    ::view-transition-new(root) { animation: pagina-entra .28s var(--entra) both; }
-}
-@keyframes pagina-esce { to { opacity: 0; } }
 @keyframes pagina-entra { from { opacity: 0; } }
 
 /* --------------------------------------------------------------------------

@@ -357,8 +357,10 @@ def main():
         # cursori condivisi: ultimo modulo, dopo gli extra; non nelle pagine dei giochi (il modulo ci esce comunque)
         if not re.match(r'^/magazzino/[^/]+/', route):
             scripts.append(f'<script type="module" src="{a}nero/cursori.js"></script>')
-            # il laghetto di sfondo: ovunque tranne ai tavoli dei giochi, che hanno già il loro panno
-            scripts.append(f'<script type="module" src="{a}lago/sfondo.js"></script>')
+            # il laghetto di sfondo: ovunque tranne ai tavoli dei giochi, che hanno già il loro panno,
+            # e nel Magazzino, dove le maioliche lo coprirebbero tutto (si disegnerebbe per niente)
+            if route != '/magazzino/':
+                scripts.append(f'<script type="module" src="{a}lago/sfondo.js"></script>')
         head = f"""<!doctype html>
 <html lang="it" data-lang-en-url="{en_url}">
 <head>

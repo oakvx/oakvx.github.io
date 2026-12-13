@@ -1,6 +1,6 @@
 /* Il laghetto della home: acqua vista dall'alto che si increspa sotto il cursore,
    koi che nuotano sul fondo di sassi, papere di gomma che galleggiano, ninfee,
-   petali e cespugli di pervinca sui bordi.
+   petali e arbusti fioriti sui bordi, mossi dal vento.
 
    Come si disegna, a ogni fotogramma:
    1. una simulazione d'onda (altezza e velocità in una texture, due che si alternano)
@@ -20,10 +20,12 @@
    e quanti pollini cambiano con lei.
 
    Asset Poly Haven (CC0), ridotti per il web: papera.gltf (Rubber Duck Toy),
-   pervinca.gltf (Periwinkle Plant), sassi.jpg (River Small Rocks). Tutto il resto è codice. */
+   arbusto.gltf (Shrub 01, diviso nelle singole piante e alleggerito), sassi.jpg (River Small Rocks).
+   Tutto il resto è codice. */
 import * as THREE from 'three';
 import { GLTFLoader } from '../../gioco/vendor/three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from '../../gioco/vendor/three/addons/environments/RoomEnvironment.js';
+import { mergeGeometries } from '../../gioco/vendor/three/addons/utils/BufferGeometryUtils.js';
 import { luceDelGiorno, minutiASassuolo } from './giorno.js';
 
 const FOV = 40;
@@ -609,13 +611,17 @@ function fioreDiNinfea(tinta) {
     const lin = c => c.map(v => Math.pow(v, 2.2));
     // petali vellutati: la luce radente li fa brillare sul bordo, come quelli veri
     const mat = MATERIALE_PETALI || (MATERIALE_PETALI = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, side: THREE.DoubleSide, emissive: '#4a2030', emissiveIntensity: 0.35 }));
+    // i petali non si muovono l'uno rispetto all'altro: si posano tutti in una sola geometria,
+    // così un fiore costa una chiamata di disegno invece di 45 (stessi triangoli, stessi colori)
+    const pezzi = [];
+    const rotY = new THREE.Matrix4(), rotZ = new THREE.Matrix4();
     const corona = (n, lung, largo, alza, coppa, giro, base, punta) => {
         for (let i = 0; i < n; i++) {
-            const m = new THREE.Mesh(geometriaPetalo(lung * rand(0.92, 1.06), largo, coppa, 0.12, lin(punta), lin(base)), mat);
-            const piv = new THREE.Group();
-            piv.rotation.y = (i / n) * Math.PI * 2 + giro + rand(-0.05, 0.05);
-            m.rotation.z = alza + rand(-0.06, 0.06);
-            piv.add(m); fiore.add(piv);
+            const g = geometriaPetalo(lung * rand(0.92, 1.06), largo, coppa, 0.12, lin(punta), lin(base));
+            rotY.makeRotationY((i / n) * Math.PI * 2 + giro + rand(-0.05, 0.05));
+            rotZ.makeRotationZ(alza + rand(-0.06, 0.06));
+            g.applyMatrix4(rotY.multiply(rotZ));
+            pezzi.push(g);
         }
     };
     // sepali: più scuri fuori, quasi distesi sull'acqua
@@ -625,6 +631,8 @@ function fioreDiNinfea(tinta) {
     corona(9, 0.16, 0.057, 0.78, 0.45, 0.12, tinta.base, tinta.punta);
     corona(7, 0.125, 0.048, 1.08, 0.5, 0.5, tinta.base, tinta.punta);
     corona(5, 0.09, 0.04, 1.3, 0.55, 0.2, [1, 0.95, 0.75], tinta.punta);
+    fiore.add(new THREE.Mesh(mergeGeometries(pezzi), mat));
+    pezzi.forEach(g => g.dispose());
     // stami: tanti bastoncini gialli piegati verso l'interno, con la punta più chiara
     const stame = new THREE.CylinderGeometry(0.0035, 0.005, 0.07, 4).translate(0, 0.035, 0);
     const stami = new THREE.InstancedMesh(stame, new THREE.MeshStandardMaterial({ color: '#f2b52a', roughness: 0.7, emissive: '#5a3a00', emissiveIntensity: 0.3 }), 34);
@@ -870,7 +878,7 @@ export function mount(canvas, opts = {}) {
     const caricatore = new GLTFLoader();
     const qui = (f) => new URL(f, import.meta.url).href;
     let pronti = 0;
-    const totale = 3 + TIPI_NINFEA.length;   // sassi, papera, pervinca e le texture delle foglie
+    const totale = 3 + TIPI_NINFEA.length;   // sassi, papera, arbusti e le texture delle foglie
     // a carico completo si compilano tutti gli shader in parallelo, senza bloccare la pagina;
     // solo dopo il laghetto disegna (fino ad allora resta la foto della pagina prima, o il caricamento)
     let caldo = false;
@@ -910,9 +918,28 @@ export function mount(canvas, opts = {}) {
         fatto();
     }, undefined, fatto);
 
-    caricatore.load(qui('pervinca.gltf'), gltf => {
+    caricatore.load(qui('arbusto.gltf'), gltf => {
         const pezzi = [];
         gltf.scene.traverse(o => { if (o.isMesh) pezzi.push(o); });
+        // il vento: steli e fiori si piegano di più in punta che alla radice, a raffiche, ognuno con il suo tempo
+        for (const mat of new Set(pezzi.map(p => p.material))) {
+            mat.onBeforeCompile = sh => {
+                sh.uniforms.uVento = vento;
+                sh.vertexShader = 'uniform float uVento;\n' + sh.vertexShader.replace('#include <project_vertex>', `
+                    vec4 mondoV = modelMatrix * vec4(transformed, 1.0);
+                    vec3 radice = (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+                    float fase = radice.x * 1.7 + radice.z * 2.3;
+                    float alto = clamp(abs(mondoV.y - radice.y) / 2.0, 0.0, 1.0);
+                    float piega = alto * alto * 0.16;
+                    float raffica = 0.55 + 0.45 * sin(uVento * 0.61 + fase) * sin(uVento * 0.23 + fase * 0.5);
+                    float frusc = sin(uVento * 6.3 + mondoV.x * 9.0 + mondoV.z * 7.0) * 0.18;
+                    mondoV.x += (sin(uVento * 1.7 + fase) * 0.5 + 0.5 + frusc) * raffica * piega;
+                    mondoV.z += (cos(uVento * 1.3 + fase * 1.3) * 0.35 + frusc) * raffica * piega;
+                    vec4 mvPosition = viewMatrix * mondoV;
+                    gl_Position = projectionMatrix * mvPosition;`);
+            };
+            mat.needsUpdate = true;
+        }
         const n = lite ? 9 : 12;
         for (let i = 0; i < n; i++) {
             const base = pezzi[i % pezzi.length];
@@ -931,6 +958,8 @@ export function mount(canvas, opts = {}) {
         disponi();
         fatto();
     }, undefined, fatto);
+
+    const vento = { value: 0 };   // il tempo del vento, condiviso dai cespugli
 
     /* cespugli sui bordi: angoli e lati, mai sopra il nome */
     const POSTI_PIANTE = [[-1, 1, 0.9], [-0.86, 0.96, 0.75], [-1, 0.72, 0.7], [1, -1, 0.95], [0.84, -0.98, 0.7], [1, -0.7, 0.65],
@@ -977,7 +1006,7 @@ export function mount(canvas, opts = {}) {
         rtSotto?.dispose();
         rtSotto = new THREE.WebGLRenderTarget(Math.round(W * dpr * 0.6), Math.round(Hh * dpr * 0.6), { type: tipoRT });
         acquaMat.uniforms.sotto.value = rtSotto.texture;
-        rtRiflessi?.dispose(); rtRiflessi = null;
+        rtRiflessi?.dispose(); rtRiflessi = null; riflessiPronti = false;
         if (!lite && opts.riflessi !== false) {
             rtRiflessi = new THREE.WebGLRenderTarget(Math.round(W * dpr * 0.5), Math.round(Hh * dpr * 0.5), { type: tipoRT });
             acquaMat.uniforms.riflessi.value = rtRiflessi.texture;
@@ -1497,13 +1526,16 @@ export function mount(canvas, opts = {}) {
 
     const cc = new THREE.Color();
     let usaRiflessi = opts.riflessi !== false;
-    function disegna() {
+    // il riflesso di papere e fiori si muove piano: basta rifarlo un fotogramma su tre
+    let giroRiflessi = 0, riflessiPronti = false;
+    function disegna(sempre = true) {
         acquaMat.uniforms.sim.value = simA ? simA.texture : null;
         acquaMat.uniforms.t.value = ora;
         nebbiaMat.uniforms.t.value = ora;
         renderer.setRenderTarget(rtSotto);
         renderer.render(sotto, camera);
-        if (rtRiflessi && usaRiflessi) {
+        if (rtRiflessi && usaRiflessi && (sempre || !riflessiPronti || ++giroRiflessi % 3 === 0)) {
+            riflessiPronti = true;
             // papere, ninfee e fiori capovolti sotto il pelo dell'acqua: il loro riflesso
             const colore = renderer.getClearColor(cc), alfa = renderer.getClearAlpha();
             acqua.visible = false;
@@ -1544,7 +1576,8 @@ export function mount(canvas, opts = {}) {
        più bassa, e quando torna il margine si risale. Cambia solo il disegno, non la simulazione
        delle onde, che resta com'è (costruisci() la azzererebbe). */
     const campioni = [];
-    let fattore = 1, buoni = 0;
+    // si parte prudenti, al 75%: si sale appena il computer dimostra di reggere
+    let fattore = 0.75, buoni = 0;
     const dprBase = renderer.getPixelRatio();
     function risoluzione(f) {
         fattore = f;
@@ -1552,7 +1585,7 @@ export function mount(canvas, opts = {}) {
         renderer.setSize(W, Hh, false);
         const dpr = renderer.getPixelRatio();
         rtSotto?.setSize(Math.round(W * dpr * 0.6), Math.round(Hh * dpr * 0.6));
-        rtRiflessi?.setSize(Math.round(W * dpr * 0.5), Math.round(Hh * dpr * 0.5));
+        rtRiflessi?.setSize(Math.round(W * dpr * 0.5), Math.round(Hh * dpr * 0.5)); riflessiPronti = false;
         acquaMat.uniforms.ris.value.set(W * dpr, Hh * dpr);
         nebbiaMat.uniforms.ris.value.set(W * dpr, Hh * dpr);
         pollini.material.uniforms.scala.value = Hh * dpr / 170;
@@ -1560,17 +1593,18 @@ export function mount(canvas, opts = {}) {
     }
     function regola(dt) {
         campioni.push(dt);
-        if (campioni.length < 45) return;
+        if (campioni.length < 20) return;
         campioni.sort((a, b) => a - b);
         const tipico = campioni[Math.floor(campioni.length * 0.6)];    // un singhiozzo isolato non conta
         campioni.length = 0;
         const atteso = minimo ? minimo / 1000 : 1 / 60;
         if (tipico > atteso * 1.3 && fattore > 0.5) { buoni = 0; risoluzione(Math.max(0.5, fattore * 0.82)); }
-        else if (tipico < atteso * 1.1 && fattore < 1 && ++buoni >= 6) { buoni = 0; risoluzione(Math.min(1, fattore * 1.12)); }
+        else if (tipico < atteso * 1.1 && fattore < 1 && ++buoni >= 3) { buoni = 0; risoluzione(Math.min(1, fattore * 1.12)); }
     }
     let fermo = !!opts.still, pausa = false, via = false, raf = 0, prima = 0, accumulo = 0, partito = false;
     let minimo = 0, scorso = 0;   // sotto il velo bastano 30 fotogrammi al secondo
     function aggiorna(dt) {
+        vento.value = ora;
         aggiornaPesci(dt);
         aggiornaPapere(dt);
         aggiornaNinfee(dt);
@@ -1594,7 +1628,7 @@ export function mount(canvas, opts = {}) {
         // un fotogramma lento non deve rincorrere con altri passi: al massimo due, il resto si lascia andare
         while (accumulo > 1 / 60 && n < 2) { passoSim(); accumulo -= 1 / 60; n++; }
         if (accumulo > 1 / 30) accumulo = 0;
-        disegna();
+        disegna(false);
         raf = requestAnimationFrame(giro);
     }
     function disegnaSeFermo() {
@@ -1625,7 +1659,8 @@ export function mount(canvas, opts = {}) {
         pause(si) { pausa = !!si; if (!pausa) riparti(); },
         fps(n) { minimo = n ? 1000 / n : 0; },
         riflessi(si) { usaRiflessi = !!si; acquaMat.uniforms.haRiflessi.value = si && rtRiflessi ? 1 : 0; },
-        still(si) { fermo = !!si; if (fermo) { cancelAnimationFrame(raf); raf = 0; disegnaSeFermo(); } else riparti(); },
+        // da fermo non ci sono fotogrammi da misurare: l'immagine si disegna subito a risoluzione piena
+        still(si) { fermo = !!si; if (fermo) { cancelAnimationFrame(raf); raf = 0; if (fattore < 1) risoluzione(1); disegnaSeFermo(); } else riparti(); },
         /** minuti dalla mezzanotte: sposta la luce a quell'ora */
         luce(minuti) { applicaLuce(minuti); if (fermo && partito) disegna(); },
         get momento() { return momento; },

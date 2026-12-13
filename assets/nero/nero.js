@@ -731,66 +731,6 @@
         update();
     }
 
-    /* ----------------------------------------------------------------------
-       Terminale portfolio.sh
-       ---------------------------------------------------------------------- */
-    function initTerminale() {
-        const out = $('[data-term-out]');
-        const form = $('[data-term-form]');
-        if (!out || !form) return;
-        const input = $('input', form);
-        const base = form.dataset.base || '../';
-        const history = [];
-        let h = 0;
-        const line = text => { const p = document.createElement('p'); p.textContent = text; out.append(p); };
-        const link = (label, href) => {
-            const p = document.createElement('p');
-            const a = document.createElement('a');
-            a.textContent = label; a.href = href;
-            if (href.startsWith('https:')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
-            p.append(a); out.append(p);
-        };
-        const run = raw => {
-            const cmd = raw.trim().toLowerCase();
-            if (!cmd) return;
-            if (cmd === 'clear') { out.replaceChildren(); return; }
-            const p = document.createElement('p');
-            p.innerHTML = '<b>oakvx@portfolio:~$</b> ';
-            p.append(document.createTextNode(raw.trim()));
-            out.append(p);
-            switch (cmd) {
-                case 'help': line(t('help')); break;
-                case 'whoami': line('Gabriele Lucia — oakvx'); line(t('identity')); break;
-                case 'skills': line(t('skills')); break;
-                case 'lingue': case 'languages': line(t('languages')); break;
-                case 'email': link(EMAIL, 'mailto:' + EMAIL); break;
-                case 'github': link('github.com/oakvx', 'https://github.com/oakvx'); break;
-                case 'ls':
-                    line(t('projects'));
-                    link('01  Brat Animator', base + 'projects/brat-animator/');
-                    link('02  Synk', base + 'projects/synk/');
-                    link('03  Beautify', base + 'projects/beautify/');
-                    link('04  Spinotto Felice', base + 'projects/autoofficina/');
-                    break;
-                case 'coffee': case 'caffe': case 'caffè': case 'sudo make coffee': line(t('coffee')); break;
-                default: line(t('unknown'));
-            }
-            while (out.children.length > 80) out.firstElementChild.remove();
-            out.scrollTop = out.scrollHeight;
-        };
-        form.addEventListener('submit', e => {
-            e.preventDefault();
-            if (input.value.trim()) { history.push(input.value); h = history.length; }
-            run(input.value);
-            input.value = '';
-        });
-        input.addEventListener('keydown', e => {
-            if (e.key === 'ArrowUp' && history.length) { h = Math.max(0, h - 1); input.value = history[h]; e.preventDefault(); }
-            if (e.key === 'ArrowDown' && history.length) { h = Math.min(history.length, h + 1); input.value = history[h] ?? ''; e.preventDefault(); }
-        });
-        $$('[data-cmd]').forEach(b => b.addEventListener('click', () => { run(b.dataset.cmd); input.focus({ preventScroll: true }); }));
-    }
-
     /* Solo quando un elemento è visibile, e solo se l'utente non ha chiesto calma. */
     function quandoVisibile(el, onShow, onHide) {
         if (!('IntersectionObserver' in window)) { onShow(); return; }
@@ -1146,9 +1086,14 @@
                 const a = dati[b.dataset.scegli];
                 const av = $('.profilo__avatar', b);
                 if (a?.avatar) { av.textContent = ''; av.style.backgroundImage = `url("${asset(a.avatar)}")`; }
+                // un account senza conteggi non ha niente da mostrare: niente pulsante
+                b.hidden = a?.follower == null;
                 b.addEventListener('click', () => mostra(b.dataset.scegli));
             });
-            mostra(card.dataset.account);
+            // si parte dall'account indicato nella pagina, o dal primo che ha i conteggi
+            const iniziale = dati[card.dataset.account]?.follower != null ? card.dataset.account
+                : $$('[data-scegli]', card).map(b => b.dataset.scegli).find(k => dati[k]?.follower != null);
+            mostra(iniziale);
         });
     }
 
@@ -2183,7 +2128,6 @@
         initCopia();
         initDecifra();
         initParallasse();
-        initTerminale();
         initLyric();
         initFlusso();
         initOrari();

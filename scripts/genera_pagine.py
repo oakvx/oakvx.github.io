@@ -64,6 +64,7 @@ PERSON = {
         'https://github.com/oakvxish',
         'https://www.tiktok.com/@oakvx.sh',
         'https://www.tiktok.com/@uvst.oakvx',
+        'https://www.instagram.com/oakvx.dev/',
         'https://www.instagram.com/oakvx/',
     ],
     'jobTitle': 'Developer e graphic designer',

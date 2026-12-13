@@ -655,6 +655,8 @@ window.OAKVX_EN = {
     'mgp.tabsAria': "Sections",
     'mg.label': "Warehouse · open all night",
     'mg.chips': "Chips",
+    'mg.card': 'My member card',
+    'pv.card': '<code>oakvx.tessera</code> (one per profile) stores your Warehouse card name, character, number and choices in this browser.',
     'mgv.account': "Get an account",
     'mgv.open': "OPEN",
     'mgv.note': "I put here the games I play when I should be working.<br>Grab a crate, I'm at the counter. (not true, please don't fire me)",

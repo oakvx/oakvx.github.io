@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tessera del Magazzino</title>
+<link rel="stylesheet" href="tessera.css">
+<script defer src="../avatar.js"></script>
+<script defer src="tessera.js"></script>
+<script type="importmap">{"imports":{"three":"/gioco/vendor/three/three.module.min.js"}}</script>
+<script type="module" src="tessera3d.js"></script>
+</head>
+<body>
+<main class="banco">
+    <div class="tessera" data-tessera>
+        <span class="tessera__spago" aria-hidden="true"></span>
+        <div class="tessera__giro">
+            <article class="faccia faccia--fronte" aria-label="Fronte della tessera">
+                <span class="faccia__foro" aria-hidden="true"></span>
+                <header class="faccia__testa">
+                    <b>Magazzino</b>
+                    <span class="macchina">Tessera n° <span data-campo="numero">0001</span></span>
+                </header>
+                <figure class="foto"><img data-foto alt=""><span class="foto__scotch" aria-hidden="true"></span></figure>
+                <dl class="dati">
+                    <div><dt class="macchina" data-t>Nome</dt><dd class="mano" data-campo="nome">oakvx</dd></div>
+                    <div><dt class="macchina" data-t>Gioco</dt><dd class="mano" data-campo="gioco">Tutti</dd></div>
+                    <div><dt class="macchina" data-t>Motto</dt><dd class="mano" data-campo="motto">Di solito vinco.</dd></div>
+                </dl>
+                <p class="timbro macchina" data-campo="timbro">Socio</p>
+            </article>
+            <article class="faccia faccia--retro" aria-label="Retro della tessera" inert>
+                <span class="faccia__foro" aria-hidden="true"></span>
+                <p class="retro__mano mano" data-campo="retro">Se la trovi, riportala al Magazzino.</p>
+                <ul class="retro__link" data-link hidden>
+                    <li><a href="https://github.com/oakvx" target="_blank" rel="noopener">GitHub</a></li>
+                    <li><a href="https://discord.com/users/731520125093543998" target="_blank" rel="noopener">Discord</a></li>
+                    <li><a href="https://www.instagram.com/oakvx.dev/" target="_blank" rel="noopener">Instagram</a></li>
+                </ul>
+                <p class="retro__piede macchina">oakvx.github.io/magazzino · <span data-campo="numero">0001</span></p>
+            </article>
+        </div>
+    </div>
+    <button class="gira" type="button" data-gira data-t>Gira la tessera</button>
+</main>
+
+<aside class="banchetto">
+    <div class="schede" role="group">
+        <button type="button" data-chi="mia" aria-pressed="true"><img alt=""><span data-t>La mia tessera</span></button>
+        <button type="button" data-chi="oakvx" aria-pressed="false"><img alt=""><span>oakvx</span></button>
+    </div>
+
+    <form class="modulo" data-modulo>
+        <label><span class="macchina" data-t>Nome</span><input name="nome" required maxlength="16" autocomplete="off"></label>
+        <fieldset>
+            <legend class="macchina" data-t>Personaggio</legend>
+            <div class="volti" data-volti></div>
+        </fieldset>
+        <div class="modulo__riga">
+            <label><span class="macchina" data-t>Gioco</span>
+                <select name="gioco">
+                    <option>Briscola</option><option>Scopa</option><option>Blackjack</option><option>Scala 40</option>
+                    <option>Solitario</option><option>Sudoku</option><option>Campo minato</option><option>Roulette</option>
+                    <option>Texas hold’em</option>
+                </select>
+            </label>
+            <label><span class="macchina" data-t>Seme</span>
+                <select name="seme"><option>♥</option><option>♠</option><option>♦</option><option>♣</option></select>
+            </label>
+        </div>
+        <label><span class="macchina" data-t>Motto</span><input name="motto" maxlength="24" autocomplete="off"></label>
+        <fieldset>
+            <legend class="macchina" data-t>Inchiostro del timbro</legend>
+            <div class="inchiostri" data-inchiostri></div>
+        </fieldset>
+        <button class="salva" type="submit" data-t>Salva la tessera</button>
+        <output class="avviso" data-avviso aria-live="polite" data-t>Resta su questo browser.</output>
+    </form>
+
+    <div class="mio" data-mio hidden>
+        <p class="mano">Gabriele Lucia</p>
+        <p data-t>Gira la tessera: dietro ci sono i miei link.</p>
+    </div>
+</aside>
+</body>
+</html>

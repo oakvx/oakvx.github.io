@@ -254,3 +254,23 @@ html.calm .lago__luci { display: none; }
     .pezzo::before, .pezzo::after { display: none; }
     .pezzo--carta { filter: none; }
 }
+
+/* Un pezzetto di nastro sulle note, fuori dalla zona di lettura. */
+@media screen {
+    :is(.muro__nota, .chi-apertura__nota, .lume__nota, .ventaglio__nota).pezzo--carta::after {
+        content: ""; position: absolute; pointer-events: none;
+        top: -1.05rem; left: 28%; width: 37%; height: 1rem;
+        background: repeating-linear-gradient(94deg, #edd09c99 0 3px, #ecd7ad99 3px 5px);
+        clip-path: polygon(0 0, 100% 3%, 97% 35%, 100% 56%, 97% 100%, 0 96%, 3% 60%);
+        transform: rotate(-6deg);
+    }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    html:not(.calm) :is(.aperta, .caso-scheda).pezzo--carta::before {
+        transition: transform .35s var(--morbido);
+        transform-origin: left bottom;
+    }
+    html:not(.calm) :is(.aperta, .caso-scheda).pezzo--carta:is(:hover, :focus-within)::before {
+        transform: rotate(-.65deg) translateY(-3px);
+    }
+}

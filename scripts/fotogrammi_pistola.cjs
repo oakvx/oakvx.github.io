@@ -38,8 +38,11 @@ async function main() {
             p.on('pageerror', e => console.error('errore:', e.message));
             await p.goto(BASE + 'servizi/');
             await p.evaluate(async () => {
-                window.__pistola = await window.OAKVX.proiettile.caricaPistola();
-                document.querySelector('.sparo').classList.add('attivo');
+                const { creaPistola } = await import('../assets/nero/pistola.js');
+                const livello = document.createElement('div');
+                livello.style.cssText = 'position:fixed;inset:0;z-index:2700';
+                document.body.append(livello);
+                window.__pistola = await creaPistola(livello);
             });
             for (const ms of tempi) {
                 await p.evaluate(ms => window.__pistola.fotogramma(ms), ms);

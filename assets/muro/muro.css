@@ -269,3 +269,59 @@
 .calm .rullo__in { transition: none; }
 .calm .progetto__link:hover .rullo__in { transform: none; }
 
+
+/* Una falena di carta sul punto. Il disegno resta leggibile anche a riposo. */
+.muro__titolo .cremisi { position: relative; }
+.falena {
+    position: absolute; width: clamp(36px, .39em, 124px); height: auto;
+    bottom: 40%; left: 50%; overflow: visible;
+    transform: translateX(-50%) rotate(9deg);
+    transform-origin: 50% 85%;
+    filter: drop-shadow(0 3px 3px #24172555);
+}
+.pulviscolo {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 42% 72% at 0% 19%, var(--riflesso, #efa76926), transparent),
+                radial-gradient(ellipse 36% 48% at 100% 95%, #ffb19a14, transparent);
+}
+[data-momento="notte"] .pulviscolo { --riflesso: #88beb626; }
+[data-momento="tramonto"] .pulviscolo { --riflesso: #ffa0684a; }
+.pulviscolo i {
+    position: absolute; left: 9%; top: 37%; opacity: 0;
+    width: 3px; height: 3px; border-radius: 50%;
+    background: #ffe4b9; box-shadow: 0 0 7px 2px #ffc27777;
+}
+.pulviscolo i:nth-child(2) { left: 32%; top: 78%; --ritardo: -8s; }
+.pulviscolo i:nth-child(3) { left: 53%; top: 29%; --ritardo: -4s; }
+.pulviscolo i:nth-child(4) { left: 73%; top: 81%; --ritardo: -12s; }
+.pulviscolo i:nth-child(5) { left: 87%; top: 42%; --ritardo: -2s; }
+@media (prefers-reduced-motion: no-preference) {
+    html:not(.calm) .muro--aperto .falena {
+        animation: atterra 1.6s .45s backwards, ali 8s 2s steps(3) infinite;
+    }
+    html:not(.calm) .muro--aperto .pulviscolo i {
+        animation: polvere 15s var(--ritardo, 0s) ease-in-out infinite;
+    }
+}
+@keyframes atterra {
+    0% { opacity: 0; transform: translate(-230%, -75%) rotate(-27deg); }
+    38% { opacity: 1; transform: translate(-125%, -32%) rotate(18deg) scaleX(.65); }
+    68% { transform: translate(-67%, -57%) rotate(-8deg); }
+}
+@keyframes ali {
+    0%, 5%, 10%, 100% { scale: 1; }
+    3%, 8% { scale: .58 1; }
+}
+@keyframes polvere {
+    0% { transform: translate(-3vw, 8vh); }
+    35% { opacity: .8; }
+    65% { opacity: .32; transform: translate(2vw, -5vh); }
+    100% { transform: translate(6vw, -15vh); }
+}
+
+/* Anche senza WebGL i ritagli scuri di carta.js hanno bisogno di testo chiaro. */
+.muro :is(.muro__chi, .muro__frase).pezzo--inchiostro { color: #f2eee4; }
+.muro .muro__frase.pezzo--inchiostro em { background: #f2eee4; color: #0b1a1c; }
+@media (max-width: 600px) and (min-height: 640px) {
+    .muro .muro__nota { bottom: calc(100% + 1.6rem); }
+}

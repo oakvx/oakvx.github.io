@@ -22,10 +22,16 @@ function avvia() {
     const PX = 900;                                     // pixel per unità nelle texture
 
     /* ---------------------------------------------------------------- scena */
+    /* La scena copre tutta la finestra, così la tessera non viene mai tagliata: nella pagina resta
+       solo un posto vuoto che dice dove deve stare appesa. Il mondo è misurato sulla pagina:
+       x verso destra e y verso l'alto a partire dall'angolo in alto a sinistra, K unità per pixel. */
+    const posto = document.createElement('div');
+    posto.className = 'posto3d';
+    banco.prepend(posto);
     const tela = document.createElement('canvas');
     tela.className = 'tessera3d';
     tela.setAttribute('role', 'img');
-    banco.prepend(tela);
+    document.body.append(tela);
     document.body.classList.add('con-3d');
 
     const motore = new THREE.WebGLRenderer({ canvas: tela, antialias: true, alpha: true });
@@ -40,19 +46,19 @@ function avvia() {
     scena.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
     scena.environmentIntensity = .55;
     const camera = new THREE.PerspectiveCamera(28, 1, .1, 50);
-    camera.position.set(0, 0, 3.7);
+    let K = .003;
 
     const sole = new THREE.DirectionalLight(0xfff1dc, 2.2);
-    sole.position.set(-1.6, 2.8, 4);
+    const LUCE = new THREE.Vector3(-1.6, 2.8, 4);   // la luce segue la tessera, da in alto a sinistra
     sole.castShadow = true;
     sole.shadow.mapSize.set(1024, 1024);
     sole.shadow.radius = 6;
     sole.shadow.bias = -.0004;
     Object.assign(sole.shadow.camera, { left: -2.5, right: 2.5, top: 3, bottom: -2.5, near: .5, far: 12 });
-    scena.add(sole);
+    scena.add(sole, sole.target);
 
     // la parete di maioliche è il fondo della pagina: qui riceve solo l'ombra
-    const parete = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.ShadowMaterial({ opacity: .28 }));
+    const parete = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ opacity: .28 }));
     parete.position.z = -.55;
     parete.receiveShadow = true;
     scena.add(parete);
@@ -124,10 +130,9 @@ function avvia() {
 
     /* ---------------------------------------------------------------- cordino: punti con Verlet */
     const N = 18, LARGO = .11;
-    const ALTO = 2.6;                      // l'aggancio sta sopra l'inquadratura
-    const lunghezza = ALTO - (PERNO - .08);   // a riposo il centro della tessera sta poco sotto il centro della scena
-    const SEG = lunghezza / (N - 1);
-    const punti = Array.from({ length: N }, (_, i) => ({ p: new THREE.Vector3(0, ALTO - i * SEG, 0), v: new THREE.Vector3(0, ALTO - i * SEG, 0) }));
+    const AGGANCIO = new THREE.Vector3();   // sopra il bordo alto della pagina: non si vede mai
+    let SEG = .1;
+    const punti = Array.from({ length: N }, () => ({ p: new THREE.Vector3(), v: new THREE.Vector3() }));
     function nastroTex() {
         const c = document.createElement('canvas'); c.width = 128; c.height = 1024;
         const g = c.getContext('2d');
@@ -283,8 +288,14 @@ function avvia() {
             q.p.add(tmp).addScaledVector(g, dt * dt * (i === N - 1 ? 1.6 : 1));
         }
         if (presa) fine.p.lerp(bersaglio, .35);
+        else {
+            // lasciata andare non schizza via: la velocità della tessera ha un tetto
+            tmp.copy(fine.p).sub(fine.v);
+            const v = tmp.length(), max = .05;
+            if (v > max) fine.v.copy(fine.p).addScaledVector(tmp, -max / v);
+        }
         for (let k = 0; k < 18; k++) {
-            punti[0].p.set(0, ALTO, 0);
+            punti[0].p.copy(AGGANCIO);
             for (let i = 0; i < N - 1; i++) {
                 const a = punti[i].p, b = punti[i + 1].p;
                 tmp.copy(b).sub(a);
@@ -300,6 +311,8 @@ function avvia() {
     function posa() {
         const fine = punti[N - 1].p, prima = punti[N - 3].p;
         appeso.position.copy(fine);
+        sole.target.position.copy(fine);
+        sole.position.copy(fine).add(LUCE);
         tmp.copy(fine).sub(prima);
         appeso.rotation.set(Math.atan2(tmp.z, -tmp.y) * .6, imbardata, Math.atan2(tmp.x, -tmp.y) * -1, 'YXZ');
         // nastro: due bordi lungo i punti, che si attorcigliano verso il basso seguendo la tessera
@@ -312,7 +325,49 @@ function avvia() {
         nastroGeo.computeVertexNormals();
     }
 
+    /* ---------------------------------------------------------------- inquadratura */
+    const metaFov = THREE.MathUtils.degToRad(camera.fov / 2);
+    // la camera guarda la parte di pagina visibile e segue lo scorrimento
+    function inquadra() {
+        camera.position.x = innerWidth / 2 * K;
+        camera.position.y = -(scrollY + innerHeight / 2) * K;
+        parete.position.x = camera.position.x;
+        parete.position.y = camera.position.y;
+    }
+    function visibile() {
+        const mw = innerWidth / 2 * K, mh = innerHeight / 2 * K;
+        return { x0: camera.position.x - mw, x1: camera.position.x + mw, y0: camera.position.y - mh, y1: camera.position.y + mh };
+    }
+    let misura = '';
+    function sistema() {
+        const w = innerWidth, h = innerHeight;
+        if (!w || !h) return;
+        motore.setSize(w, h, false);
+        const r = posto.getBoundingClientRect();
+        const largo = Math.min(r.width * .86, 560);
+        K = L / largo;
+        camera.aspect = w / h;
+        camera.position.z = h * K / 2 / Math.tan(metaFov);
+        camera.far = camera.position.z + 20;
+        camera.updateProjectionMatrix();
+        inquadra();
+        // il cordino si ricalcola solo se cambia davvero il posto della tessera
+        const cx = r.left + scrollX + r.width / 2, cy = r.top + scrollY + r.height / 2;
+        const chiave = [Math.round(cx), Math.round(cy), Math.round(largo)].join();
+        if (chiave !== misura) {
+            misura = chiave;
+            // l'aggancio sta 120 px sopra l'inizio della pagina, quindi sempre fuori dallo schermo
+            AGGANCIO.set(cx * K, 120 * K, 0);
+            const perno = -cy * K + PERNO;
+            SEG = (AGGANCIO.y - perno) / (N - 1);
+            punti.forEach((q, i) => { q.p.set(AGGANCIO.x, AGGANCIO.y - i * SEG, 0); q.v.copy(q.p); });
+            if (!calmo) for (let i = 0; i < 240; i++) passo(1 / 60);
+        }
+        sveglia();
+    }
+
     /* ---------------------------------------------------------------- interazione */
+    // la tela non riceve eventi (sotto c'è il modulo): si ascolta la pagina e si chiede alla scena se si è presa la tessera
     const raggio = new THREE.Raycaster(), mouse = new THREE.Vector2();
     function colpo(e) {
         const r = tela.getBoundingClientRect();
@@ -327,29 +382,39 @@ function avvia() {
         const t = -raggio.ray.origin.z / raggio.ray.direction.z;
         return raggio.ray.at(t, new THREE.Vector3());
     }
-    tela.addEventListener('pointerdown', e => {
+    const radice = document.documentElement;
+    addEventListener('pointerdown', e => {
         if (!e.isPrimary || e.button !== 0) return;
         const c = colpo(e);
         if (!c) return;
-        try { tela.setPointerCapture(e.pointerId); } catch {}
+        e.preventDefault();
         const p = suPiano(e);
         presa = { x: e.clientX, y: e.clientY, mossa: false, dy: punti[N - 1].p.y - p.y, dx: punti[N - 1].p.x - p.x, colpo: c };
-        tela.style.cursor = 'grabbing';
+        radice.style.cursor = 'grabbing';
         sveglia();
     });
-    tela.addEventListener('pointermove', e => {
-        if (!presa) { tela.style.cursor = colpo(e) ? 'grab' : ''; return; }
+    // su telefono un dito sulla tessera la tira invece di scorrere la pagina
+    addEventListener('touchstart', e => {
+        const t = e.touches[0];
+        if (e.touches.length === 1 && colpo(t)) e.preventDefault();
+    }, { passive: false });
+    addEventListener('pointermove', e => {
+        if (!presa) { if (e.pointerType === 'mouse') radice.style.cursor = colpo(e) ? 'grab' : ''; return; }
         if (Math.hypot(e.clientX - presa.x, e.clientY - presa.y) > 6) presa.mossa = true;
         if (calmo) return;
-        const p = suPiano(e);
-        bersaglio.set(p.x + presa.dx, Math.min(ALTO - .3, p.y + presa.dy), .15);
+        const p = suPiano(e), v = visibile();
+        // la tessera resta dentro lo schermo: il perno non sale oltre il bordo e non scende troppo
+        bersaglio.set(
+            THREE.MathUtils.clamp(p.x + presa.dx, v.x0 + L * .55, v.x1 - L * .55),
+            THREE.MathUtils.clamp(p.y + presa.dy, v.y0 + A * 1.05, v.y1 - .12),
+            .15);
         velImb += (e.movementX || 0) * .02;
         sveglia();
     });
-    const lascia = e => {
+    const lascia = () => {
         if (!presa) return;
         const { mossa, colpo: c } = presa;
-        presa = null; tela.style.cursor = '';
+        presa = null; radice.style.cursor = '';
         if (mossa) return;
         if (c.object === retro && c.uv) {
             const l = linkRetro.find(r => c.uv.x >= r.x0 && c.uv.x <= r.x1 && c.uv.y >= r.y0 && c.uv.y <= r.y1);
@@ -357,21 +422,13 @@ function avvia() {
         }
         T.gira();
     };
-    tela.addEventListener('pointerup', lascia);
-    tela.addEventListener('pointercancel', () => { presa = null; });
+    addEventListener('pointerup', lascia);
+    addEventListener('pointercancel', () => { presa = null; radice.style.cursor = ''; });
 
     /* ---------------------------------------------------------------- ciclo */
-    function dimensioni() {
-        const w = tela.clientWidth, h = tela.clientHeight;
-        if (!w || !h) return;
-        motore.setSize(w, h, false);
-        camera.aspect = w / h;
-        // su schermi stretti la camera si allontana: la tessera deve starci tutta
-        camera.position.z = Math.max(3.7, 2.7 / Math.min(1, camera.aspect) + 1.2);
-        camera.updateProjectionMatrix();
-        sveglia();
-    }
-    new ResizeObserver(dimensioni).observe(tela);
+    addEventListener('resize', sistema);
+    new ResizeObserver(sistema).observe(document.body);
+    addEventListener('scroll', () => { inquadra(); sveglia(); }, { passive: true });
 
     let attivo = false, prima = 0, quieto = 0;
     function sveglia() { if (!attivo) { attivo = true; prima = performance.now(); quieto = 0; requestAnimationFrame(ciclo); } }
@@ -393,7 +450,6 @@ function avvia() {
         requestAnimationFrame(ciclo);
     }
     document.addEventListener('visibilitychange', () => { if (!document.hidden) sveglia(); });
-    // la tessera parte già appesa e ferma: qualche passo di fisica prima del primo disegno
-    if (!calmo) for (let i = 0; i < 240; i++) passo(1 / 60);
-    dimensioni();
+    // la tessera parte già appesa e ferma: sistema() fa qualche passo di fisica prima del primo disegno
+    sistema();
 }

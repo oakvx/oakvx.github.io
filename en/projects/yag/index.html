@@ -147,10 +147,10 @@
         <h2 id="yg-architettura" data-split data-i18n-html="yg.archTitle">One C17 binary, <em>four jobs.</em></h2>
     </div>
     <ul class="moduli">
-        <li class="modulo rivela"><span class="modulo__n t-meta">01</span><h3 data-i18n="yg.m1t">Authentication</h3><p data-i18n="yg.m1">One primary key plus up to 16 extra keys, with revocable client keys and scopes. Upstream secrets stay on the host. Always.</p><span class="modulo__file t-meta">C17</span></li>
-        <li class="modulo rivela"><span class="modulo__n t-meta">02</span><h3 data-i18n="yg.m2t">Protocols</h3><p data-i18n="yg.m2">Chat Completions passthrough, Responses to Chat, Anthropic Messages to Chat, with streaming and function tools.</p><span class="modulo__file t-meta">SSE · yyjson</span></li>
-        <li class="modulo rivela"><span class="modulo__n t-meta">03</span><h3 data-i18n="yg.m3t">Routing</h3><p data-i18n="yg.m3">A default upstream plus up to 16 exact-model routes, with an opt-in circuit breaker for failing routes.</p><span class="modulo__file t-meta">libcurl</span></li>
-        <li class="modulo rivela"><span class="modulo__n t-meta">04</span><h3 data-i18n="yg.m4t">Limits</h3><p data-i18n="yg.m4">1 MiB body, 16 KiB headers, 32 connections, bounded timeouts. Enforced, not suggested.</p><span class="modulo__file t-meta">pthreads</span></li>
+        <li class="modulo rivela"><h3 data-i18n="yg.m1t">Authentication</h3><p data-i18n="yg.m1">One primary key plus up to 16 extra keys, with revocable client keys and scopes. Upstream secrets stay on the host. Always.</p><span class="modulo__file t-meta">C17</span></li>
+        <li class="modulo rivela"><h3 data-i18n="yg.m2t">Protocols</h3><p data-i18n="yg.m2">Chat Completions passthrough, Responses to Chat, Anthropic Messages to Chat, with streaming and function tools.</p><span class="modulo__file t-meta">SSE · yyjson</span></li>
+        <li class="modulo rivela"><h3 data-i18n="yg.m3t">Routing</h3><p data-i18n="yg.m3">A default upstream plus up to 16 exact-model routes, with an opt-in circuit breaker for failing routes.</p><span class="modulo__file t-meta">libcurl</span></li>
+        <li class="modulo rivela"><h3 data-i18n="yg.m4t">Limits</h3><p data-i18n="yg.m4">1 MiB body, 16 KiB headers, 32 connections, bounded timeouts. Enforced, not suggested.</p><span class="modulo__file t-meta">pthreads</span></li>
     </ul>
     <div class="tecnologie">
         <article class="tecnologia"><p class="t-meta">Console</p><h3>React</h3><p data-i18n="yg.t1">Served by the host itself: status, model discovery, text chat with cancellation.</p></article>

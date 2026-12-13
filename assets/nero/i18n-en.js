@@ -739,9 +739,9 @@ window.OAKVX_EN = {
     'gm.rulesLink': "How to play ↓",
 
     /* chi sono */
-    'about.title': 'I started because I wanted to understand <em>how things work.</em>',
-    'about.note': "Spoiler: I still haven't figured it all out.",
-    'about.coda': "I still wonder about it now, almost every day.",
+    'about.title': 'I started with Scratch, <em>in primary school.</em>',
+    'about.note': "Coloured blocks. Then it got out of hand.",
+    'about.coda': "I haven’t stopped since that day.",
     'about.k1': 'Base',
     'about.v1': 'Sassuolo, Italy',
     'about.k2': 'Education',
@@ -754,7 +754,7 @@ window.OAKVX_EN = {
     'about.v5': "JEMORE, the junior enterprise of Modena and Reggio Emilia",
     'about.portraitLabel': "How it started",
     'about.portrait1': "In primary school our teacher took us to the computer lab and let us play with Scratch. I moved coloured blocks around and something happened on screen: that’s when I knew what I wanted to do.",
-    'about.portrait2': "I haven’t stopped since. My favourite part is still the same: working out why something doesn’t work, fixing it and finally seeing it run.",
+    'about.portrait2': "My favourite part is still the same: working out why something doesn’t work, fixing it and finally seeing it run.",
     'about.pathLabel': 'Path',
     'about.pathTitle': "Six chapters, <em>first to last.</em>",
     'about.c1': 'School',
@@ -1188,7 +1188,6 @@ window.OAKVX_EN = {
     'techs.githubpagesn': "publishes the site on every push",
     'techs.googlesearchconsole': "Search Console: tells Google the site exists",
     'techs.googlesearchconsolen': "tells Google the site exists",
-    'tech.hint': "Hover over a tile, or tap it, to see what it’s for.",
     /* Magazzino: sezioni */
     'mgp.lab': "Lab",
     'mgp.top': "Leaderboard",

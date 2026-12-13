@@ -88,16 +88,22 @@ export function sfondo({ home = false, onReady } = {}) {
     let veloOra = home ? 0 : 0.8;
     let ctl;
     const luciCtx = luci.getContext('2d');
+    /* Le lucciole sopra il velo: un canvas a schermo intero in «screen». Quando non c'è niente da
+       disegnare (nella home il velo è aperto) si spegne del tutto, così il browser non lo ricompone
+       a ogni fotogramma; e si ripulisce solo se prima c'era qualcosa. */
+    let luciSporche = false;
     const ridisegnaLuci = () => {
         if (!luciCtx) return;
         const w = luci.width, h = luci.height;
-        luciCtx.clearRect(0, 0, w, h);
-        // sopra il velo serve solo quello che il velo nasconde
         const forza = Math.min(1, veloOra * 1.15);
-        if (forza < 0.03 || !ctl) return;
+        const lista = forza < 0.03 || !ctl ? [] : ctl.luciSchermo();
+        if (luciSporche) { luciCtx.clearRect(0, 0, w, h); luciSporche = false; }
+        luci.hidden = !lista.length;
+        if (!lista.length) return;
+        luciSporche = true;
         luciCtx.globalCompositeOperation = 'lighter';
         const dpr = w / Math.max(1, innerWidth);
-        for (const [sx, sy, l, taglia] of ctl.luciSchermo()) {
+        for (const [sx, sy, l, taglia] of lista) {
             const x = sx * w, y = sy * h, r = Math.max(6, taglia * 0.5 * dpr);
             const g = luciCtx.createRadialGradient(x, y, 0, x, y, r);
             const a = Math.min(1, l) * forza;

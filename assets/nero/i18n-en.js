@@ -595,7 +595,7 @@ window.OAKVX_EN = {
     'cr.carte': "The Sicilian cards in Scopa and Briscola are scans of a traditional deck, cut out card by card.",
     'mgp.clubAlt': "Club from the Sicilian deck",
     'cr.supabase': "The Warehouse accounts use <a href=\"https://supabase.com/\">Supabase</a> with the supabase-js library (MIT licence, bundled with the site). Advanced mode runs SQLite in the browser with <a href=\"https://sql.js.org/\">sql.js</a> (MIT licence, bundled with the site). The warehouse characters are <a href=\"https://kenney.nl/assets/mini-characters\">Mini Characters</a> by Kenney (CC0).",
-    'conto.character': "Your character in the warehouse",
+    'conto.character': "Your character",
     'conto.friends': "Friends",
     'conto.addLabel': "Name of the person to add",
     'conto.add': "Add",

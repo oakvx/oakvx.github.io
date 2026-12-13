@@ -16,7 +16,7 @@
         discordNo: 'Discord sign-in isn’t switched on yet.', salvato: 'Saved.', nomeNo: '3–20 characters: letters, numbers, dot or underscore.',
         nomePreso: 'Someone already has that name.', sync: 'The database didn’t accept that move: the balance is back to the real one.',
         motivi: { puntata: 'Bet', vincita: 'Win', 'mano persa': 'Lost hand', ricarica: 'Top-up' }, tu: 'you', nessuno: 'Nobody here yet.',
-        personaggio: n => `Character ${n}`, accetta: 'Accept', rifiuta: 'Decline', annulla: 'Cancel', attesa: 'waiting', togli: 'Remove', sfida: 'Challenge',
+        personaggio: n => `Character ${n}`, tessera: 'Your Warehouse card', accetta: 'Accept', rifiuta: 'Decline', annulla: 'Cancel', attesa: 'waiting', togli: 'Remove', sfida: 'Challenge',
         online: 'online', offline: 'offline', nonTrovato: 'Nobody with that name.', giaAmici: 'You’re already connected.', richiesta: 'Request sent.', seStesso: 'That’s you.',
         nessunAmico: 'No friends yet. Add someone by name, or tap them in the warehouse.', ricevute: 'Requests', inviate: 'Sent',
         benvenuto: 'Welcome to the Warehouse. Pick your name and your character, then Save.',
@@ -28,7 +28,7 @@
         discordNo: 'L’accesso con Discord non è ancora attivo.', salvato: 'Salvato.', nomeNo: 'Da 3 a 20 caratteri: lettere, numeri, punto o trattino basso.',
         nomePreso: 'Quel nome ce l’ha già qualcuno.', sync: 'Il database non ha accettato la mossa: il saldo torna quello vero.',
         motivi: { puntata: 'Puntata', vincita: 'Vincita', 'mano persa': 'Mano persa', ricarica: 'Ricarica' }, tu: 'tu', nessuno: 'Ancora nessuno.',
-        personaggio: n => `Personaggio ${n}`, accetta: 'Accetta', rifiuta: 'Rifiuta', annulla: 'Annulla', attesa: 'in attesa', togli: 'Togli', sfida: 'Sfida',
+        personaggio: n => `Personaggio ${n}`, tessera: 'La tua tessera del Magazzino', accetta: 'Accetta', rifiuta: 'Rifiuta', annulla: 'Annulla', attesa: 'in attesa', togli: 'Togli', sfida: 'Sfida',
         online: 'online', offline: 'non c’è', nonTrovato: 'Nessuno con quel nome.', giaAmici: 'Siete già collegati.', richiesta: 'Richiesta mandata.', seStesso: 'Sei tu.',
         nessunAmico: 'Ancora nessun amico. Aggiungi qualcuno per nome, o toccalo nel capannone.', ricevute: 'Richieste', inviate: 'Mandate',
         benvenuto: 'Benvenuto nel Magazzino. Scegli come ti chiami e il tuo personaggio, poi Salva.',
@@ -124,6 +124,24 @@
         setTimeout(() => { nome.focus(); nome.select(); }, 300);
     }
 
+    /* Al posto del ritratto, la tessera del Magazzino appesa al suo cordino (tessera/?incorpora),
+       che segue il personaggio e il nome mentre li scegli. Si carica la prima volta che serve. */
+    function tessera() {
+        const posto = $('[data-conto-avatar]', box);
+        let f = posto.querySelector('iframe');
+        const manda = () => f.contentWindow?.postMessage({ tipo: 'tessera:profilo', nome: $('[data-conto-nome]', box).value, volto: A.nome(avatarBozza) }, location.origin);
+        if (!f) {
+            f = el('iframe', 'conto__tessera');
+            f.title = T.tessera;
+            f.loading = 'lazy';
+            f.src = new URL(A.anteprima(avatarBozza).replace(/personaggi\/.*$/, 'tessera/index.html?incorpora'), location.href).href;
+            f.addEventListener('load', () => setTimeout(manda, 50));
+            posto.replaceChildren(f);
+            $('[data-conto-nome]', box).addEventListener('input', manda);
+        }
+        manda();
+    }
+
     function mostraProfilo() {
         doc.documentElement.classList.toggle('conto-dentro', !!profilo);
         if (!box) return;
@@ -131,9 +149,9 @@
         $('[data-conto-dentro]', box).hidden = !profilo;
         if (!profilo) return;
         if (!avatarBozza) avatarBozza = A.normalizza(profilo.avatar);
-        $('[data-conto-avatar]', box).innerHTML = A.img(avatarBozza, profilo.nome);
         const nome = $('[data-conto-nome]', box);
         if (doc.activeElement !== nome) nome.value = profilo.nome;
+        tessera();
         $('[data-conto-saldo]', box).textContent = profilo.saldo.toLocaleString(locale);
         const griglia = $('[data-conto-personaggi]', box);
         if (griglia && !griglia.children.length) {

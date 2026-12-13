@@ -9,6 +9,9 @@
     const calmo = radice.classList.contains('calm') || matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (calmo) document.documentElement.classList.add('calm');
     const profilo = ospite.OAKVX?.conto?.profilo?.();
+    // ?incorpora: solo la tessera, dentro il conto; nome e personaggio arrivano dal conto mentre li scegli
+    const incorporata = new URLSearchParams(location.search).has('incorpora');
+    if (incorporata) document.documentElement.classList.add('incorporata');
 
     const EN = {
         'Nome': 'Name', 'Gioco': 'Game', 'Motto': 'Motto', 'Seme': 'Suit', 'Personaggio': 'Character',
@@ -119,6 +122,12 @@
     }
     mia.onclick = () => scegli(true);
     mio.onclick = () => scegli(false);
+    if (incorporata) addEventListener('message', e => {
+        if (e.origin !== location.origin || e.data?.tipo !== 'tessera:profilo') return;
+        dati.nome = String(e.data.nome || '').trim().slice(0, 16) || t('Ospite');
+        if (Object.hasOwn(volti, e.data.volto)) dati.volto = e.data.volto;
+        disegna();
+    });
 
     /* ---------------------------------------------------- girare e inclinare */
     function giraTessera() {

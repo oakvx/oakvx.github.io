@@ -185,3 +185,10 @@ button, input, select { font: inherit; color: inherit; }
 }
 @media (prefers-reduced-motion: reduce) { .tessera__giro { transition: none; } }
 .calm .tessera__giro { transition: none; }
+
+/* dentro il conto: solo la tessera appesa, sul fondo della pagina che la ospita */
+.incorporata body { display: block; min-height: 0; padding: 0; background: transparent; overflow: hidden; }
+.incorporata .banco { display: block; }
+.incorporata .banchetto, .incorporata .gira { display: none; }
+.incorporata .posto3d { height: 100vh; }
+.incorporata:not(:has(.con-3d)) .banco { display: grid; place-items: center; height: 100vh; }

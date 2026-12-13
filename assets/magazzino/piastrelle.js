@@ -1,6 +1,7 @@
 /* Le piastrelle dietro il Magazzino: siamo a Sassuolo, il pavimento non poteva essere di cartone.
    Una maiolica blu e bianca vera, perché se si fanno le cose si fanno colorate.
-   - la trama (8×8 piastrelle, ognuna girata e smaltata un po' diversa) si compone una volta su un canvas e si ripete
+   - la trama è piccola: 2×2 piastrelle specchiate (il disegno si ripete ogni due), composte una volta su un canvas;
+     lo smalto diverso da piastrella a piastrella è un'immagine di 8×8 pixel ingrandita sopra, senza sfumare
    - ogni tanto una piastrella in vista si crepa, o fa un giro su se stessa; dopo un po' quella crepata la cambiano
    - un clic su una piastrella scoperta la fa girare
    Con «riduci movimento» (html.calm) stanno ferme. Senza script le stesse maioliche, in fila, dal CSS (mgp.css). */
@@ -18,7 +19,8 @@
     strato.setAttribute('aria-hidden', 'true');
     mgp.prepend(strato);
 
-    const N = 8;                     // la trama si ripete ogni N×N piastrelle
+    const N = 2;                     // la trama si ripete ogni N×N piastrelle
+    const NS_SMALTO = 8;             // lo smalto, ogni 8×8
     const MAX_CREPE = 6;
     let lato = 0, trama = '';
     const occupate = new Map();      // "c,r" -> elemento sopra la trama
@@ -48,7 +50,6 @@
         const c = doc.createElement('canvas');
         c.width = c.height = t * N;
         const g = c.getContext('2d');
-        const caso = seme(1983);
         g.fillStyle = '#b5ab9a';                              // la fuga
         g.fillRect(0, 0, c.width, c.height);
         for (let r = 0; r < N; r++) for (let k = 0; k < N; k++) {
@@ -59,10 +60,6 @@
             g.scale(k % 2 ? 1 : -1, r % 2 ? -1 : 1);
             g.drawImage(foto[0], -l / 2, -l / 2, l, l);
             g.restore();
-            // smalto: chi più chiaro, chi più cotto
-            const v = caso();
-            if (v < .3) { g.fillStyle = `rgb(255 250 240 / ${.06 + caso() * .08})`; g.fillRect(x, y, l, l); }
-            else if (v > .75) { g.fillStyle = `rgb(90 60 30 / ${.04 + caso() * .06})`; g.fillRect(x, y, l, l); }
             // il bordo della piastrella: un filo d'ombra in basso a destra, un filo di luce in alto a sinistra
             g.lineWidth = dpr;
             g.strokeStyle = 'rgb(60 40 20 / .22)';
@@ -70,10 +67,22 @@
             g.strokeStyle = 'rgb(255 255 255 / .35)';
             g.beginPath(); g.moveTo(x + dpr / 2, y + l); g.lineTo(x + dpr / 2, y + dpr / 2); g.lineTo(x + l, y + dpr / 2); g.stroke();
         }
-        return new Promise(ok => {
-            if (c.toBlob) c.toBlob(b => ok(b ? URL.createObjectURL(b) : c.toDataURL()), 'image/webp', .88);
-            else ok(c.toDataURL());
-        });
+        return c.toDataURL('image/png');
+    }
+
+    /* smalto: chi più chiaro, chi più cotto. Un pixel per piastrella, sempre lo stesso a ogni visita */
+    function smalto() {
+        const c = doc.createElement('canvas');
+        c.width = c.height = NS_SMALTO;
+        const g = c.getContext('2d'), caso = seme(1983);
+        for (let r = 0; r < NS_SMALTO; r++) for (let k = 0; k < NS_SMALTO; k++) {
+            const v = caso();
+            if (v < .3) g.fillStyle = `rgb(255 250 240 / ${.06 + caso() * .08})`;
+            else if (v > .75) g.fillStyle = `rgb(90 60 30 / ${.04 + caso() * .06})`;
+            else continue;
+            g.fillRect(k, r, 1, 1);
+        }
+        return c.toDataURL('image/png');
     }
 
     async function prepara() {
@@ -82,11 +91,11 @@
         lato = nuovo;
         occupate.forEach(el => el.remove());
         occupate.clear();
-        const url = await disegna(lato);
-        if (trama.startsWith('blob:')) URL.revokeObjectURL(trama);
-        trama = url;
+        trama = await disegna(lato);
         strato.style.setProperty('--trama', `url("${trama}")`);
         strato.style.setProperty('--trama-lato', N * lato + 'px');
+        strato.style.setProperty('--smalto', `url("${smalto()}")`);
+        strato.style.setProperty('--smalto-lato', NS_SMALTO * lato + 'px');
         strato.classList.add('pronta');
     }
 

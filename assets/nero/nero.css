@@ -1294,7 +1294,8 @@ html.sparo-arrivo::after {
 }
 .pannelli-indice i { display: block; width: clamp(5rem, 14vw, 11rem); height: 1px; background: var(--linea); }
 .pannelli-indice b { display: block; height: 100%; background: var(--loto); transform-origin: 0 50%; transform: scaleX(0); }
-.pannelli-indice [data-n] { color: var(--bianco); }
+/* solo la linea: i numeri delle sezioni non dicevano niente in più */
+.pannelli-indice span { display: none; }
 .pannelli-indice { transition: opacity .3s; }
 .pannelli-indice.nascosto { opacity: 0; }
 .pagina:not(.orizzontale) ~ .pannelli-indice { display: none; }

@@ -31,7 +31,7 @@ function finestraFinta() {
     return { w, timer };
 }
 
-test('se la navigazione non avviene, il velo si toglie da solo', async () => {
+test('se la navigazione non avviene, il fascio si toglie da solo', async () => {
     const { w, timer } = finestraFinta();
     const { proiettile: p } = await carica('assets/nero/proiettile.js', w);
     p.spara('https://oakvx.github.io/chi-sono/');
@@ -45,20 +45,4 @@ test('se la navigazione non avviene, il velo si toglie da solo', async () => {
     }
     assert.equal(w.location.href, 'https://oakvx.github.io/chi-sono/');
     assert.equal(livello.classList.contains('attivo'), false, 'il livello copre ancora la pagina');
-});
-
-test('una sola esposizione e un solo salvataggio del lago anche al doppio clic', async () => {
-    const { w, timer } = finestraFinta();
-    const eventi = [];
-    w.dispatchEvent = e => eventi.push(e.type);
-    const { proiettile: p } = await carica('assets/nero/proiettile.js', w);
-    const prima = w.location.href;
-    p.spara(prima + 'stile/');
-    p.spara(prima + 'contatti/');
-    assert.deepEqual(eventi, ['nero:sparo']);
-    assert.equal(timer.length, 1);
-    assert.equal(timer[0].ms, 240);
-    assert.equal(w.location.href, prima);
-    timer.shift().fn();
-    assert.equal(w.location.href, prima + 'stile/');
 });

@@ -172,7 +172,12 @@ button, input, select { font: inherit; color: inherit; }
 .mio .mano { margin: 0; font-size: 2rem; color: #1f3a8a; }
 .mio p { margin: .3rem 0 0; }
 
+/* con WebGL la tessera è la scena 3D; quella in HTML resta per i lettori di schermo e la tastiera */
+.tessera3d { display: block; width: 100%; height: min(72svh, 46rem); touch-action: none; }
+.con-3d .tessera { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
 @media (max-width: 820px) {
+    .tessera3d { height: min(56svh, 30rem); }
     body { grid-template-columns: minmax(0, 1fr); align-items: start; padding-top: 5rem; }
     .banchetto { max-height: none; }
 }

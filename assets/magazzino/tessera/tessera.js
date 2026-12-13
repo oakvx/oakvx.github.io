@@ -62,29 +62,27 @@
     /* ---------------------------------------------------- disegno */
     let personale = true;
     const scrivi = (campo, testo) => document.querySelectorAll(`[data-campo="${campo}"]`).forEach(el => { el.textContent = testo; });
+    /* Una sola descrizione della tessera, usata dal cartoncino in HTML e dalla scena 3D (tessera3d.js). */
+    let vista = null;
     function disegna() {
-        if (personale) {
-            scrivi('nome', dati.nome.trim() || t('Ospite'));
-            scrivi('gioco', t(dati.gioco));
-            scrivi('motto', dati.motto.trim() || t('Una partita e via.'));
-            scrivi('timbro', dati.seme + ' ' + t('Socio'));
-            scrivi('numero', dati.numero);
-            scrivi('retro', t('Se la trovi, riportala al Magazzino.'));
-            tessera.style.setProperty('--timbro', INCHIOSTRI[dati.inchiostro][1]);
-        } else {
-            scrivi('nome', 'oakvx');
-            scrivi('gioco', t('Tutti'));
-            scrivi('motto', 'Gabriele Lucia, Sassuolo');
-            scrivi('timbro', '★ Staff');
-            scrivi('numero', '0001');
-            scrivi('retro', t('Ciao, sono io.'));
-            tessera.style.setProperty('--timbro', INCHIOSTRI[0][1]);
-        }
-        $('[data-foto]').src = personale ? volti[dati.volto] : fotoOakvx;
-        $('[data-link]').hidden = personale;
+        vista = personale ? {
+            nome: dati.nome.trim() || t('Ospite'), gioco: t(dati.gioco), motto: dati.motto.trim() || t('Una partita e via.'),
+            timbro: dati.seme + ' ' + t('Socio'), numero: dati.numero, retro: t('Se la trovi, riportala al Magazzino.'),
+            inchiostro: INCHIOSTRI[dati.inchiostro][1], foto: volti[dati.volto], link: false,
+        } : {
+            nome: 'oakvx', gioco: t('Tutti'), motto: 'Gabriele Lucia, Sassuolo',
+            timbro: '★ Staff', numero: '0001', retro: t('Ciao, sono io.'),
+            inchiostro: INCHIOSTRI[0][1], foto: fotoOakvx, link: true,
+        };
+        vista.etichette = { nome: t('Nome'), gioco: t('Gioco'), motto: t('Motto'), numero: inglese ? 'Card no.' : 'Tessera n°' };
+        for (const k of ['nome', 'gioco', 'motto', 'timbro', 'numero', 'retro']) scrivi(k, vista[k]);
+        tessera.style.setProperty('--timbro', vista.inchiostro);
+        $('[data-foto]').src = vista.foto;
+        $('[data-link]').hidden = !vista.link;
         mia.querySelector('img').src = volti[dati.volto];
         mio.querySelector('img').src = fotoOakvx;
         modulo.querySelectorAll('[data-campo-scelta]').forEach(b => b.setAttribute('aria-pressed', String(dati[b.dataset.campoScelta]) === b.value));
+        document.dispatchEvent(new CustomEvent('tessera:vista', { detail: vista }));
     }
 
     function bottone(campo, valore, etichetta, contenitore) {
@@ -127,6 +125,7 @@
         const girata = tessera.classList.toggle('girata');
         fronte.inert = girata; retro.inert = !girata;
         gira.textContent = t(girata ? 'Vedi il fronte' : 'Gira la tessera');
+        document.dispatchEvent(new CustomEvent('tessera:gira', { detail: girata }));
     }
     gira.onclick = giraTessera;
 
@@ -163,6 +162,7 @@
         if (e.key === 'Escape' && !e.defaultPrevented) window.frameElement?.closest('dialog')?.close();
     });
 
+    window.TESSERA = { gira: giraTessera, vista: () => vista, girata: () => tessera.classList.contains('girata'), calmo };
     scegli(true);
     document.fonts.ready.then(disegna);
 })();

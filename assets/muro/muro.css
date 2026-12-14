@@ -1,27 +1,6 @@
 /* ==========================================================================
-   Home: caricamento, laghetto dietro al nome e indice dei progetti.
+   Home: laghetto dietro al nome e indice dei progetti.
    ========================================================================== */
-
-/* --------------------------------------------------------------------------
-   Caricamento: lettere a caso che si fermano su "oakvx"
-   -------------------------------------------------------------------------- */
-.carica {
-    position: fixed; inset: 0; z-index: 2600;
-    display: none; flex-direction: column; align-items: center; justify-content: center;
-    background: var(--nero); color: var(--bianco);
-    transition: opacity .7s var(--morbido), visibility 0s linear .7s;
-}
-.js .carica { display: flex; }
-.calm .carica { display: none; }
-.carica.via { opacity: 0; visibility: hidden; }
-.carica__nome {
-    font: 900 expanded clamp(4.2rem, 19vw, 15rem)/1 var(--sans);
-    font-stretch: 125%;
-    letter-spacing: -.04em;
-    font-variant-numeric: tabular-nums;
-}
-.carica__pct { margin-top: 1.4rem; letter-spacing: .2em; }
-.carica__bandiera { position: absolute; right: var(--bordo); bottom: 1.6rem; width: 2.6rem; }
 
 .bandiera-pr {
     display: inline-block; aspect-ratio: 3 / 2;

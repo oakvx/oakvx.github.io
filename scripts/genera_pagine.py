@@ -358,8 +358,8 @@ def main():
         if not re.match(r'^/magazzino/[^/]+/', route):
             scripts.append(f'<script type="module" src="{a}nero/cursori.js"></script>')
             # il laghetto di sfondo: ovunque tranne ai tavoli dei giochi, che hanno già il loro panno,
-            # e nel Magazzino, dove le maioliche lo coprirebbero tutto (si disegnerebbe per niente)
-            if route != '/magazzino/':
+            # e nel Magazzino, dove le maioliche lo coprirebbero tutto. La home lo importa dopo il primo disegno.
+            if route not in ('/', '/magazzino/'):
                 scripts.append(f'<script type="module" src="{a}lago/sfondo.js"></script>')
         head = f"""<!doctype html>
 <html lang="it" data-lang-en-url="{en_url}">

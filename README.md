@@ -49,7 +49,7 @@ assets/
   nero/                    sistema "Nero": nero.css, nero.js, campo.js (WebGL),
                            i18n-en.js (dizionario inglese), fonts/;
                            carta.css e carta.js (pannelli di carta e d'inchiostro), macchie/
-  muro/                    home: caricamento, apertura, indice dei progetti
+  muro/                    home: apertura, indice dei progetti
   lago/                    il laghetto (three.js): scena, sfondo di tutte le pagine e asset Poly Haven
   avatars/                 primi fotogrammi del Mii (-still.webp)
   work/, fuori-orario/     immagini dei progetti e di Fuori orario
@@ -67,11 +67,11 @@ scripts/
 
 ## Home: caricamento e laghetto
 
-La home non ha più il menu Sito/Gioco: il gioco si raggiunge dal Magazzino. Caricamento e apertura stanno in `assets/muro/`, il laghetto in `assets/lago/`.
+La home non ha più il menu Sito/Gioco: il gioco si raggiunge dal Magazzino. L'apertura sta in `assets/muro/`, il laghetto in `assets/lago/`.
 
-- **Caricamento** (`home.js`): lettere a caso che si fermano una alla volta su "oakvx", con la percentuale e la bandiera di Porto Rico (`bandiera-pr.svg`). Dura almeno 1,8 s la prima volta nella sessione (0,7 s dopo, `sessionStorage` `oakvx-carica`) e al massimo 7 s.
+- **Avvio** (`home.js`): la home è subito visibile su carta, senza schermate di caricamento. Three.js viene importato dopo il primo disegno; il laghetto sostituisce lo sfondo solo quando è pronto.
 - **Laghetto** (`assets/lago/lago.js`, three.js): dietro al nome c'è un laghetto visto dall'alto. L'acqua si increspa sotto il cursore (una simulazione d'onda su due texture che si alternano). Per ogni punto lo shader segue due raggi, come un ray tracing finto: quello rifratto (Snell) scende fino al fondo, più basso al centro, e prende assorbimento e caustiche (anche quelle delle onde, dalla curvatura della superficie); quello riflesso sale verso cielo, stelle, nuvole, la luna che si spezza in luccichii e le chiome degli alberi. Papere, ninfee e fiori si specchiano davvero: vengono disegnati capovolti in una texture a parte (solo su computer). Fresnel decide quanto pesa ciascun raggio; la camera è inclinata di 15° perché i riflessi si vedano. Sotto nuotano i koi (geometria e macchie fatte nel codice), che si avvicinano al cursore fermo e scappano a un clic; sopra galleggiano papere di gomma che lasciano la scia, ninfee con i fiori di loto e petali. Una papera toccata salta e dice "qua!". Lo scorrimento resta libero e il laghetto si ferma quando esce dallo schermo.
-- **Apertura**: finito il caricamento il nome si assesta (scala e spaziatura), il punto rosa cade al suo posto e le righe salgono da una maschera. Nell’indice dei progetti (nomi enormi, una riga di descrizione, loghi) le lettere dei nomi scorrono su e tornano al passaggio del cursore e un’anteprima segue il mouse. Sono tutte trasformazioni: nessuna riga cambia larghezza.
+- **Apertura**: il titolo e le righe sono disponibili subito, senza attendere la scena 3D. Nell’indice dei progetti (nomi enormi, una riga di descrizione, loghi) le lettere dei nomi scorrono su e tornano al passaggio del cursore e un’anteprima segue il mouse. Sono tutte trasformazioni: nessuna riga cambia larghezza.
 - **Ninfee** fatte nel codice (le texture delle foglie si disegnano una volta sola con `node scripts/prepara_ninfee.cjs` e il sito carica `assets/lago/ninfea-N.webp` e `ninfea-N-nor.webp`; disegnarle a ogni pagina bloccava il caricamento): ogni foglia ha una texture disegnata al caricamento (chiazze di verde, venature che si biforcano dal picciolo, bordo rossiccio sulle foglie vecchie, morsi, gocce d'acqua) e un rilievo ricavato dalle venature; crescono a colonie. I fiori hanno sepali, quattro corone di petali appuntiti sempre più dritti e un ciuffo di stami; qualche bocciolo chiuso spunta dall'acqua.
 - **Luce dell'ora** (`assets/lago/giorno.js`): alba (luce bassa da sinistra, rosa), giorno (dall'alto), tramonto (da destra, ambra) e notte (la luna dietro al laghetto), secondo l'ora di Sassuolo, con passaggi morbidi. Cambiano direzione e colore della luce, cielo riflesso, nebbia, numero di lucciole e pollini. `?ora=19:30` nell'indirizzo fissa l'ora per provarla.
 - **Atmosfera**: un velo di nebbia che scorre sopra l'acqua (più fitto all'alba e di notte), pollini controluce, lucciole. Le lucciole vagano o attraversano lo schermo a gruppi (più spesso quando si scorre), scegliendo la strada che passa meno sopra i testi; accendono l'acqua sotto di sé e si ridisegnano anche sopra il velo (`.lago__luci`), quindi si vedono attraverso le parti scure della pagina.

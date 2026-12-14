@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-13T21:27:59.622Z",
+ "aggiornato": "2026-12-14T05:00:48.977Z",
  "account": {
   "tiktok:oakvx.sh": {
    "piattaforma": "tiktok",
@@ -78,7 +78,7 @@
    "privato": false,
    "avatar": "assets/social/avatar-oakvx-sh.jpg",
    "aggiornato": "2026-12-13T21:27:59.622Z",
-   "errore": null
+   "errore": "tiktok: dati non trovati"
   },
   "tiktok:uvst.oakvx": {
    "piattaforma": "tiktok",
@@ -101,7 +101,7 @@
    "privato": false,
    "avatar": "assets/social/avatar-uvst-oakvx.jpg",
    "aggiornato": "2026-12-13T21:27:59.622Z",
-   "errore": null
+   "errore": "tiktok: dati non trovati"
   }
  }
 }

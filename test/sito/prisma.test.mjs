@@ -1,0 +1,103 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import path from 'node:path';
+import { carica } from './carica.mjs';
+
+const { prismaCalcoli: k } = await carica('assets/prisma/prisma-calcoli.js');
+const vicino = (a, b, eps = 1e-6) => assert.ok(Math.abs(a - b) < eps, `${a} ≠ ${b}`);
+const leggi = f => readFileSync(new URL('../../' + f, import.meta.url), 'utf8');
+
+test('geometria: θ = 360/N e apotema dal numero di facce e dall’altezza', () => {
+    const g = k.geometria(7, 900);
+    assert.equal(g.m, 7);
+    vicino(g.theta, 360 / 7);
+    vicino(g.r, 450 / Math.tan(Math.PI / 7));
+});
+
+test('geometria: le facce restano a filo, qualunque N', () => {
+    // il lato del poligono di apotema R è 2·R·tan(π/M): deve valere H
+    for (const n of [3, 4, 7, 12, 30]) {
+        const g = k.geometria(n, 768);
+        vicino(2 * g.r * Math.tan(Math.PI / g.m), 768, 1e-6);
+    }
+});
+
+test('geometria: con meno di tre sezioni il solido ha comunque tre facce', () => {
+    for (const n of [0, 1, 2]) {
+        const g = k.geometria(n, 800);
+        assert.equal(g.m, 3);
+        vicino(g.theta, 120);
+        assert.equal(g.n, n);
+    }
+});
+
+test('geometria: la prospettiva cresce con il raggio e non scende sotto l’altezza', () => {
+    const poche = k.geometria(4, 900), tante = k.geometria(20, 900);
+    assert.ok(tante.prospettiva > poche.prospettiva);
+    assert.ok(poche.prospettiva >= 900 * 0.9);
+});
+
+test('trasformazioni: la faccia i sta davanti quando il progresso vale i', () => {
+    const g = k.geometria(6, 900);
+    assert.equal(k.faccia(2, g), `rotateX(-120.0000deg) translateZ(${g.r.toFixed(3)}px)`);
+    assert.equal(k.solido(2, g), `translateZ(${(-g.r).toFixed(3)}px) rotateX(120.0000deg)`);
+});
+
+test('snap: oltre un terzo si va avanti, prima si torna', () => {
+    assert.equal(k.scegli(2.30, 1, 0, 7), 2);
+    assert.equal(k.scegli(2.36, 1, 0, 7), 3);
+    // verso l'alto il terzo si conta dall'altra parte
+    assert.equal(k.scegli(2.70, -1, 0, 7), 3);
+    assert.equal(k.scegli(2.64, -1, 0, 7), 2);
+});
+
+test('snap: una spinta decisa basta anche sotto il terzo, ma solo nel suo verso', () => {
+    assert.equal(k.scegli(1.15, 1, 2.5, 7), 2);
+    assert.equal(k.scegli(1.85, -1, -2.5, 7), 1);
+    assert.equal(k.scegli(1.15, 1, -2.5, 7), 1);
+    assert.equal(k.scegli(1.15, 1, 1.0, 7), 1);
+});
+
+test('snap: ai bordi non si esce dal prisma e a riposo non si muove niente', () => {
+    assert.equal(k.scegli(6, 1, 9, 7), 6);
+    assert.equal(k.scegli(0, -1, -9, 7), 0);
+    assert.equal(k.scegli(3.0005, 1, 9, 7), 3);
+    assert.equal(k.scegli(-1, -1, 0, 7), 0);
+    assert.equal(k.scegli(99, 1, 0, 7), 6);
+});
+
+test('durata: tra 500 e 700 ms', () => {
+    assert.equal(k.durata(0.1), 500);
+    assert.equal(k.durata(-6), 700);
+    assert.ok(k.durata(1) >= 500 && k.durata(1) <= 700);
+});
+
+for (const file of ['index.html', 'en/index.html']) {
+    test(`${file}: carica il prisma prima di nero.js`, () => {
+        const html = leggi(file);
+        const calcoli = html.indexOf('prisma/prisma-calcoli.js'), prisma = html.indexOf('prisma/prisma.js'), nero = html.indexOf('nero/nero.js');
+        assert.ok(calcoli > 0 && prisma > calcoli && nero > prisma, 'ordine degli script');
+        assert.match(html, /<link rel="stylesheet" href="[^"]*prisma\/prisma\.css">/);
+        assert.ok(html.indexOf('prisma/prisma.css') > html.indexOf('muro/muro.css'), 'prisma.css dopo muro.css');
+    });
+
+    test(`${file}: ultimi commit scritti a mano, senza merge né bot`, () => {
+        const html = leggi(file);
+        const i = html.indexOf('data-prism-log');
+        assert.ok(i > 0);
+        const elenco = html.slice(i, html.indexOf('</ol>', i));
+        const voci = elenco.match(/class="prism-log__voce"/g) || [];
+        assert.ok(voci.length >= 1 && voci.length <= 5, `${voci.length} voci`);
+        assert.doesNotMatch(elenco, /Merge pull request|Update public social counts/);
+    });
+}
+
+// il magazzino resta fuori: nessuna sua pagina carica il prisma
+const magazzino = [];
+const giu = d => readdirSync(d).forEach(f => { const p = path.join(d, f); if (statSync(p).isDirectory()) giu(p); else if (f.endsWith('.html')) magazzino.push(p); });
+for (const d of ['magazzino', 'en/magazzino']) giu(new URL('../../' + d, import.meta.url).pathname);
+test('il magazzino non carica il prisma', () => {
+    assert.ok(magazzino.length > 0);
+    for (const f of magazzino) assert.ok(!readFileSync(f, 'utf8').includes('prisma/'), f);
+});

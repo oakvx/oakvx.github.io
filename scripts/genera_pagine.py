@@ -14,7 +14,7 @@ HERE = SITE / 'scripts' / 'pagine'
 
 PAGES = [
     # file, corpo, R, route, numero, chiave titolo, titolo, campo, extra script
-    ('index.html', 'index', './', '/', '01', 'nav.home', 'Ingresso', False, 'muro/muro.css module:muro/home.js nero/skyline-calcoli.js module:nero/skyline.js'),
+    ('index.html', 'index', './', '/', '01', 'nav.home', 'Ingresso', False, 'prisma/prisma.css muro/muro.css prima:prisma/prisma-calcoli.js prima:prisma/prisma.js module:muro/home.js nero/skyline-calcoli.js module:nero/skyline.js prisma/log.js'),
     ('chi-sono/index.html', 'chi-sono', '../', '/chi-sono/', '03', 'nav.about', 'Chi sono', False, 'module:nero/fogli.js nero/rotta.js'),
     ('projects/brat-animator/index.html', 'brat', '../../', '/projects/brat-animator/', '02.1', 'seg.brat', 'Brat Animator', False, 'prima:nero/linea-tempo.js'),
     ('projects/synk/index.html', 'synk', '../../', '/projects/synk/', '02.2', 'seg.synk', 'Synk', False, 'nero/prenota.js'),
@@ -319,7 +319,17 @@ def commit_sito():
     primo = min(giorni)
     record = max(giorni.items(), key=lambda kv: kv[1])
     dati = {'totale': len(date), 'giorni': dict(sorted(giorni.items())), 'ultimo': ultimo}
+    # gli ultimi commit scritti a mano: niente merge e niente aggiornamenti automatici dei contatori
+    esc = lambda t: t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
+    righe = run('log', '--no-merges', '--perl-regexp', '--author=^(?!github-actions)', '-5',
+                '--format=%H%x09%ad%x09%s', '--date=short')
+    ultimi = []
+    for riga in filter(None, righe.split('\n')):
+        sha, quando, testo = riga.split('\t', 2)
+        ultimi.append(f'<li><a class="prism-log__voce" href="https://github.com/oakvx/oakvx.github.io/commit/{sha}" target="_blank" rel="noopener noreferrer">'
+                      f'<code class="prism-log__sha">{sha[:7]}</code><span class="prism-log__testo">{esc(testo)}</span><time class="prism-log__data" datetime="{quando}">{quando}</time></a></li>')
     return {
+        '%COMMIT_ULTIMI%': ('\n' + ' ' * 16).join(ultimi),
         '%COMMIT_TOTALE%': str(len(date)), '%COMMIT_PRIMO%': it(primo), '%COMMIT_GIORNI%': str(len(giorni)),
         '%COMMIT_RECORD%': f"{record[1]} · {it(record[0])}", '%COMMIT_ULTIMO%': ultimo.replace('&', '&amp;').replace('<', '&lt;'),
         '%COMMIT_JSON%': json.dumps(dati, ensure_ascii=False).replace('</', '<\\/'),

@@ -16,6 +16,7 @@ Sito portfolio statico di Gabriele Lucia, pubblicato su GitHub Pages: <https://o
 - [Stack](#stack)
 - [Struttura del repository](#struttura-del-repository)
 - [Home: caricamento e laghetto](#home-caricamento-e-laghetto)
+- [Home: il prisma](#home-il-prisma)
 - [Sistema di pagine](#sistema-di-pagine)
 - [Internazionalizzazione](#internazionalizzazione)
 - [Sculture di punti e movimento ridotto](#sculture-di-punti-e-movimento-ridotto)
@@ -50,6 +51,8 @@ assets/
                            i18n-en.js (dizionario inglese), fonts/;
                            carta.css e carta.js (pannelli di carta e d'inchiostro), macchie/
   muro/                    home: apertura, indice dei progetti
+  prisma/                  home: navigazione a prisma (prisma.js, prisma-calcoli.js, prisma.css)
+                           e ultimi commit in diretta (log.js)
   lago/                    il laghetto (three.js): scena, sfondo di tutte le pagine e asset Poly Haven
   avatars/                 primi fotogrammi del Mii (-still.webp)
   work/, fuori-orario/     immagini dei progetti e di Fuori orario
@@ -82,6 +85,19 @@ La home non ha più il menu Sito/Gioco: il gioco si raggiunge dal Magazzino. L'a
 - Con movimento ridotto o "Ferma animazioni" il laghetto è una foto ferma; senza WebGL o per i crawler resta solo l'apertura su carta, senza caricamento. Se il computer fatica, il laghetto scende da solo a risoluzione 1×.
 - Font delle scritte: Permanent Marker (`assets/muro/permanent-marker.woff2`, Apache 2.0, licenza accanto).
 
+## Home: il prisma
+
+Su computer la home è un prisma regolare visto da una faccia lunga: ogni sezione (apertura, metodo, lavori, percorso, mestiere, questo sito, contatti) è una faccia alta quanto lo schermo, e scorrere fa ruotare il prisma sull'asse orizzontale. Il prisma non si disegna: niente spigoli né bordi, solo prospettiva. File in `assets/prisma/`, tutte le classi con prefisso `prism-`.
+
+- **Struttura** (`prisma.js`, parte prima di `nero.js`): sposta ogni sezione in una `.prism-faccia` dentro `.prism-pista > .prism-palco > .prism-solido`, lasciando `<main>` (contenitore 3D senza trasformazioni) e `<footer>` come landmark per i lettori di schermo. Toglie a `<main>` la classe `pagina`, così il nastro orizzontale di `nero.js` non parte sulla home. Le facce si contano dal DOM: una sezione nuova in `scripts/pagine/corpi/index.html` diventa una faccia senza altro.
+- **Geometria** (`prisma-calcoli.js`, funzioni pure con test in `test/sito/prisma.test.mjs`): M = max(N, 3) facce, θ = 360°/M, apotema R = (H/2)/tan(π/M) ricalcolato da N e H a ogni ridimensionamento; faccia i `rotateX(-i·θ) translateZ(R)`, solido `translateZ(-R) rotateX(p·θ)`, prospettiva max(0,9·H; 1,05·R).
+- **Scorrimento**: la pista è alta N schermi e il palco è `sticky`; rotella, touch e barra sono quelli nativi (sulla home la rotella non passa più dall'inerzia di `nero.js`). Un solo `requestAnimationFrame` scrive `transform` e l'opacità delle facce vicine, senza leggere il DOM.
+- **Snap**: 120 ms dopo l'ultimo scorrimento (e mai con il dito sullo schermo) si va alla faccia successiva se si è oltre un terzo o se il gesto ha superato ~1,2 facce al secondo; altrimenti si torna. Movimento di 500–700 ms, interrotto da rotella, tocco, clic o tasti.
+- **Tastiera e ancore**: frecce, PagSu/PagGiù, Spazio, Inizio/Fine; il fuoco passa alla faccia arrivata, e un Tab che finisce su una faccia girata la porta davanti. `#lavori`, `#percorso`, `#commit-sito`, `#contatti`, `#main` portano alla faccia giusta (all'arrivo, al clic, con `hashchange`).
+- **Modalità lineare**: con `prefers-reduced-motion`, "Ferma animazioni", sotto gli 821 px di larghezza o i 560 di altezza, senza `preserve-3d` e per i crawler la home è una normale pagina verticale. Si passa da una modalità all'altra al volo restando sulla stessa sezione.
+- **Questo sito**: oltre ai numeri c'è `git log -5`, gli ultimi cinque commit senza merge e senza gli aggiornamenti automatici dei contatori; li scrive `genera_pagine.py` e li aggiorna `log.js` dall'API di GitHub (cache di un'ora, chiave `oakvx-prism-log-v1`).
+- `window.__prisma` espone lo stato in sola lettura (faccia, progresso, geometria) per le prove con Playwright.
+
 ## Sistema di pagine
 
 Le pagine italiane si **generano** da `scripts/pagine/`: `testata.html` e `colophon.html` sono uguali per tutte, `corpi/*.html` contiene il corpo di ciascuna. Dopo una modifica:
@@ -100,7 +116,7 @@ Tutte le pagine (home, chi-sono, casi studio, fuori-orario, 404, crediti) usano 
 - Le misure fluide usano l'unità `--u = min(1vw, 1.9vh)`: su un monitor largo e basso seguono l'altezza, così titoli e spazi restano in proporzione; oltre 1680px il contenuto resta centrato.
 - **Carta e inchiostro** (`assets/nero/carta.css`, `assets/nero/carta.js`): al posto della griglia di lavoro, i blocchi di testo galleggiano sul laghetto come pezzi d'inchiostro (fondo scuro semitrasparente, bordo morbido, ogni tanto una macchia che sborda, `assets/nero/macchie/`) o di carta strappata (etichette di sezione, note a matita, schede brevi: avorio con le fibre, testo scuro). `carta.js` marca i blocchi con `.pezzo--inchiostro` o `.pezzo--carta` e calcola il bordo strappato con un seme fisso (`--strappo`, usato come `clip-path` di `::before`); il fondo sborda dal blocco, quindi l'impaginazione non cambia. I testi piccoli rimasti sull'acqua hanno un ritaglio d'inchiostro sotto, i titoli delle aperture una nuvola d'inchiostro sciolta. In home la scultura sta dentro un cerchio di misura con mirino cremisi, accanto a una colonna di numeri dal vivo (commit del sito, follower TikTok, ora, ultimo commit).
 - **Transizione tra le pagine**: `assets/nero/proiettile.js` intercetta i clic sui link interni (non con Ctrl/Cmd, nuove schede, download, ancore nella stessa pagina o movimento ridotto) e disegna lampo, proiettile e un fascio di luce con "oakvx." che copre la pagina; la successiva si apre dalla stessa banda. Su computer `assets/nero/pistola.js` carica dopo la pagina la pistola 3D (`assets/nero/pistola/pistola.glb`, Poly Haven, CC0) con three.js del gioco, tramite la import map `three` presente in ogni pagina. Regole e tempi hanno test in `test/sito/` (`node --test 'test/sito/*.test.mjs'`).
-- Esperienza in home: scroll morbido con inerzia (solo rotella), apertura che si scompone scorrendo (`--uscita`), nastro di testo legato alla velocità dello scroll. Tutto si spegne con movimento ridotto o "Ferma animazioni".
+- Esperienza nelle altre pagine: scroll morbido con inerzia (solo rotella), apertura che si scompone scorrendo (`--uscita`), nastro di testo legato alla velocità dello scroll. Tutto si spegne con movimento ridotto o "Ferma animazioni". La home non usa né l'inerzia né il nastro orizzontale: ha il prisma (sotto).
 
 ## Internazionalizzazione
 

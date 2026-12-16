@@ -1,0 +1,159 @@
+/* Prisma della home (prisma.js).
+   Tutto sta sotto html.prism-on: senza la classe la home è la pagina verticale di sempre,
+   e i contenitori del prisma si sciolgono (display: contents).
+   Il prisma non si disegna: niente bordi, spigoli o fondi sulle facce. */
+
+/* ---------- struttura, sempre presente ---------- */
+.prism-main { position: relative; z-index: 1; }
+html:not(.prism-on) :is(.prism-pista, .prism-palco, .prism-solido, .prism-faccia) { display: contents; }
+.prism-indice { display: none; }
+
+/* ---------- il solido ---------- */
+.prism-on .prism-pista { position: relative; z-index: 1; }
+.prism-on .prism-palco {
+    position: sticky; top: 0;
+    height: 100vh; height: 100dvh;
+    overflow: hidden;
+    perspective-origin: 50% 50%;
+}
+.prism-on .prism-solido {
+    position: absolute; inset: 0;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+/* <main> resta un vero contenitore 3D (senza trasformazioni): display: contents in mezzo
+   a preserve-3d non è affidabile in tutti i browser */
+.prism-on .prism-main { position: absolute; inset: 0; z-index: auto; transform-style: preserve-3d; }
+.prism-on .prism-faccia {
+    position: absolute; inset: 0;
+    overflow: hidden;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    outline: none;
+}
+/* solo la faccia davanti si tocca: le altre girano e basta */
+.prism-on .prism-faccia:not(.prism-faccia--attiva),
+.prism-on .prism-faccia:not(.prism-faccia--attiva) * { pointer-events: none !important; }
+.prism-on .prism-faccia > * { height: 100%; margin: 0; box-sizing: border-box; }
+.prism-on .prism-indice { display: flex; }
+.prism-on .prism-faccia:focus-visible { outline: none; }
+
+/* misure comuni: la testata fissa sta sopra, il resto si centra nello spazio che avanza */
+.prism-on {
+    --prism-su: calc(var(--testata) + clamp(.75rem, 2.6vh, 2.2rem));
+    --prism-giu: clamp(1.5rem, 5vh, 3.5rem);
+}
+.prism-on .prism-faccia > :is(.sezione, .manifesto) {
+    padding: var(--prism-su) var(--bordo) var(--prism-giu);
+}
+.prism-on .prism-faccia .sezione-testa { margin-bottom: clamp(1rem, 3.2vh, 2.6rem); row-gap: .9rem; }
+.prism-on .prism-faccia .sezione-titolo { font-size: calc(clamp(2.2rem, min(calc(var(--u) * 6.4), 8.6vh), 5.02rem) * .7); }
+
+/* ---------- Metodo ---------- */
+.prism-on .prism-faccia > .manifesto { align-content: center; }
+/* sugli schermi grandi la frase cresce con lo schermo: è l'unica cosa della faccia */
+.prism-on .manifesto .manifesto__testo { font-size: calc(clamp(2rem, min(calc(var(--u) * 5.2), 7vh), 4.4rem) * .7); }
+.prism-on .manifesto__testo .p-scorri {
+    opacity: clamp(.16, calc(var(--prism-vista, 1) * 2.4 - var(--prism-k, 0) * 1.4), 1);
+}
+.prism-on.calm .manifesto__testo .p-scorri { opacity: 1; }
+
+/* ---------- Lavori: titolo a sinistra, indice dei progetti alto quanto lo schermo ---------- */
+.prism-on .prism-faccia > .progetti {
+    display: grid;
+    grid-template-columns: min(26rem, 27vw) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    column-gap: clamp(2rem, 4.5vw, 5rem);
+    align-items: center;
+}
+.prism-on .progetti > .sezione-testa {
+    grid-column: 1; grid-row: 1;
+    display: flex; flex-direction: column; gap: 1.1rem; margin: 0;
+}
+.prism-on .progetti > .sezione-testa > * { grid-column: auto; }
+.prism-on .progetti > .progetti__elenco { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.prism-on .progetti > .archivio__piede {
+    grid-column: 1; grid-row: 2; align-self: end;
+    margin: 0; flex-direction: column; align-items: flex-start; gap: .6rem;
+}
+.prism-on .progetti .progetto__link {
+    --lista: calc(100vw - 2 * var(--bordo) - min(26rem, 27vw) - clamp(2rem, 4.5vw, 5rem));
+    --g: clamp(1rem, 2.4vw, 2.6rem);
+    --d: clamp(14rem, calc(var(--lista) * .32), 23rem);
+    --libero: calc(var(--lista) - 4rem - 3 * var(--g) - var(--d));
+    grid-template-columns: 2.5rem minmax(0, 1fr) var(--d) 1.5rem;
+    column-gap: var(--g);
+    padding-block: clamp(.55rem, 1.9vh, 1.4rem);
+}
+.prism-on .progetti .progetto__nome {
+    --taglia: min(6.4vw, 10vh, calc(var(--libero) / (9.3 * (1 - var(--lungo, 0) * .45)) + (1 - var(--lungo, 0)) * 100rem));
+}
+.prism-on .progetti .progetto__info { gap: .4rem; }
+.prism-on .progetti .progetto__desc { font-size: clamp(.8rem, 1.6vh, .95rem); line-height: 1.4; }
+
+/* ---------- Percorso: stessa impaginazione, tappe a destra ---------- */
+.prism-on .prism-faccia > .tappe {
+    display: grid;
+    grid-template-columns: min(26rem, 27vw) minmax(0, 1fr);
+    column-gap: clamp(2rem, 4.5vw, 5rem);
+    align-items: center;
+}
+.prism-on .tappe > .sezione-testa { display: flex; flex-direction: column; gap: 1.1rem; margin: 0; }
+.prism-on .tappe > .sezione-testa > * { grid-column: auto; }
+.prism-on .tappe .tappa a { padding-block: clamp(.75rem, 2.3vh, 1.6rem); }
+.prism-on .tappe .tappa__n { grid-column: 1 / span 1; }
+.prism-on .tappe .tappa__anno { grid-column: 2 / span 4; white-space: nowrap; font-size: calc(clamp(1.4rem, min(calc(var(--u) * 3), 4.6vh), 2.9rem) * .7); }
+.prism-on .tappe .tappa__nome { grid-column: 6 / span 4; font-size: clamp(1.05rem, min(calc(var(--u) * 2.2), 3.4vh), 2.1rem); }
+.prism-on .tappe .tappa__nota { grid-column: 10 / span 3; }
+
+/* ---------- Mestiere: tre colonne alla pari, strumenti in fondo ---------- */
+.prism-on .prism-faccia > .mestiere { display: flex; flex-direction: column; justify-content: center; }
+.prism-on .mestiere .area { margin-top: 0; gap: clamp(.6rem, 1.6vh, 1.2rem); padding-top: clamp(.8rem, 1.8vh, 1.4rem); }
+.prism-on .mestiere .mestiere__aree { row-gap: 1.5rem; }
+.prism-on .mestiere .area__pratica { padding-top: clamp(.5rem, 1.4vh, 1rem); }
+.prism-on .mestiere .strumenti { margin-top: clamp(1.4rem, 4.5vh, 3.6rem); row-gap: .6rem; }
+.prism-on .mestiere .strumenti__elenco li { font-size: clamp(1.4rem, min(calc(var(--u) * 3.4), 5vh), 3.4rem); }
+
+/* ---------- Questo sito: numero, dati e ultimi commit; il grafico sotto ---------- */
+.prism-on .prism-faccia > .cantiere { display: flex; flex-direction: column; justify-content: center; }
+.prism-on .cantiere .cantiere__corpo { row-gap: clamp(.8rem, 2.4vh, 1.8rem); align-items: start; }
+.prism-on .cantiere .cantiere__numero { grid-column: 1 / span 4; align-self: end; font-size: calc(clamp(4rem, min(calc(var(--u) * 15), 17vh), 11.4rem) * .7); }
+.prism-on .cantiere .cantiere__dati { grid-column: 5 / span 8; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem var(--gola); }
+.prism-on .cantiere .prism-log { grid-column: 1 / span 5; }
+.prism-on .cantiere :is(.cantiere__grafico, .cantiere__skyline, .cantiere__asse, .cantiere__stato) { grid-column: 6 / span 7; }
+.prism-on .cantiere .cantiere__grafico { height: clamp(6rem, 20vh, 11rem); }
+.prism-on .cantiere .cantiere__skyline { height: clamp(10rem, 30vh, 22rem); grid-row: span 2; }
+.prism-on .cantiere .cantiere__asse { margin-top: -.6rem; }
+.prism-on .cantiere .cantiere__stato { margin-top: -.4rem; }
+
+/* gli ultimi commit (anche fuori dal prisma) */
+.prism-log { grid-column: 1 / -1; }
+.prism-log__titolo { color: var(--bianco-40); margin-bottom: .5rem; text-transform: none; }
+.prism-log__elenco { display: grid; text-transform: none; }
+.prism-log__voce {
+    display: grid; grid-template-columns: 4.6rem minmax(0, 1fr) auto; column-gap: .9rem; align-items: baseline;
+    padding: .42rem 0; border-bottom: 1px solid var(--linea);
+    color: var(--bianco-60); transition: color .3s;
+}
+.prism-log__voce:hover, .prism-log__voce:focus-visible { color: var(--bianco); }
+.prism-log__sha { font: inherit; color: var(--loto-testo); }
+.prism-log__testo { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--bianco-80); }
+.prism-log__data { color: var(--bianco-40); }
+
+/* ---------- Contatti: il piede intero in una faccia ---------- */
+.prism-on .prism-faccia > .colophon {
+    display: flex; flex-direction: column;
+    padding: var(--prism-su) var(--bordo) 0;
+    border-top: 0;
+}
+.prism-on .colophon .colophon__titolo { font-size: calc(clamp(3.4rem, min(calc(var(--u) * 15.5), 17vh), 12.92rem) * .7); }
+.prism-on .colophon .colophon__corpo { margin-top: clamp(1rem, 3vh, 2.6rem); }
+.prism-on .colophon .colophon__griglia { margin-top: clamp(1rem, 3.5vh, 3rem); padding-top: clamp(.8rem, 2vh, 1.6rem); row-gap: 1rem; }
+.prism-on .colophon .colophon__griglia h3 { margin-bottom: .5rem; }
+.prism-on .colophon .colophon__griglia li { padding: .05rem 0; }
+.prism-on .colophon .colophon__griglia > div:first-child ul { columns: 2; column-gap: var(--gola); }
+/* la firma resta larga quanto il suo testo: le mascotte si siedono sulle lettere misurandola */
+.prism-on .colophon .colophon__firma {
+    margin: auto auto 0;
+    width: fit-content;
+    font-size: calc(clamp(4rem, min(calc(var(--u) * 33), 26vh), 27.36rem) * .7);
+}

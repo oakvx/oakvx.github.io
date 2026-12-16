@@ -1,0 +1,43 @@
+/* Calcoli puri del prisma della home (prisma.js): nessun accesso al DOM. */
+(function () {
+    'use strict';
+
+    /* il solido: almeno tre facce, anche se le sezioni sono meno (le altre restano vuote).
+       θ = 360° / M; apotema R = (H / 2) / tan(π / M): le facce restano alte H e a filo. */
+    function geometria(n, h) {
+        const m = Math.max(3, Math.floor(n) || 0);
+        const theta = 360 / m;
+        const r = (h / 2) / Math.tan(Math.PI / m);
+        // la prospettiva segue il raggio: con tante facce il solido si allarga e la profondità resta simile
+        const prospettiva = Math.max(h * 0.9, r * 1.05);
+        return { n: Math.max(0, Math.floor(n) || 0), m, theta, r, prospettiva };
+    }
+
+    /* trasformazioni: faccia i davanti quando il progresso vale i */
+    const faccia = (i, g) => `rotateX(${(-i * g.theta).toFixed(4)}deg) translateZ(${g.r.toFixed(3)}px)`;
+    const solido = (p, g) => `translateZ(${(-g.r).toFixed(3)}px) rotateX(${(p * g.theta).toFixed(4)}deg)`;
+
+    /* dove assestarsi quando lo scorrimento si ferma.
+       p: progresso in facce; verso: +1 giù, -1 su; forza: punta di velocità del gesto
+       (facce al secondo, con segno). Oltre un terzo verso la faccia successiva, o con una
+       spinta decisa nel verso del movimento, si va avanti; altrimenti si torna. */
+    function scegli(p, verso, forza, n, soglia = 1.2) {
+        const max = Math.max(0, n - 1);
+        p = Math.min(max, Math.max(0, p));
+        const base = Math.floor(p + 1e-4), frac = p - base;
+        if (frac < 0.002 || frac > 0.998) return Math.min(max, Math.round(p));
+        const decisa = Math.abs(forza) > soglia;
+        let meta;
+        if (verso >= 0) meta = (frac > 1 / 3 || (decisa && forza > 0)) ? base + 1 : base;
+        else meta = (frac < 2 / 3 || (decisa && forza < 0)) ? base : base + 1;
+        return Math.min(max, Math.max(0, meta));
+    }
+
+    /* durata del movimento verso una faccia: tra 500 e 700 ms, un po' di più se è lontana */
+    const durata = facce => Math.min(700, Math.max(500, 480 + Math.abs(facce) * 160));
+
+    if (typeof window !== 'undefined') {
+        window.OAKVX = window.OAKVX || {};
+        window.OAKVX.prismaCalcoli = { geometria, faccia, solido, scegli, durata };
+    }
+})();

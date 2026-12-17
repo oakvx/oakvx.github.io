@@ -32,16 +32,19 @@ test('geometria: con meno di tre sezioni il solido ha comunque tre facce', () =>
     }
 });
 
-test('geometria: la prospettiva cresce con il raggio e non scende sotto l’altezza', () => {
-    const poche = k.geometria(4, 900), tante = k.geometria(20, 900);
-    assert.ok(tante.prospettiva > poche.prospettiva);
-    assert.ok(poche.prospettiva >= 900 * 0.9);
+test('geometria: si guarda da dentro, l’occhio resta nel prisma', () => {
+    for (const n of [3, 4, 7, 12, 30]) {
+        const g = k.geometria(n, 900);
+        // l'occhio (a distanza «prospettiva» dalla faccia davanti) sta oltre il centro ma dentro il solido
+        assert.ok(g.prospettiva > g.r && g.prospettiva <= g.r * 1.8 + 1e-9, `${n}: ${g.prospettiva} / ${g.r}`);
+    }
+    assert.ok(k.geometria(20, 900).prospettiva > k.geometria(4, 900).prospettiva);
 });
 
 test('trasformazioni: la faccia i sta davanti quando il progresso vale i', () => {
     const g = k.geometria(6, 900);
-    assert.equal(k.faccia(2, g), `rotateX(-120.0000deg) translateZ(${g.r.toFixed(3)}px)`);
-    assert.equal(k.solido(2, g), `translateZ(${(-g.r).toFixed(3)}px) rotateX(120.0000deg)`);
+    assert.equal(k.faccia(2, g), `rotateX(120.0000deg) translateZ(${(-g.r).toFixed(3)}px)`);
+    assert.equal(k.solido(2, g), `translateZ(${g.r.toFixed(3)}px) rotateX(-120.0000deg)`);
 });
 
 test('snap: oltre un terzo si va avanti, prima si torna', () => {

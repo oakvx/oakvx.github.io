@@ -1,4 +1,4 @@
-/* Prisma: la home come un prisma regolare, visto da una faccia lunga.
+/* Prisma: la home come un prisma regolare, visto da dentro.
    Ogni sezione della home è una faccia alta quanto lo schermo. La pagina scorre in verticale
    come sempre (rotella, touch, barra: tutto nativo); una pista alta N schermi tiene fermo il
    palco e traduce lo scorrimento in una rotazione sull'asse orizzontale: la faccia vista esce
@@ -8,8 +8,10 @@
    Geometria (ricalcolata a ogni misura, mai fissa):
      N facce, prese dal DOM in ordine (M = max(N, 3), per avere sempre un solido)
      θ = 360° / M, R = (H / 2) / tan(π / M), con H = altezza del palco
-     faccia i: rotateX(-i·θ) translateZ(R); solido: translateZ(-R) rotateX(p·θ)
-   con p = scorrimento / H. A riposo la faccia corrente sta sul piano dello schermo, a misura piena.
+     faccia i: rotateX(i·θ) translateZ(-R); solido: translateZ(R) rotateX(-p·θ)
+   con p = scorrimento / H. Le facce guardano verso il centro e l'occhio sta dentro il solido:
+   a riposo la faccia corrente è sul piano dello schermo, a misura piena; girando, quella vista
+   passa sopra la testa e la successiva arriva da sotto.
 
    Quando lo scorrimento si ferma il prisma si assesta su una faccia (snap in JavaScript):
    oltre un terzo, o con una spinta decisa, va avanti; altrimenti torna indietro.

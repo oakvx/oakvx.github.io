@@ -8,14 +8,18 @@
         const m = Math.max(3, Math.floor(n) || 0);
         const theta = 360 / m;
         const r = (h / 2) / Math.tan(Math.PI / m);
-        // la prospettiva segue il raggio: con tante facce il solido si allarga e la profondità resta simile
-        const prospettiva = Math.max(h * 0.9, r * 1.05);
+        // si guarda da dentro: l'occhio sta poco dietro il centro del prisma (prospettiva ≈ 1,1·R),
+        // sempre dentro il solido (mai oltre 1,8·R) e mai così vicino da deformare tutto
+        const prospettiva = Math.min(Math.max(r * 1.1, h * 0.8), r * 1.8);
         return { n: Math.max(0, Math.floor(n) || 0), m, theta, r, prospettiva };
     }
 
-    /* trasformazioni: faccia i davanti quando il progresso vale i */
-    const faccia = (i, g) => `rotateX(${(-i * g.theta).toFixed(4)}deg) translateZ(${g.r.toFixed(3)}px)`;
-    const solido = (p, g) => `translateZ(${(-g.r).toFixed(3)}px) rotateX(${(p * g.theta).toFixed(4)}deg)`;
+    /* trasformazioni, viste da dentro: le facce guardano verso il centro (translateZ(-R)) e il
+       centro del prisma sta tra l'occhio e la faccia davanti (translateZ(R)). La faccia i sta
+       davanti quando il progresso vale i; scorrendo giù la faccia vista sale sopra la testa e
+       la successiva arriva da sotto i piedi. */
+    const faccia = (i, g) => `rotateX(${(i * g.theta).toFixed(4)}deg) translateZ(${(-g.r).toFixed(3)}px)`;
+    const solido = (p, g) => `translateZ(${g.r.toFixed(3)}px) rotateX(${(-p * g.theta).toFixed(4)}deg)`;
 
     /* dove assestarsi quando lo scorrimento si ferma.
        p: progresso in facce; verso: +1 giù, -1 su; forza: punta di velocità del gesto

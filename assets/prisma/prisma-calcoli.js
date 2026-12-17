@@ -36,8 +36,23 @@
     /* durata del movimento verso una faccia: tra 500 e 700 ms, un po' di più se è lontana */
     const durata = facce => Math.min(700, Math.max(500, 480 + Math.abs(facce) * 160));
 
+    /* molla smorzata, integrata a passi piccoli (semi-implicito, stabile anche con fotogrammi lenti):
+       x insegue meta con rigidità k e smorzamento c. Restituisce [x, v]. */
+    function molla(x, v, meta, k, c, dt) {
+        let resto = Math.min(0.1, Math.max(0, dt));
+        while (resto > 1e-6) {
+            const h = Math.min(1 / 120, resto);
+            v += (-k * (x - meta) - c * v) * h;
+            x += v * h;
+            resto -= h;
+        }
+        return [x, v];
+    }
+    /* smorzamento per un rapporto ζ dato: c = 2ζ√k (ζ < 1 rimbalza un po') */
+    const smorza = (k, zeta) => 2 * zeta * Math.sqrt(k);
+
     if (typeof window !== 'undefined') {
         window.OAKVX = window.OAKVX || {};
-        window.OAKVX.prismaCalcoli = { geometria, faccia, solido, scegli, durata };
+        window.OAKVX.prismaCalcoli = { geometria, faccia, solido, scegli, durata, molla, smorza };
     }
 })();

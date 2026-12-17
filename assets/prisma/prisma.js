@@ -82,7 +82,7 @@
        ------------------------------------------------------------------ */
     let attivo = false;
     let H = innerHeight, inizio = 0;
-    let attuale = -1, ultimoP = -1;
+    let attuale = -1;
     const vista = facce.map(() => -1);
     const conParole = facce.map(f => !!f.querySelector('[data-scorri-parole]'));
 
@@ -100,10 +100,49 @@
         facce.forEach((f, i) => { f.style.transform = K.faccia(i, G); });
         pista.style.height = (N * H) + 'px';
         inizio = pista.getBoundingClientRect().top + scrollY;
+        misuraPezzi();
     }
 
-    function applica(p) {
-        ultimoP = p;
+    /* ------------------------------------------------------------------
+       Elastico. Lo scroll dà solo il bersaglio: il solido lo insegue con una molla
+       (un po' di ritardo, un piccolo rimbalzo quando si ferma), e dentro ogni faccia i
+       blocchi (titoli, righe, schede) inseguono il solido ciascuno con la propria molla.
+       Chi sta dalla parte che arriva dopo è più morbido: la faccia si allunga mentre gira
+       e si ricompatta quando si ferma. Si scrive solo `translate`, che si somma alle
+       trasformazioni delle animazioni già presenti.
+       ------------------------------------------------------------------ */
+    const ROT_K = 190, ROT_C = K.smorza(190, 0.62);
+    const BLOCCHI = [
+        '.muro__titolo', '.muro__piede > *',
+        ':scope > .sezione-testa > *', ':scope > .manifesto > *', ':scope.manifesto > *',
+        '.progetto', '.archivio__piede', '.tappa', '.area', '.strumenti',
+        '.cantiere__numero', '.cantiere__dati > div', '.prism-log__titolo', '.prism-log__elenco > li',
+        '.cantiere__grafico', '.cantiere__skyline', '.cantiere__asse',
+        '.colophon__testa > *', '.colophon__corpo > *', '.colophon__griglia > div',
+    ].join(', ');
+    const pezzi = facce.map(f => {
+        const sec = f.firstElementChild;
+        if (!sec) return [];
+        const visti = new Set();
+        return [...sec.querySelectorAll(BLOCCHI)]
+            .filter(el => !el.closest('.mascotte, .progetto__anteprima') && !visti.has(el) && visti.add(el))
+            // un blocco dentro un altro blocco si muoverebbe due volte
+            .filter((el, _, tutti) => !tutti.some(a => a !== el && a.contains(el)))
+            .map(el => ({ el, pos: 0.5, x: 0, v: 0, scritto: '' }));
+    });
+
+    // posizione verticale di ogni blocco nella sua faccia (0 in alto, 1 in basso), dall'impaginazione
+    function misuraPezzi() {
+        pezzi.forEach((lista, j) => lista.forEach(b => {
+            let y = 0, el = b.el;
+            while (el && el !== facce[j]) { y += el.offsetTop; el = el.offsetParent; }
+            b.pos = clamp((y + b.el.offsetHeight / 2) / H, 0, 1);
+        }));
+    }
+
+    let pd = 0, vd = 0, pt = 0, giroId = 0, tPrec = 0;
+
+    function scriviSolido(p) {
         solido.style.transform = K.solido(p, G);
         for (let j = 0; j < N; j++) {
             const d = Math.abs(p - j);
@@ -115,11 +154,14 @@
             f.style.opacity = v < -0.49 ? '0' : (1 - Math.min(1, d) * 0.35).toFixed(3);
             if (conParole[j]) f.style.setProperty('--prism-vista', Math.max(0, v).toFixed(3));
         }
+    }
+
+    function scriviStato(p) {
         barra.style.transform = `scaleX(${(N > 1 ? p / (N - 1) : 0).toFixed(4)})`;
         // home.js schiarisce la testata finché l'apertura è sotto di lei, misurandola sullo schermo:
         // girata, l'apertura ha misure proiettate. Lontano dalla prima faccia la testata resta scura.
         if (p >= 0.5 && root.classList.contains('su-chiaro')) root.classList.remove('su-chiaro');
-        const i = Math.round(p);
+        const i = clamp(Math.round(p), 0, N - 1);
         if (i !== attuale) {
             if (attuale >= 0) facce[attuale].classList.remove('prism-faccia--attiva');
             attuale = i;
@@ -128,8 +170,59 @@
         }
     }
 
+    // blocchi: inseguono il solido; quelli lontani dallo schermo tornano a posto
+    function muoviPezzi(dt) {
+        let vivi = false;
+        const giu = vd >= 0;
+        const max = H * 0.08;
+        for (let j = 0; j < N; j++) {
+            const vicina = Math.abs(pd - j) < 1.25;
+            for (const b of pezzi[j]) {
+                if (vicina) {
+                    // la coda del movimento è più morbida della testa
+                    const coda = giu ? b.pos : 1 - b.pos;
+                    const k = 300 - coda * 190;
+                    [b.x, b.v] = K.molla(b.x, b.v, pd, k, K.smorza(k, 0.55), dt);
+                    if (Math.abs(b.x - pd) < 2e-4 && Math.abs(b.v) < 2e-3) { b.x = pd; b.v = 0; }
+                    else vivi = true;
+                } else { b.x = pd; b.v = 0; }
+                const dy = clamp((pd - b.x) * H * 0.45, -max, max);
+                const val = Math.abs(dy) < 0.15 ? '' : `0 ${dy.toFixed(1)}px`;
+                if (val !== b.scritto) { b.scritto = val; b.el.style.translate = val; }
+            }
+        }
+        return vivi;
+    }
+
+    function giro(ora) {
+        giroId = 0;
+        if (!attivo) return;
+        const dt = tPrec ? Math.min(0.1, (ora - tPrec) / 1000) : 1 / 60;
+        tPrec = ora;
+        [pd, vd] = K.molla(pd, vd, pt, ROT_K, ROT_C, dt);
+        let fermo = Math.abs(pd - pt) < 1e-4 && Math.abs(vd) < 1e-3;
+        if (fermo) { pd = pt; vd = 0; }
+        scriviSolido(pd);
+        const pezziVivi = muoviPezzi(dt);
+        if (!fermo || pezziVivi) giroId = requestAnimationFrame(giro);
+        else tPrec = 0;
+    }
+
+    // nuovo bersaglio dallo scroll; `subito` salta la molla (arrivo, ridimensionamento, salti)
+    function bersaglio(p, subito = false) {
+        pt = p;
+        scriviStato(p);
+        if (subito) {
+            pd = p; vd = 0;
+            pezzi.forEach(l => l.forEach(b => { b.x = p; b.v = 0; if (b.scritto) { b.scritto = ''; b.el.style.translate = ''; } }));
+            scriviSolido(p);
+            return;
+        }
+        if (!giroId) giroId = requestAnimationFrame(giro);
+    }
+
     let raf = 0;
-    const disegna = () => { raf = 0; if (attivo) applica(progresso()); };
+    const disegna = () => { raf = 0; if (attivo) bersaglio(progresso()); };
     const chiedi = () => { if (!raf) raf = requestAnimationFrame(disegna); };
 
     /* ------------------------------------------------------------------
@@ -149,7 +242,7 @@
         const da = scrollY, a = inizio + i * H, delta = a - da;
         if (!liscio || calm() || Math.abs(delta) < 1) {
             scorriA(a);
-            applica(progresso());
+            bersaglio(progresso(), !liscio || calm());
             attesoY = -1;
             poi?.();
             return;
@@ -160,7 +253,7 @@
         const passo = ora => {
             const k = Math.min(1, (ora - t0) / durata);
             scorriA(da + delta * curva(k));
-            applica(progresso());
+            bersaglio(progresso());
             if (k < 1) anim = requestAnimationFrame(passo);
             else { anim = 0; attesoY = -1; poi?.(); }
         };
@@ -260,7 +353,7 @@
     function suFuoco(e) {
         if (!attivo) return;
         const i = indiceDi(e.target);
-        if (i < 0 || i === Math.round(ultimoP) && !anim) return;
+        if (i < 0 || i === Math.round(pt) && !anim) return;
         vaiA(i);
     }
 
@@ -350,15 +443,18 @@
         attuale = -1;
         scorriA(inizio + da * H);
         attesoY = -1;
-        applica(progresso());
+        bersaglio(progresso(), true);
         posaMascotte();
     }
 
     function spegni() {
         if (!attivo) return;
-        const i = Math.round(ultimoP >= 0 ? ultimoP : 0);
+        const i = Math.round(pt);
         fineAnim();
         clearTimeout(timer);
+        if (giroId) cancelAnimationFrame(giroId);
+        giroId = 0; tPrec = 0;
+        pezzi.forEach(l => l.forEach(b => { b.v = 0; if (b.scritto) { b.scritto = ''; b.el.style.translate = ''; } }));
         attivo = false;
         root.classList.remove('prism-on');
         pista.style.height = '';
@@ -379,7 +475,7 @@
                     scorriA(inizio + i * H);
                     attesoY = -1;
                     vista.fill(-1);
-                    applica(progresso());
+                    bersaglio(progresso(), true);
                     posaMascotte();
                 }
             } else spegni();
@@ -445,6 +541,8 @@
         get facce() { return N; },
         get progresso() { return attivo ? progresso() : null; },
         get faccia() { return attuale; },
+        // l'angolo davvero disegnato (insegue il progresso con la molla)
+        get visto() { return attivo ? pd : null; },
         get geometria() { return { N, M: G.m, theta: G.theta, R: G.r, H }; },
         get ultimaScelta() { return ultimaScelta; },
         vai: i => vaiA(i),

@@ -73,6 +73,25 @@ test('durata: tra 500 e 700 ms', () => {
     assert.ok(k.durata(1) >= 500 && k.durata(1) <= 700);
 });
 
+test('molla: arriva al bersaglio e si ferma', () => {
+    let [x, v] = [0, 0];
+    for (let i = 0; i < 240; i++) [x, v] = k.molla(x, v, 1, 190, k.smorza(190, 0.62), 1 / 60);
+    vicino(x, 1, 1e-3);
+    vicino(v, 0, 1e-2);
+});
+
+test('molla: elastica, rimbalza poco oltre il bersaglio', () => {
+    let [x, v] = [0, 0], max = 0;
+    for (let i = 0; i < 240; i++) { [x, v] = k.molla(x, v, 1, 190, k.smorza(190, 0.62), 1 / 60); max = Math.max(max, x); }
+    assert.ok(max > 1.01 && max < 1.12, `picco ${max}`);
+});
+
+test('molla: stabile anche con fotogrammi lenti', () => {
+    let [x, v] = [0, 0];
+    for (let i = 0; i < 40; i++) [x, v] = k.molla(x, v, 1, 300, k.smorza(300, 0.55), 0.25);
+    assert.ok(Number.isFinite(x) && Math.abs(x - 1) < 1e-2, `${x}`);
+});
+
 for (const file of ['index.html', 'en/index.html']) {
     test(`${file}: carica il prisma prima di nero.js`, () => {
         const html = leggi(file);

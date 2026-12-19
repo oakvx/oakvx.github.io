@@ -238,6 +238,12 @@
     /* il nome lungo più largo sta in circa 9,3 em: il corpo non supera lo spazio libero diviso per quella misura */
     --taglia: min(6vw, 10.5vh, calc(var(--libero) / (9.3 * (1 - var(--lungo, 0) * .45)) + (1 - var(--lungo, 0)) * 100rem));
 }
+/* sotto i 900 px le righe vanno in pila e il nome ha tutta la larghezza della lista: tutti i nomi alla stessa
+   misura (quella dei corti), limitata solo da quella larghezza. Il calcolo sopra, fatto per il nome di fianco
+   alla descrizione, schiacciava i nomi lunghi a un terzo degli altri. */
+@media (max-width: 900px) {
+    .pagina.orizzontale .progetto__nome { font-size: min(6vw, 10.5vh, calc((var(--lista) - 1rem) / 9.3)); }
+}
 .pagina.orizzontale .progetto__desc { font-size: clamp(.8rem, 1.55vh, .95rem); }
 .pagina.orizzontale .progetto__info { gap: .45rem; }
 .pagina.orizzontale .progetti.sezione > .archivio__piede { align-self: flex-end; flex: none; width: 14rem; margin: 0; }

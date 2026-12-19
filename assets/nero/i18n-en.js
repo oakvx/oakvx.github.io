@@ -55,7 +55,7 @@ window.OAKVX_EN = {
     'home.manifesto': "I started out of curiosity and stayed for the problems. I like figuring out <em>what isn't working</em>, fixing it and pretending it was easy. Code and graphics, to me, are <span class=\"cremisi\">the same job seen from two sides.</span>",
     'home.manifestoSign': '— oakvx, Sassuolo',
     'home.manifestoLink': "The long version",
-    'home.who': "Software developer at TecnoFerrari.<br>Computer Engineering at UNIMORE.<br>Sassuolo, Italy.",
+    'home.who': "Software developer at TecnoFerrari.<br>Computer Engineering at UNIMORE.",
     'home.down': "Four projects",
     'home.wallHint': "Touch the water",
     'home.v1area': "Gateway for AI models",

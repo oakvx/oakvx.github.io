@@ -1,5 +1,4 @@
-/* Il capannone del Magazzino, un easter egg: la scena 3D (magazzino3d.js) con la barra in HTML, la tastiera e le battute
-   del magazziniere. Non sta nella vista principale: si apre in un <dialog data-capannone> solo dal cordino nascosto
+/* Il capannone del Magazzino, un easter egg: la scena 3D (magazzino3d.js) con la barra in HTML e la tastiera. Non sta nella vista principale: si apre in un <dialog data-capannone> solo dal cordino nascosto
    sullo scaffale, cercando «capannone» o «luce», o dalla Modalità avanzata (SELECT * FROM capannone).
    three.js e i modelli si scaricano solo alla prima apertura; chiuso il dialog la scena smette di disegnare
    (il suo IntersectionObserver la ferma). Senza WebGL, o con qualità bassa, il cordino non compare. */
@@ -12,20 +11,6 @@
     const qui = doc.currentScript && doc.currentScript.src;
     const en = doc.documentElement.lang === 'en';
     const lingua = en ? 'en' : 'it';
-
-    const BATTUTE = en ? {
-        luce: 'Finally. The light.',
-        idle: ['Come and play. It’s free anyway.', 'Go on, pick one. I’m not going anywhere.', 'Nothing to pay. Think about it.', 'Those boxes won’t open themselves.'],
-        chiusa: 'That one’s still packed. Come back later.'
-    } : {
-        luce: 'Eh. Finalmente la luce.',
-        idle: ['Venite a giocare. Tanto è gratis.', 'Scegliete pure. Io sto qui.', 'Non si paga niente. Pensateci.', 'Le casse non si aprono da sole.'],
-        chiusa: 'Quella è ancora imballata. Torna dopo.'
-    };
-
-    // la battuta di ogni cassa sta nell'inventario (assets/magazzino/dati/inventario.json)
-    BATTUTE.casse = {};
-    ((window.OAKVX && window.OAKVX.inventario && window.OAKVX.inventario.giochi) || []).forEach(g => { if (g.battuta) BATTUTE.casse[g.id] = g.battuta[lingua]; });
 
     function webgl() { try { const c = doc.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } }
     const dialogo = doc.querySelector('[data-capannone]');
@@ -57,8 +42,6 @@
 
         const mostraNav = acceso => { cordino.hidden = acceso; nav.hidden = !acceso; };
         mostraNav(scena.acceso());
-        let ultimaBattuta = 0, parlando = false;
-        const dice = async t => { if (parlando) return; parlando = true; ultimaBattuta = Date.now(); try { await scena.parla(t); } finally { parlando = false; } };
 
         function mostra(i) {
             const c = CASSE[i], d = dalla[c.id] || {};
@@ -68,9 +51,8 @@
             gioca.hidden = false;
             gioca.setAttribute('aria-label', (en ? 'Play ' : 'Gioca a ') + nomeEl.textContent);
         }
-        scena.su('seleziona', i => { mostra(i); setTimeout(() => { if (scena.selezionata() === i) dice(BATTUTE.casse[CASSE[i].id]); }, 500); });
+        scena.su('seleziona', mostra);
         scena.su('gioca', () => { gioca.click(); });
-        scena.su('chiusa', () => { dice(BATTUTE.chiusa); });
 
         const vai = verso => {
             const k = aperte.indexOf(scena.selezionata());
@@ -91,12 +73,11 @@
             nomeEl.textContent = en ? 'Pick a crate' : 'Scegli una cassa';
             gioca.hidden = true;
             succ.focus({ preventScroll: true });
-            dice(BATTUTE.luce);
         }
         cordino.addEventListener('click', accendi);
         // un clic sulla scena al buio accende: la scena lo segnala accendendosi
-        const aspettaLuce = setInterval(() => { if (scena.acceso() && nav.hidden) { clearInterval(aspettaLuce); try { sessionStorage.setItem(CHIAVE, '1'); } catch {} mostraNav(true); nomeEl.textContent = en ? 'Pick a crate' : 'Scegli una cassa'; gioca.hidden = true; dice(BATTUTE.luce); } }, 200);
-        if (scena.acceso()) { nomeEl.textContent = en ? 'Pick a crate' : 'Scegli una cassa'; gioca.hidden = true; setTimeout(() => dice(BATTUTE.idle[0]), 900); }
+        const aspettaLuce = setInterval(() => { if (scena.acceso() && nav.hidden) { clearInterval(aspettaLuce); try { sessionStorage.setItem(CHIAVE, '1'); } catch {} mostraNav(true); nomeEl.textContent = en ? 'Pick a crate' : 'Scegli una cassa'; gioca.hidden = true; } }, 200);
+        if (scena.acceso()) { nomeEl.textContent = en ? 'Pick a crate' : 'Scegli una cassa'; gioca.hidden = true; }
 
         // nel corridoio camminano solo io e i miei amici collegati in questo momento (presenza.js + amicizie accettate)
         const T2 = en ? { sfida: 'Challenge to Scopa' } : { sfida: 'Sfida a Scopa' };
@@ -139,13 +120,6 @@
         doc.addEventListener('pointerdown', e => { if (!menu.hidden && !menu.contains(e.target)) menu.hidden = true; }, true);
         menu.addEventListener('keydown', e => { if (e.key === 'Escape') menu.hidden = true; });
 
-        // ogni tanto il magazziniere dice qualcosa, senza alzare la testa
-        setInterval(() => {
-            if (doc.hidden || !dialogo.open || parlando || !scena.acceso() || Date.now() - ultimaBattuta < 12000) return;
-            const r = scenaEl.getBoundingClientRect();
-            if (r.bottom < 0 || r.top > innerHeight) return;
-            dice(BATTUTE.idle[Math.floor(Math.random() * BATTUTE.idle.length)]);
-        }, 3000);
     }
 
     let pronta = null;

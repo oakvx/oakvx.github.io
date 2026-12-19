@@ -1,13 +1,12 @@
 /* Magazzino 3D: una corsia di scaffali d'acciaio con casse tutte uguali, ognuna col suo emblema e lo stencil,
-   il magazziniere di cartoncino annoiato al bancone, il cordino della luce e i neon che si accendono a scatti.
+   il bancone vuoto, il cordino della luce e i neon che si accendono a scatti.
    Casse, emblemi, bancone e texture sono costruiti qui; scaffali, lampada, carrello e cartone sono modelli
-   Poly Haven (CC0) in modelli/. Posti, pose, polistirolo e neon vengono da corsia.js (funzioni pure, testate). */
+   Poly Haven (CC0) in modelli/. Posti, polistirolo e neon vengono da corsia.js (funzioni pure, testate). */
 import * as THREE from 'three';
 import { GLTFLoader } from '../../gioco/vendor/three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from '../../gioco/vendor/three/addons/utils/SkeletonUtils.js';
 import { mergeGeometries } from '../../gioco/vendor/three/addons/utils/BufferGeometryUtils.js';
 import { tela, grana } from './scena3d.js';
-import { creaMazziere } from './blackjack3d.js';
 
 const K = () => window.OAKVX.corsia;
 const calmo = () => document.documentElement.classList.contains('calm');
@@ -284,7 +283,7 @@ export async function creaMagazzino(contenitore, { acceso = false, lingua = 'it'
     }
 
     /* il bancone */
-    const BX = corsia.X_BANCONE + .9;                                              // x del magazziniere
+    const BX = corsia.X_BANCONE + .9;                                              // x del bancone
     const legnoBanco = mat('#4f3322', { roughness: .65 });
     const banco = scatola(1.5, .97, .5, legnoBanco); banco.position.set(BX, PAV + .485, -.05); scena.add(banco);
     const piano = scatola(1.6, .05, .6, mat('#2a1a10', { roughness: .4 })); piano.position.set(BX, .335, -.05); scena.add(piano);
@@ -297,13 +296,6 @@ export async function creaMagazzino(contenitore, { acceso = false, lingua = 'it'
     const campanello = new THREE.Mesh(new THREE.SphereGeometry(.05, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), mat('#d8b45a', { metalness: 1, roughness: .25 })); campanello.position.set(BX + .15, .36, .14); scena.add(campanello);
 
     unisci(scena, segnoStatici);
-
-    /* il magazziniere di cartoncino: annoiato, mezzo addormentato */
-    const mz = creaMazziere({ gilet: '#5a3a22', papillon: '#d8b45a', targa: 'MAGAZZINO', berretto: '#3b3f46' });
-    mz.radice.position.set(BX, -.29, -.12); scena.add(mz.radice);
-    mz.posa(corsia.poseAnnoiato(0));
-    let parlaDa = 0, parlaFino = 0;
-    const fumetto = document.createElement('div'); fumetto.className = 'bj3d__fumetto'; fumetto.setAttribute('aria-hidden', 'true'); contenitore.append(fumetto);
 
     /* le casse: tutte uguali */
     const L = corsia.LARGHEZZA_CASSA, P = corsia.PROFONDITA_CASSA, A = corsia.ALTEZZA_CASSA;
@@ -548,7 +540,6 @@ export async function creaMagazzino(contenitore, { acceso = false, lingua = 'it'
     /* ciclo */
     let raf = 0, visibile = true, prima = ora(), prossimoBattito = ora() + 2000;
     const io = new IntersectionObserver(([e]) => { visibile = e.isIntersecting; if (visibile && !raf) { prima = ora(); raf = requestAnimationFrame(ciclo); } }); io.observe(contenitore);
-    const v3 = new THREE.Vector3();
     /* Prestazioni: quando niente si muove e nessuno tocca, il capannone va a 30 fotogrammi al secondo
        e le ombre si ridisegnano un fotogramma su tre; appena qualcosa si muove si torna al massimo. */
     let fermo = false, salta = false, ultimoTocco = ora(), nOmbra = 0, neonX = NaN;
@@ -608,17 +599,6 @@ export async function creaMagazzino(contenitore, { acceso = false, lingua = 'it'
                 puffoMesh.instanceMatrix.needsUpdate = true;
             } else if (e.sel) puffoMesh.visible = false;
         });
-        // magazziniere: pose, occhi, bocca
-        mz.posa(corsia.poseAnnoiato(calmo() ? 0 : t));
-        const occhi = corsia.occhiAnnoiato(t);
-        const bocca = t < parlaFino ? ((Math.floor((t - parlaDa) / 140) % 2) ? 'chiusa' : 'aperta') : 'chiusa';
-        mz.cambiaFaccia(`${bocca}-${occhi}`);
-        // fumetto sopra la testa
-        mz.collo.getWorldPosition(v3); v3.y += .45; v3.project(camera);
-        const W = contenitore.clientWidth, px = (v3.x + 1) / 2 * W, bw = fumetto.offsetWidth;
-        const x = Math.min(W - bw - 8, Math.max(8, px - bw / 2));
-        fumetto.style.setProperty('--coda', Math.min(bw - 16, Math.max(16, px - x)) + 'px');
-        fumetto.style.transform = `translate(${x}px, ${(1 - v3.y) / 2 * contenitore.clientHeight}px) translateY(-100%)`;
         if (Math.abs(camX - neonX) > .05) { piazzaNeon(camX); neonX = camX; }
         const muove = Math.abs(camXT - camX) > .002 || accendendo || camminano || casse.some(e => e.sel ? t - e.t0 < 3000 : e.lid > .01);
         fermo = !muove;
@@ -631,18 +611,10 @@ export async function creaMagazzino(contenitore, { acceso = false, lingua = 'it'
     raf = requestAnimationFrame(ciclo);
     document.addEventListener('visibilitychange', () => { if (!document.hidden && !raf) { prima = ora(); raf = requestAnimationFrame(ciclo); } });
 
-    async function parla(testoBattuta) {
-        fumetto.textContent = testoBattuta; fumetto.classList.add('acceso');
-        const durata = Math.min(2600, 500 + testoBattuta.length * 60);
-        parlaDa = ora(); parlaFino = parlaDa + durata * .8;
-        await new Promise(r => setTimeout(r, calmo() ? 400 : durata + 300));
-        fumetto.classList.remove('acceso');
-    }
-
     return {
-        seleziona, selezionata: () => selezione, accendi, acceso: () => luceOn, parla,
+        seleziona, selezionata: () => selezione, accendi, acceso: () => luceOn,
         giocatori, posizione: () => camXT,
         su(evento, cb) { if (evento === 'giocatore') ascoltatoriG.push(cb); else ascoltatori[evento].push(cb); },
-        distruggi() { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); renderer.dispose(); cv.remove(); fumetto.remove(); }
+        distruggi() { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); renderer.dispose(); cv.remove(); }
     };
 }

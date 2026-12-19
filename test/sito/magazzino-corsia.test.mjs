@@ -52,23 +52,6 @@ test('puffo: pochi pallini, si alzano piano e ricadono, deterministico', () => {
     assert.ok(j(C.puffo(1, 7)).every(x => x.pos[1] <= C.ALTEZZA_CASSA + .02), 'a fine volo sono ricaduti nella cassa');
 });
 
-test('poseAnnoiato: gomito piegato, testa inclinata sulla mano, respiro lento e piccolo', () => {
-    const p0 = j(C.poseAnnoiato(0)), p1 = j(C.poseAnnoiato(2000));
-    assert.ok(Object.values(p0).every(Number.isFinite));
-    assert.ok(p0.collo > .15, 'la testa pende verso la mano');
-    assert.ok(p0.gomitoD > 1.8, 'l’avambraccio sale verso la faccia');
-    const diff = Math.max(...Object.keys(p0).map(k => Math.abs(p0[k] - p1[k])));
-    assert.ok(diff > 0 && diff < .08, 'respira appena');
-    assert.deepEqual(j(C.poseAnnoiato(0)), j(C.poseAnnoiato(8000)), 'il respiro si ripete ogni 8 s');
-});
-
-test('occhiAnnoiato: mezzi quasi sempre, chiusi per un battito lento', () => {
-    let chiusi = 0, mezzi = 0;
-    for (let ms = 0; ms < 60000; ms += 40) (C.occhiAnnoiato(ms) === 'chiusi' ? chiusi++ : mezzi++);
-    assert.ok(chiusi > 0 && chiusi / (chiusi + mezzi) < .12);
-    assert.ok(['mezzi', 'chiusi'].includes(C.occhiAnnoiato(1234)));
-});
-
 test('accensione: quattro neon che si accendono a scatti, tutti accesi dopo 1,4 s', () => {
     assert.deepEqual(j(C.accensione(0)), [0, 0, 0, 0]);
     assert.deepEqual(j(C.accensione(1.4)), [1, 1, 1, 1]);

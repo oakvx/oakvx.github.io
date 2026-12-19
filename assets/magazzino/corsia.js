@@ -1,5 +1,5 @@
 /* Corsia del Magazzino 3D: elenco delle casse, posti, scorrimento della telecamera, polistirolo,
-   pose del magazziniere annoiato e accensione dei neon. Funzioni pure (test in
+   e accensione dei neon. Funzioni pure (test in
    test/sito/magazzino-corsia.test.mjs); la scena in magazzino3d.js le applica.
    Coordinate: x lungo lo scaffale (a destra aumenta), y in alto, la cassa ha l'origine al centro della base. */
 (() => {
@@ -23,7 +23,7 @@
         return { x: indice * PASSO, y: c.livello === 0 ? 0 : Y_RIPIANO_ALTO };
     }
 
-    // il bancone del magazziniere sta a sinistra della prima cassa, l'ultima cassa chiude a destra
+    // il bancone sta a sinistra della prima cassa, l'ultima cassa chiude a destra
     const X_BANCONE = -2.1;
     const X_FINE = Math.max(...CASSE.map((_, i) => postoCassa(i).x)) + .45;
 
@@ -68,21 +68,6 @@
     }
 
     const arrotonda = x => Math.round(x * 1e6) / 1e6;
-    /** Pose del magazziniere annoiato: gomito sul bancone, faccia sulla mano, un respiro lento ogni 8 s. */
-    function poseAnnoiato(ms) {
-        const k = Math.sin(2 * Math.PI * ms / 8000);
-        const p = { spallaS: .55 + .015 * k, gomitoS: -1.0, polsoS: .1, spallaD: -.5, gomitoD: 3.1 + .02 * k, polsoD: .1, collo: .3 + .03 * k };
-        for (const c in p) p[c] = arrotonda(p[c]);
-        return p;
-    }
-
-    /** Occhi pesanti: a metà quasi sempre, chiusi per un battito lento ogni 3–6 s. */
-    function occhiAnnoiato(ms) {
-        const periodo = 4500, n = Math.floor(ms / periodo), fase = ms - n * periodo;
-        const inizio = 3500 + (n * 977) % 500;
-        return fase >= inizio && fase < inizio + 450 ? 'chiusi' : 'mezzi';
-    }
-
     /** Luminosità (0..1) di quattro tubi al neon che si accendono a scatti uno dopo l'altro; t in secondi. */
     const AVVIO_NEON = [.15, .45, .7, 1.0];
     function accensione(t) {
@@ -105,5 +90,5 @@
     }
 
     const OAKVX = window.OAKVX || (window.OAKVX = {});
-    OAKVX.corsia = { gesto, CASSE, postoCassa, limitiCamera, cassaVicina, riempimento, puffo, poseAnnoiato, occhiAnnoiato, accensione, LARGHEZZA_CASSA, PROFONDITA_CASSA, ALTEZZA_CASSA, PASSO, Y_RIPIANO_ALTO, X_BANCONE, X_FINE };
+    OAKVX.corsia = { gesto, CASSE, postoCassa, limitiCamera, cassaVicina, riempimento, puffo, accensione, LARGHEZZA_CASSA, PROFONDITA_CASSA, ALTEZZA_CASSA, PASSO, Y_RIPIANO_ALTO, X_BANCONE, X_FINE };
 })();

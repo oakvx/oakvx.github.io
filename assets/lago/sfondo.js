@@ -3,7 +3,7 @@
    laghetto e un velo scuro sopra, così il testo si legge. L'acqua ascolta il cursore su tutta
    la pagina: muovendolo sopra i testi si increspa lo stesso; un clic fuori dai link fa un cerchio.
    In home il velo è trasparente sull'apertura e si scurisce scorrendo (home.js);
-   nelle altre pagine resta scuro. Sotto il velo bastano 30 fotogrammi e niente riflessi a specchio.
+   nelle altre pagine resta scuro. Sotto il velo bastano 30 fotogrammi, meno risoluzione e niente riflessi a specchio.
 
    La luce segue l'ora di Sassuolo (giorno.js); ?ora=19:30 nell'indirizzo la fissa, per provarla.
    Le lucciole stanno nel laghetto ma si ridisegnano anche sopra il velo (.lago__luci): così i
@@ -214,6 +214,8 @@ export function sfondo({ home = false, onReady } = {}) {
         if (scuro === velato) return;
         velato = scuro;
         ctl.fps(scuro ? 30 : 0);
+        // sotto il velo scuro basta meno risoluzione; sull'apertura (home) l'acqua resta piena e fluida
+        ctl.qualita(scuro ? 0.7 : 1);
         if (home && !telefono) ctl.riflessi(!scuro);
     };
     imposta(home ? 0 : Number(getComputedStyle(root).getPropertyValue('--velo-pagina')) || 0.8);

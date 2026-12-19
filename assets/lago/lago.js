@@ -67,10 +67,13 @@ const SIM_FRAG = /* glsl */`
     varying vec2 vUv;
     void main() {
         vec4 c = texture2D(stato, vUv);
+        // dove l'acqua è già mossa una goccia aggiunge sempre meno: girando a lungo col cursore
+        // le onde restano onde (pendenze da acqua vera) invece di sommarsi fino a rompere il riflesso
+        float spazio = 1.0 - smoothstep(0.04, 0.16, abs(c.r));
         for (int i = 0; i < 8; i++) {
             if (i >= quante) break;
             float d = length((vUv - gocce[i].xy) * rett) / gocce[i].z;
-            if (d < 1.0) c.r += (cos(d * 3.14159) * 0.5 + 0.5) * gocce[i].w;
+            if (d < 1.0) c.r += (cos(d * 3.14159) * 0.5 + 0.5) * gocce[i].w * spazio;
         }
         float media = (texture2D(stato, vUv + vec2(px.x, 0.0)).r + texture2D(stato, vUv - vec2(px.x, 0.0)).r
                      + texture2D(stato, vUv + vec2(0.0, px.y)).r + texture2D(stato, vUv - vec2(0.0, px.y)).r) * 0.25;
@@ -1076,7 +1079,7 @@ export function mount(canvas, opts = {}) {
     let ora = 0;
     function goccia(x, z, raggio, forza) {
         if (inCoda.length < 8) inCoda.push([x, z, raggio, forza]);
-        else { const u = inCoda[inCoda.length - 1]; u[3] += forza * 0.5; }
+        else { const u = inCoda[inCoda.length - 1]; u[3] = Math.min(0.07, u[3] + forza * 0.5); }   // non più forte di un clic
         if (forza > 0.004) { recenti.push({ x, z, t: ora, s: forza * 6 }); if (recenti.length > 24) recenti.shift(); }
     }
     function ondaQui(x, z) {
@@ -1576,8 +1579,9 @@ export function mount(canvas, opts = {}) {
        più bassa, e quando torna il margine si risale. Cambia solo il disegno, non la simulazione
        delle onde, che resta com'è (costruisci() la azzererebbe). */
     const campioni = [];
-    // si parte prudenti, al 75%: si sale appena il computer dimostra di reggere
-    let fattore = 0.75, buoni = 0;
+    // si parte prudenti, al 75%: si sale appena il computer dimostra di reggere.
+    // tetto: sotto il velo scuro i dettagli non si vedono, si disegna più piccolo e il resto va alla pagina
+    let fattore = 0.75, buoni = 0, tetto = 1, fattoreLibero = 0.75;
     const dprBase = renderer.getPixelRatio();
     function risoluzione(f) {
         fattore = f;
@@ -1599,7 +1603,7 @@ export function mount(canvas, opts = {}) {
         campioni.length = 0;
         const atteso = minimo ? minimo / 1000 : 1 / 60;
         if (tipico > atteso * 1.3 && fattore > 0.5) { buoni = 0; risoluzione(Math.max(0.5, fattore * 0.82)); }
-        else if (tipico < atteso * 1.1 && fattore < 1 && ++buoni >= 3) { buoni = 0; risoluzione(Math.min(1, fattore * 1.12)); }
+        else if (tipico < atteso * 1.1 && fattore < tetto && ++buoni >= 3) { buoni = 0; risoluzione(Math.min(tetto, fattore * 1.12)); }
     }
     let fermo = !!opts.still, pausa = false, via = false, raf = 0, prima = 0, accumulo = 0, partito = false;
     let minimo = 0, scorso = 0;   // sotto il velo bastano 30 fotogrammi al secondo
@@ -1658,9 +1662,19 @@ export function mount(canvas, opts = {}) {
         resize,
         pause(si) { pausa = !!si; if (!pausa) riparti(); },
         fps(n) { minimo = n ? 1000 / n : 0; },
+        /** 1 = qualità piena (l'apertura); meno di 1 = sfondo velato, risoluzione al massimo questa.
+            Tornando a 1 si riprende subito la risoluzione che il computer reggeva prima. */
+        qualita(t) {
+            t = Math.min(1, Math.max(0.4, t));
+            if (t === tetto) return;
+            if (t < tetto && tetto === 1) fattoreLibero = fattore;
+            tetto = t;
+            const f = t === 1 ? fattoreLibero : Math.min(fattore, t);
+            if (f !== fattore) { risoluzione(f); if (fermo) disegnaSeFermo(); }
+        },
         riflessi(si) { usaRiflessi = !!si; acquaMat.uniforms.haRiflessi.value = si && rtRiflessi ? 1 : 0; },
-        // da fermo non ci sono fotogrammi da misurare: l'immagine si disegna subito a risoluzione piena
-        still(si) { fermo = !!si; if (fermo) { cancelAnimationFrame(raf); raf = 0; if (fattore < 1) risoluzione(1); disegnaSeFermo(); } else riparti(); },
+        // da fermo non ci sono fotogrammi da misurare: l'immagine si disegna subito alla risoluzione più alta concessa
+        still(si) { fermo = !!si; if (fermo) { cancelAnimationFrame(raf); raf = 0; if (fattore < tetto) risoluzione(tetto); disegnaSeFermo(); } else riparti(); },
         /** minuti dalla mezzanotte: sposta la luce a quell'ora */
         luce(minuti) { applicaLuce(minuti); if (fermo && partito) disegna(); },
         get momento() { return momento; },

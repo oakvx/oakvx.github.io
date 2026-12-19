@@ -27,9 +27,9 @@ ul { list-style: none; }
 a { color: inherit; text-decoration: none; }
 
 .foglio {
-    width: 210mm; height: 297mm; margin: 0 auto 8mm; padding: 13mm 16mm 11mm;
+    width: 210mm; height: 297mm; margin: 0 auto 8mm; padding: 11mm 16mm 9mm;
     background: var(--carta); position: relative; overflow: hidden;
-    display: grid; grid-template-rows: auto auto 1fr auto; row-gap: 5.5mm;
+    display: grid; grid-template-rows: auto auto 1fr auto; row-gap: 4.5mm;
     break-after: page;
 }
 .foglio:last-child { break-after: auto; margin-bottom: 0; }
@@ -53,12 +53,12 @@ a { color: inherit; text-decoration: none; }
 
 /* Corpo in due colonne */
 .corpo { display: grid; grid-template-columns: 1.55fr 1fr; column-gap: 9mm; align-content: start; }
-.colonna { display: grid; align-content: start; row-gap: 5mm; }
-h2 { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 1.6mm; margin-bottom: 2.8mm; border-bottom: .6pt solid var(--linea); font: 400 14pt/1 var(--serif); letter-spacing: -.02em; }
+.colonna { display: grid; align-content: start; row-gap: 4mm; }
+h2 { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 1.6mm; margin-bottom: 2.2mm; border-bottom: .6pt solid var(--linea); font: 400 14pt/1 var(--serif); letter-spacing: -.02em; }
 h2 span { font: 400 7pt/1 var(--mono); letter-spacing: .08em; color: var(--cremisi); }
 
-.voce { display: grid; row-gap: .8mm; padding-bottom: 2.8mm; }
-.voce + .voce { padding-top: 2.8mm; border-top: .5pt dashed var(--linea); }
+.voce { display: grid; row-gap: .6mm; padding-bottom: 2mm; }
+.voce + .voce { padding-top: 2mm; border-top: .5pt dashed var(--linea); }
 .voce h3 { font: 600 10pt/1.25 var(--sans); }
 .voce h3 small { font-weight: 400; color: var(--tenue); }
 .voce p { color: var(--grafite); }
@@ -73,7 +73,7 @@ h2 span { font: 400 7pt/1 var(--mono); letter-spacing: .08em; color: var(--cremi
 .competenze dt { margin-bottom: .6mm; }
 .competenze dd { font-size: 8.8pt; line-height: 1.45; }
 
-.lingue li { display: flex; justify-content: space-between; padding: 1.1mm 0; border-top: .5pt solid var(--linea); font-size: 8.8pt; }
+.lingue li { display: flex; justify-content: space-between; padding: .7mm 0; border-top: .5pt solid var(--linea); font-size: 8.8pt; }
 .lingue li:first-child { border-top: 0; padding-top: 0; }
 .lingue span { font: 400 7.2pt/1.6 var(--mono); letter-spacing: .06em; color: var(--tenue); }
 
@@ -88,7 +88,7 @@ h2 span { font: 400 7pt/1 var(--mono); letter-spacing: .08em; color: var(--cremi
     <header class="testa">
         <div>
             <h1>Gabriele Lucia <em>oakvx</em></h1>
-            <p class="ruolo">Sviluppatore web e graphic designer junior</p>
+            <p class="ruolo">Sviluppatore software (C#, Blazor) e graphic designer</p>
         </div>
         <ul class="contatti">
             <li><b>gabrielelucia07@gmail.com</b></li>
@@ -99,8 +99,8 @@ h2 span { font: 400 7pt/1 var(--mono); letter-spacing: .08em; color: var(--cremi
     </header>
 
     <div class="apertura">
-        <p class="stato">Sviluppatore in TecnoFerrari a Fiorano Modenese.</p>
-        <p class="profilo">Faccio siti, software e grafica. Dal 2023 realizzo siti per attività locali, curando interfaccia, pubblicazione e indicizzazione su Google. Studio Ingegneria Informatica all’Università di Modena e Reggio Emilia.</p>
+        <p class="stato">Sviluppatore software in TecnoFerrari, Fiorano Modenese.</p>
+        <p class="profilo">Sviluppo software in C# e Blazor in TecnoFerrari. Prima, dal 2023, ho realizzato siti per attività locali, curando interfaccia, pubblicazione e indicizzazione su Google. Studio Ingegneria Informatica all’Università di Modena e Reggio Emilia.</p>
     </div>
 
     <div class="corpo">
@@ -109,7 +109,8 @@ h2 span { font: 400 7pt/1 var(--mono); letter-spacing: .08em; color: var(--cremi
                 <h2>Esperienza <span>04</span></h2>
                 <div class="voce">
                     <p class="meta">dic 2026 — oggi · Fiorano Modenese</p>
-                    <h3>Sviluppatore <small>· TecnoFerrari</small></h3>
+                    <h3>Sviluppatore software <small>· TecnoFerrari</small></h3>
+                    <p>Sviluppo di un progetto in Blazor, scritto in C# su .NET.</p>
                 </div>
                 <div class="voce">
                     <p class="meta">set 2023 — giu 2026 · Sassuolo, Scandiano e dintorni</p>
@@ -168,7 +169,7 @@ h2 span { font: 400 7pt/1 var(--mono); letter-spacing: .08em; color: var(--cremi
                 <h2>Competenze</h2>
                 <dl class="competenze">
                     <div><dt class="meta">Web</dt><dd>HTML, CSS, JavaScript, TypeScript, React, SEO</dd></div>
-                    <div><dt class="meta">Backend e dati</dt><dd>Node.js, PHP, Python, FastAPI, PostgreSQL, MySQL, SQLite, T-SQL</dd></div>
+                    <div><dt class="meta">Backend e dati</dt><dd>C#, .NET, Blazor, Node.js, PHP, Python, FastAPI, PostgreSQL, MySQL, SQLite, T-SQL</dd></div>
                     <div><dt class="meta">Strumenti</dt><dd>Git, GitHub Actions, Docker, Playwright</dd></div>
                     <div><dt class="meta">Grafica</dt><dd>Interfacce e contenuti per i social</dd></div>
                 </dl>
@@ -185,7 +186,7 @@ h2 span { font: 400 7pt/1 var(--mono); letter-spacing: .08em; color: var(--cremi
     <header class="testa">
         <div>
             <h1>Gabriele Lucia <em>oakvx</em></h1>
-            <p class="ruolo">Junior web developer and graphic designer</p>
+            <p class="ruolo">Software developer (C#, Blazor) and graphic designer</p>
         </div>
         <ul class="contatti">
             <li><b>gabrielelucia07@gmail.com</b></li>
@@ -196,8 +197,8 @@ h2 span { font: 400 7pt/1 var(--mono); letter-spacing: .08em; color: var(--cremi
     </header>
 
     <div class="apertura">
-        <p class="stato">Developer at TecnoFerrari in Fiorano Modenese.</p>
-        <p class="profilo">I make websites, software and graphics. Since 2023 I have built websites for local businesses, handling the interface, publishing and Google indexing. I study Computer Engineering at the University of Modena and Reggio Emilia.</p>
+        <p class="stato">Software developer at TecnoFerrari, Fiorano Modenese.</p>
+        <p class="profilo">I develop software in C# and Blazor at TecnoFerrari. Before that, since 2023, I built websites for local businesses, handling the interface, publishing and Google indexing. I study Computer Engineering at the University of Modena and Reggio Emilia.</p>
     </div>
 
     <div class="corpo">
@@ -206,7 +207,8 @@ h2 span { font: 400 7pt/1 var(--mono); letter-spacing: .08em; color: var(--cremi
                 <h2>Experience <span>04</span></h2>
                 <div class="voce">
                     <p class="meta">Dec 2026 — today · Fiorano Modenese</p>
-                    <h3>Developer <small>· TecnoFerrari</small></h3>
+                    <h3>Software developer <small>· TecnoFerrari</small></h3>
+                    <p>Developing a project in Blazor, written in C# on .NET.</p>
                 </div>
                 <div class="voce">
                     <p class="meta">Sep 2023 — Jun 2026 · Sassuolo, Scandiano and nearby</p>
@@ -265,7 +267,7 @@ h2 span { font: 400 7pt/1 var(--mono); letter-spacing: .08em; color: var(--cremi
                 <h2>Skills</h2>
                 <dl class="competenze">
                     <div><dt class="meta">Web</dt><dd>HTML, CSS, JavaScript, TypeScript, React, SEO</dd></div>
-                    <div><dt class="meta">Backend and data</dt><dd>Node.js, PHP, Python, FastAPI, PostgreSQL, MySQL, SQLite, T-SQL</dd></div>
+                    <div><dt class="meta">Backend and data</dt><dd>C#, .NET, Blazor, Node.js, PHP, Python, FastAPI, PostgreSQL, MySQL, SQLite, T-SQL</dd></div>
                     <div><dt class="meta">Tools</dt><dd>Git, GitHub Actions, Docker, Playwright</dd></div>
                     <div><dt class="meta">Graphics</dt><dd>Interfaces and social media content</dd></div>
                 </dl>

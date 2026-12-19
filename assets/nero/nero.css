@@ -1080,6 +1080,9 @@ html.sparo-arrivo::after {
 }
 .scheda dt { color: var(--bianco-40); margin-bottom: .3rem; }
 .scheda dd { color: var(--bianco); }
+.scheda__lavoro dt { color: var(--loto); }
+/* .chi-apertura > .t-meta la renderebbe flex: la scheda resta una griglia */
+.chi-apertura > .scheda { display: grid; justify-content: normal; }
 @media (max-width: 820px) {
     .chi-apertura__titolo, .chi-apertura__coda { grid-column: 1 / -1; }
     .scheda { grid-template-columns: 1fr 1fr; row-gap: 1.4rem; }

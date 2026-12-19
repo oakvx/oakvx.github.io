@@ -46,7 +46,7 @@ test.after(() => db.chiudi());
 
 test('worker: schema letto dal database', () => {
     const nomi = db.schema.map(t => t.tabella);
-    for (const t of ['categories', 'locations', 'games', 'inventory', 'experiments', 'player_stats', 'capannone']) assert.ok(nomi.includes(t), t);
+    for (const t of ['categories', 'locations', 'games', 'inventory', 'experiments', 'player_stats']) assert.ok(nomi.includes(t), t);
     assert.ok(db.schema.find(t => t.tabella === 'games').colonne.some(c => c.nome === 'category'));
 });
 
@@ -100,11 +100,6 @@ test('esempi: sei query, tutte eseguite sul database vero con almeno una riga', 
         const r = await db.esegui(e.sql);
         assert.ok(r.n > 0, e.id);
     }
-});
-
-test('il capannone risponde in SQL', async () => {
-    const r = await db.esegui('SELECT * FROM capannone;');
-    assert.deepEqual(r.colonne, ['indizio', 'hint']);
 });
 
 test('casseNelRisultato: id, game_id, code e crate_code', () => {

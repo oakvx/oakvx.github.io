@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Registra un gioco nuovo del Magazzino in tutti i posti che lo devono conoscere:
 generatore delle pagine (PAGES, SEO, dati strutturati), build inglese e sitemap, controlli,
-immagini social, scaffale del Magazzino e cassa nel capannone. Idempotente: se un pezzo c'è già, lo salta.
+immagini social e scaffale del Magazzino. Idempotente: se un pezzo c'è già, lo salta.
 
 Uso: python3 scripts/aggiungi_gioco.py <scheda.json>
 La scheda (vedi la docstring di aggiungi()) dice id, nomi, testi IT/EN e script della pagina.
@@ -90,7 +90,7 @@ def aggiungi(g):
     # scaffale del Magazzino: lo genera scripts/genera_inventario.py dall'inventario (sotto)
     riga, chiave = g['scaffale']
 
-    # l'inventario (fonte unica di scaffale, capannone, ricerca e database SQL): la cassa diventa aperta
+    # l'inventario (fonte unica di scaffale, ricerca e database SQL): la cassa diventa aperta
     # e scende sul ripiano basso; se non c'era, si aggiunge. Poi si rigenerano i file derivati.
     p = SITE / 'assets/magazzino/dati/inventario.json'
     inv = json.loads(p.read_text(encoding='utf-8'))
@@ -101,7 +101,7 @@ def aggiungi(g):
         if not any(x['codice'] == codice for x in inv['posizioni']):
             n = len(basse) + 1
             inv['posizioni'].append({'codice': codice, 'corsia': 'A', 'campata': (n - 1) // 4 + 1, 'livello': 0, 'posto': (n - 1) % 4 + 1})
-        nuova = voce or {'id': gid, 'emblema': gid, 'giocatori': [1, 1], 'gettoni': False, 'battuta': None,
+        nuova = voce or {'id': gid, 'emblema': gid, 'giocatori': [1, 1], 'gettoni': False,
                          'parole': {'it': [], 'en': []}, 'mazzo': None}
         nuova.update({'codice': codice, 'cartella': f'{cart}/', 'stato': 'aperta', 'copertina': f'copertine/{cart}.webp',
                       'categoria': g.get('categoria', nuova.get('categoria', 'puzzle')),

@@ -514,7 +514,6 @@ window.OAKVX_EN = {
 
     'st.toolsLabel': "Built with",
     'st.toolsTitle': "Sixteen tools, <em>from the first tag to going live.</em>",
-    'cr.magazzino': 'The shelves, lamp, hand truck and cardboard box in the 3D Warehouse come from Poly Haven, CC0 licence: <a href="https://polyhaven.com/a/steel_frame_shelves_01">Steel Frame Shelves 01</a> by James Ray Cock, <a href="https://polyhaven.com/a/hanging_industrial_lamp">Hanging Industrial Lamp</a> by Kuutti Siitonen, <a href="https://polyhaven.com/a/hand_truck">Hand Truck</a> by Mutanzom3D and <a href="https://polyhaven.com/a/cardboard_box_01">Cardboard Box 01</a> by Rahul Chaudhary; geometry quantized and textures recompressed to WebP (<code>scripts/prepara_modelli_magazzino.sh</code>). Crates, emblems and the warehouse keeper are drawn in code.',
     'cr.icons': "The technology logos on the home page, in About and in Style come from <a href=\"https://simpleicons.org/\">Simple Icons</a> (CC0 licence); the Ghidra one comes from the <a href=\"https://github.com/NationalSecurityAgency/ghidra\">Ghidra repository</a> (Apache 2.0), reduced to a silhouette. The marks belong to their owners.",
 
     'nav.warehouse': "Warehouse",
@@ -733,12 +732,6 @@ window.OAKVX_EN = {
     's4.r3': "You open by laying down at least 40 points: ace 11, picture cards 10, the rest their value. One joker at most per meld.",
     's4.r4': "You can take the discard only if you use it this turn: to open, to lay down or to add to a group, before you discard. Once open you can add cards to the groups on the table.",
     's4.r5': "You close by discarding your last card. The others take penalties for what they hold (joker 25): whoever reaches 101 is out.",
-
-    'mg.hall': "The hall",
-    'mg.dark': "It’s dark in here",
-    'mg.cord': "Pull the cord",
-    'mg.prev': "Previous crate",
-    'mg.next2': "Next crate",
 
     'gm.rulesLink': "How to play ↓",
 
@@ -1244,7 +1237,6 @@ window.OAKVX_EN = {
     'cerca.e3': "I want to play briscola",
     'scf.hint': "Tap a crate to take it down from the shelf.",
     'scf.go': "To the shelves",
-    'scf.cord': "Light cord",
     'scf.skip': "Skip animation",
     /* inventario:inizio, generato da scripts/genera_inventario.py */
     "inv.campata": "bay",

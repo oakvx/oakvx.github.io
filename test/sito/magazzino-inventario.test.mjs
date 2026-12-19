@@ -35,16 +35,3 @@ test('inventario.sql crea le sei tabelle e una riga per gioco', () => {
     assert.match(sql, /'Texas hold’em'/);
 });
 
-test('corsia.js legge le casse dall’inventario, con gli stessi campi di prima', async () => {
-    const { corsia } = await carica(['assets/magazzino/dati/inventario.js', 'assets/magazzino/corsia.js']);
-    const storico = [
-        ['blackjack', 'A-01', 'fiche', true, 'blackjack/', 0], ['briscola', 'A-02', 'carta-asso', true, 'briscola/', 0],
-        ['scopa', 'A-03', 'scopa', true, 'scopa/', 0], ['scala-40', 'A-04', 'scala', true, 'scala-40/', 0],
-        ['solitario', 'A-05', 'carta-sola', true, 'solitario/', 0], ['campo-minato', 'A-06', 'mina', true, 'campo-minato/', 0],
-        ['sudoku', 'A-07', 'blocco-sudoku', true, 'sudoku/', 0], ['roulette', 'A-08', 'ruota', true, 'roulette/', 0],
-        ['texas', 'A-09', 'cappello', true, 'texas-holdem/', 0], ['wrapped', 'A-10', 'vinile', true, 'wrapped/', 0],
-        ['dama', 'B-06', 'pedina', false, null, 1], ['forza-4', 'B-07', 'disco-forza-4', false, null, 1]
-    ];
-    assert.deepEqual(JSON.parse(JSON.stringify(corsia.CASSE.map(c => [c.id, c.codice, c.emblema, c.aperta, c.href, c.livello]))), storico);
-    assert.equal(corsia.CASSE.find(c => c.id === 'campo-minato').nomeEn, 'Minesweeper');
-});

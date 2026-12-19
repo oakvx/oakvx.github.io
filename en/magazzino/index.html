@@ -30,7 +30,6 @@
 <script src="/assets/magazzino/deposito.js" defer></script>
 <script src="/assets/magazzino/statistiche.js" defer></script>
 <script src="/assets/magazzino/dati/inventario.js" defer></script>
-<script src="/assets/magazzino/corsia.js" defer></script>
 <script src="/assets/magazzino/discord.js" defer></script>
 <script src="/assets/magazzino/social.js" defer></script>
 <script src="/assets/magazzino/schede.js" defer></script>
@@ -43,7 +42,6 @@
 <script src="/assets/magazzino/sql/porta.js" defer></script>
 <script src="/assets/magazzino/invito.js" defer></script>
 <script src="/assets/magazzino/piastrelle.js" defer></script>
-<script src="/assets/magazzino/magazzino.js" defer></script>
 <script src="/assets/vendor/supabase/supabase.js" defer></script>
 <script src="/assets/magazzino/avatar.js" defer></script>
 <script src="/assets/magazzino/conto.js" defer></script>
@@ -287,7 +285,6 @@
                 <button type="button" class="banco__gioca scaffale__cerca-apri" data-ricerca-apri data-i18n="cerca.open" hidden>Open the crate</button>
             </form>
             <div class="scaffale__corpo">
-            <button class="scaffale__cordino" type="button" data-capannone-cordino aria-label="Light cord" data-i18n-aria="scf.cord" hidden><span class="scaffale__cordino-filo"></span><span class="scaffale__cordino-pomo"></span></button>
             <!-- scaffale:inizio -->
         <div class="scaffale__filtri" role="group" aria-label="Categories" data-i18n-aria="inv.categorieAria">
             <button type="button" class="scaffale__filtro" data-filtro="" aria-pressed="true"><span data-i18n="inv.tutte">All</span> <b>12</b></button>
@@ -599,23 +596,6 @@
 <div class="banco-volo" data-banco-volo hidden>
     <button class="banco-volo__salta t-meta" type="button" data-banco-salta data-i18n="scf.skip">Skip animation</button>
 </div>
-
-<dialog class="capannone" data-capannone aria-labelledby="mg3d-titolo">
-    <button class="capannone__chiudi" type="button" data-capannone-chiudi aria-label="Close" data-i18n-aria="inv.close"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
-        <section class="mg3d" data-magazzino-3d hidden aria-labelledby="mg3d-titolo">
-            <h2 class="mg3d__titolo" id="mg3d-titolo" data-i18n="mg.hall">The hall</h2>
-            <div class="mg3d__scena"></div>
-            <div class="mg3d__barra">
-                <div class="mg3d__testo"><p class="mg3d__nome" data-i18n="mg.dark">It’s dark in here</p><p class="mg3d__riga" aria-live="polite"></p></div>
-                <button type="button" class="bj3d__azione mg3d__cordino" data-cordino data-i18n="mg.cord">Pull the cord</button>
-                <div class="mg3d__nav" hidden>
-                    <button type="button" class="bj3d__azione" data-prec aria-label="Previous crate" data-i18n-aria="mg.prev">←</button>
-                    <button type="button" class="bj3d__azione" data-succ aria-label="Next crate" data-i18n-aria="mg.next2">→</button>
-                    <a class="bj3d__azione mg3d__gioca" data-gioca href="#" hidden data-i18n="mg.play">Play</a>
-                </div>
-            </div>
-        </section>
-</dialog>
 
 <dialog class="mgv-invito" data-invito aria-labelledby="invito-titolo">
     <div class="mgv-invito__carta">

@@ -18,7 +18,7 @@
         motivi: { puntata: 'Bet', vincita: 'Win', 'mano persa': 'Lost hand', ricarica: 'Top-up' }, tu: 'you', nessuno: 'Nobody here yet.',
         personaggio: n => `Character ${n}`, tessera: 'Your Warehouse card', accetta: 'Accept', rifiuta: 'Decline', annulla: 'Cancel', attesa: 'waiting', togli: 'Remove', sfida: 'Challenge',
         online: 'online', offline: 'offline', nonTrovato: 'Nobody with that name.', giaAmici: 'You’re already connected.', richiesta: 'Request sent.', seStesso: 'That’s you.',
-        nessunAmico: 'No friends yet. Add someone by name, or tap them in the warehouse.', ricevute: 'Requests', inviate: 'Sent',
+        nessunAmico: 'No friends yet. Add someone by name.', ricevute: 'Requests', inviate: 'Sent',
         benvenuto: 'Welcome to the Warehouse. Pick your name and your character, then Save.',
         credenziali: 'Wrong email or password.', nonConfermata: 'Confirm your email first: there’s a link in your inbox.', registrato: 'Account created. Check your inbox to confirm the email, then sign in.',
         giaRegistrato: 'There’s already an account with this email: sign in, or use “Forgot your password?”.', pwCorta: 'The password needs at least 8 characters.',
@@ -30,7 +30,7 @@
         motivi: { puntata: 'Puntata', vincita: 'Vincita', 'mano persa': 'Mano persa', ricarica: 'Ricarica' }, tu: 'tu', nessuno: 'Ancora nessuno.',
         personaggio: n => `Personaggio ${n}`, tessera: 'La tua tessera del Magazzino', accetta: 'Accetta', rifiuta: 'Rifiuta', annulla: 'Annulla', attesa: 'in attesa', togli: 'Togli', sfida: 'Sfida',
         online: 'online', offline: 'non c’è', nonTrovato: 'Nessuno con quel nome.', giaAmici: 'Siete già collegati.', richiesta: 'Richiesta mandata.', seStesso: 'Sei tu.',
-        nessunAmico: 'Ancora nessun amico. Aggiungi qualcuno per nome, o toccalo nel capannone.', ricevute: 'Richieste', inviate: 'Mandate',
+        nessunAmico: 'Ancora nessun amico. Aggiungi qualcuno per nome.', ricevute: 'Richieste', inviate: 'Mandate',
         benvenuto: 'Benvenuto nel Magazzino. Scegli come ti chiami e il tuo personaggio, poi Salva.',
         credenziali: 'Email o password sbagliate.', nonConfermata: 'Prima conferma l’email: c’è un link nella posta.', registrato: 'Conto creato. Guarda nella posta per confermare l’email, poi entra.',
         giaRegistrato: 'Con questa email c’è già un conto: entra, oppure usa «Password dimenticata?».', pwCorta: 'La password deve avere almeno 8 caratteri.',
@@ -206,7 +206,7 @@
         mostraAmici();
         window.dispatchEvent(new CustomEvent('oakvx:amici', { detail: [...amiciAccettati()] }));
     }
-    // gli amici veri (richiesta accettata): solo loro camminano nel capannone
+    // gli amici veri (richiesta accettata)
     const amiciAccettati = () => new Set(utente ? amicizie.filter(x => x.stato === 'accettata').map(x => (x.da === utente.id ? x.a : x.da)) : []);
 
     function mostraAmici() {
@@ -257,7 +257,7 @@
         caricaAmici();
     }
 
-    /** Chiede l'amicizia a un profilo (per id, dal capannone, o per nome, dal modulo). Restituisce un messaggio. */
+    /** Chiede l'amicizia a un profilo (per id o per nome, dal modulo). Restituisce un messaggio. */
     async function aggiungi({ id, nome }) {
         if (!utente) return '';
         if (!id) {

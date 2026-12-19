@@ -51,7 +51,6 @@ CREATE TABLE player_stats (
   chips_won INTEGER NOT NULL DEFAULT 0,
   updated_at TEXT
 );
-CREATE VIEW capannone AS SELECT 'Qui è buio. Cerca il cordino.' AS indizio, 'It is dark in here. Find the cord.' AS hint;
 INSERT INTO categories VALUES ('board', 'Giochi da tavolo', 'Board games');
 INSERT INTO categories VALUES ('cards', 'Carte francesi', 'French cards');
 INSERT INTO categories VALUES ('casino', 'Casinò', 'Casino');

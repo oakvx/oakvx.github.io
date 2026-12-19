@@ -13,7 +13,7 @@ body:has(.pagina--magazzino) {
     font-family: var(--mg-font); font-synthesis: none;
 }
 /* titoli: pesanti e stretti, come un cartello di bottega */
-body:has(.pagina--magazzino) :is(.gioco__titolo, .mgp-sezione__titolo, .magazzino-apertura__titolo, .regole h2, .mg3d__nome, .festa-scopa__titolo) {
+body:has(.pagina--magazzino) :is(.gioco__titolo, .mgp-sezione__titolo, .magazzino-apertura__titolo, .regole h2, .festa-scopa__titolo) {
     font-weight: 760; font-stretch: 78%; letter-spacing: -.03em; font-optical-sizing: auto;
 }
 body:has(.pagina--magazzino) :is(.gioco__titolo, .mgp-sezione__titolo, .magazzino-apertura__titolo) em { font-weight: 560; font-stretch: 90%; }
@@ -106,21 +106,6 @@ body:has(.pagina--magazzino) :is(.bj3d__msg, .tavolo__messaggio, .mgp-sezione__c
 .bj3d__azione[aria-pressed="true"] { background: var(--loto, #c81035); border-color: var(--loto, #c81035); color: var(--bianco); }
 @media (max-width: 760px) { .bj3d__scena { height: 62vh; } .bj3d__azioni { justify-content: center; } .bj3d__azione--carta { padding: .6rem .8rem; font-size: .85rem; } }
 
-/* Magazzino 3D */
-.mg3d { margin: 0 var(--bordo) calc(var(--u) * 4); border: 1px solid var(--linea-forte); background: #050403; }
-.mg3d[hidden] { display: none; }
-.mg3d__titolo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-.mg3d__scena { position: relative; height: min(74vh, 48rem); min-height: 28rem; overflow: hidden; }
-.mg3d__scena canvas { display: block; width: 100%; height: 100%; cursor: grab; }
-.mg3d__barra { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .8rem 1.4rem; padding: 1rem 1.2rem; border-top: 1px solid var(--linea); background: #0d0a08; }
-.mg3d__nome { font: 400 clamp(1.4rem, 3vw, 2.3rem)/1 var(--serif); }
-.mg3d__riga { margin-top: .35rem; color: var(--bianco-80); min-height: 1.4em; }
-.mg3d__nav { display: flex; flex-wrap: wrap; gap: .6rem; }
-.mg3d__nav .bj3d__azione { display: inline-flex; align-items: center; text-decoration: none; }
-.mg3d__gioca { background: var(--loto); border-color: var(--loto) !important; color: #fff !important; }
-.mg3d__gioca:hover { background: var(--bianco) !important; color: var(--nero) !important; }
-@media (max-width: 760px) { .mg3d__scena { height: 64vh; } .mg3d__barra { grid-template-columns: 1fr; } .mg3d__nav { justify-content: center; } }
-.mg3d [hidden] { display: none !important; }
 
 /* il mazzo sul tavolo */
 .tavolo__pila { position: relative; display: block; width: var(--carta); aspect-ratio: 2 / 3; margin-right: .6rem; }
@@ -133,9 +118,7 @@ body:has(.pagina--magazzino) :is(.bj3d__msg, .tavolo__messaggio, .mgp-sezione__c
 body:has(.pagina--magazzino) .testata::before { opacity: 1; background: linear-gradient(var(--nero) 50%, rgb(5 5 5 / .6) 78%, transparent); }
 
 /* A tutto schermo: la scena riempie lo schermo, i comandi stanno sopra, le regole e l'elenco più giù */
-.pagina--magazzino .mg3d { position: relative; margin: 0; border: 0; height: 100vh; height: 100dvh; min-height: 30rem; }
-.pagina--magazzino .mg3d__scena { position: absolute; inset: 0; height: auto; min-height: 0; }
-.pagina--magazzino .mg3d__barra, .pagina--magazzino .bj3d__barra { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; border: 0; padding: 4rem var(--bordo) 1.4rem; background: linear-gradient(to top, rgb(5 4 3 / .95) 40%, rgb(5 4 3 / 0)); }
+.pagina--magazzino .bj3d__barra { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; border: 0; padding: 4rem var(--bordo) 1.4rem; background: linear-gradient(to top, rgb(5 4 3 / .95) 40%, rgb(5 4 3 / 0)); }
 /* la barra lascia passare i tocchi verso la scena (le carte della scopa), tranne sui bottoni */
 .pagina--magazzino .bj3d__barra { pointer-events: none; }
 .pagina--magazzino .bj3d__azioni { pointer-events: auto; }
@@ -156,7 +139,6 @@ body:has(.pagina--magazzino) .testata::before { opacity: 1; background: linear-g
 }
 .pagina--magazzino [data-gioco="scala-40"] { --carta: clamp(3.4rem, min(8.5vw, 13vh), 6.6rem); }
 @media (max-width: 760px) {
-    .pagina--magazzino .mg3d__scena { height: auto; }
     .pagina--magazzino .gioco__testa { top: 4.8rem; }
     .pagina--magazzino .tavolo { padding-top: 11.5rem; }
 }

@@ -142,8 +142,6 @@ export async function monta(radice, { apri = apriDatabase, storage = globalThis.
             ultime = casseNelRisultato(r.colonne, r.righe, OAKVX.inventario);
             if (ultime.length) { trova.textContent = T.trova(ultime.length); trova.hidden = false; }
             segna(`${T.righe(r.n)} · ${T.ms(r.ms)}`, 'pronto');
-            // l'easter egg: SELECT * FROM capannone;
-            if (r.colonne.includes('indizio') && r.colonne.includes('hint') && OAKVX.capannone) setTimeout(() => OAKVX.capannone.apri(), 900);
         } catch (e) {
             risultato.replaceChildren();
             segna(e && e.codice === 'tempo' ? T.fermata : T.errore, 'errore');

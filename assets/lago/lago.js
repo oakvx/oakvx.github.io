@@ -67,16 +67,19 @@ const SIM_FRAG = /* glsl */`
     varying vec2 vUv;
     void main() {
         vec4 c = texture2D(stato, vUv);
-        // dove l'acqua è già mossa una goccia aggiunge sempre meno: girando a lungo col cursore
-        // le onde restano onde (pendenze da acqua vera) invece di sommarsi fino a rompere il riflesso
-        float spazio = 1.0 - smoothstep(0.04, 0.16, abs(c.r));
+        float e = texture2D(stato, vUv + vec2(px.x, 0.0)).r, o = texture2D(stato, vUv - vec2(px.x, 0.0)).r;
+        float n = texture2D(stato, vUv + vec2(0.0, px.y)).r, s = texture2D(stato, vUv - vec2(0.0, px.y)).r;
+        // dove l'acqua è già mossa (alta o ripida) una goccia aggiunge sempre meno: girando a lungo col
+        // cursore le onde restano onde, con pendenze da acqua vera, invece di sommarsi fino a rompere
+        // riflesso e rifrazione. La pendenza è in unità del mondo: vale uguale con ogni griglia.
+        float ripida = length(vec2(e - o, n - s) / (2.0 * rett * px));
+        float spazio = (1.0 - smoothstep(0.04, 0.16, abs(c.r))) * (1.0 - smoothstep(0.12, 0.3, ripida));
         for (int i = 0; i < 8; i++) {
             if (i >= quante) break;
             float d = length((vUv - gocce[i].xy) * rett) / gocce[i].z;
             if (d < 1.0) c.r += (cos(d * 3.14159) * 0.5 + 0.5) * gocce[i].w * spazio;
         }
-        float media = (texture2D(stato, vUv + vec2(px.x, 0.0)).r + texture2D(stato, vUv - vec2(px.x, 0.0)).r
-                     + texture2D(stato, vUv + vec2(0.0, px.y)).r + texture2D(stato, vUv - vec2(0.0, px.y)).r) * 0.25;
+        float media = (e + o + n + s) * 0.25;
         c.g += (media - c.r) * 2.0;
         c.g *= 0.991;
         c.r += c.g;

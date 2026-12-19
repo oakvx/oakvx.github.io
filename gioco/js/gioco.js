@@ -60,15 +60,18 @@ export async function avvia(ctx) {
   let assegnate = [];
   let prossimaAssegnazione = 0;
 
-  // asset (texture PBR, panorami, modelli): si chiedono subito, si aspettano prima di entrare
+  // asset: prima di entrare si aspettano solo le texture e il panorama della prima stanza.
+  // Gli altri panorami arrivano quando si entra nella loro stanza, i modelli (asset/modelli/*.glb)
+  // si appoggiano nelle stanze man mano che arrivano: niente attesa sui 19 MB di mobili.
   const asset = creaCaricatore({ base: 'asset/', modelli: !leggero });
-  asset.suProgresso(({ fatti, totali }) => {
-    if (totali) $('avvio-testo').textContent = `${ctx.T.caricamento} ${fatti}/${totali}`;
+  const precarica = asset.elenco().then((e) => {
+    const lista = [...Object.keys(e.texture).map((id) => asset.texture(id)), asset.hdr('interno-neutro')];
+    let fatti = 0;
+    const scrivi = () => { $('avvio-testo').textContent = `${ctx.T.caricamento} ${fatti}/${lista.length}`; };
+    scrivi();
+    lista.forEach((p) => p.then(() => { fatti++; scrivi(); }));
+    return Promise.all(lista);
   });
-  const precarica = asset.elenco().then((e) => Promise.all([
-    ...Object.keys(e.texture).map((id) => asset.texture(id)),
-    ...Object.keys(e.hdr).map((id) => asset.hdr(id)),
-  ]));
   const mat = creaMateriali(renderer, asset);
   // panorami HDR → luce d'ambiente e riflessi (uno per area)
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -786,7 +789,6 @@ export async function avvia(ctx) {
   renderer.setAnimationLoop(ciclo);
   $('avvio-testo').removeAttribute('data-t');
   await precarica;
-  await asset.tutti();
   $('avvio-testo').textContent = ctx.T.comandi;
   $('caricatore').hidden = true;
   $('avvio-entra').hidden = false;

@@ -6,8 +6,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
-const radice = new URL('../../assets/', import.meta.url).pathname;
+const radice = fileURLToPath(new URL('../../assets/', import.meta.url));
 const elenco = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap(e =>
     e.isDirectory() ? elenco(path.join(d, e.name)) : e.name.endsWith('.js') ? [path.join(d, e.name)] : []);
 const moduli = ['nero', 'magazzino'].flatMap(c => elenco(path.join(radice, c)))

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 const base = new URL('../../asset/', import.meta.url);
 const elenco = JSON.parse(fs.readFileSync(new URL('elenco.json', base)));
 const peso = (dir) => fs.readdirSync(dir, { withFileTypes: true }).reduce((s, e) => s + (e.isDirectory() ? peso(path.join(dir, e.name)) : fs.statSync(path.join(dir, e.name)).size), 0);
@@ -17,6 +18,6 @@ test('insieme minimo di texture e panorami', () => {
   for (const id of ['interno-neutro', 'interno-caldo', 'notte']) assert.ok(elenco.hdr[id], id);
 });
 test('peso totale entro 60 MB', () => {
-  const tot = peso(new URL('.', base).pathname) + peso(new URL('../suoni/', base).pathname);
+  const tot = peso(fileURLToPath(new URL('.', base))) + peso(fileURLToPath(new URL('../suoni/', base)));
   assert.ok(tot <= 60 * 1024 * 1024, (tot / 1048576).toFixed(1) + ' MB');
 });

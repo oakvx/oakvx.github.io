@@ -479,6 +479,9 @@ html.sparo-arrivo::after {
 @media (pointer: fine) and (hover: hover) {
     html.cursore-attivo, html.cursore-attivo a, html.cursore-attivo button, html.cursore-attivo [role="button"] { cursor: none; }
     html.cursore-attivo input, html.cursore-attivo textarea { cursor: text; }
+    /* un <dialog> modale sta nel top layer, sopra al cursore disegnato: finché è aperto torna quello del sistema */
+    html.cursore-attivo:has(dialog:modal), html.cursore-attivo:has(dialog:modal) :is(a, button, [role="button"]) { cursor: revert; }
+    html.cursore-attivo:has(dialog:modal) .cursore { display: none; }
     .cursore {
         display: block; position: fixed; left: 0; top: 0; z-index: 3000;
         pointer-events: none;

@@ -3,7 +3,7 @@
     "lang": "it",
     "titolo": "Gabriele Lucia: sito o gioco",
     "nome": "Gabriele Lucia",
-    "ruolo": "junior web developer · Sassuolo",
+    "ruolo": "developer e graphic designer · Sassuolo",
     "beta": "beta",
     "classica": "Torna al sito",
     "classicaUrl": "../",
@@ -52,6 +52,7 @@
       "tappa-erasmus": "leggi la tappa",
       "tappa-format": "leggi la tappa",
       "tappa-unimore": "leggi la tappa",
+      "tappa-tecnoferrari": "leggi la tappa",
       "piko-approva": "approva il piano",
       "piko-rifiuta": "rifiuta il piano",
       "brat-pausa": "ferma o riparti il tempo",
@@ -85,6 +86,10 @@
       "tappa-unimore": {
         "titolo": "UNIMORE",
         "testo": "2026 → · Ingegneria Informatica all'Università di Modena e Reggio Emilia."
+      },
+      "tappa-tecnoferrari": {
+        "titolo": "TecnoFerrari, Fiorano Modenese",
+        "testo": "Dicembre 2026 → · Sviluppatore software: componenti in Blazor, scritti in C#."
       }
     },
     "stanze": {
@@ -99,7 +104,8 @@
           "freelance": "2023 → 2026",
           "erasmus": "2025",
           "format": "2026",
-          "unimore": "2026 →"
+          "unimore": "2026 →",
+          "tecnoferrari": "2026 →"
         }
       },
       "oakvx": {
@@ -406,7 +412,7 @@
     "lang": "en",
     "titolo": "Gabriele Lucia: site or game",
     "nome": "Gabriele Lucia",
-    "ruolo": "junior web developer · Sassuolo, Italy",
+    "ruolo": "developer and graphic designer · Sassuolo, Italy",
     "beta": "beta",
     "classica": "Back to the site",
     "classicaUrl": "../en/",
@@ -455,6 +461,7 @@
       "tappa-erasmus": "read the stop",
       "tappa-format": "read the stop",
       "tappa-unimore": "read the stop",
+      "tappa-tecnoferrari": "read the stop",
       "piko-approva": "approve the plan",
       "piko-rifiuta": "reject the plan",
       "brat-pausa": "pause or resume time",
@@ -488,6 +495,10 @@
       "tappa-unimore": {
         "titolo": "UNIMORE",
         "testo": "2026 → · Computer Engineering at the University of Modena and Reggio Emilia."
+      },
+      "tappa-tecnoferrari": {
+        "titolo": "TecnoFerrari, Fiorano Modenese",
+        "testo": "December 2026 → · Software developer: components in Blazor, written in C#."
       }
     },
     "stanze": {
@@ -502,7 +513,8 @@
           "freelance": "2023 → 2026",
           "erasmus": "2025",
           "format": "2026",
-          "unimore": "2026 →"
+          "unimore": "2026 →",
+          "tecnoferrari": "2026 →"
         }
       },
       "oakvx": {

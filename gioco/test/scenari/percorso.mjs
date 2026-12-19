@@ -28,4 +28,15 @@ export default async function (page, aiuto) {
   assert.equal(await G(() => window.__gioco.stanza('percorso').stato().segreta), false);
   await G(() => window.__gioco.guarda(Math.PI));
   await aiuto.attendi(() => window.__gioco.stanza('percorso').stato().segreta === true, 2000);
+
+  // l'ultima tappa è il lavoro: la porta di TecnoFerrari si può esaminare, in fondo al secondo tratto
+  await G(() => { const p = window.__gioco.stanza('percorso').inizio(2); window.__gioco.vai(0.2, p[1], -14.8); });
+  let mirato = null;
+  for (const yaw of [-Math.PI / 2, Math.PI / 2]) {
+    await G((y) => window.__gioco.guarda(y), yaw);
+    await aiuto.aspetta(150);
+    mirato = (await aiuto.leggi()).mirato;
+    if (mirato) break;
+  }
+  assert.equal(mirato, 'tappa-tecnoferrari');
 }

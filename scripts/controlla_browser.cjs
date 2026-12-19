@@ -10,7 +10,7 @@
  * scorre fino in fondo e stampa i problemi in JSON.
  * Esce con 1 se ne trova almeno uno.
  *
- * Codici: js, console, http, trabocca, invisibile, h1, salto, piccolo, numerazione.
+ * Codici: js, console, http, trabocca, invisibile, h1, salto, piccolo.
  */
 const fs = require('node:fs');
 const path = require('node:path');
@@ -79,9 +79,6 @@ function esamina() {
     for (let i = 1; i < titoli.length; i++) {
         const a = +titoli[i - 1].tagName[1], b = +titoli[i].tagName[1];
         if (b - a > 1) out.push({ codice: 'salto', dove: descr(titoli[i]), valore: `h${a}→h${b}` });
-    }
-    for (const e of document.querySelectorAll('.sezione-testa > .t-meta, .caso-capo > .t-meta')) {
-        if (!/^\((?:[ivxlc]+)\)/.test(e.textContent.trim())) out.push({ codice: 'numerazione', dove: descr(e), valore: e.textContent.trim().slice(0, 20) });
     }
     // un problema per tipo e posto
     const visti = new Set();

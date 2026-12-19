@@ -61,16 +61,22 @@ export async function avvia(ctx) {
   let prossimaAssegnazione = 0;
 
   // asset: prima di entrare si aspettano solo le texture e il panorama della prima stanza.
-  // Gli altri panorami arrivano quando si entra nella loro stanza, i modelli (asset/modelli/*.glb)
-  // si appoggiano nelle stanze man mano che arrivano: niente attesa sui 19 MB di mobili.
-  const asset = creaCaricatore({ base: 'asset/', modelli: !leggero });
+  // Subito dopo partono i modelli (asset/modelli/*.glb, si appoggiano nelle stanze man mano che
+  // arrivano) e gli altri panorami: niente attesa sui 19 MB di mobili, e niente banda tolta all'avvio.
+  let apriModelli;
+  const asset = creaCaricatore({ base: 'asset/', modelli: !leggero, cancello: new Promise((ok) => { apriModelli = ok; }) });
   const precarica = asset.elenco().then((e) => {
     const lista = [...Object.keys(e.texture).map((id) => asset.texture(id)), asset.hdr('interno-neutro')];
     let fatti = 0;
     const scrivi = () => { $('avvio-testo').textContent = `${ctx.T.caricamento} ${fatti}/${lista.length}`; };
     scrivi();
     lista.forEach((p) => p.then(() => { fatti++; scrivi(); }));
-    return Promise.all(lista);
+    return Promise.all(lista).then((r) => {
+      // l'essenziale è arrivato: ora i mobili, e i panorami delle altre stanze prima di entrarci
+      apriModelli();
+      Object.keys(e.hdr).forEach((id) => asset.hdr(id));
+      return r;
+    });
   });
   const mat = creaMateriali(renderer, asset);
   // panorami HDR → luce d'ambiente e riflessi (uno per area)

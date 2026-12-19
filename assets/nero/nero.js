@@ -346,7 +346,7 @@
         const obiettivo = () => Math.max(0, Math.min(maxX, scrollY - inizio));
 
         function azzera() {
-            sezioni.forEach(s => { s.classList.remove('nastro-colonne', 'nastro-blocco', 'nastro-riga', 'nastro-libera', 'nastro-lato'); s.style.width = ''; });
+            sezioni.forEach(s => { s.classList.remove('nastro-colonne', 'nastro-larghe', 'nastro-blocco', 'nastro-riga', 'nastro-libera', 'nastro-lato'); s.style.width = ''; s.style.columnWidth = ''; });
             $$('.nastro-una, .nastro-fila', nastro).forEach(el => el.classList.remove('nastro-una', 'nastro-fila'));
             pezzi.forEach(p => p.el.style.setProperty('--off', '0'));
             pezzi = [];
@@ -370,9 +370,11 @@
             nastro.style.transform = 'none';
             // sezioni troppo alte: prima più larghe, mantenendo il loro disegno; se non basta, colonne affiancate
             const sta = s => s.scrollHeight <= s.clientHeight + 2;
-            const unaColonna = radice => [radice, ...radice.querySelectorAll('*')].forEach(el => {
+            // le griglie larghe (12 colonne) diventano una colonna sola; nelle colonne affiancate anche
+            // quelle a 2: due schede in una colonna stretta diventano altissime e finiscono spezzate a metà
+            const unaColonna = (radice, oltre = 2) => [radice, ...radice.querySelectorAll('*')].forEach(el => {
                 const cs = getComputedStyle(el);
-                if (cs.display.endsWith('grid') && cs.gridTemplateColumns.split(' ').length > 2) el.classList.add('nastro-una');
+                if (cs.display.endsWith('grid') && cs.gridTemplateColumns.split(' ').length > oltre) el.classList.add('nastro-una');
             });
             sezioni.forEach(s => {
                 if (sta(s)) return;
@@ -412,7 +414,17 @@
                     $$('.nastro-una', s).forEach(el => el.classList.toggle('nastro-una', false));
                 }
                 s.classList.add('nastro-colonne');
-                unaColonna(s);
+                unaColonna(s, 1);
+                // una scheda più alta della colonna verrebbe spezzata a metà: si allargano le colonne
+                // (una scheda più larga è più bassa) finché ogni scheda sta intera nella sua
+                const intere = ':is(article, figure, blockquote, .voce, .lato, .capitolo, .metodo__passo, dl > div)';
+                const spezzata = () => Array.from(s.querySelectorAll(intere)).some(el => el.getClientRects().length > 1);
+                // nelle colonne larghe (.nastro-larghe) una scheda può mettersi su due lati, testo e lista (nero.css)
+                for (const [larga, lati] of [['32rem', false], ['40rem', true], ['48rem', true]]) {
+                    if (!spezzata()) break;
+                    s.style.columnWidth = 'min(' + larga + ', 88vw)';
+                    s.classList.toggle('nastro-larghe', lati);
+                }
                 const bordo = parseFloat(getComputedStyle(s).paddingLeft) || 0;
                 const sx = s.getBoundingClientRect().left;
                 let destra = 0;

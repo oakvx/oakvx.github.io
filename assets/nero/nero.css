@@ -1157,8 +1157,15 @@ html.sparo-arrivo::after {
     break-inside: avoid;
 }
 .pagina.orizzontale .nastro-colonne .sezione-testa { margin-top: 0; column-span: all; max-width: 72rem; }
-.pagina.orizzontale .nastro-colonne .nastro-una { grid-template-columns: minmax(0, 1fr) !important; }
-.pagina.orizzontale .nastro-colonne .nastro-una > * { grid-column: 1 / -1 !important; grid-row: auto !important; margin-left: 0; }
+/* nelle colonne le griglie diventano blocchi: lo spazio fra le schede è un margine, che sparisce dove la colonna
+   va a capo (lo spazio di una griglia invece resterebbe in cima e spingerebbe la scheda nella colonna dopo) */
+.pagina.orizzontale .nastro-colonne .nastro-una { display: block !important; }
+.pagina.orizzontale .nastro-colonne .nastro-una > * { margin-left: 0; margin-top: 0; }
+.pagina.orizzontale .nastro-colonne .nastro-una > :not(:last-child) { margin-bottom: clamp(1.5rem, 3vh, 2.5rem); }
+/* colonne allargate perché una scheda non ci stava: la scheda dei servizi va su due lati, testo a sinistra e lista a destra */
+.pagina.orizzontale .nastro-larghe .servizio { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: clamp(1.5rem, 3vw, 2.5rem); }
+.pagina.orizzontale .nastro-larghe .servizio > :not(ul) { grid-column: 1; }
+.pagina.orizzontale .nastro-larghe .servizio > ul { grid-column: 2; grid-row: 1 / span 5; align-self: start; }
 .pagina.orizzontale .nastro-colonne img,
 .pagina.orizzontale .nastro-colonne video,
 .pagina.orizzontale .nastro-colonne canvas { max-height: 62vh; width: auto; max-width: 100%; }

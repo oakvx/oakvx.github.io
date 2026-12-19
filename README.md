@@ -54,7 +54,7 @@ assets/
   prisma/                  home: navigazione a prisma (prisma.js, prisma-calcoli.js, prisma.css)
                            e ultimi commit in diretta (log.js)
   lago/                    il laghetto (three.js): scena, sfondo di tutte le pagine e asset Poly Haven
-  avatars/                 primi fotogrammi del Mii (-still.webp)
+  avatars/                 primo fotogramma del Mii (anteprima social)
   work/, fuori-orario/     immagini dei progetti e di Fuori orario
   github-stats.js          contatore di commit pubblici
   CREDITS.html             provenienza dei materiali

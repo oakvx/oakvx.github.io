@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { carica } from './carica.mjs';
+import { fileURLToPath } from 'node:url';
 
 const { prismaCalcoli: k } = await carica('assets/prisma/prisma-calcoli.js');
 const vicino = (a, b, eps = 1e-6) => assert.ok(Math.abs(a - b) < eps, `${a} ≠ ${b}`);
@@ -118,7 +119,7 @@ for (const file of ['index.html', 'en/index.html']) {
 // il magazzino resta fuori: nessuna sua pagina carica il prisma
 const magazzino = [];
 const giu = d => readdirSync(d).forEach(f => { const p = path.join(d, f); if (statSync(p).isDirectory()) giu(p); else if (f.endsWith('.html')) magazzino.push(p); });
-for (const d of ['magazzino', 'en/magazzino']) giu(new URL('../../' + d, import.meta.url).pathname);
+for (const d of ['magazzino', 'en/magazzino']) giu(fileURLToPath(new URL('../../' + d, import.meta.url)));
 test('il magazzino non carica il prisma', () => {
     assert.ok(magazzino.length > 0);
     for (const f of magazzino) assert.ok(!readFileSync(f, 'utf8').includes('prisma/'), f);

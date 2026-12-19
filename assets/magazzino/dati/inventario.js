@@ -224,10 +224,6 @@
    ],
    "gettoni": true,
    "aggiunto": "2026-12-03",
-   "battuta": {
-    "it": "Il banco non ha fretta. Io nemmeno.",
-    "en": "The dealer is in no hurry. Neither am I."
-   },
    "parole": {
     "it": [
      "ventuno",
@@ -266,10 +262,6 @@
    ],
    "gettoni": false,
    "aggiunto": "2026-12-03",
-   "battuta": {
-    "it": "Briscola. Occhio alla briscola.",
-    "en": "Briscola. Keep an eye on the trump."
-   },
    "parole": {
     "it": [
      "briscola",
@@ -306,10 +298,6 @@
    ],
    "gettoni": false,
    "aggiunto": "2026-12-03",
-   "battuta": {
-    "it": "Il settebello lo vogliono tutti.",
-    "en": "Everyone wants the settebello."
-   },
    "parole": {
     "it": [
      "settebello",
@@ -352,10 +340,6 @@
    ],
    "gettoni": false,
    "aggiunto": "2026-12-03",
-   "battuta": {
-    "it": "Quaranta per aprire. Sempre quaranta.",
-    "en": "Forty to open. Always forty."
-   },
    "parole": {
     "it": [
      "scala",
@@ -395,10 +379,6 @@
    ],
    "gettoni": false,
    "aggiunto": "2026-12-03",
-   "battuta": {
-    "it": "Tu e il mazzo. Nessuno a cui dare la colpa.",
-    "en": "Just you and the deck. Nobody to blame."
-   },
    "parole": {
     "it": [
      "klondike",
@@ -436,10 +416,6 @@
    ],
    "gettoni": false,
    "aggiunto": "2026-12-03",
-   "battuta": {
-    "it": "Conta fino a otto. Poi clicca.",
-    "en": "Count to eight. Then click."
-   },
    "parole": {
     "it": [
      "mine",
@@ -478,10 +454,6 @@
    ],
    "gettoni": false,
    "aggiunto": "2026-12-03",
-   "battuta": {
-    "it": "Nove numeri. Tutto il tempo che vuoi.",
-    "en": "Nine numbers. Plenty of time."
-   },
    "parole": {
     "it": [
      "numeri",
@@ -520,10 +492,6 @@
    ],
    "gettoni": true,
    "aggiunto": "2026-12-03",
-   "battuta": {
-    "it": "La pallina non si ricorda niente. Tu sì.",
-    "en": "The ball doesn’t remember. You do."
-   },
    "parole": {
     "it": [
      "ruota",
@@ -566,10 +534,6 @@
    ],
    "gettoni": true,
    "aggiunto": "2026-12-03",
-   "battuta": {
-    "it": "Sono in tre e bluffano male. Quasi sempre.",
-    "en": "Three of them, and they don’t bluff well. Mostly."
-   },
    "parole": {
     "it": [
      "poker",
@@ -609,7 +573,6 @@
    ],
    "gettoni": false,
    "aggiunto": "2026-12-04",
-   "battuta": null,
    "parole": {
     "it": [
      "spotify",
@@ -650,7 +613,6 @@
    ],
    "gettoni": false,
    "aggiunto": null,
-   "battuta": null,
    "parole": {
     "it": [
      "dama",
@@ -687,7 +649,6 @@
    ],
    "gettoni": false,
    "aggiunto": null,
-   "battuta": null,
    "parole": {
     "it": [
      "forza",

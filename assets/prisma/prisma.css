@@ -87,6 +87,10 @@ html:not(.prism-on) :is(.prism-pista, .prism-palco, .prism-solido, .prism-faccia
 .prism-on .progetti .progetto__nome {
     --taglia: min(6.4vw, 10vh, calc(var(--libero) / (9.3 * (1 - var(--lungo, 0) * .45)) + (1 - var(--lungo, 0)) * 100rem));
 }
+/* sotto i 900 px le righe vanno in pila (muro.css) e il nome ha tutta la lista: stessa misura per tutti i nomi */
+@media (max-width: 900px) {
+    .prism-on .progetti .progetto__nome { font-size: min(6.4vw, 10vh, calc((var(--lista) - 1rem) / 9.3)); }
+}
 .prism-on .progetti .progetto__info { gap: .4rem; }
 .prism-on .progetti .progetto__desc { font-size: clamp(.8rem, 1.6vh, .95rem); line-height: 1.4; }
 

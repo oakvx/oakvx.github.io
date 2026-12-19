@@ -25,8 +25,8 @@
             open: 'Apri',
             hold: 'Tieni',
             help: 'help     tutti i comandi\nwhoami   chi sono\nls       progetti\nskills   tecnologie e competenze\nlingue   lingue che parlo\nemail    il mio indirizzo\ngithub   il mio profilo GitHub\nclear    pulisci il terminale',
-            identity: 'Junior developer & graphic designer.\nSassuolo, Italia.\nIngegneria Informatica @ UNIMORE.',
-            skills: 'Web          HTML / CSS / JavaScript\nBackend      Node.js / PHP\nDati         PostgreSQL / MySQL / T-SQL\nGrafica      social / interfacce\nAutomazione  PLC / SQL Server',
+            identity: 'Developer & graphic designer.\nSviluppatore C# e Blazor in TecnoFerrari.\nSassuolo, Italia.\nIngegneria Informatica @ UNIMORE.',
+            skills: 'Lavoro       C# / .NET / Blazor\nWeb          HTML / CSS / JavaScript\nBackend      Node.js / PHP\nDati         PostgreSQL / MySQL / T-SQL\nGrafica      social / interfacce\nAutomazione  PLC / SQL Server',
             languages: 'italiano     madrelingua\ninglese      C1\nspagnolo     B1\ngreco        B1\ncinese       A2',
             unknown: 'Comando non trovato. Digita help, non ti giudico.',
             projects: 'Progetti:',
@@ -64,8 +64,8 @@
             open: 'Open',
             hold: 'Hold',
             help: 'help     all commands\nwhoami   about me\nls       projects\nskills   technologies and skills\nlingue   languages I speak\nemail    my address\ngithub   my GitHub profile\nclear    clear the terminal',
-            identity: 'Junior developer & graphic designer.\nSassuolo, Italy.\nComputer Engineering @ UNIMORE.',
-            skills: 'Web          HTML / CSS / JavaScript\nBackend      Node.js / PHP\nData         PostgreSQL / MySQL / T-SQL\nDesign       social / interfaces\nAutomation   PLC / SQL Server',
+            identity: 'Developer & graphic designer.\nC# and Blazor developer at TecnoFerrari.\nSassuolo, Italy.\nComputer Engineering @ UNIMORE.',
+            skills: 'Work         C# / .NET / Blazor\nWeb          HTML / CSS / JavaScript\nBackend      Node.js / PHP\nData         PostgreSQL / MySQL / T-SQL\nDesign       social / interfaces\nAutomation   PLC / SQL Server',
             languages: 'Italian      native\nEnglish      C1\nSpanish      B1\nGreek        B1\nChinese      A2',
             unknown: 'Command not found. Type help, I won’t judge.',
             projects: 'Projects:',
@@ -346,8 +346,8 @@
         const obiettivo = () => Math.max(0, Math.min(maxX, scrollY - inizio));
 
         function azzera() {
-            sezioni.forEach(s => { s.classList.remove('nastro-colonne', 'nastro-blocco', 'nastro-riga', 'nastro-libera', 'nastro-lato'); s.style.width = ''; });
-            $$('.nastro-una, .nastro-fila', nastro).forEach(el => el.classList.remove('nastro-una', 'nastro-fila'));
+            sezioni.forEach(s => { s.classList.remove('nastro-colonne', 'nastro-larghe', 'nastro-blocco', 'nastro-riga', 'nastro-libera', 'nastro-lato'); s.style.width = ''; s.style.columnWidth = ''; });
+            $$('.nastro-una, .nastro-fila', nastro).forEach(el => el.classList.remove('nastro-una', 'nastro-schede', 'nastro-fila'));
             pezzi.forEach(p => p.el.style.setProperty('--off', '0'));
             pezzi = [];
         }
@@ -370,9 +370,16 @@
             nastro.style.transform = 'none';
             // sezioni troppo alte: prima più larghe, mantenendo il loro disegno; se non basta, colonne affiancate
             const sta = s => s.scrollHeight <= s.clientHeight + 2;
-            const unaColonna = radice => [radice, ...radice.querySelectorAll('*')].forEach(el => {
+            // le griglie larghe (12 colonne) diventano una colonna sola; nelle colonne affiancate anche
+            // quelle a 2 fatte di schede: due schede in una colonna stretta diventano altissime e finiscono
+            // spezzate a metà. Le altre griglie a 2 (un riquadro col suo disegno, titolo e data) restano come sono.
+            const unaColonna = (radice, oltre = 2) => [radice, ...radice.querySelectorAll('*')].forEach(el => {
                 const cs = getComputedStyle(el);
-                if (cs.display.endsWith('grid') && cs.gridTemplateColumns.split(' ').length > 2) el.classList.add('nastro-una');
+                if (!cs.display.endsWith('grid')) return;
+                const n = cs.gridTemplateColumns.split(' ').length;
+                const schede = el.children.length > 1 && Array.from(el.children).every(c => c.tagName === 'ARTICLE');
+                if (n > 2) el.classList.add('nastro-una');
+                else if (n > oltre && schede) el.classList.add('nastro-una', 'nastro-schede');
             });
             sezioni.forEach(s => {
                 if (sta(s)) return;
@@ -413,14 +420,36 @@
                 }
                 s.classList.add('nastro-colonne');
                 unaColonna(s);
+                // la sezione si allarga fino all'ultima colonna (prima è larga uno schermo: una colonna sola)
                 const bordo = parseFloat(getComputedStyle(s).paddingLeft) || 0;
-                const sx = s.getBoundingClientRect().left;
-                let destra = 0;
-                s.querySelectorAll('*').forEach(el => {
-                    const r = el.getBoundingClientRect();
-                    if (r.width && r.height && r.right > destra) destra = r.right;
-                });
-                s.style.width = Math.ceil(Math.max(innerWidth, destra - sx + bordo)) + 'px';
+                const allarga = () => {
+                    s.style.width = '';
+                    const sx = s.getBoundingClientRect().left;
+                    let destra = 0;
+                    s.querySelectorAll('*').forEach(el => {
+                        const r = el.getBoundingClientRect();
+                        if (r.width && r.height && r.right > destra) destra = r.right;
+                    });
+                    s.style.width = Math.ceil(Math.max(innerWidth, destra - sx + bordo)) + 'px';
+                };
+                allarga();
+                // una scheda più alta della colonna verrebbe spezzata a metà. Si controlla a sezione già
+                // allargata (con le colonne vere, non con quella sola di prima) e solo allora si rimedia:
+                // le sezioni che stavano già bene restano identiche.
+                const intere = ':is(article, figure, blockquote, .voce, .lato, .capitolo, .metodo__passo, dl > div)';
+                const spezzata = () => Array.from(s.querySelectorAll(intere)).some(el => el.getClientRects().length > 1);
+                if (!spezzata()) return;
+                // prima: le griglie di schede a 2 colonne diventano una colonna sola
+                unaColonna(s, 1);
+                allarga();
+                // poi, se non basta, colonne più larghe (una scheda più larga è più bassa); nelle colonne
+                // larghe (.nastro-larghe) una scheda può mettersi su due lati, testo e lista (nero.css)
+                for (const [larga, lati] of [['32rem', false], ['40rem', true], ['48rem', true]]) {
+                    if (!spezzata()) break;
+                    s.style.columnWidth = 'min(' + larga + ', 88vw)';
+                    s.classList.toggle('nastro-larghe', lati);
+                    allarga();
+                }
             });
             maxX = Math.max(0, nastro.scrollWidth - innerWidth);
             main.style.height = (maxX + innerHeight) + 'px';

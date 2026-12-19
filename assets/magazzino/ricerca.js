@@ -111,12 +111,6 @@
     function esegui({ scorri = false } = {}) {
         const q = campo.value;
         if (!normalizza(q)) { svuota(); return; }
-        // il capannone non è sugli scaffali: si accende la luce e basta
-        if (/^(il )?(capannone|luce|accendi la luce|light|warehouse lights?)$/.test(normalizza(q))) {
-            svuota();
-            if (OAKVX.capannone && OAKVX.capannone.apri) OAKVX.capannone.apri();
-            return;
-        }
         risultati = cerca(q, inv(), L);
         if (!risultati.length) { if (S()) S().pulisci(); esito.textContent = T.niente; apri.hidden = true; return; }
         const n = S() ? S().evidenzia(risultati.map(r => r.id), { scorri }) : risultati.length;

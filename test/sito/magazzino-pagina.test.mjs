@@ -30,8 +30,7 @@ for (const file of ['magazzino/index.html', 'en/magazzino/index.html']) {
         assert.equal((pannello.match(/<a class="cassa__presa"/g) || []).length, 10, 'dieci casse aperte con il link');
         for (const id of ['dama', 'forza-4']) assert.ok(pannello.includes(`data-cassa="${id}" data-categoria="board" data-stato="in-arrivo"`), id);
         assert.ok(html.includes('data-banco') && html.includes('data-banco-volo') && html.includes('data-banco-salta'), 'banco e volo');
-        const capannone = html.slice(html.indexOf('data-capannone '));
-        assert.ok(html.includes('data-capannone-cordino') && capannone.includes('data-magazzino-3d'), 'il capannone è un easter egg');
+        assert.ok(!html.includes('data-capannone') && !html.includes('data-magazzino-3d'), 'niente capannone 3D');
         assert.ok(html.includes(file.startsWith('en/') ? 'Minesweeper' : 'Campo minato'));
         assert.ok(!pannello.includes('../gioco/'));
         assert.ok(!pannello.includes('term-titolo'));

@@ -1,4 +1,5 @@
-/* Presenza nel capannone (Supabase Realtime): chi è collegato e dove sta guardando, e gli inviti a Scopa.
+/* Presenza nel Magazzino (Supabase Realtime): chi è collegato, avvisi sugli amici e inviti a Scopa.
+   Il canale si chiama ancora "capannone": cambiarlo separerebbe chi ha la pagina vecchia aperta.
    Eventi della pagina: ascolta "oakvx:conto" (profilo o null) e "oakvx:posizione" ({ x }); manda "oakvx:presenti" (lista). */
 (() => {
     'use strict';

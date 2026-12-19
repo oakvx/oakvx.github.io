@@ -271,7 +271,8 @@ a:hover .freccia--giu { transform: rotate(135deg) translate(.1em, -.1em); }
 }
 .testata__nome b { font-weight: inherit; color: var(--loto-testo); }
 .testata__ruolo { display: none; }
-@media (min-width: 900px) { .testata__ruolo { display: inline; } }
+/* sotto i 960 px il ruolo va a capo e finisce addosso all'orologio */
+@media (min-width: 960px) { .testata__ruolo { display: inline; } }
 
 .testata__azioni { display: flex; align-items: center; gap: clamp(.9rem, calc(var(--u) * 2.4), 2.2rem); }
 .testata__ora { display: none; }
@@ -479,6 +480,9 @@ html.sparo-arrivo::after {
 @media (pointer: fine) and (hover: hover) {
     html.cursore-attivo, html.cursore-attivo a, html.cursore-attivo button, html.cursore-attivo [role="button"] { cursor: none; }
     html.cursore-attivo input, html.cursore-attivo textarea { cursor: text; }
+    /* un <dialog> modale sta nel top layer, sopra al cursore disegnato: finché è aperto torna quello del sistema */
+    html.cursore-attivo:has(dialog:modal), html.cursore-attivo:has(dialog:modal) :is(a, button, [role="button"]) { cursor: revert; }
+    html.cursore-attivo:has(dialog:modal) .cursore { display: none; }
     .cursore {
         display: block; position: fixed; left: 0; top: 0; z-index: 3000;
         pointer-events: none;
@@ -1156,6 +1160,15 @@ html.sparo-arrivo::after {
 .pagina.orizzontale .nastro-colonne .sezione-testa { margin-top: 0; column-span: all; max-width: 72rem; }
 .pagina.orizzontale .nastro-colonne .nastro-una { grid-template-columns: minmax(0, 1fr) !important; }
 .pagina.orizzontale .nastro-colonne .nastro-una > * { grid-column: 1 / -1 !important; grid-row: auto !important; margin-left: 0; }
+/* una griglia di schede appiattita nelle colonne diventa un blocco: lo spazio fra le schede è un margine, che
+   sparisce dove la colonna va a capo (quello di una griglia resterebbe in cima e spingerebbe la scheda oltre) */
+.pagina.orizzontale .nastro-colonne .nastro-schede { display: block !important; }
+.pagina.orizzontale .nastro-colonne .nastro-schede > * { margin-top: 0; }
+.pagina.orizzontale .nastro-colonne .nastro-schede > :not(:last-child) { margin-bottom: clamp(1.5rem, 3vh, 2.5rem); }
+/* colonne allargate perché una scheda non ci stava: la scheda dei servizi va su due lati, testo a sinistra e lista a destra */
+.pagina.orizzontale .nastro-larghe .servizio { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: clamp(1.5rem, 3vw, 2.5rem); }
+.pagina.orizzontale .nastro-larghe .servizio > :not(ul) { grid-column: 1; }
+.pagina.orizzontale .nastro-larghe .servizio > ul { grid-column: 2; grid-row: 1 / span 5; align-self: start; }
 .pagina.orizzontale .nastro-colonne img,
 .pagina.orizzontale .nastro-colonne video,
 .pagina.orizzontale .nastro-colonne canvas { max-height: 62vh; width: auto; max-width: 100%; }

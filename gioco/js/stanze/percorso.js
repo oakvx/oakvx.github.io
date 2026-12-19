@@ -1,6 +1,6 @@
 // Il percorso: un corridoio di 12 m che si cammina per 24. Due tratti impilati in altezza,
 // cuciti da un passaggio a senso unico: in fondo al primo si continua nel secondo senza
-// accorgersene. Ai lati la prima e l'ultima tappa (la scuola, UNIMORE); le altre sono nei
+// accorgersene. Ai lati la prima e le ultime tappe (la scuola, UNIMORE, TecnoFerrari); le altre sono nei
 // transiti. Nel secondo tratto, dopo la tappa, chi si gira vede una porta che prima non c'era.
 import * as THREE from 'three';
 import { posa } from '../engine/passaggi.js';
@@ -10,7 +10,8 @@ import { creaOggetti } from '../engine/oggetti.js';
 
 const Z0 = -16, Z1 = -4.3, H = 3, SALTO = 20;
 const TRATTI = 2;
-const TAPPE = [['volta', -9.5, 0], ['unimore', -12.5, 1]];
+// in ordine di tempo: la scuola nel primo tratto, l'università e il lavoro nel secondo
+const TAPPE = [['volta', -9.5, 0], ['unimore', -12.5, 1], ['tecnoferrari', -14.8, 1]];
 
 export function costruisci(m, g) {
   const mat = m.mat;

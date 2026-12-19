@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# Scarica da Poly Haven (CC0) i modelli del Magazzino 3D e li converte in GLB leggeri:
+# Scarica da Poly Haven (CC0) i modelli dell'osteria della Scopa e li converte in GLB leggeri:
 # mesh quantizzate, texture WebP a 1024 px.
 #
 #   scripts/prepara_modelli_magazzino.sh [cartella di lavoro]
-#   MODELLI="a b" USCITA=assets/magazzino/osteria scripts/prepara_modelli_magazzino.sh   (altri modelli, altra cartella)
+#   MODELLI="a b" USCITA=assets/magazzino/altro scripts/prepara_modelli_magazzino.sh   (altri modelli, altra cartella)
 #
 # Serve node e npm (installa @gltf-transform/cli e sharp nella cartella di lavoro).
 # Con GT=/percorso/di/gltf-transform si usa un'installazione già pronta.
 set -euo pipefail
 LAVORO=${1:-$(mktemp -d)}
 RADICE="$(cd "$(dirname "$0")/.." && pwd)"
-USCITA="$RADICE/${USCITA:-assets/magazzino/modelli}"
-MODELLI=${MODELLI:-"steel_frame_shelves_01 hanging_industrial_lamp hand_truck cardboard_box_01"}
+USCITA="$RADICE/${USCITA:-assets/magazzino/osteria}"
+MODELLI=${MODELLI:-"dining_table painted_wooden_chair_02 wine_barrel_01 wine_bottles_01 jug_01 brass_goblets lantern_chandelier_01"}
 mkdir -p "$LAVORO" "$USCITA"
 if [ -z "${GT:-}" ]; then
     (cd "$LAVORO" && npm init -y >/dev/null && npm install --silent @gltf-transform/cli sharp)

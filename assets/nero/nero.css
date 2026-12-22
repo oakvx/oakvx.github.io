@@ -1015,7 +1015,8 @@ html.sparo-arrivo::after {
     padding: 1.4rem 1.6rem 1.2rem;
 }
 .profilo__corpo > * { position: relative; z-index: 1; grid-column: 1; }
-.profilo__storia { position: absolute !important; left: 0; right: 0; bottom: 3.2rem; width: 100%; height: 45%; z-index: 0 !important; }
+/* accanto al pulsante, sotto i numeri: più alto o più largo passerebbe sopra ai testi */
+.profilo__storia { position: absolute !important; left: 13.5rem; bottom: 3.6rem; width: calc(100% - 13.5rem); height: 5rem; z-index: 0 !important; }
 .profilo__storia path { fill: none; stroke: var(--loto); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .7; }
 .profilo__handle { font: 900 expanded calc(1.5rem * .7)/1.1 var(--sans); display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap; }
 .profilo__numero {
@@ -1053,6 +1054,11 @@ html.sparo-arrivo::after {
     .profilo__account { grid-auto-flow: column; justify-self: end; }
     .profilo__corpo { grid-template-columns: 1fr; }
     .profilo__scelte { grid-column: 1 !important; grid-row: auto; max-width: none; margin-top: 1.6rem; }
+    /* il grafico dei follower ha una riga sua, sopra il piede: dietro ai testi passava sul pulsante */
+    .profilo__storia { position: relative !important; order: 1; left: 0; bottom: auto; width: 100%; height: 5rem; margin-top: 1.6rem; }
+    .profilo__storia:has(path[d=""]) { display: none; }
+    .profilo__scelte { order: 1; }
+    .profilo__piede { order: 2; }
 }
 
 /* ==========================================================================
@@ -2168,7 +2174,8 @@ body:has(.pagina--contatti) .colophon__testa,
 body:has(.pagina--contatti) .colophon__corpo { display: none; }
 
 /* Dati dai repository */
-.caso-repo { display: grid; gap: .7rem; margin-top: 1.6rem; max-width: 34rem; }
+/* tutta la riga della griglia del piede: senza, finiva in una colonna sola su dodici */
+.caso-repo { grid-column: 1 / -1; display: grid; gap: .7rem; margin-top: 1.6rem; max-width: 34rem; }
 .caso-repo .t-meta:first-child { display: flex; justify-content: space-between; gap: 1rem; }
 .caso-repo__barra { display: flex; height: 6px; gap: 2px; }
 .caso-repo__barra i { display: block; min-width: 2px; background: color-mix(in srgb, var(--loto) calc(100% - var(--i) * 18%), var(--grafite)); }

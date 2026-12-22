@@ -31,6 +31,8 @@
 <script src="./assets/nero/skyline-calcoli.js" defer></script>
 <script type="module" src="./assets/nero/skyline.js"></script>
 <script src="./assets/prisma/log.js" defer></script>
+<script src="./assets/magazzino/disco.js" defer></script>
+<script src="./assets/muro/adesso.js" defer></script>
 <script type="module" src="./assets/nero/cursori.js"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Gabriele Lucia (oakvx) | Developer e Graphic Designer</title>
@@ -141,6 +143,7 @@
                 <a class="muro__giu" href="#lavori"><span data-i18n="home.down">Quattro progetti</span> <span aria-hidden="true">↓</span></a>
             </div>
         </div>
+        <a class="muro__adesso" href="magazzino/" data-adesso data-listenbrainz-user="oakvx" hidden><span class="muro__adesso-che" data-adesso-ora data-i18n="home.nowPlaying" hidden>In ascolto</span><span class="muro__adesso-che" data-adesso-ultimo data-i18n="home.lastPlayed">Ultimo ascolto</span> <b data-adesso-brano></b> <span data-adesso-quando></span></a>
         <p class="muro__guida" data-muro-guida aria-hidden="true" data-i18n="home.wallHint">Tocca l’acqua</p>
     </div>
 </section>
@@ -232,39 +235,6 @@
     </ol>
 </section>
 
-<section class="sezione mestiere" id="strumenti" aria-labelledby="mestiere-titolo">
-    <header class="sezione-testa">
-        <p class="t-meta"><span data-i18n="home.skillsLabel">Mestiere</span></p>
-        <h2 class="sezione-titolo" id="mestiere-titolo" data-split data-i18n-html="home.skillsTitle">Tre cose che so fare. <em>Le altre le imparo quando servono.</em></h2>
-    </header>
-    <div class="mestiere__aree">
-        <article class="area rivela">
-            <h3 data-i18n="home.a1">Sviluppo web</h3>
-            <p data-i18n="home.a1text">Siti e applicazioni web, dal primo schizzo alla pubblicazione.</p>
-            <ul><li>HTML · CSS · JavaScript</li><li data-i18n="home.a1b">SEO e pubblicazione</li><li data-i18n="home.a1c">Pagine social aziendali</li></ul>
-            <p class="area__pratica t-meta" data-i18n="home.a1p">In pratica: siti per officine, centri estetici e utensilerie, dal 2023 al 2026.</p>
-        </article>
-        <article class="area rivela">
-            <h3 data-i18n="home.a2">Backend e dati</h3>
-            <p data-i18n="home.a2text">Server, database, automazioni. Se funziona, nessuno se ne accorge.</p>
-            <ul><li>Node.js · PHP</li><li>PostgreSQL · MySQL</li><li data-i18n="home.a2c">T-SQL su SQL Server</li></ul>
-            <p class="area__pratica t-meta" data-i18n="home.a2p">In pratica: Synk, Beautify, Format SRL.</p>
-        </article>
-        <article class="area rivela">
-            <h3 data-i18n="home.a3">Grafica e interfacce</h3>
-            <p data-i18n="home.a3text">Interfacce e contenuti per i social. Il motivo per cui il codice, poi, si guarda volentieri.</p>
-            <ul><li data-i18n="home.a3a">Contenuti per i social</li><li data-i18n="home.a3b">Progettazione di interfacce</li><li data-i18n="home.a3c">Testi animati su Canvas</li></ul>
-            <p class="area__pratica t-meta" data-i18n="home.a3p">In pratica: Brat Animator, pagine social.</p>
-        </article>
-    </div>
-    <div class="strumenti">
-        <p class="t-meta" data-i18n="home.tools">Strumenti</p>
-        <ul class="strumenti__elenco">
-            <li data-t="HTML">HTML</li><li data-t="CSS">CSS</li><li data-t="JavaScript">JavaScript</li><li data-t="Node.js">Node.js</li><li data-t="PHP">PHP</li><li data-t="PostgreSQL">PostgreSQL</li><li data-t="MySQL">MySQL</li><li data-t="T-SQL">T-SQL</li><li data-t="Git">Git</li>
-        </ul>
-    </div>
-</section>
-
 <section class="sezione cantiere" id="commit-sito" aria-labelledby="cantiere-titolo" data-commit-sito>
     <header class="sezione-testa">
         <p class="t-meta"><span data-i18n="home.siteLabel">Questo sito</span></p>
@@ -272,12 +242,12 @@
         <p class="sezione-nota rivela" data-i18n="home.siteNote">Ogni modifica salvata, giorno per giorno, presa in diretta da GitHub. Sì, certi giorni ho esagerato.</p>
     </header>
     <div class="cantiere__corpo">
-        <p class="cantiere__numero"><span data-commit-totale>634</span> <span class="t-meta" data-i18n="home.siteUnit">modifiche</span></p>
+        <p class="cantiere__numero"><span data-commit-totale>684</span> <span class="t-meta" data-i18n="home.siteUnit">modifiche</span></p>
         <dl class="cantiere__dati t-meta">
             <div><dt data-i18n="home.siteFirst">Prima modifica</dt><dd data-commit-primo>4 nov 2026</dd></div>
-            <div><dt data-i18n="home.siteDays">Giorni di lavoro</dt><dd data-commit-giorni>27</dd></div>
+            <div><dt data-i18n="home.siteDays">Giorni di lavoro</dt><dd data-commit-giorni>32</dd></div>
             <div><dt data-i18n="home.siteBest">Giorno record</dt><dd data-commit-record>206 · 27 nov 2026</dd></div>
-            <div><dt data-i18n="home.siteLast">Ultimo</dt><dd><a class="filo" href="https://github.com/oakvx/oakvx.github.io/commits" target="_blank" rel="noopener noreferrer" data-commit-ultimo>Merge pull request #74 from oakvx/prisma-elastico</a></dd></div>
+            <div><dt data-i18n="home.siteLast">Ultimo</dt><dd><a class="filo" href="https://github.com/oakvx/oakvx.github.io/commits" target="_blank" rel="noopener noreferrer" data-commit-ultimo>Laghetto: il tempo vero di Sassuolo e le briciole ai koi</a></dd></div>
             <div><dt>TikTok @oakvx.sh</dt><dd><b data-vivo="tiktok">—</b> <span data-i18n="home.liveFollowers">follower</span></dd></div>
             <div><dt data-i18n="home.liveRepos">Progetti pubblici</dt><dd data-api="repo">—</dd></div>
             <div><dt data-i18n="home.liveActivity">Ultima attività su GitHub</dt><dd data-api="attivita">—</dd></div>
@@ -285,11 +255,11 @@
         <div class="prism-log">
             <p class="t-meta prism-log__titolo">git log -5</p>
             <ol class="prism-log__elenco t-meta" data-prism-log>
-                <li><a class="prism-log__voce" href="https://github.com/oakvx/oakvx.github.io/commit/eba1933fb4a08c9d10ccaffe4a963427b7c96202" target="_blank" rel="noopener noreferrer"><code class="prism-log__sha">eba1933</code><span class="prism-log__testo">Prisma elastico: rotazione a molla e blocchi che inseguono la faccia</span><time class="prism-log__data" datetime="2026-12-17">2026-12-17</time></a></li>
-                <li><a class="prism-log__voce" href="https://github.com/oakvx/oakvx.github.io/commit/ee9a32b0462ec7cf14d06b4089debb43a28e6fe7" target="_blank" rel="noopener noreferrer"><code class="prism-log__sha">ee9a32b</code><span class="prism-log__testo">Home a prisma: sezioni come facce di un prisma che ruota scorrendo</span><time class="prism-log__data" datetime="2026-12-17">2026-12-17</time></a></li>
-                <li><a class="prism-log__voce" href="https://github.com/oakvx/oakvx.github.io/commit/e3f1f9aa82a688d24121653dfcef92061c3c3ac5" target="_blank" rel="noopener noreferrer"><code class="prism-log__sha">e3f1f9a</code><span class="prism-log__testo">Remove blocking homepage loader and defer pond initialization</span><time class="prism-log__data" datetime="2026-12-14">2026-12-14</time></a></li>
-                <li><a class="prism-log__voce" href="https://github.com/oakvx/oakvx.github.io/commit/157116045dc5fe380f52a68b87b078852ac1b607" target="_blank" rel="noopener noreferrer"><code class="prism-log__sha">1571160</code><span class="prism-log__testo">Laghetto più leggero e arbusti fioriti mossi dal vento</span><time class="prism-log__data" datetime="2026-12-13">2026-12-13</time></a></li>
-                <li><a class="prism-log__voce" href="https://github.com/oakvx/oakvx.github.io/commit/797dbc7f01799b24e26a173d3b1a77323989107f" target="_blank" rel="noopener noreferrer"><code class="prism-log__sha">797dbc7</code><span class="prism-log__testo">Chi sono senza tratto vuoto in Firefox, titoli centrati</span><time class="prism-log__data" datetime="2026-12-13">2026-12-13</time></a></li>
+                <li><a class="prism-log__voce" href="https://github.com/oakvx/oakvx.github.io/commit/20f5e5e5e37b9fee2880a714360a8c1bfd5b3fbf" target="_blank" rel="noopener noreferrer"><code class="prism-log__sha">20f5e5e</code><span class="prism-log__testo">Laghetto: il tempo vero di Sassuolo e le briciole ai koi</span><time class="prism-log__data" datetime="2026-12-22">2026-12-22</time></a></li>
+                <li><a class="prism-log__voce" href="https://github.com/oakvx/oakvx.github.io/commit/605634a8aea491e3ef900a528af3cd3526cd3665" target="_blank" rel="noopener noreferrer"><code class="prism-log__sha">605634a</code><span class="prism-log__testo">CV: TecnoFerrari, full stack developer</span><time class="prism-log__data" datetime="2026-12-22">2026-12-22</time></a></li>
+                <li><a class="prism-log__voce" href="https://github.com/oakvx/oakvx.github.io/commit/71a2a0943f43bd7c95f099bace9a99f99259b1f3" target="_blank" rel="noopener noreferrer"><code class="prism-log__sha">71a2a09</code><span class="prism-log__testo">CV: testata col laghetto, introduzione dal sito, testi asciutti, JEMORE da novembre 2026</span><time class="prism-log__data" datetime="2026-12-22">2026-12-22</time></a></li>
+                <li><a class="prism-log__voce" href="https://github.com/oakvx/oakvx.github.io/commit/babea6c2564917718ac70b50d7335a25525aa792" target="_blank" rel="noopener noreferrer"><code class="prism-log__sha">babea6c</code><span class="prism-log__testo">CV: ruolo in JEMORE, ricerca e sviluppo in TecnoFerrari, demo Spinotto Felice</span><time class="prism-log__data" datetime="2026-12-22">2026-12-22</time></a></li>
+                <li><a class="prism-log__voce" href="https://github.com/oakvx/oakvx.github.io/commit/5120760a05bfc9dd557f99399e06eac75ca98026" target="_blank" rel="noopener noreferrer"><code class="prism-log__sha">5120760</code><span class="prism-log__testo">CV: frase su Beautify più chiara, rotte di yag corrette in inglese</span><time class="prism-log__data" datetime="2026-12-22">2026-12-22</time></a></li>
             </ol>
         </div>
         <div class="cantiere__grafico" data-commit-grafico role="img" aria-label="Modifiche per giorno" data-i18n-aria="home.siteChartAria"></div>
@@ -297,7 +267,7 @@
         <p class="cantiere__asse t-meta" aria-hidden="true"><span data-commit-da>4 nov 2026</span><span data-i18n="home.siteToday">oggi</span></p>
         <p class="cantiere__stato t-meta" data-commit-stato aria-live="polite"></p>
     </div>
-    <script type="application/json" id="commit-sito-dati">{"totale": 634, "giorni": {"2026-11-04": 1, "2026-11-07": 6, "2026-11-09": 1, "2026-11-19": 2, "2026-11-21": 20, "2026-11-26": 57, "2026-11-27": 206, "2026-11-28": 14, "2026-11-29": 15, "2026-11-30": 40, "2026-12-01": 4, "2026-12-02": 17, "2026-12-03": 63, "2026-12-04": 8, "2026-12-05": 24, "2026-12-06": 29, "2026-12-07": 2, "2026-12-08": 52, "2026-12-09": 7, "2026-12-10": 12, "2026-12-11": 18, "2026-12-12": 2, "2026-12-13": 24, "2026-12-14": 3, "2026-12-15": 1, "2026-12-16": 2, "2026-12-17": 4}, "ultimo": "Merge pull request #74 from oakvx/prisma-elastico"}</script>
+    <script type="application/json" id="commit-sito-dati">{"totale": 684, "giorni": {"2026-11-04": 1, "2026-11-07": 6, "2026-11-09": 1, "2026-11-19": 2, "2026-11-21": 20, "2026-11-26": 57, "2026-11-27": 206, "2026-11-28": 14, "2026-11-29": 15, "2026-11-30": 40, "2026-12-01": 4, "2026-12-02": 17, "2026-12-03": 63, "2026-12-04": 8, "2026-12-05": 24, "2026-12-06": 29, "2026-12-07": 2, "2026-12-08": 52, "2026-12-09": 7, "2026-12-10": 12, "2026-12-11": 18, "2026-12-12": 2, "2026-12-13": 24, "2026-12-14": 3, "2026-12-15": 1, "2026-12-16": 2, "2026-12-17": 11, "2026-12-18": 4, "2026-12-19": 19, "2026-12-20": 8, "2026-12-21": 3, "2026-12-22": 9}, "ultimo": "Laghetto: il tempo vero di Sassuolo e le briciole ai koi"}</script>
 </section>
 
 </main>

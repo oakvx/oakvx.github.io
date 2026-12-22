@@ -156,7 +156,7 @@ html.calm .lago__luci { display: none; }
 /* le scritte piccole che stanno sull'acqua senza pannello: un ritaglio d'inchiostro sotto */
 .con-lago :is(.chi-apertura, .caso-apertura, .fo-apertura, .crediti-apertura, .vuoto) > .t-meta > span,
 .con-lago :is(.caso-apertura__meta, .caso-apertura__piede) > *,
-.con-lago .muro__sopra, .con-lago .muro__guida, .con-lago .testata__ora, .con-lago .muro__giu {
+.con-lago .muro__sopra, .con-lago .muro__guida, .con-lago .muro__adesso, .con-lago .testata__ora, .con-lago .muro__giu {
     background: rgb(4 13 15 / .8);
     padding: .22em .55em;
     border-radius: 2px;

@@ -109,14 +109,6 @@ html:not(.prism-on) :is(.prism-pista, .prism-palco, .prism-solido, .prism-faccia
 .prism-on .tappe .tappa__nome { grid-column: 6 / span 4; font-size: clamp(1.05rem, min(calc(var(--u) * 2.2), 3.4vh), 2.1rem); }
 .prism-on .tappe .tappa__nota { grid-column: 10 / span 3; }
 
-/* ---------- Mestiere: tre colonne alla pari, strumenti in fondo ---------- */
-.prism-on .prism-faccia > .mestiere { display: flex; flex-direction: column; justify-content: center; }
-.prism-on .mestiere .area { margin-top: 0; gap: clamp(.6rem, 1.6vh, 1.2rem); padding-top: clamp(.8rem, 1.8vh, 1.4rem); }
-.prism-on .mestiere .mestiere__aree { row-gap: 1.5rem; }
-.prism-on .mestiere .area__pratica { padding-top: clamp(.5rem, 1.4vh, 1rem); }
-.prism-on .mestiere .strumenti { margin-top: clamp(1.4rem, 4.5vh, 3.6rem); row-gap: .6rem; }
-.prism-on .mestiere .strumenti__elenco li { font-size: clamp(1.4rem, min(calc(var(--u) * 3.4), 5vh), 3.4rem); }
-
 /* ---------- Questo sito: numero, dati e ultimi commit; il grafico sotto ---------- */
 .prism-on .prism-faccia > .cantiere { display: flex; flex-direction: column; justify-content: center; }
 .prism-on .cantiere .cantiere__corpo { row-gap: clamp(.8rem, 2.4vh, 1.8rem); align-items: start; }

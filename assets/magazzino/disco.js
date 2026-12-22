@@ -188,7 +188,7 @@
     }
 
     const OAKVX = window.OAKVX || (window.OAKVX = {});
-    OAKVX.disco = { urlAscolti, urlInCorso, leggiAscolti, daRipiego, quandoFa, poseDisco, avvia };
+    OAKVX.disco = { urlAscolti, urlInCorso, leggiAscolti, daRipiego, quandoFa, poseDisco, prendi, avvia };
 
     const doc = window.document;
     if (doc && doc.querySelector) {

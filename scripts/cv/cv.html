@@ -4,271 +4,278 @@
 <meta charset="utf-8">
 <title>Gabriele Lucia (oakvx) — Curriculum</title>
 <!-- Sorgente del CV. Il PDF in assets/cv/ si rigenera con: node scripts/cv/genera_cv.cjs
-     Contiene solo informazioni già pubblicate sul sito o confermate per il CV. Pagina 1 in italiano, pagina 2 in inglese. -->
+     Contiene solo informazioni già pubblicate sul sito o confermate per il CV. Pagina 1 in italiano, pagina 2 in inglese.
+     laghetto.jpg è un fotogramma della scena in assets/lago/. -->
 <style>
 @font-face { font-family: "Nero Sans"; src: url('../../assets/nero/fonts/archivo.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; }
 
 @page { size: A4; margin: 0; }
-:root { --nero: #050505; --testo: #292929; --tenue: #5c5b58; --linea: #d9d6cf; --loto: #EE6B9B; --loto-scuro: #A3325F; }
+/* Colori del sito: china, carta e i due rosa delle ninfee (quello scuro per il testo su bianco) */
+:root { --china: #0B1A1C; --testo: #26343a; --tenue: #56636a; --carta: #F2EEE4; --linea: #cfd6d6; --loto: #EE6B9B; --loto-carta: #A8325E; }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: #e8e6e1; }
-body { font: 400 9.3pt/1.42 "Nero Sans", "Helvetica Neue", Arial, sans-serif; font-variant-ligatures: none; color: var(--testo); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font: 400 9.8pt/1.45 "Nero Sans", "Helvetica Neue", Arial, sans-serif; font-variant-ligatures: none; color: var(--testo); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 p, h1, h2, h3, ul, dl, dd { margin: 0; padding: 0; }
 ul { list-style: none; }
 a { color: inherit; text-decoration: none; }
-b { font-weight: 650; color: var(--nero); }
 
-.foglio { width: 210mm; height: 297mm; margin: 0 auto 8mm; padding: 13mm 16mm 11mm; background: #fff; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; break-after: page; }
+.foglio { width: 210mm; height: 297mm; margin: 0 auto 8mm; background: #fff; overflow: hidden; display: grid; grid-template-rows: 46mm 1fr; break-after: page; }
 .foglio:last-child { break-after: auto; margin-bottom: 0; }
 @media print { html, body { background: #fff; } .foglio { margin: 0; } }
 
-/* Testa */
-h1 { font-weight: 900; font-stretch: 125%; font-size: 31pt; line-height: 1; letter-spacing: -.035em; color: var(--nero); }
+/* Testata: il laghetto della home */
+.testa { padding: 0 17mm; display: flex; flex-direction: column; justify-content: center; background: var(--china) url('laghetto.jpg') center / cover; color: var(--carta); }
+h1 { font-weight: 900; font-stretch: 125%; font-size: 30pt; line-height: 1; letter-spacing: -.035em; }
 h1 i { display: inline-block; width: .2em; height: .2em; margin-left: .07em; background: var(--loto); }
-.ruolo { margin-top: 2.2mm; font-weight: 600; font-size: 12pt; line-height: 1.3; color: var(--loto-scuro); }
-.contatti { display: flex; flex-wrap: wrap; column-gap: 6mm; margin-top: 2.2mm; font-size: 9pt; color: var(--nero); }
-.profilo { margin-top: 3.4mm; font-size: 10.6pt; line-height: 1.42; color: var(--nero); }
+.ruolo { margin-top: 2.6mm; font-weight: 600; font-size: 12pt; line-height: 1.3; }
+.contatti { display: grid; grid-template-columns: max-content max-content; gap: .8mm 8mm; margin-top: 4mm; font-size: 9pt; line-height: 1.4; }
 
-/* Sezioni: etichette e date nel margine, testo a destra */
-.sezione { border-top: 1.1pt solid var(--nero); padding-top: 2.4mm; }
-h2 { margin-bottom: 2mm; font-weight: 850; font-stretch: 125%; font-size: 10.5pt; line-height: 1.2; color: var(--nero); }
-.voce { display: grid; grid-template-columns: 36mm 1fr; column-gap: 5mm; }
-.voce + .voce { margin-top: 2.3mm; }
-.lato { font-size: 8.4pt; line-height: 1.5; color: var(--tenue); }
-.voce h3 { font-weight: 700; font-size: 10pt; line-height: 1.3; color: var(--nero); }
-.voce h3 small { font-weight: 400; font-size: inherit; color: var(--testo); }
-.competenze .voce + .voce { margin-top: .9mm; }
-.competenze dt { font-weight: 650; font-size: 9.3pt; line-height: 1.42; color: var(--nero); }
+.corpo { padding: 9mm 17mm 11mm; display: flex; flex-direction: column; justify-content: space-between; }
+.intro { font-size: 11pt; line-height: 1.5; color: var(--china); }
+
+.sezione { border-top: .8pt solid var(--china); padding-top: 3mm; }
+h2 { margin-bottom: 2.6mm; font-weight: 850; font-stretch: 125%; font-size: 11pt; line-height: 1.2; color: var(--loto-carta); }
+.voce { display: grid; grid-template-columns: 38mm 1fr; column-gap: 5mm; }
+.voce + .voce { margin-top: 2.6mm; }
+.lato { font-size: 8.8pt; line-height: 1.6; color: var(--tenue); }
+.voce h3, dt { font-weight: 700; font-size: 10pt; line-height: 1.4; color: var(--china); }
+.voce h3 small { font-weight: 400; font-size: inherit; }
+dl .voce + .voce { margin-top: .8mm; }
+dt { font-size: 9.8pt; line-height: 1.45; }
 </style>
 </head>
 <body>
 
 <!-- ================================ ITALIANO ================================ -->
 <section class="foglio" lang="it">
-    <header>
+    <header class="testa">
         <h1>Gabriele Lucia<i></i></h1>
         <p class="ruolo">Sviluppatore software e graphic designer</p>
         <ul class="contatti">
             <li><a href="mailto:gabrielelucia07@gmail.com">gabrielelucia07@gmail.com</a></li>
             <li><a href="https://oakvx.github.io/">oakvx.github.io</a></li>
-            <li><a href="https://github.com/oakvx">github.com/oakvx</a></li>
             <li>Sassuolo (MO), Italia</li>
+            <li><a href="https://github.com/oakvx">github.com/oakvx</a></li>
         </ul>
-        <p class="profilo">Sviluppo componenti in C# e Blazor in TecnoFerrari e studio Ingegneria Informatica a UNIMORE. Dal 2023 al 2026 ho fatto siti per attività locali. Nei miei progetti seguo tutto il percorso, dal database all’installer.</p>
     </header>
 
-    <section class="sezione">
-        <h2>Esperienza</h2>
-        <div class="voce">
-            <p class="lato">dic 2026 – oggi<br>Fiorano Modenese</p>
-            <div>
-                <h3>Sviluppatore software <small>· TecnoFerrari</small></h3>
-                <p>Componenti Blazor in C# su .NET. Ora lavoro a un progetto di ricerca e sviluppo.</p>
-            </div>
-        </div>
-        <div class="voce">
-            <p class="lato">ago – set 2026<br>Sassuolo</p>
-            <div>
-                <h3>Apprendista software e automazione <small>· Format SRL</small></h3>
-                <p>Script T-SQL su Microsoft SQL Server per backup, gestione e archiviazione dei dati. Supporto alla programmazione PLC e allo sviluppo di software per sistemi industriali.</p>
-            </div>
-        </div>
-        <div class="voce">
-            <p class="lato">set 2023 – giu 2026<br>Sassuolo e Scandiano</p>
-            <div>
-                <h3>Sviluppatore web e consulente SEO <small>· freelance</small></h3>
-                <p>Siti per officine, centri estetici e utensilerie: interfaccia, pubblicazione, indicizzazione su Google e pagine social aziendali. Demo pubblica: <a href="https://oakvx.github.io/autoOfficina/"><b>Spinotto Felice</b></a>.</p>
-            </div>
-        </div>
-        <div class="voce">
-            <p class="lato">mag – giu 2025<br>Siviglia, Spagna</p>
-            <div>
-                <h3>Supporto IT e attività didattiche <small>· Starbotica, Erasmus+</small></h3>
-                <p>Assistenza su ambienti Windows, account Active Directory, reti locali e periferiche. Documentazione tecnica e lavoro quotidiano in inglese e spagnolo.</p>
-            </div>
-        </div>
-    </section>
+    <div class="corpo">
+        <p class="intro">Ho iniziato alle elementari con Scratch e non ho più smesso. Oggi sviluppo in C# e Blazor in TecnoFerrari e studio Ingegneria Informatica a UNIMORE. La parte che preferisco è capire perché una cosa non va, sistemarla e vederla funzionare.</p>
 
-    <section class="sezione">
-        <h2>Progetti</h2>
-        <div class="voce">
-            <p class="lato">Node.js, PHP,<br>PostgreSQL, Docker</p>
-            <div>
-                <h3><a href="https://oakvx.github.io/projects/synk/">Synk</a> <small>· prenotazioni per saloni via WhatsApp, release candidate</small></h3>
-                <p>Un vincolo del database impedisce due appuntamenti sovrapposti; se Google Calendar non risponde, le modifiche restano in coda. Circa 30.000 righe, gira sul PC del salone.</p>
+        <section class="sezione">
+            <h2>Esperienza</h2>
+            <div class="voce">
+                <p class="lato">dic 2026 – oggi</p>
+                <div>
+                    <h3>Sviluppatore software<small>, TecnoFerrari, Fiorano Modenese</small></h3>
+                    <p>Sviluppo componenti Blazor in C#. Ora lavoro a un progetto di ricerca e sviluppo.</p>
+                </div>
             </div>
-        </div>
-        <div class="voce">
-            <p class="lato">Python, FastAPI,<br>React, Tauri</p>
-            <div>
-                <h3><a href="https://oakvx.github.io/projects/piko/">piko</a> <small>· agente AI locale per Windows, alpha</small></h3>
-                <p>Legge la finestra attiva, propone un piano con un modello locale e agisce solo dopo l’approvazione. Ogni push produce un installer, provato su Windows prima della prerelease.</p>
+            <div class="voce">
+                <p class="lato">nov 2026 – oggi</p>
+                <div>
+                    <h3>Web developer, area IT<small>, JEMORE, junior enterprise di Modena e Reggio Emilia</small></h3>
+                </div>
             </div>
-        </div>
-        <div class="voce">
-            <p class="lato">C17, React,<br>TypeScript</p>
-            <div>
-                <h3><a href="https://oakvx.github.io/projects/yag/">yag</a> <small>· gateway per modelli AI, sperimentale</small></h3>
-                <p>Traduce fra le API di OpenAI e Anthropic, con streaming, chiavi revocabili e fino a 16 rotte aggiuntive. Test, CodeQL e installer per Windows, macOS e Linux in GitHub Actions.</p>
+            <div class="voce">
+                <p class="lato">ago – set 2026</p>
+                <div>
+                    <h3>Apprendista software e automazione<small>, Format SRL, Sassuolo</small></h3>
+                    <p>Script T-SQL per backup e archivi su SQL Server, supporto alla programmazione PLC.</p>
+                </div>
             </div>
-        </div>
-        <div class="voce">
-            <p class="lato">JavaScript, Canvas,<br>WebCodecs</p>
-            <div>
-                <h3><a href="https://oakvx.github.io/projects/brat-animator/">Brat Animator</a> <small>· editor di lyric video, versione 5</small></h3>
-                <p>Sincronizza i testi con la musica ed esporta MP4 e WebM nel browser, senza server.</p>
+            <div class="voce">
+                <p class="lato">set 2023 – giu 2026</p>
+                <div>
+                    <h3>Sviluppatore web freelance<small>, Sassuolo e Scandiano</small></h3>
+                    <p>Una decina di siti per officine, centri estetici e utensilerie, dalla grafica alla pubblicazione e all’indicizzazione su Google. Una demo è online: <a href="https://oakvx.github.io/autoOfficina/"><u>Spinotto Felice</u></a>.</p>
+                </div>
             </div>
-        </div>
-    </section>
+            <div class="voce">
+                <p class="lato">mag – giu 2025</p>
+                <div>
+                    <h3>Supporto IT<small>, Starbotica, Siviglia (Erasmus+)</small></h3>
+                    <p>Assistenza su Windows, Active Directory, reti e periferiche, in inglese e spagnolo.</p>
+                </div>
+            </div>
+        </section>
 
-    <section class="sezione">
-        <h2>Formazione e associazioni</h2>
-        <div class="voce">
-            <p class="lato">2026 – oggi, Modena</p>
-            <div>
-                <h3>Ingegneria Informatica <small>· Università di Modena e Reggio Emilia</small></h3>
+        <section class="sezione">
+            <h2>Progetti personali</h2>
+            <div class="voce">
+                <p class="lato">Node.js, PHP, PostgreSQL</p>
+                <div>
+                    <h3><a href="https://oakvx.github.io/projects/synk/">Synk</a></h3>
+                    <p>Prenotazioni per saloni via WhatsApp, collegate a Google Calendar. Release candidate.</p>
+                </div>
             </div>
-        </div>
-        <div class="voce">
-            <p class="lato">junior enterprise</p>
-            <div>
-                <h3>Web developer, area IT <small>· JEMORE</small></h3>
+            <div class="voce">
+                <p class="lato">Python, React, Tauri</p>
+                <div>
+                    <h3><a href="https://oakvx.github.io/projects/piko/">piko</a></h3>
+                    <p>Agente per Windows con un modello AI locale: chiede conferma prima di agire. Alpha.</p>
+                </div>
             </div>
-        </div>
-        <div class="voce">
-            <p class="lato">2021 – 2026<br>Sassuolo</p>
-            <div>
-                <h3>Diploma in Informatica e Telecomunicazioni <small>· IIS A. Volta</small></h3>
-                <p>Progetto di diploma: <a href="https://oakvx.github.io/projects/beautify/"><b>Beautify</b></a>, gestionale multisalone in PHP e MySQL. Mi sono occupato di database e backend.</p>
+            <div class="voce">
+                <p class="lato">C, React, TypeScript</p>
+                <div>
+                    <h3><a href="https://oakvx.github.io/projects/yag/">yag</a></h3>
+                    <p>Gateway che fa parlare fra loro le API di OpenAI e Anthropic. Sperimentale.</p>
+                </div>
             </div>
-        </div>
-    </section>
+            <div class="voce">
+                <p class="lato">JavaScript, Canvas</p>
+                <div>
+                    <h3><a href="https://oakvx.github.io/projects/brat-animator/">Brat Animator</a></h3>
+                    <p>Editor di video con testi a tempo di musica, tutto nel browser.</p>
+                </div>
+            </div>
+        </section>
 
-    <section class="sezione competenze">
-        <h2>Competenze e lingue</h2>
-        <dl>
-            <div class="voce"><dt>Linguaggi</dt><dd>C#, JavaScript, TypeScript, Python, PHP, C, SQL</dd></div>
-            <div class="voce"><dt>Web</dt><dd>.NET, Blazor, React, Node.js, FastAPI, HTML, CSS, SEO</dd></div>
-            <div class="voce"><dt>Database</dt><dd>PostgreSQL, Microsoft SQL Server (T-SQL), MySQL, SQLite</dd></div>
-            <div class="voce"><dt>Strumenti e sistemi</dt><dd>Git, GitHub Actions, Docker, Playwright, Windows, Active Directory</dd></div>
-            <div class="voce"><dt>Grafica</dt><dd>Interfacce, loghi, contenuti per i social</dd></div>
-            <div class="voce"><dt>Lingue</dt><dd>Italiano madrelingua, inglese C1, spagnolo B1, greco B1, cinese A2</dd></div>
-        </dl>
-    </section>
+        <section class="sezione">
+            <h2>Formazione</h2>
+            <div class="voce">
+                <p class="lato">2026 – oggi</p>
+                <div>
+                    <h3>Ingegneria Informatica<small>, Università di Modena e Reggio Emilia</small></h3>
+                </div>
+            </div>
+            <div class="voce">
+                <p class="lato">2021 – 2026</p>
+                <div>
+                    <h3>Diploma in Informatica e Telecomunicazioni<small>, IIS A. Volta, Sassuolo</small></h3>
+                    <p>Progetto di diploma: <a href="https://oakvx.github.io/projects/beautify/"><u>Beautify</u></a>, un gestionale per saloni in PHP e MySQL.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="sezione">
+            <h2>Competenze</h2>
+            <dl>
+                <div class="voce"><dt>Sviluppo</dt><dd>C#, .NET, Blazor, JavaScript, TypeScript, React, Node.js, PHP, Python, C</dd></div>
+                <div class="voce"><dt>Database</dt><dd>SQL Server, PostgreSQL, MySQL, SQLite</dd></div>
+                <div class="voce"><dt>Strumenti</dt><dd>Git, GitHub Actions, Docker, Playwright, Active Directory</dd></div>
+                <div class="voce"><dt>Grafica</dt><dd>Interfacce, loghi, contenuti per i social</dd></div>
+                <div class="voce"><dt>Lingue</dt><dd>Italiano madrelingua, inglese C1, spagnolo B1, greco B1, cinese A2</dd></div>
+            </dl>
+        </section>
+    </div>
 </section>
 
 <!-- ================================ ENGLISH ================================ -->
 <section class="foglio" lang="en">
-    <header>
+    <header class="testa">
         <h1>Gabriele Lucia<i></i></h1>
         <p class="ruolo">Software developer and graphic designer</p>
         <ul class="contatti">
             <li><a href="mailto:gabrielelucia07@gmail.com">gabrielelucia07@gmail.com</a></li>
             <li><a href="https://oakvx.github.io/en/">oakvx.github.io</a></li>
-            <li><a href="https://github.com/oakvx">github.com/oakvx</a></li>
             <li>Sassuolo (Modena), Italy</li>
+            <li><a href="https://github.com/oakvx">github.com/oakvx</a></li>
         </ul>
-        <p class="profilo">I build C# and Blazor components at TecnoFerrari and study Computer Engineering at UNIMORE. From 2023 to 2026 I made websites for local businesses. My own projects go from database to installer.</p>
     </header>
 
-    <section class="sezione">
-        <h2>Experience</h2>
-        <div class="voce">
-            <p class="lato">Dec 2026 – today<br>Fiorano Modenese</p>
-            <div>
-                <h3>Software developer <small>· TecnoFerrari</small></h3>
-                <p>Blazor components in C# on .NET. Currently working on an R&amp;D project.</p>
-            </div>
-        </div>
-        <div class="voce">
-            <p class="lato">Aug – Sep 2026<br>Sassuolo</p>
-            <div>
-                <h3>Software and automation apprentice <small>· Format SRL</small></h3>
-                <p>Wrote T-SQL scripts on Microsoft SQL Server for data backup, management and archiving. Supported PLC programming and software development for industrial systems.</p>
-            </div>
-        </div>
-        <div class="voce">
-            <p class="lato">Sep 2023 – Jun 2026<br>Sassuolo and Scandiano</p>
-            <div>
-                <h3>Web developer and SEO consultant <small>· freelance</small></h3>
-                <p>Websites for garages, beauty salons and tool shops: interface, publishing, Google indexing and business social media pages. Public demo: <a href="https://oakvx.github.io/autoOfficina/"><b>Spinotto Felice</b></a>.</p>
-            </div>
-        </div>
-        <div class="voce">
-            <p class="lato">May – Jun 2025<br>Seville, Spain</p>
-            <div>
-                <h3>IT support and teaching activities <small>· Starbotica, Erasmus+</small></h3>
-                <p>Supported Windows environments, Active Directory accounts, local networks and peripherals. Wrote technical documentation and worked daily in English and Spanish.</p>
-            </div>
-        </div>
-    </section>
+    <div class="corpo">
+        <p class="intro">I started with Scratch in primary school and never stopped. Today I develop in C# and Blazor at TecnoFerrari and study Computer Engineering at UNIMORE. My favourite part is working out why something is broken, fixing it and watching it run.</p>
 
-    <section class="sezione">
-        <h2>Projects</h2>
-        <div class="voce">
-            <p class="lato">Node.js, PHP,<br>PostgreSQL, Docker</p>
-            <div>
-                <h3><a href="https://oakvx.github.io/en/projects/synk/">Synk</a> <small>· salon bookings over WhatsApp, release candidate</small></h3>
-                <p>A database constraint makes overlapping appointments impossible; if Google Calendar is down, changes stay queued and sync later. Some 30,000 lines, built to run on a salon’s PC.</p>
+        <section class="sezione">
+            <h2>Experience</h2>
+            <div class="voce">
+                <p class="lato">Dec 2026 – today</p>
+                <div>
+                    <h3>Software developer<small>, TecnoFerrari, Fiorano Modenese</small></h3>
+                    <p>I develop Blazor components in C#. I am currently working on an R&amp;D project.</p>
+                </div>
             </div>
-        </div>
-        <div class="voce">
-            <p class="lato">Python, FastAPI,<br>React, Tauri</p>
-            <div>
-                <h3><a href="https://oakvx.github.io/en/projects/piko/">piko</a> <small>· local AI agent for Windows, alpha</small></h3>
-                <p>Reads the active window, proposes a plan using a local model and acts only after approval. Every push builds an installer, tested on Windows before each prerelease.</p>
+            <div class="voce">
+                <p class="lato">Nov 2026 – today</p>
+                <div>
+                    <h3>Web developer, IT area<small>, JEMORE, junior enterprise of Modena and Reggio Emilia</small></h3>
+                </div>
             </div>
-        </div>
-        <div class="voce">
-            <p class="lato">C17, React,<br>TypeScript</p>
-            <div>
-                <h3><a href="https://oakvx.github.io/en/projects/yag/">yag</a> <small>· gateway for AI models, experimental</small></h3>
-                <p>Translates between the OpenAI and Anthropic APIs, with streaming, revocable keys and up to 16 extra routes. CI with tests, CodeQL and installers for Windows, macOS and Linux.</p>
+            <div class="voce">
+                <p class="lato">Aug – Sep 2026</p>
+                <div>
+                    <h3>Software and automation apprentice<small>, Format SRL, Sassuolo</small></h3>
+                    <p>T-SQL scripts for backups and archives on SQL Server, support with PLC programming.</p>
+                </div>
             </div>
-        </div>
-        <div class="voce">
-            <p class="lato">JavaScript, Canvas,<br>WebCodecs</p>
-            <div>
-                <h3><a href="https://oakvx.github.io/en/projects/brat-animator/">Brat Animator</a> <small>· lyric video editor, version 5</small></h3>
-                <p>Syncs lyrics to music and exports MP4 and WebM directly in the browser, with no server.</p>
+            <div class="voce">
+                <p class="lato">Sep 2023 – Jun 2026</p>
+                <div>
+                    <h3>Freelance web developer<small>, Sassuolo and Scandiano</small></h3>
+                    <p>About ten websites for garages, beauty salons and tool shops, from design to publishing and Google indexing. One demo is online: <a href="https://oakvx.github.io/autoOfficina/"><u>Spinotto Felice</u></a>.</p>
+                </div>
             </div>
-        </div>
-    </section>
+            <div class="voce">
+                <p class="lato">May – Jun 2025</p>
+                <div>
+                    <h3>IT support<small>, Starbotica, Seville (Erasmus+)</small></h3>
+                    <p>Windows, Active Directory, networks and peripherals, in English and Spanish.</p>
+                </div>
+            </div>
+        </section>
 
-    <section class="sezione">
-        <h2>Education and associations</h2>
-        <div class="voce">
-            <p class="lato">2026 – today, Modena</p>
-            <div>
-                <h3>Computer Engineering <small>· University of Modena and Reggio Emilia</small></h3>
+        <section class="sezione">
+            <h2>Personal projects</h2>
+            <div class="voce">
+                <p class="lato">Node.js, PHP, PostgreSQL</p>
+                <div>
+                    <h3><a href="https://oakvx.github.io/en/projects/synk/">Synk</a></h3>
+                    <p>Salon bookings over WhatsApp, linked to Google Calendar. Release candidate.</p>
+                </div>
             </div>
-        </div>
-        <div class="voce">
-            <p class="lato">junior enterprise</p>
-            <div>
-                <h3>Web developer, IT area <small>· JEMORE</small></h3>
+            <div class="voce">
+                <p class="lato">Python, React, Tauri</p>
+                <div>
+                    <h3><a href="https://oakvx.github.io/en/projects/piko/">piko</a></h3>
+                    <p>Windows agent with a local AI model: it asks for confirmation before acting. Alpha.</p>
+                </div>
             </div>
-        </div>
-        <div class="voce">
-            <p class="lato">2021 – 2026<br>Sassuolo</p>
-            <div>
-                <h3>Diploma in Computer Science and Telecommunications <small>· IIS A. Volta</small></h3>
-                <p>Diploma project: <a href="https://oakvx.github.io/en/projects/beautify/"><b>Beautify</b></a>, a management system for multiple salons in PHP and MySQL. I was responsible for the database and backend.</p>
+            <div class="voce">
+                <p class="lato">C, React, TypeScript</p>
+                <div>
+                    <h3><a href="https://oakvx.github.io/en/projects/yag/">yag</a></h3>
+                    <p>Gateway that translates between the OpenAI and Anthropic APIs. Experimental.</p>
+                </div>
             </div>
-        </div>
-    </section>
+            <div class="voce">
+                <p class="lato">JavaScript, Canvas</p>
+                <div>
+                    <h3><a href="https://oakvx.github.io/en/projects/brat-animator/">Brat Animator</a></h3>
+                    <p>Video editor for lyrics timed to music, entirely in the browser.</p>
+                </div>
+            </div>
+        </section>
 
-    <section class="sezione competenze">
-        <h2>Skills and languages</h2>
-        <dl>
-            <div class="voce"><dt>Languages</dt><dd>C#, JavaScript, TypeScript, Python, PHP, C, SQL</dd></div>
-            <div class="voce"><dt>Web</dt><dd>.NET, Blazor, React, Node.js, FastAPI, HTML, CSS, SEO</dd></div>
-            <div class="voce"><dt>Databases</dt><dd>PostgreSQL, Microsoft SQL Server (T-SQL), MySQL, SQLite</dd></div>
-            <div class="voce"><dt>Tools and systems</dt><dd>Git, GitHub Actions, Docker, Playwright, Windows, Active Directory</dd></div>
-            <div class="voce"><dt>Graphics</dt><dd>Interfaces, logos, social media content</dd></div>
-            <div class="voce"><dt>Spoken languages</dt><dd>Italian (native), English C1, Spanish B1, Greek B1, Chinese A2</dd></div>
-        </dl>
-    </section>
+        <section class="sezione">
+            <h2>Education</h2>
+            <div class="voce">
+                <p class="lato">2026 – today</p>
+                <div>
+                    <h3>Computer Engineering<small>, University of Modena and Reggio Emilia</small></h3>
+                </div>
+            </div>
+            <div class="voce">
+                <p class="lato">2021 – 2026</p>
+                <div>
+                    <h3>Diploma in Computer Science and Telecommunications<small>, IIS A. Volta, Sassuolo</small></h3>
+                    <p>Diploma project: <a href="https://oakvx.github.io/en/projects/beautify/"><u>Beautify</u></a>, management software for salons in PHP and MySQL.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="sezione">
+            <h2>Skills</h2>
+            <dl>
+                <div class="voce"><dt>Development</dt><dd>C#, .NET, Blazor, JavaScript, TypeScript, React, Node.js, PHP, Python, C</dd></div>
+                <div class="voce"><dt>Databases</dt><dd>SQL Server, PostgreSQL, MySQL, SQLite</dd></div>
+                <div class="voce"><dt>Tools</dt><dd>Git, GitHub Actions, Docker, Playwright, Active Directory</dd></div>
+                <div class="voce"><dt>Graphics</dt><dd>Interfaces, logos, social media content</dd></div>
+                <div class="voce"><dt>Languages</dt><dd>Italian (native), English C1, Spanish B1, Greek B1, Chinese A2</dd></div>
+            </dl>
+        </section>
+    </div>
 </section>
 
 </body>

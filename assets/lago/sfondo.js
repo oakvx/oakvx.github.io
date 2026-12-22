@@ -6,6 +6,8 @@
    nelle altre pagine resta scuro. Sotto il velo bastano 30 fotogrammi, meno risoluzione e niente riflessi a specchio.
 
    La luce segue l'ora di Sassuolo (giorno.js); ?ora=19:30 nell'indirizzo la fissa, per provarla.
+   Sopra ci va il tempo che fa lì (meteo.js): il codice lo chiede già nero.js per la testata, qui si
+   ascolta soltanto; ?meteo=pioggia (sereno, nuvole, nebbia, pioviggine, pioggia, temporale, neve) lo fissa.
    Le lucciole stanno nel laghetto ma si ridisegnano anche sopra il velo (.lago__luci): così i
    bagliori filtrano attraverso le parti scure della pagina, sempre sotto ai testi.
    Cambiando pagina il laghetto non riparte da capo: prima dello sparo si salvano posizioni e una
@@ -14,6 +16,7 @@
    Movimento ridotto: una foto ferma. Senza WebGL o per i crawler: il nero di sempre. */
 import { mount } from './lago.js';
 import { leggiOra, minutiASassuolo } from './giorno.js';
+import { leggiMeteo, tempoDaCodice } from './meteo.js';
 
 const root = document.documentElement;
 const calm = () => root.classList.contains('calm');
@@ -33,6 +36,12 @@ function webgl() {
 function oraFissata() {
     try { return leggiOra(new URLSearchParams(location.search).get('ora')); } catch { return null; }
 }
+
+/* il tempo scritto nell'indirizzo, se c'è */
+function meteoFissato() {
+    try { return leggiMeteo(new URLSearchParams(location.search).get('meteo')); } catch { return null; }
+}
+const meteoDaPagina = () => tempoDaCodice(root.dataset.meteo);
 
 /* i testi visibili, in pixel dello schermo: le lucciole in volo cercano di non passarci sopra */
 const TESTI = 'h1, h2, h3, h4, p, li, dt, dd, blockquote, figcaption, label, .t-meta, .prossimo';
@@ -84,7 +93,7 @@ export function sfondo({ home = false, onReady } = {}) {
     }
     document.body.prepend(strato);
 
-    const fissata = oraFissata();
+    const fissata = oraFissata(), tempoFisso = meteoFissato();
     let veloOra = home ? 0 : 0.8;
     let ctl;
     const luciCtx = luci.getContext('2d');
@@ -133,6 +142,7 @@ export function sfondo({ home = false, onReady } = {}) {
             maxDpr: home ? (telefono ? 1.5 : 1.75) : 1.25,
             simRis: home ? 384 : 256,
             minuti: fissata ?? minutiASassuolo(),
+            meteo: tempoFisso ?? meteoDaPagina(),
             zoneTesto,
             dopoDisegno: ridisegnaLuci,
             onReady: () => {
@@ -163,6 +173,9 @@ export function sfondo({ home = false, onReady } = {}) {
             root.dataset.momento = ctl.momento;
         }, 30000);
     }
+
+    // nero.js avvisa quando sa che tempo fa (o quando è cambiato)
+    if (!tempoFisso) addEventListener('nero:meteo', () => ctl.meteo(meteoDaPagina()));
 
     // scorrere fa arrivare le lucciole
     let ultimoY = scrollY;

@@ -1260,12 +1260,21 @@
 
     function initApi() {
         const meteo = $$('[data-meteo]');
-        if (meteo.length) apiCache('https://api.open-meteo.com/v1/forecast?latitude=44.54&longitude=10.78&current=temperature_2m,weather_code&timezone=Europe%2FRome', 'meteo')
+        const chiediMeteo = () => apiCache('https://api.open-meteo.com/v1/forecast?latitude=44.54&longitude=10.78&current=temperature_2m,weather_code&timezone=Europe%2FRome', 'meteo')
             .then(d => {
                 const c = d.current; if (!c) return;
                 const desc = (METEO[lang] || METEO.it).find(([max]) => c.weather_code <= max)?.[1] || '';
                 meteo.forEach(n => { n.textContent = `· ${Math.round(c.temperature_2m)}° ${desc}`; });
+                // anche il laghetto segue il tempo (assets/lago/sfondo.js)
+                const codice = String(c.weather_code);
+                if (document.documentElement.dataset.meteo === codice) return;
+                document.documentElement.dataset.meteo = codice;
+                dispatchEvent(new CustomEvent('nero:meteo'));
             }).catch(() => {});
+        if (meteo.length) {
+            chiediMeteo();
+            setInterval(() => { if (!document.hidden) chiediMeteo(); }, 61 * 60e3);
+        }
 
         const set = (k, v) => $$(`[data-api="${k}"]`).forEach(el => { el.textContent = v; });
         if ($('[data-api="repo"]')) apiCache('https://api.github.com/users/oakvx', 'utente')

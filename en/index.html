@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="en" data-lang-en-url="/en/" data-static-lang="en" data-lang-it-url="/">
+<html lang="en" class="con-lago casa" data-lang-en-url="/en/" data-static-lang="en" data-lang-it-url="/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script type="importmap">{"imports":{"three":"/gioco/vendor/three/three.module.min.js"}}</script>
 <script>/(^|[#&])(access_token|error_description)=/.test(location.hash.slice(1))&&!/^[/](en[/])?magazzino[/]/.test(location.pathname)&&location.replace('/magazzino/'+location.hash)</script>
 <script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,paused=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);try{lang=localStorage.getItem('lang');paused=localStorage.getItem('motion')==='paused'}catch{}const q=new URLSearchParams(location.search).get('lang');if(q==='it'||q==='en'){lang=q;try{localStorage.setItem('lang',q)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.dataset.staticLang!=='en'&&r.dataset.langEnUrl&&!bot){location.replace(r.dataset.langEnUrl+location.hash);return}const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||paused)r.classList.add('calm');if(paused)r.classList.add('paused');try{const e=Date.now()-Number(sessionStorage.getItem('nero-sparo'));if(!reduce&&!paused&&e>=0&&e<3000)r.classList.add('sparo-arrivo')}catch{}})();</script>
+<script>(()=>{const r=document.documentElement;try{const q=/^(\d{1,2})[:.]?(\d{2})?$/.exec(new URLSearchParams(location.search).get('ora')||'');let o;if(q)o=+q[1]+(+q[2]||0)/60;else{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),n=t=>+p.find(x=>x.type===t).value;o=n('hour')+n('minute')/60}r.dataset.momento=o<6.25||o>=19.5?'notte':o<8?'alba':o<17.5?'giorno':'tramonto';const s=JSON.parse(sessionStorage.getItem('oakvx-lago')||'null');if(s&&s.foto&&Date.now()-s.t<45000&&!r.classList.contains('calm'))r.style.setProperty('--lago-attesa','url("'+s.foto+'")')}catch{}})();</script>
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#050505">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -65,6 +66,8 @@
 <script type="application/json" id="seo-translations">{"it":{"title":"Gabriele Lucia (oakvx) | Developer e Graphic Designer","description":"Gabriele Lucia, developer e graphic designer a Sassuolo. Applicazioni web, grafica per social e interfacce. Studio Ingegneria Informatica a UNIMORE.","canonical":"https://oakvx.github.io/","image":"https://oakvx.github.io/assets/social-home-it.png","image_alt":"Gabriele Lucia / oakvx — portfolio di sviluppo web, grafica per social e interfacce."},"en":{"title":"Gabriele Lucia (oakvx) | Developer & Graphic Designer","description":"Gabriele Lucia, developer and graphic designer in Sassuolo, Italy. Web applications, social graphics and interfaces. Computer Engineering student at UNIMORE.","canonical":"https://oakvx.github.io/en/","image":"https://oakvx.github.io/assets/social-home-en.png","image_alt":"Gabriele Lucia / oakvx — portfolio of web development, social graphics and interface design."}}</script>
 </head>
 <body data-pagina="index">
+<div class="lago-avviso" data-lago-avviso role="status" hidden><p data-i18n="lago.wait">Get ready, the pond is on its way</p></div>
+<script>(()=>{const a=document.querySelector('[data-lago-avviso]');let v=null;try{v=localStorage.getItem('oakvx-lago-visto')}catch{}const casa=document.body.dataset.pagina==='index',torna=v&&!/[?&]prima\b/.test(location.search);if(/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)||(torna&&!casa)||document.documentElement.style.getPropertyValue('--lago-attesa')){a.remove();return}a.classList.toggle('torna',!!torna);a.hidden=false;const via=()=>{a.classList.add('via');setTimeout(()=>a.remove(),1200)};const t0=performance.now();a.addEventListener('oakvx:via',()=>setTimeout(via,Math.max(0,(torna?600:1600)-performance.now()+t0)),{once:true});for(const t of ['pointerdown','wheel','touchmove','keydown'])addEventListener(t,via,{once:true,passive:true});setTimeout(()=>{if(!document.querySelector('.lago--pronto'))document.documentElement.classList.add('lago-fermo');via()},10000)})();</script>
 <a class="salta" href="#main" data-i18n="ui.skip">Skip to content</a>
 <header class="testata" data-testata>
     <a class="testata__marchio" href="/en/" data-matita aria-label="oakvx, back to the entrance" data-i18n-aria="ui.homeAria">
@@ -120,7 +123,7 @@
     </div>
 </div>
 
-<section class="muro" data-muro aria-labelledby="apertura-titolo">
+<section class="muro muro--lago" data-muro aria-labelledby="apertura-titolo">
     <div class="muro__palco">
         <div class="pulviscolo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         <div class="muro__dietro">
@@ -139,7 +142,7 @@
                 </svg></span></span></h1>
             <div class="muro__piede">
                 <p class="muro__frase" data-i18n-html="home.intro">I make websites, software and graphics. They usually work on the first try. <em>Usually.</em></p>
-                <p class="muro__chi" data-i18n-html="home.who">Software developer at TecnoFerrari.<br>Computer Engineering at UNIMORE.</p>
+                <p class="muro__chi" data-i18n-html="home.who">Full stack developer at TecnoFerrari.<br>Computer Engineering at UNIMORE.</p>
                 <a class="muro__giu" href="#lavori"><span data-i18n="home.down">Four projects</span> <span aria-hidden="true">↓</span></a>
             </div>
         </div>
@@ -147,6 +150,8 @@
         <p class="muro__guida" data-muro-guida aria-hidden="true" data-i18n="home.wallHint">Touch the water</p>
     </div>
 </section>
+<script>/* prima visita: sulla pagina bianca c'è lo stesso nome, scuro, esattamente sopra a quello vero */
+(()=>{const a=document.querySelector('[data-lago-avviso]'),h=document.querySelector('.muro__titolo');if(!a||a.hidden||!h)return;const n=document.createElement('div');n.className='muro__titolo lago-avviso__nome';n.setAttribute('aria-hidden','true');n.append(h.lastElementChild.cloneNode(true));n.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));a.append(n);const metti=()=>{if(!a.isConnected)return;const r=h.getBoundingClientRect();n.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px`};metti();addEventListener('resize',metti);addEventListener('load',metti,{once:true});document.fonts&&document.fonts.ready.then(metti)})();</script>
 
 <main id="main" class="pagina pagina--home">
 
@@ -231,7 +236,7 @@
         <li class="tappa"><a href="/en/chi-sono/#siti-web" data-velo-n="03"><span class="tappa__n t-meta">02</span><span class="tappa__anno">2023 — 2026</span><span class="tappa__nome" data-velo-nome data-i18n="home.p2name">Freelance web development</span><span class="tappa__nota t-meta" data-i18n="home.p2">Websites, interfaces and SEO for local businesses</span></a></li>
         <li class="tappa"><a href="/en/chi-sono/#siviglia" data-velo-n="03"><span class="tappa__n t-meta">03</span><span class="tappa__anno" data-i18n="home.p3date">May — Jun 2025</span><span class="tappa__nome" data-velo-nome data-i18n="home.p3name">Erasmus+ in Seville</span><span class="tappa__nota t-meta" data-i18n="home.p3">Starbotica · IT support and teaching activities</span></a></li>
         <li class="tappa"><a href="/en/chi-sono/#automazione" data-velo-n="03"><span class="tappa__n t-meta">04</span><span class="tappa__anno" data-i18n="home.p4date">Aug — Sep 2026</span><span class="tappa__nome" data-velo-nome>Format SRL</span><span class="tappa__nota t-meta" data-i18n="home.p4">Software and automation · PLC / SQL Server</span></a></li>
-        <li class="tappa"><a href="/en/chi-sono/#oggi" data-velo-n="03"><span class="tappa__n t-meta">05</span><span class="tappa__anno" data-i18n="home.p5date">2026 — today</span><span class="tappa__nome" data-velo-nome>UNIMORE · TecnoFerrari · JEMORE</span><span class="tappa__nota t-meta" data-i18n="home.p5">Computer Engineering, software development, junior enterprise</span></a></li>
+        <li class="tappa"><a href="/en/chi-sono/#oggi" data-velo-n="03"><span class="tappa__n t-meta">05</span><span class="tappa__anno" data-i18n="home.p5date">2026 — today</span><span class="tappa__nome" data-velo-nome>UNIMORE · TecnoFerrari · JEMORE</span><span class="tappa__nota t-meta" data-i18n="home.p5">Computer Engineering, full stack development, junior enterprise</span></a></li>
     </ol>
 </section>
 
@@ -242,12 +247,12 @@
         <p class="sezione-nota rivela" data-i18n="home.siteNote">Every saved change, day by day, straight from GitHub. Yes, some days I overdid it.</p>
     </header>
     <div class="cantiere__corpo">
-        <p class="cantiere__numero"><span data-commit-totale>684</span> <span class="t-meta" data-i18n="home.siteUnit">changes</span></p>
+        <p class="cantiere__numero"><span data-commit-totale>692</span> <span class="t-meta" data-i18n="home.siteUnit">changes</span></p>
         <dl class="cantiere__dati t-meta">
             <div><dt data-i18n="home.siteFirst">First change</dt><dd data-commit-primo>4 nov 2026</dd></div>
             <div><dt data-i18n="home.siteDays">Working days</dt><dd data-commit-giorni>32</dd></div>
             <div><dt data-i18n="home.siteBest">Busiest day</dt><dd data-commit-record>206 · 27 nov 2026</dd></div>
-            <div><dt data-i18n="home.siteLast">Latest</dt><dd><a class="filo" href="https://github.com/oakvx/oakvx.github.io/commits" target="_blank" rel="noopener noreferrer" data-commit-ultimo>Laghetto: il tempo vero di Sassuolo e le briciole ai koi</a></dd></div>
+            <div><dt data-i18n="home.siteLast">Latest</dt><dd><a class="filo" href="https://github.com/oakvx/oakvx.github.io/commits" target="_blank" rel="noopener noreferrer" data-commit-ultimo>Update public social counts</a></dd></div>
             <div><dt>TikTok @oakvx.sh</dt><dd><b data-vivo="tiktok">—</b> <span data-i18n="home.liveFollowers">followers</span></dd></div>
             <div><dt data-i18n="home.liveRepos">Public projects</dt><dd data-api="repo">—</dd></div>
             <div><dt data-i18n="home.liveActivity">Latest activity on GitHub</dt><dd data-api="attivita">—</dd></div>
@@ -255,11 +260,11 @@
         <div class="prism-log">
             <p class="t-meta prism-log__titolo">git log -5</p>
             <ol class="prism-log__elenco t-meta" data-prism-log>
+                <li><a class="prism-log__voce" href="https://github.com/oakvx/oakvx.github.io/commit/1e1ec5ca79bdf1da0937d0deb8a598f639773d67" target="_blank" rel="noopener noreferrer"><code class="prism-log__sha">1e1ec5c</code><span class="prism-log__testo">Laghetto: di nuovo visibile, import di Three.js corretto in oggetti.js</span><time class="prism-log__data" datetime="2026-12-22">2026-12-22</time></a></li>
+                <li><a class="prism-log__voce" href="https://github.com/oakvx/oakvx.github.io/commit/8721b60dabc67de0e862c9aa8cf74f21c2db91b0" target="_blank" rel="noopener noreferrer"><code class="prism-log__sha">8721b60</code><span class="prism-log__testo">Laghetto: portal gun, piede di porco, koi con un nome e cosa sto ascoltando</span><time class="prism-log__data" datetime="2026-12-22">2026-12-22</time></a></li>
                 <li><a class="prism-log__voce" href="https://github.com/oakvx/oakvx.github.io/commit/20f5e5e5e37b9fee2880a714360a8c1bfd5b3fbf" target="_blank" rel="noopener noreferrer"><code class="prism-log__sha">20f5e5e</code><span class="prism-log__testo">Laghetto: il tempo vero di Sassuolo e le briciole ai koi</span><time class="prism-log__data" datetime="2026-12-22">2026-12-22</time></a></li>
+                <li><a class="prism-log__voce" href="https://github.com/oakvx/oakvx.github.io/commit/b9be92cacff1b1dcb3cad40c70392db6356d8d88" target="_blank" rel="noopener noreferrer"><code class="prism-log__sha">b9be92c</code><span class="prism-log__testo">Casi studio, testata e card TikTok: via sovrapposizioni e sbordi</span><time class="prism-log__data" datetime="2026-12-22">2026-12-22</time></a></li>
                 <li><a class="prism-log__voce" href="https://github.com/oakvx/oakvx.github.io/commit/605634a8aea491e3ef900a528af3cd3526cd3665" target="_blank" rel="noopener noreferrer"><code class="prism-log__sha">605634a</code><span class="prism-log__testo">CV: TecnoFerrari, full stack developer</span><time class="prism-log__data" datetime="2026-12-22">2026-12-22</time></a></li>
-                <li><a class="prism-log__voce" href="https://github.com/oakvx/oakvx.github.io/commit/71a2a0943f43bd7c95f099bace9a99f99259b1f3" target="_blank" rel="noopener noreferrer"><code class="prism-log__sha">71a2a09</code><span class="prism-log__testo">CV: testata col laghetto, introduzione dal sito, testi asciutti, JEMORE da novembre 2026</span><time class="prism-log__data" datetime="2026-12-22">2026-12-22</time></a></li>
-                <li><a class="prism-log__voce" href="https://github.com/oakvx/oakvx.github.io/commit/babea6c2564917718ac70b50d7335a25525aa792" target="_blank" rel="noopener noreferrer"><code class="prism-log__sha">babea6c</code><span class="prism-log__testo">CV: ruolo in JEMORE, ricerca e sviluppo in TecnoFerrari, demo Spinotto Felice</span><time class="prism-log__data" datetime="2026-12-22">2026-12-22</time></a></li>
-                <li><a class="prism-log__voce" href="https://github.com/oakvx/oakvx.github.io/commit/5120760a05bfc9dd557f99399e06eac75ca98026" target="_blank" rel="noopener noreferrer"><code class="prism-log__sha">5120760</code><span class="prism-log__testo">CV: frase su Beautify più chiara, rotte di yag corrette in inglese</span><time class="prism-log__data" datetime="2026-12-22">2026-12-22</time></a></li>
             </ol>
         </div>
         <div class="cantiere__grafico" data-commit-grafico role="img" aria-label="Changes per day" data-i18n-aria="home.siteChartAria"></div>
@@ -267,7 +272,7 @@
         <p class="cantiere__asse t-meta" aria-hidden="true"><span data-commit-da>4 nov 2026</span><span data-i18n="home.siteToday">today</span></p>
         <p class="cantiere__stato t-meta" data-commit-stato aria-live="polite"></p>
     </div>
-    <script type="application/json" id="commit-sito-dati">{"totale": 684, "giorni": {"2026-11-04": 1, "2026-11-07": 6, "2026-11-09": 1, "2026-11-19": 2, "2026-11-21": 20, "2026-11-26": 57, "2026-11-27": 206, "2026-11-28": 14, "2026-11-29": 15, "2026-11-30": 40, "2026-12-01": 4, "2026-12-02": 17, "2026-12-03": 63, "2026-12-04": 8, "2026-12-05": 24, "2026-12-06": 29, "2026-12-07": 2, "2026-12-08": 52, "2026-12-09": 7, "2026-12-10": 12, "2026-12-11": 18, "2026-12-12": 2, "2026-12-13": 24, "2026-12-14": 3, "2026-12-15": 1, "2026-12-16": 2, "2026-12-17": 11, "2026-12-18": 4, "2026-12-19": 19, "2026-12-20": 8, "2026-12-21": 3, "2026-12-22": 9}, "ultimo": "Laghetto: il tempo vero di Sassuolo e le briciole ai koi"}</script>
+    <script type="application/json" id="commit-sito-dati">{"totale": 692, "giorni": {"2026-11-04": 1, "2026-11-07": 6, "2026-11-09": 1, "2026-11-19": 2, "2026-11-21": 20, "2026-11-26": 57, "2026-11-27": 206, "2026-11-28": 14, "2026-11-29": 15, "2026-11-30": 40, "2026-12-01": 4, "2026-12-02": 17, "2026-12-03": 63, "2026-12-04": 8, "2026-12-05": 24, "2026-12-06": 29, "2026-12-07": 2, "2026-12-08": 52, "2026-12-09": 7, "2026-12-10": 12, "2026-12-11": 18, "2026-12-12": 2, "2026-12-13": 24, "2026-12-14": 3, "2026-12-15": 1, "2026-12-16": 2, "2026-12-17": 11, "2026-12-18": 4, "2026-12-19": 19, "2026-12-20": 8, "2026-12-21": 3, "2026-12-22": 17}, "ultimo": "Update public social counts"}</script>
 </section>
 
 </main>

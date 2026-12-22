@@ -1,7 +1,7 @@
 /* Blackjack 3D del Magazzino: tavolo vero, mazziere di carta a fermacampioni, carte e fiches animate.
    Tutte le texture sono disegnate qui su canvas (niente immagini esterne); le carte vengono da disegno.js.
    Pose e voli arrivano da regia.js (funzioni pure, testate). */
-import { THREE, tela, grana, texDaSvg, texLegno, creaBase, calmo, ora, liscia, aspetta, ORO, materialiFiche, geoFiche, pilaFiches } from './scena3d.js';
+import { THREE, tela, grana, texDaSvg, texLegno, creaBase, calmo, ora, liscia, aspetta, ORO, materialiFiche, geoFiche, pilaFiches, sagomaSeduta } from './scena3d.js';
 export { tela, grana, ORO };
 
 const R = () => window.OAKVX.regia;
@@ -214,7 +214,7 @@ function fichesPer(importo) {
 }
 
 /* ------------------------------------------------------------------ scena */
-export async function creaScena(contenitore) {
+export async function creaScena(contenitore, { foto = null } = {}) {
     const base = await creaBase(contenitore, {
         lampada: { y: 3.4, z: -.1, intensita: 38, angolo: .62 },
         muro: { boiserie: false, luci: 26 },
@@ -254,6 +254,14 @@ export async function creaScena(contenitore) {
     const mz = creaMazziere(); scena.add(mz.radice); mz.posa(R().posa('riposo', 0));
 
     base.fumettoSu(mz.collo, .4);
+    // chi hai caricato tu (foto.js) fa da banco: il mazziere resta invisibile, perché le carte partono dalla sua mano
+    const ospite = foto && await sagomaSeduta(foto, { altezza: 1.2 });
+    if (ospite) {
+        mz.radice.visible = false;
+        ospite.g.position.set(0, -.02, CZ - .16); scena.add(ospite.g);
+        base.fumettoSu(ospite.testa, .42);
+        ogniFotogramma((t, dt) => ospite.aggiorna(dt));
+    }
     let prossimoBattito = ora() + 2500, battito = 0, gestoInCorso = false;
     ogniFotogramma(t => {
         // dondolio da appeso e testa che segue

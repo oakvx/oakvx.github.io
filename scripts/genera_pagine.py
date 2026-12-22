@@ -32,16 +32,16 @@ PAGES = [
     ('projects/yag/index.html', 'yag', '../../', '/projects/yag/', '02.6', 'seg.yag', 'yag', False, 'nero/pacchetti.js'),
     ('projects/middleman/index.html', 'middleman', '../../', '/projects/middleman/', '02.7', 'seg.middleman', 'middleManPS4', False, 'nero/mezzo.js'),
     ('servizi/index.html', 'servizi', '../', '/servizi/', '06', 'nav.services', 'Servizi', False, ''),
-    ('sicurezza/index.html', 'sicurezza', '../', '/sicurezza/', '07', 'nav.security', 'Sicurezza', False, 'nero/lucchetto-calcoli.js module:nero/lucchetto.js'),
+    ('sicurezza/index.html', 'sicurezza', '../', '/sicurezza/', '07', 'nav.security', 'Sicurezza', False, 'nero/memoria.js nero/lucchetto-calcoli.js module:nero/lucchetto.js'),
     ('stile/index.html', 'stile', '../', '/stile/', '08', 'nav.style', 'Stile', False, 'nero/larghezza.js'),
     ('contatti/index.html', 'contatti', '../', '/contatti/', '09', 'nav.contact', 'Contatti', False, 'nero/spray.js'),
-    ('magazzino/index.html', 'magazzino', '../', '/magazzino/', 'M', 'nav.warehouse', 'Magazzino', False, 'magazzino/magazzino.css magazzino/mgp.css magazzino/deposito.js magazzino/statistiche.js magazzino/dati/inventario.js magazzino/discord.js magazzino/social.js magazzino/schede.js magazzino/tessera/apri.js magazzino/distintivo.js magazzino/classifica.js magazzino/saracinesca.js magazzino/scaffale.js magazzino/ricerca.js magazzino/sql.css magazzino/sql/porta.js magazzino/invito.js magazzino/piastrelle.js vendor/supabase/supabase.js magazzino/avatar.js magazzino/conto.js magazzino/presenza.js magazzino/disco.css magazzino/disco.js module:magazzino/disco3d.js'),
-    ('magazzino/scala-40/index.html', 'magazzino-scala40', '../../', '/magazzino/scala-40/', 'M.4', 'gm.scala40', 'Scala 40', False, 'magazzino/magazzino.css magazzino/carte.js magazzino/disegno.js magazzino/deposito.js magazzino/statistiche.js magazzino/turno.js magazzino/tavolo.js magazzino/scala40.js'),
-    ('magazzino/scopa/index.html', 'magazzino-scopa', '../../', '/magazzino/scopa/', 'M.3', 'gm.scopa', 'Scopa', False, 'magazzino/magazzino.css magazzino/carte.js magazzino/disegno.js magazzino/deposito.js magazzino/statistiche.js magazzino/turno.js magazzino/tavolo.js magazzino/regia.js vendor/supabase/supabase.js magazzino/avatar.js magazzino/conto.js magazzino/scopa.js'),
-    ('magazzino/briscola/index.html', 'magazzino-briscola', '../../', '/magazzino/briscola/', 'M.2', 'gm.briscola', 'Briscola', False, 'magazzino/magazzino.css magazzino/carte.js magazzino/disegno.js magazzino/deposito.js magazzino/statistiche.js magazzino/turno.js magazzino/tavolo.js magazzino/briscola.js'),
-    ('magazzino/blackjack/index.html', 'magazzino-blackjack', '../../', '/magazzino/blackjack/', 'M.1', 'gm.blackjack', 'Blackjack', False, 'magazzino/magazzino.css magazzino/carte.js magazzino/disegno.js magazzino/deposito.js magazzino/statistiche.js magazzino/turno.js magazzino/tavolo.js magazzino/regia.js magazzino/blackjack.js vendor/supabase/supabase.js magazzino/avatar.js magazzino/conto.js'),
+    ('magazzino/index.html', 'magazzino', '../', '/magazzino/', 'M', 'nav.warehouse', 'Magazzino', False, 'magazzino/magazzino.css magazzino/mgp.css magazzino/deposito.js magazzino/statistiche.js magazzino/dati/inventario.js magazzino/discord.js magazzino/social.js magazzino/schede.js magazzino/tessera/apri.js magazzino/distintivo.js magazzino/classifica.js magazzino/scaffale.js magazzino/ricerca.js magazzino/sql.css magazzino/sql/porta.js magazzino/invito.js magazzino/piastrelle.js vendor/supabase/supabase.js magazzino/avatar.js magazzino/foto.js magazzino/conto.js magazzino/presenza.js magazzino/disco.css magazzino/disco.js magazzino/mosaico.js module:magazzino/disco3d.js'),
+    ('magazzino/scala-40/index.html', 'magazzino-scala40', '../../', '/magazzino/scala-40/', 'M.4', 'gm.scala40', 'Scala 40', False, 'magazzino/magazzino.css magazzino/carte.js magazzino/disegno.js magazzino/deposito.js magazzino/statistiche.js magazzino/turno.js magazzino/foto.js magazzino/tavolo.js magazzino/scala40.js'),
+    ('magazzino/scopa/index.html', 'magazzino-scopa', '../../', '/magazzino/scopa/', 'M.3', 'gm.scopa', 'Scopa', False, 'magazzino/magazzino.css magazzino/carte.js magazzino/disegno.js magazzino/deposito.js magazzino/statistiche.js magazzino/turno.js magazzino/tavolo.js magazzino/regia.js vendor/supabase/supabase.js magazzino/avatar.js magazzino/conto.js magazzino/foto.js magazzino/scopa.js'),
+    ('magazzino/briscola/index.html', 'magazzino-briscola', '../../', '/magazzino/briscola/', 'M.2', 'gm.briscola', 'Briscola', False, 'magazzino/magazzino.css magazzino/carte.js magazzino/disegno.js magazzino/deposito.js magazzino/statistiche.js magazzino/turno.js magazzino/foto.js magazzino/tavolo.js magazzino/briscola.js'),
+    ('magazzino/blackjack/index.html', 'magazzino-blackjack', '../../', '/magazzino/blackjack/', 'M.1', 'gm.blackjack', 'Blackjack', False, 'magazzino/magazzino.css magazzino/carte.js magazzino/disegno.js magazzino/deposito.js magazzino/statistiche.js magazzino/turno.js magazzino/foto.js magazzino/tavolo.js magazzino/regia.js magazzino/blackjack.js vendor/supabase/supabase.js magazzino/avatar.js magazzino/conto.js'),
     ('magazzino/wrapped/index.html', 'magazzino-wrapped', '../../', '/magazzino/wrapped/', 'M.10', 'gm.wrapped', 'Wrapped', False, 'magazzino/magazzino.css magazzino/wrapped.css magazzino/wrapped.js module:magazzino/wrapped-ui.js'),
-    ('magazzino/texas-holdem/index.html', 'magazzino-texas', '../../', '/magazzino/texas-holdem/', 'M.9', 'gm.texas', 'Texas hold’em', False, 'magazzino/magazzino.css magazzino/deposito.js magazzino/statistiche.js magazzino/carte.js magazzino/disegno.js magazzino/turno.js magazzino/tavolo.js magazzino/texas.js vendor/supabase/supabase.js magazzino/avatar.js magazzino/conto.js'),
+    ('magazzino/texas-holdem/index.html', 'magazzino-texas', '../../', '/magazzino/texas-holdem/', 'M.9', 'gm.texas', 'Texas hold’em', False, 'magazzino/magazzino.css magazzino/deposito.js magazzino/statistiche.js magazzino/carte.js magazzino/disegno.js magazzino/turno.js magazzino/foto.js magazzino/tavolo.js magazzino/texas.js vendor/supabase/supabase.js magazzino/avatar.js magazzino/conto.js'),
     ('magazzino/roulette/index.html', 'magazzino-roulette', '../../', '/magazzino/roulette/', 'M.8', 'gm.roulette', 'Roulette', False, 'magazzino/magazzino.css magazzino/deposito.js magazzino/statistiche.js magazzino/tavolo.js magazzino/roulette.js vendor/supabase/supabase.js magazzino/avatar.js magazzino/conto.js'),
     ('magazzino/sudoku/index.html', 'magazzino-sudoku', '../../', '/magazzino/sudoku/', 'M.7', 'gm.sudoku', 'Sudoku', False, 'magazzino/magazzino.css magazzino/carte.js magazzino/deposito.js magazzino/statistiche.js magazzino/tavolo.js magazzino/sudoku.js'),
     ('magazzino/campo-minato/index.html', 'magazzino-campo-minato', '../../', '/magazzino/campo-minato/', 'M.6', 'gm.campominato', 'Campo minato', False, 'magazzino/magazzino.css magazzino/carte.js magazzino/deposito.js magazzino/statistiche.js magazzino/tavolo.js magazzino/campominato.js'),
@@ -276,6 +276,17 @@ def font_preload(a, route):
 
 BOOT = """<script>/(^|[#&])(access_token|error_description)=/.test(location.hash.slice(1))&&!/^[/](en[/])?magazzino[/]/.test(location.pathname)&&location.replace('/magazzino/'+location.hash)</script>"""
 
+# il laghetto si vede dal primo istante: l'ora di Sassuolo sceglie la foto d'attesa (carta.css); arrivando da
+# un'altra pagina c'è la sua ultima immagine (sfondo.js). Le soglie sono quelle di giorno.js.
+LAGO_SUBITO = """<script>(()=>{const r=document.documentElement;try{const q=/^(\\d{1,2})[:.]?(\\d{2})?$/.exec(new URLSearchParams(location.search).get('ora')||'');let o;if(q)o=+q[1]+(+q[2]||0)/60;else{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),n=t=>+p.find(x=>x.type===t).value;o=n('hour')+n('minute')/60}r.dataset.momento=o<6.25||o>=19.5?'notte':o<8?'alba':o<17.5?'giorno':'tramonto';const s=JSON.parse(sessionStorage.getItem('oakvx-lago')||'null');if(s&&s.foto&&Date.now()-s.t<45000&&!r.classList.contains('calm'))r.style.setProperty('--lago-attesa','url("'+s.foto+'")')}catch{}})();</script>"""
+# Finché l'acqua non è pronta in home c'è una pagina bianca col nome, che poi si apre sul laghetto: anche ricaricando, mai
+# una foto finta. Alla prima visita (quasi 2 MB da scaricare) dice subito che il laghetto sta arrivando e resta almeno un
+# secondo e mezzo; dopo, il laghetto è già nel browser (oakvx-lago-visto, scritto da sfondo.js) e la scritta esce solo se tarda.
+# Arrivando da un'altra pagina non serve: c'è l'ultima immagine di quella. Nelle altre pagine c'è un biglietto, solo la
+# prima volta. Un tocco o lo scorrimento la saltano, e dopo dieci secondi si apre comunque. ?prima rifà la prima visita.
+LAGO_AVVISO = """<div class="lago-avviso" data-lago-avviso role="status" hidden><p data-i18n="lago.wait">Tieniti pronto, sta arrivando il laghetto</p></div>
+<script>(()=>{const a=document.querySelector('[data-lago-avviso]');let v=null;try{v=localStorage.getItem('oakvx-lago-visto')}catch{}const casa=document.body.dataset.pagina==='index',torna=v&&!/[?&]prima\\b/.test(location.search);if(/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)||(torna&&!casa)||document.documentElement.style.getPropertyValue('--lago-attesa')){a.remove();return}a.classList.toggle('torna',!!torna);a.hidden=false;const via=()=>{a.classList.add('via');setTimeout(()=>a.remove(),1200)};const t0=performance.now();a.addEventListener('oakvx:via',()=>setTimeout(via,Math.max(0,(torna?600:1600)-performance.now()+t0)),{once:true});for(const t of ['pointerdown','wheel','touchmove','keydown'])addEventListener(t,via,{once:true,passive:true});setTimeout(()=>{if(!document.querySelector('.lago--pronto'))document.documentElement.classList.add('lago-fermo');via()},10000)})();</script>
+"""
 PREPAINT = """<script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,paused=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);try{lang=localStorage.getItem('lang');paused=localStorage.getItem('motion')==='paused'}catch{}const q=new URLSearchParams(location.search).get('lang');if(q==='it'||q==='en'){lang=q;try{localStorage.setItem('lang',q)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.dataset.staticLang!=='en'&&r.dataset.langEnUrl&&!bot){location.replace(r.dataset.langEnUrl+location.hash);return}const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||paused)r.classList.add('calm');if(paused)r.classList.add('paused');try{const e=Date.now()-Number(sessionStorage.getItem('nero-sparo'));if(!reduce&&!paused&&e>=0&&e<3000)r.classList.add('sparo-arrivo')}catch{}})();</script>"""
 
 
@@ -371,14 +382,17 @@ def main():
             # e nel Magazzino, dove le maioliche lo coprirebbero tutto. La home lo importa dopo il primo disegno.
             if route not in ('/', '/magazzino/'):
                 scripts.append(f'<script type="module" src="{a}lago/sfondo.js"></script>')
+        ha_lago = not route.startswith('/magazzino/')
+        classe_lago = (' class="con-lago casa"' if route == '/' else ' class="con-lago"') if ha_lago else ''
+        lago_subito = '\n' + LAGO_SUBITO if ha_lago else ''
         head = f"""<!doctype html>
-<html lang="it" data-lang-en-url="{en_url}">
+<html lang="it"{classe_lago} data-lang-en-url="{en_url}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script type="importmap">{{"imports":{{"three":"/gioco/vendor/three/three.module.min.js"}}}}</script>
 {BOOT}
-{PREPAINT}
+{PREPAINT}{lago_subito}
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#050505">
 <link rel="icon" href="{a}favicon.svg" type="image/svg+xml">
@@ -399,7 +413,7 @@ def main():
             content = content.replace(k, v)
         if file.startswith('assets/'):
             content = content  # i link dei crediti sono già relativi a /assets/
-        html = head + f'<body data-pagina="{body}">\n' + part(testata) + '\n' + part(content) + '\n' + part(colophon) + \
+        html = head + f'<body data-pagina="{body}">\n' + (LAGO_AVVISO if ha_lago else '') + part(testata) + '\n' + part(content) + '\n' + part(colophon) + \
             '\n</body>\n</html>\n'
         target.write_text(html, encoding='utf-8', newline='\n')
         print('wrote', file)

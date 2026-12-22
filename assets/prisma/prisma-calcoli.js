@@ -55,8 +55,23 @@
     /* smorzamento per un rapporto ζ dato: c = 2ζ√k (ζ < 1 rimbalza un po') */
     const smorza = (k, zeta) => 2 * zeta * Math.sqrt(k);
 
+    /* Il computer regge la rotazione? Si danno le durate dei fotogrammi (in secondi) mentre si gira:
+       risponde true quando, su venti di fila, più di metà durano oltre 28 ms (meno di 36 al secondo). */
+    function creaLentezza() {
+        let visti = 0, lenti = 0;
+        return dt => {
+            if (dt > 0.6) return false;                 // la scheda era nascosta
+            visti++;
+            if (dt > 0.028) lenti++;
+            if (visti < 20) return false;
+            const si = lenti > 10;
+            visti = lenti = 0;
+            return si;
+        };
+    }
+
     if (typeof window !== 'undefined') {
         window.OAKVX = window.OAKVX || {};
-        window.OAKVX.prismaCalcoli = { geometria, faccia, solido, scegli, durata, molla, smorza };
+        window.OAKVX.prismaCalcoli = { creaLentezza, geometria, faccia, solido, scegli, durata, molla, smorza };
     }
 })();

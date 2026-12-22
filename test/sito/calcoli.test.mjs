@@ -41,3 +41,12 @@ test('inclinazione: centro, bordi, fuori dal rettangolo, rettangolo vuoto', () =
     assert.equal(c.inclinazione(500, 50, r, 8).ry, 8);
     assert.equal(J(c.inclinazione(10, 10, { left: 0, top: 0, width: 0, height: 100 }, 8)), J({ rx: 0, ry: 0 }));
 });
+test('puoScorrere: il riquadro tiene la rotella solo finché ha strada in quel verso', () => {
+    const r = { alto: 0, visibile: 620, totale: 1192 };
+    assert.equal(c.puoScorrere(r, 100), true);
+    assert.equal(c.puoScorrere(r, -100), false, 'in cima, verso l’alto scorre la pagina');
+    assert.equal(c.puoScorrere({ ...r, alto: 572 }, 100), false, 'in fondo, verso il basso scorre la pagina');
+    assert.equal(c.puoScorrere({ ...r, alto: 571.5 }, 100), false, 'frazioni di pixel con lo zoom');
+    assert.equal(c.puoScorrere({ ...r, alto: 572 }, -100), true);
+    assert.equal(c.puoScorrere({ alto: 0, visibile: 620, totale: 620 }, 100), false, 'niente da scorrere');
+});

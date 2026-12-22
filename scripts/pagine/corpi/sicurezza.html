@@ -10,11 +10,17 @@
         <p class="t-meta"><span data-i18n="sc.siteLabel">Questo sito</span></p>
         <h2 class="sezione-titolo" id="sito-titolo" data-split data-i18n-html="sc.siteTitle">Comincio <em>dal mio.</em></h2>
     </header>
-    <div class="aperte">
-        <article class="aperta rivela"><h3 data-i18n="sc.s1">Nessuno ti segue</h3><p data-i18n="sc.s1text">Niente analitiche, niente cookie di tracciamento, niente pubblicità. I font sono serviti da qui, non da altri.</p></article>
-        <article class="aperta rivela"><h3 data-i18n="sc.s2">Poche chiamate fuori</h3><p data-i18n="sc.s2text">Le richieste esterne vanno solo all’API pubblica di GitHub (commit, repo, linguaggi) e a Open-Meteo (il meteo di Sassuolo, non il tuo). Niente chiavi, niente dati tuoi inviati.</p></article>
-        <article class="aperta rivela"><h3 data-i18n="sc.s3">Poco nel tuo browser</h3><p data-i18n="sc.s3text">La lingua, se hai fermato le animazioni, una copia in cache dei contatori e, nel Magazzino, gettoni finti e partite in corso. Niente che ti identifichi, niente che esca dal browser.</p></article>
-        <article class="aperta rivela"><h3 data-i18n="sc.s4">Ogni versione resta</h3><p data-i18n="sc.s4text">Il codice è pubblico su GitHub e ogni modifica è un commit: si può controllare e tornare indietro.</p></article>
+    <div class="tracce">
+        <dl class="tracce__fatti">
+            <div class="rivela"><dt data-i18n="sc.s1">Nessuno ti segue</dt><dd data-i18n="sc.s1text">Niente analitiche, niente cookie di tracciamento, niente pubblicità. I font sono serviti da qui, non da altri.</dd></div>
+            <div class="rivela"><dt data-i18n="sc.s2">Poche chiamate fuori</dt><dd data-i18n="sc.s2text">Il sito chiede dati a pochi servizi: GitHub per i commit, Open-Meteo per il meteo di Sassuolo, ListenBrainz per la musica che ascolto. L’elenco completo è nella pagina Privacy.</dd></div>
+            <div class="rivela"><dt data-i18n="sc.s4">Ogni versione resta</dt><dd data-i18n="sc.s4text">Il codice è pubblico su GitHub e ogni modifica è un commit: si può controllare e tornare indietro.</dd></div>
+        </dl>
+        <article class="aperta tracce__foglio rivela">
+            <h3 data-i18n="sc.s3">Nel tuo browser, adesso</h3>
+            <p data-i18n="sc.s3text">Ecco cosa ha salvato il sito su questo dispositivo. Puoi controllare da te negli strumenti del browser.</p>
+            <ul class="tracce__elenco" data-memoria></ul>
+        </article>
     </div>
 </section>
 
@@ -54,11 +60,11 @@
         <p class="t-meta"><span data-i18n="sc.notLabel">Cosa non prometto</span></p>
         <h2 class="sezione-titolo" id="non-titolo" data-split data-i18n-html="sc.notTitle">Preferisco <em>dirlo prima.</em></h2>
     </header>
-    <ul class="moduli">
-        <li class="modulo rivela"><h3 data-i18n="sc.n1t">Niente è sicuro al 100%</h3><p data-i18n="sc.n1">Chi lo promette sta vendendo qualcosa. Io riduco i rischi e scrivo quelli che restano.</p></li>
-        <li class="modulo rivela"><h3 data-i18n="sc.n2t">Sperimentale vuol dire sperimentale</h3><p data-i18n="sc.n2">yag non ha TLS nativo e non va messo su una rete non fidata; synk è una release candidate da non usare ancora con dati veri. I loro README lo dicono subito.</p></li>
-        <li class="modulo rivela"><h3 data-i18n="sc.n3t">Un backup solo non è un backup</h3><p data-i18n="sc.n3">Le copie devono stare in più di un posto, e qualcuno deve provare a ripristinarle.</p></li>
-    </ul>
+    <div class="aperte aperte--tre">
+        <article class="aperta rivela"><h3 data-i18n="sc.n1t">Niente è sicuro al 100%</h3><p data-i18n="sc.n1">Chi lo promette sta vendendo qualcosa. Io riduco i rischi e scrivo quelli che restano.</p></article>
+        <article class="aperta rivela"><h3 data-i18n="sc.n2t">Sperimentale vuol dire sperimentale</h3><p data-i18n="sc.n2">yag non ha TLS nativo e non va messo su una rete non fidata; synk è una release candidate da non usare ancora con dati veri. I loro README lo dicono subito.</p></article>
+        <article class="aperta rivela"><h3 data-i18n="sc.n3t">Un backup solo non è un backup</h3><p data-i18n="sc.n3">Le copie devono stare in più di un posto, e qualcuno deve provare a ripristinarle.</p></article>
+    </div>
 </section>
 
 <a class="prossimo" href="../metodo/" data-velo-n="05" data-cursore="Avanti">

@@ -24,7 +24,7 @@
         <h2 class="sezione-titolo" id="tipo-titolo" data-split data-i18n-html="st.typeTitle">Un grottesco che urla, lo stesso che lavora, <em>un mono che tiene il conto.</em></h2>
     </header>
     <div class="stile__caratteri">
-        <article class="rivela"><p class="stile__campione-testo stile__serif">Aa <span class="stile__marker">Aa</span></p><h3 data-rosso>Archivo 900 · Permanent Marker</h3><p class="t-meta" data-i18n="st.f1">Titoli in Archivo nero alla larghezza massima; le scritte vecchie sul muro della home a pennarello</p></article>
+        <article class="rivela"><p class="stile__campione-testo stile__serif">Aa <span class="stile__marker">Aa</span></p><h3 data-rosso>Archivo 900 · Permanent Marker</h3><p class="t-meta" data-i18n="st.f1">Titoli in Archivo nero alla larghezza massima; a pennarello quello che si scrive sull’acqua</p></article>
         <article class="rivela"><p class="stile__campione-testo stile__sans" data-larghezza>Aa <span class="stile__stretto" data-larghezza>Aa</span> <span class="stile__largo" data-larghezza>Aa</span></p><h3 data-rosso>Archivo</h3><p class="t-meta" data-i18n="st.f2">Testo · asse di larghezza 62–125, usato come elemento grafico</p></article>
         <article class="rivela"><p class="stile__campione-testo stile__mono">Aa 01</p><h3 data-rosso>Cascadia Code</h3><p class="t-meta" data-i18n="st.f3">Metadati, numerazioni, il terminale</p></article>
     </div>
@@ -32,13 +32,27 @@
 
 <section class="sezione" aria-labelledby="forma-titolo">
     <header class="sezione-testa">
-        <p class="t-meta"><span data-i18n="st.formLabel">Forma</span></p>
-        <h2 class="sezione-titolo" id="forma-titolo" data-split data-i18n-html="st.formTitle">Un banco di lavoro, <em>non una dashboard.</em></h2>
+        <p class="t-meta"><span data-i18n="st.formLabel">Materiali</span></p>
+        <h2 class="sezione-titolo" id="forma-titolo" data-split data-i18n-html="st.formTitle">Carta, inchiostro <em>e matita.</em></h2>
     </header>
-    <ul class="moduli">
-        <li class="modulo rivela"><h3 data-i18n="st.r1t">Griglia</h3><p data-i18n="st.r1">Linee da 1px ogni 120px (80 sul telefono), ferme sotto ogni pagina. Le croci segnano gli angoli delle aperture.</p></li>
-        <li class="modulo rivela"><h3 data-i18n="st.r2t">Angoli, non riquadri</h3><p data-i18n="st.r2">I pannelli hanno quattro angoli segnati invece dei bordi pieni. Niente vetro, niente gradienti decorativi.</p></li>
-        <li class="modulo rivela"><h3 data-i18n="st.r3t">Scala</h3><p data-i18n="st.r3">Le misure seguono min(1vw, 1,9vh): su un monitor largo e basso seguono l’altezza, così niente esplode.</p></li>
+    <div class="materie">
+        <article class="materia materia--carta rivela"><h3 data-i18n="st.r1t">Carta</h3><p data-i18n="st.r1">I bordi strappati sono calcolati: ogni foglio ha il suo contorno, sempre lo stesso. Per etichette, note e schede brevi.</p></article>
+        <article class="materia materia--inchiostro rivela"><h3 data-i18n="st.r2t">Inchiostro</h3><p data-i18n="st.r2">Una macchia scura sotto i testi lunghi, così si leggono sopra l’acqua senza chiuderli in un riquadro.</p></article>
+        <article class="materia materia--matita rivela" data-matita><h3 data-i18n="st.r3t">Matita</h3><p data-i18n="st.r3">Pulsanti e sottolineature sono disegnati a mano: il tratto parte quando arrivi e non viene mai proprio dritto.</p></article>
+    </div>
+</section>
+
+<section class="sezione" aria-labelledby="luce-titolo">
+    <header class="sezione-testa">
+        <p class="t-meta"><span data-i18n="st.luceLabel">Luce</span></p>
+        <h2 class="sezione-titolo" id="luce-titolo" data-split data-i18n-html="st.luceTitle">Il laghetto <em>ha l’ora di Sassuolo.</em></h2>
+        <p class="sezione-nota rivela" data-i18n="st.luceNote">Luce, lucciole e tempo seguono quello che succede lì. Scegli un’ora per vederla.</p>
+    </header>
+    <ul class="luci-ore">
+        <li class="rivela"><a href="../?ora=7:00"><img src="%R%assets/lago/attesa/alba.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"><b data-i18n="st.alba">Alba</b><span class="t-meta">7:00</span></a></li>
+        <li class="rivela"><a href="../?ora=13:00"><img src="%R%assets/lago/attesa/giorno.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"><b data-i18n="st.giorno">Giorno</b><span class="t-meta">13:00</span></a></li>
+        <li class="rivela"><a href="../?ora=18:30"><img src="%R%assets/lago/attesa/tramonto.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"><b data-i18n="st.tramonto">Tramonto</b><span class="t-meta">18:30</span></a></li>
+        <li class="rivela"><a href="../?ora=0:30"><img src="%R%assets/lago/attesa/notte.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"><b data-i18n="st.notte">Notte</b><span class="t-meta">0:30</span></a></li>
     </ul>
 </section>
 
@@ -48,7 +62,7 @@
         <h2 class="sezione-titolo" id="moto-titolo" data-split data-i18n-html="st.motionTitle">Pochi momenti, <em>fatti bene.</em></h2>
     </header>
     <ul class="moduli">
-        <li class="modulo rivela"><h3 data-i18n="st.m1t">Sculture di punti</h3><p data-i18n="st.m1">Un piccolo motore WebGL senza librerie: una scultura organica, un Mii in sei pose, un 404. Tieni premuto e si rompono.</p></li>
+        <li class="modulo rivela"><h3 data-i18n="st.m1t">Il laghetto</h3><p data-i18n="st.m1">Koi, papere e ninfee in Three.js. L’acqua si increspa sotto il puntatore e cambiando pagina niente riparte da capo.</p></li>
         <li class="modulo rivela"><h3 data-i18n="st.m2t">Il proiettile</h3><p data-i18n="st.m2">Fra una pagina e l’altra spara una pistola 3D: rinculo a molla smorzata, carrello, bossolo e un proiettile inciso con «oakvx.» che ti vola addosso.</p></li>
         <li class="modulo rivela"><h3 data-i18n="st.m3t">Interruttore</h3><p data-i18n="st.m3">Con il movimento ridotto o «Ferma animazioni» si spegne tutto. Il sito funziona lo stesso.</p></li>
     </ul>

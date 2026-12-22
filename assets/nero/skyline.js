@@ -134,8 +134,11 @@ function avviaSkyline(box, tela, dati) {
         return Math.min(1, Math.max(0, (C.progresso(r.top, r.height, innerHeight) - 0.08) / 0.32));
     };
 
+    // si rimisura solo dopo uno scorrimento, e non a ogni fotogramma: leggere la pagina la fa ricalcolare
+    let mossa = true, misurata = 0;
     s.ciclo((dt) => {
-        alto = Math.max(alto, entrata());
+        const ora = performance.now();
+        if (alto < 1 && (mossa || ora - misurata > 600) && ora - misurata > 100) { alto = Math.max(alto, entrata()); misurata = ora; mossa = false; }
         salita = Math.min(alto, salita + dt / SALITA);
         let fermo = salita >= alto; // a metà salita si riparte con lo scorrimento
         for (const c of colonne) {
@@ -150,7 +153,7 @@ function avviaSkyline(box, tela, dati) {
         return !fermo;
     });
     const risveglia = () => s.risveglia();
-    const scorre = () => { if (salita < 1) risveglia(); else removeEventListener('scroll', scorre); };
+    const scorre = () => { mossa = true; if (salita < 1) risveglia(); else removeEventListener('scroll', scorre); };
     addEventListener('scroll', scorre, { passive: true });
 
     /* puntatore: raycast sulle colonne, la colonna sale e lo stato dice data e numero */

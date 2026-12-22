@@ -45,7 +45,7 @@
         let d = null;
         try { d = localStorage.getItem(DOPO); localStorage.removeItem(DOPO); } catch {}
         d = sicuro(d || dopoQui || '');
-        if (d && d !== location.pathname + location.search + location.hash) location.href = d;
+        if (d && d !== location.pathname + location.search + location.hash) (window.OAKVX.vai || (u => { location.href = u; }))(d);
     }
 
     // ritorno da Discord: se l'indirizzo è finito come #conto#access_token=… il client non lo riconosce, lo si rimette in forma
@@ -161,8 +161,13 @@
                 b.addEventListener('click', () => { avatarBozza = { personaggio: i }; mostraProfilo(); });
                 return b;
             }));
+            const mia = el('button', 'conto-personaggio conto-personaggio--foto'); mia.type = 'button'; mia.dataset.fotoApri = '';
+            mia.setAttribute('aria-haspopup', 'dialog');
+            mia.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+            griglia.append(mia);
+            window.OAKVX.foto?.vesti?.(mia);
         }
-        griglia?.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.i) === avatarBozza.personaggio)));
+        griglia?.querySelectorAll('button[data-i]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.i) === avatarBozza.personaggio)));
     }
 
     async function caricaMovimenti() {

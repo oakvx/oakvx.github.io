@@ -47,7 +47,7 @@ test('niente rumore', () => {
     assert.ok(!ids('carte').includes('roulette'));
 });
 
-test('le casse in arrivo si trovano, e dopo le aperte a parità', () => {
-    assert.equal(ids('dama')[0], 'dama');
-    assert.equal(ids('connect 4', 'en')[0], 'forza-4');
+test('i giochi tolti dallo scaffale non si trovano', () => {
+    assert.deepEqual(ids('dama'), []);
+    assert.deepEqual(ids('connect 4', 'en'), []);
 });

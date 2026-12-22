@@ -30,10 +30,10 @@ export function aggiungiStorico(lista, sql, max = MAX_STORICO) {
 
 const TESTI = {
     it: { avvio: 'Accendo il database…', pronto: 'Pronto', esegue: 'Eseguo…', righe: n => (n === 1 ? '1 riga' : `${n.toLocaleString('it-IT')} righe`),
-        prime: (a, b) => `Mostro le prime ${a.toLocaleString('it-IT')} di ${b}`, oltre: 'più di 100.000', trova: n => `Trova sullo scaffale (${n})`,
+        prime: (a, b) => `Mostro le prime ${a.toLocaleString('it-IT')} di ${b}`, oltre: 'più di 100.000', trova: n => `Mostra tra i giochi (${n})`,
         vuoto: 'Nessuna riga.', fermata: 'Fermata', errore: 'Errore', vista: 'vista', editor: 'Query SQL', lista: 'Suggerimenti', inserisci: n => `Inserisci ${n}`, ms: x => `${x.toLocaleString('it-IT')} ms` },
     en: { avvio: 'Starting the database…', pronto: 'Ready', esegue: 'Running…', righe: n => (n === 1 ? '1 row' : `${n.toLocaleString('en-GB')} rows`),
-        prime: (a, b) => `Showing the first ${a.toLocaleString('en-GB')} of ${b}`, oltre: 'more than 100,000', trova: n => `Find on the shelf (${n})`,
+        prime: (a, b) => `Showing the first ${a.toLocaleString('en-GB')} of ${b}`, oltre: 'more than 100,000', trova: n => `Show among the games (${n})`,
         vuoto: 'No rows.', fermata: 'Stopped', errore: 'Error', vista: 'view', editor: 'SQL query', lista: 'Suggestions', inserisci: n => `Insert ${n}`, ms: x => `${x.toLocaleString('en-GB')} ms` }
 };
 

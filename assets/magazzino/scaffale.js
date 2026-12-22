@@ -1,176 +1,101 @@
-/* Lo scaffale del Magazzino: le casse sui ripiani (HTML generato da scripts/genera_inventario.py), i filtri per
-   categoria, l'evidenziazione (ricerca e Modalità avanzata) e l'apertura: la cassa esce dal ripiano, vola verso di te
-   e si apre in un banco (<dialog data-banco>) con i dettagli e «Gioca».
-   - «Salta animazione», Esc o un clic durante il volo la chiudono subito; la scelta si ricorda (oakvx-scaffale-salta-v1)
-   - con «riduci movimento» (html.calm) o qualità bassa il banco si apre e basta
-   - senza JS ogni cassa aperta è un link al suo gioco
-   OAKVX.qualita: 'alta' | 'media' | 'bassa' (calcolaQualita è pura, test in test/sito/magazzino-scaffale.test.mjs). */
+/* I giochi del Magazzino come una composizione di After Effects: sopra il monitor con il gioco scelto, sotto un livello
+   per gioco (HTML generato da scripts/genera_inventario.py). Passi su un livello e il monitor cambia, ci clicchi e giochi:
+   ogni livello è un link, quindi funziona anche senza JS. All'inizio è scelto l'ultimo gioco che hai giocato.
+   OAKVX.scaffale lo usano la ricerca e la Modalità avanzata.
+   nota è pura (test in test/sito/magazzino-scaffale.test.mjs). */
 (() => {
     'use strict';
 
     const OAKVX = window.OAKVX || (window.OAKVX = {});
 
-    /** Quanto effetto si può permettere il dispositivo. */
-    function calcolaQualita({ memoria, core, risparmio, calmo } = {}) {
-        if (risparmio) return 'bassa';
-        if ((memoria && memoria <= 2) || (core && core <= 4 && memoria && memoria <= 4)) return 'bassa';
-        if (calmo) return 'media';
-        if ((memoria == null || memoria >= 6) && (core == null || core >= 6)) return 'alta';
-        return 'media';
+    const NOTE = {
+        it: {
+            fisse: { wrapped: 'Vuole lo zip di Spotify. Non lo vede nessuno, nemmeno io.', solitario: 'Per quando dovresti fare altro.', sudoku: 'La matita c’è. Usala.', briscola: 'Vacci lisciu!' },
+            mai: 'Livello mai acceso, su questo browser.',
+            perse: n => (n === 1 ? 'Una partita, persa. Capita.' : `${n} partite, 0 vinte. Serve un fotogramma chiave.`),
+            bene: (v, n) => `${v} vinte su ${n}. Easing perfetto.`, male: (v, n) => `${v} vinte su ${n}. La curva scende.`,
+            chiusi: n => (n === 1 ? 'Uno finito. Ancora?' : `${n} finiti. Ancora questo?`), record: t => `Record ${t}.`
+        },
+        en: {
+            fisse: { wrapped: 'It wants your Spotify zip. Nobody sees it, not even me.', solitario: 'For when you should be doing something else.', sudoku: 'There is a pencil. Use it.', briscola: 'Vacci lisciu! (go easy)' },
+            mai: 'Layer never switched on, in this browser.',
+            perse: n => (n === 1 ? 'One game, lost. It happens.' : `${n} games, 0 won. Needs a keyframe.`),
+            bene: (v, n) => `${v} won out of ${n}. Perfect easing.`, male: (v, n) => `${v} won out of ${n}. The curve goes down.`,
+            chiusi: n => (n === 1 ? 'One finished. Again?' : `${n} finished. This one again?`), record: t => `Best ${t}.`
+        }
+    };
+    /** La battuta accanto al gioco, dai numeri veri di questo browser. Solitario e sudoku contano solo le vittorie,
+        Wrapped niente: per loro non si dice mai «mai giocato» né «persa». */
+    function nota(id, s, lingua = 'it') {
+        const T = NOTE[lingua] || NOTE.it, n = (s && s.giocate) || 0, v = (s && s.vinte) || 0, t = s && s.migliorTempo;
+        const record = Number.isInteger(t) ? ' ' + T.record(`${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`) : '';
+        if (id === 'wrapped') return T.fisse.wrapped;
+        if (id === 'solitario' || id === 'sudoku') return v ? T.chiusi(v) + record : record.trim() || T.fisse[id];
+        if (!n) return record.trim() || T.fisse[id] || T.mai;
+        if (!v) return T.perse(n);
+        return (v * 2 >= n ? T.bene : T.male)(v, n) + record;
     }
-    /** Le tre fasi dell'apertura, come frazioni della durata. */
-    const fasiApertura = () => [{ nome: 'estrai', da: 0, a: .25 }, { nome: 'vola', da: .25, a: .7 }, { nome: 'apri', da: .7, a: 1 }];
-    OAKVX.scaffaleCalcoli = { calcolaQualita, fasiApertura };
+    OAKVX.scaffaleCalcoli = { nota };
 
     const doc = window.document;
     const radice = doc && doc.documentElement;
-    if (radice && window.navigator) {
-        const n = window.navigator;
-        OAKVX.qualita = calcolaQualita({ memoria: n.deviceMemory, core: n.hardwareConcurrency, risparmio: n.connection && n.connection.saveData, calmo: radice.classList.contains('calm') });
-        radice.classList.add('q-' + OAKVX.qualita);
-    }
     const box = doc && doc.querySelector && doc.querySelector('[data-scaffale]');
     if (!box) return;
 
-    const en = radice.lang === 'en';
-    const L = en ? 'en' : 'it';
-    const T = en
-        ? { cat: 'Category', posto: 'Position', stato: 'Status', giocatori: 'Players', gioca: n => `Play ${n}`, bay: 'bay', slot: 'slot', shelf: 'shelf' }
-        : { cat: 'Categoria', posto: 'Posizione', stato: 'Stato', giocatori: 'Giocatori', gioca: n => `Gioca a ${n}`, bay: 'campata', slot: 'posto', shelf: 'ripiano' };
-    const STATI = en ? { aperta: 'Available', 'in-arrivo': 'Coming', manutenzione: 'Under maintenance' } : { aperta: 'Disponibile', 'in-arrivo': 'In arrivo', manutenzione: 'In manutenzione' };
-    const CHIAVE_SALTA = 'oakvx-scaffale-salta-v1';
+    const L = radice.lang === 'en' ? 'en' : 'it';
     const calmo = () => radice.classList.contains('calm');
-    const inv = OAKVX.inventario || { giochi: [], categorie: [], posizioni: [] };
-    const casse = [...box.querySelectorAll('[data-cassa]')];
-    const cassa = id => casse.find(c => c.dataset.cassa === id);
+    const $ = s => box.querySelector(s);
+    const livelli = [...box.querySelectorAll('[data-cassa]')];
+    const livello = id => livelli.find(c => c.dataset.cassa === id);
+    const monitor = $('[data-ae-monitor]'), foto = $('[data-ae-foto]'), gioca = $('[data-ae-gioca]'), testina = $('[data-ae-testina]');
+    const numeri = () => { try { return OAKVX.statistiche.tutte(); } catch { return {}; } };
+    let scelto = null;
 
-    /* ------------------------------------------------ filtri */
-    const filtri = [...box.querySelectorAll('[data-filtro]')];
-    function filtra(categoria) {
-        filtri.forEach(b => b.setAttribute('aria-pressed', String((b.dataset.filtro || null) === (categoria || null))));
-        casse.forEach(c => { c.hidden = !!categoria && c.dataset.categoria !== categoria; });
-        box.querySelectorAll('.ripiano').forEach(r => { r.hidden = ![...r.querySelectorAll('[data-cassa]')].some(c => !c.hidden); });
+    function posaTestina() {
+        const barra = scelto && scelto.querySelector('.ae__clip');
+        if (barra && testina) testina.style.transform = `translateX(${barra.offsetLeft}px)`;
     }
-    filtri.forEach(b => b.addEventListener('click', () => { pulisci(); filtra(b.dataset.filtro || null); }));
-
-    /* ------------------------------------------------ evidenziare */
-    function evidenzia(ids, { scorri = true } = {}) {
-        const trovate = (ids || []).map(cassa).filter(Boolean);
-        if (!trovate.length) { pulisci(); return 0; }
-        filtra(null);
-        casse.forEach(c => { const si = trovate.includes(c); c.toggleAttribute('data-trovata', si); c.toggleAttribute('data-spenta', !si); });
-        box.classList.add('scaffale--cerca');
-        if (scorri) trovate[0].scrollIntoView({ behavior: calmo() ? 'auto' : 'smooth', block: 'center' });
-        doc.dispatchEvent(new CustomEvent('mgp:evidenzia', { detail: trovate.map(c => c.dataset.cassa) }));
-        return trovate.length;
+    function scegli(el) {
+        if (!el || el === scelto) return;
+        scelto = el;
+        livelli.forEach(c => c.toggleAttribute('data-scelto', c === el));
+        const link = el.querySelector('.cassa__presa'), id = el.dataset.cassa;
+        monitor.dataset.categoria = el.dataset.categoria;
+        foto.src = el.querySelector('img').src;
+        $('[data-ae-nome]').textContent = el.querySelector('.cassa__nome').textContent;
+        $('[data-ae-riga]').textContent = el.querySelector('.cassa__riga').textContent;
+        $('[data-ae-nota]').textContent = nota(id, numeri()[id], L);
+        gioca.href = link.href;
+        posaTestina();
+        if (!calmo() && foto.animate) foto.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 160, easing: 'ease-out' });
     }
-    function pulisci() {
-        casse.forEach(c => { c.removeAttribute('data-trovata'); c.removeAttribute('data-spenta'); });
-        box.classList.remove('scaffale--cerca');
-    }
-
-    /* ------------------------------------------------ il banco */
-    const banco = doc.querySelector('[data-banco]'), volo = doc.querySelector('[data-banco-volo]');
-    const $b = s => banco.querySelector(s);
-    let aperta = null, animazione = null;
-
-    function riempi(g) {
-        const pos = inv.posizioni.find(p => p.codice === g.codice) || {};
-        const cat = inv.categorie.find(c => c.id === g.categoria);
-        $b('[data-banco-codice]').textContent = g.codice;
-        $b('[data-banco-nome]').textContent = g.nome[L];
-        $b('[data-banco-riga]').textContent = g.riga[L];
-        const righe = [[T.cat, cat ? cat.nome[L] : g.categoria], [T.posto, `${pos.corsia || ''} · ${T.bay} ${pos.campata} · ${T.slot} ${pos.posto}`],
-            [T.giocatori, g.giocatori[0] === g.giocatori[1] ? String(g.giocatori[0]) : g.giocatori.join('–')], [T.stato, STATI[g.stato] || g.stato]];
-        $b('[data-banco-dati]').replaceChildren(...righe.flatMap(([k, v]) => { const dt = doc.createElement('dt'), dd = doc.createElement('dd'); dt.textContent = k; dd.textContent = v; return [dt, dd]; }));
-        const gioca = $b('[data-banco-gioca]'), chiusa = $b('[data-banco-chiusa]');
-        const link = cassa(g.id) && cassa(g.id).querySelector('a.cassa__presa');
-        gioca.hidden = !link; chiusa.hidden = !!link;
-        if (link) { gioca.href = link.href; gioca.textContent = T.gioca(g.nome[L]); }
-        const copia = cassa(g.id).querySelector('.cassa3d').cloneNode(true);
-        $b('[data-banco-cassa]').replaceChildren(copia);
-    }
-
-    function saltaSempre() { try { return localStorage.getItem(CHIAVE_SALTA) === '1'; } catch { return false; } }
-
-    async function apri(id, { salta = false } = {}) {
-        const g = inv.giochi.find(x => x.id === id), el = cassa(id);
-        if (!g || !el || !banco || banco.open || animazione) return;
-        aperta = el;
-        riempi(g);
-        const diretto = salta || calmo() || saltaSempre() || OAKVX.qualita === 'bassa' || !el.animate;
-        if (!diretto) await vola(el);
-        banco.showModal();
-        banco.classList.toggle('banco--diretto', diretto);
-        requestAnimationFrame(() => banco.classList.add('banco--aperto'));
-        const gioca = $b('[data-banco-gioca]');
-        (gioca.hidden ? $b('[data-banco-chiudi]') : gioca).focus({ preventScroll: true });
-    }
-
-    /* La cassa esce dal ripiano, vola al centro dello schermo e il coperchio si apre. */
-    function vola(el) {
-        const sorgente = el.querySelector('.cassa3d');
-        const r = sorgente.getBoundingClientRect();
-        const clone = sorgente.cloneNode(true);
-        const guscio = doc.createElement('div');
-        guscio.className = 'banco-volo__cassa';
-        Object.assign(guscio.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
-        guscio.append(clone);
-        volo.append(guscio); volo.hidden = false;
-        el.classList.add('cassa--fuori');
-        const dx = innerWidth / 2 - (r.left + r.width / 2), dy = innerHeight * .42 - (r.top + r.height / 2);
-        const s = Math.min(2.1, (innerWidth * .62) / r.width);
-        const durata = 900, f = fasiApertura();
-        const corpo = guscio.animate([
-            { transform: 'translate(0,0) scale(1)', offset: 0 },
-            { transform: 'translate(0,-14px) scale(1.06)', offset: f[0].a },
-            { transform: `translate(${dx}px,${dy}px) scale(${s})`, offset: f[1].a },
-            { transform: `translate(${dx}px,${dy}px) scale(${s})`, offset: 1 }
-        ], { duration: durata, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' });
-        const lid = clone.querySelector('.cassa3d__sopra');
-        const coperchio = lid && lid.animate([
-            { transform: getComputedStyle(lid).transform, offset: 0 },
-            { transform: getComputedStyle(lid).transform, offset: f[2].da },
-            { transform: getComputedStyle(lid).transform + ' rotateX(-110deg)', offset: 1 }
-        ], { duration: durata, easing: 'ease-in-out', fill: 'forwards' });
-        animazione = { finisci() { corpo.finish(); if (coperchio) coperchio.finish(); } };
-        return corpo.finished.catch(() => {}).then(() => {
-            animazione = null;
-            volo.hidden = true; guscio.remove();
-        });
-    }
-
-    function chiudi() {
-        if (!banco.open) return;
-        banco.classList.remove('banco--aperto');
-        banco.close();
-    }
-    if (banco) {
-        banco.addEventListener('close', () => {
-            if (aperta) { aperta.classList.remove('cassa--fuori'); const p = aperta.querySelector('.cassa__presa'); if (p) p.focus({ preventScroll: true }); }
-            aperta = null;
-        });
-        banco.addEventListener('click', e => { if (e.target === banco) chiudi(); });
-        $b('[data-banco-chiudi]').addEventListener('click', chiudi);
-    }
-    if (volo) {
-        volo.addEventListener('click', e => {
-            if (e.target.closest('[data-banco-salta]')) { try { localStorage.setItem(CHIAVE_SALTA, '1'); } catch {} }
-            if (animazione) animazione.finisci();
-        });
-        doc.addEventListener('keydown', e => { if (e.key === 'Escape' && animazione) animazione.finisci(); });
-    }
-
-    // un clic su una cassa la apre nel banco; con Ctrl/⌘/Maiusc o il tasto centrale il link fa il suo mestiere
-    casse.forEach(c => {
-        const presa = c.querySelector('.cassa__presa');
-        if (!presa) return;
-        presa.addEventListener('click', e => {
-            if (e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-            e.preventDefault();
-            apri(c.dataset.cassa);
-        });
+    livelli.forEach(c => {
+        c.addEventListener('pointerenter', () => scegli(c));
+        c.addEventListener('focusin', () => scegli(c));
     });
+    window.addEventListener('resize', posaTestina);
 
-    OAKVX.scaffale = { evidenzia, pulisci, filtra, apri, chiudi };
+    /** Accende i livelli trovati, spegne gli altri e porta il primo nel monitor. */
+    function evidenzia(ids, { scorri = true } = {}) {
+        const trovati = (ids || []).map(livello).filter(Boolean);
+        if (!trovati.length) { pulisci(); return 0; }
+        livelli.forEach(c => c.toggleAttribute('data-spenta', !trovati.includes(c)));
+        scegli(trovati[0]);
+        if (scorri) box.scrollIntoView({ behavior: calmo() ? 'auto' : 'smooth', block: 'start' });
+        return trovati.length;
+    }
+    function pulisci() { livelli.forEach(c => c.removeAttribute('data-spenta')); }
+    /** Porta un gioco nel monitor, con «Gioca» pronto da premere. */
+    function apri(id) {
+        const el = livello(id);
+        if (!el) return;
+        scegli(el);
+        box.scrollIntoView({ behavior: calmo() ? 'auto' : 'smooth', block: 'start' });
+        gioca.focus({ preventScroll: true });
+    }
+
+    const ultimo = Object.entries(numeri()).filter(([id, s]) => s.agg && livello(id)).sort((a, b) => (a[1].agg < b[1].agg ? 1 : -1))[0];
+    scegli(ultimo ? livello(ultimo[0]) : livelli[0]);
+
+    OAKVX.scaffale = { evidenzia, pulisci, apri };
 })();

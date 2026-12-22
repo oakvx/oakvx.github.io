@@ -15,6 +15,8 @@
             return e;
         };
 
+        // la foto caricata dal giocatore (foto.js): il primo avversario ha la sua faccia
+        let faccia = null, vista = null;
         const avversari = el('div', 'tavolo__avversari');
         const centro = el('div', 'tavolo__centro');
         const messaggio = el('p', 'tavolo__messaggio');
@@ -49,12 +51,14 @@
         });
 
         function mostra(v) {
+            vista = v;
             // ricorda dov'era il fuoco: dopo la ricostruzione torna lì
             const prima = doc.activeElement, eraQui = prima && radice.querySelectorAll('button').includes ? radice.querySelectorAll('button').includes(prima) : Array.prototype.indexOf.call(radice.querySelectorAll('button'), prima) >= 0;
             const fuocoCarta = eraQui && prima.dataset ? prima.dataset.carta : null, fuocoAzione = eraQui && !fuocoCarta ? prima.textContent : null;
             const tipo = v.dorso || 'siciliane';
-            avversari.replaceChildren(...(v.avversari || []).map(a => {
+            avversari.replaceChildren(...(v.avversari || []).map((a, i) => {
                 const r = el('div', 'tavolo__avversario');
+                if (faccia && i === 0) { r.classList.add('tavolo__avversario--foto'); r.append(faccia); }
                 const n = el('span', 'tavolo__nome t-meta'); n.textContent = a.nome + (a.punti != null ? ` · ${a.punti}` : '');
                 r.append(n, dorsi(a.carte || 0, tipo));
                 return r;
@@ -119,6 +123,12 @@
         }
 
         function annuncia(testo) { annuncio.textContent = testo; }
+
+        if (window.OAKVX.foto) window.OAKVX.foto.indirizzo().then(u => {
+            if (!u) return;
+            faccia = el('img', 'tavolo__faccia', { src: u, alt: '' });
+            if (vista) mostra(vista);
+        });
 
         return { mostra, annuncia };
     }

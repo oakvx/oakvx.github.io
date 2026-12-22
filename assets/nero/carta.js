@@ -12,16 +12,16 @@
     /* pezzi di carta: etichette, note, schede brevi */
     const CARTA = [
         '.sezione-testa > .t-meta', '.muro__nota', '.chi-apertura__nota', '.lume__nota', '.ventaglio__nota',
-        '.aperta', '.parola-giorno', '.caso-scheda',
+        '.aperta', '.parola-giorno', '.caso-scheda', '.promessa', '.materia--carta',
         // nel menu: il foglietto con casi studio e altri link
         '.indice__lato'
     ];
     /* macchie d'inchiostro: i blocchi di testo che stanno sopra l'acqua */
     const INCHIOSTRO = [
         '.muro__frase', '.muro__chi', '.ritratto__testo', '.scheda', '.chi-apertura__stato', '.capitolo', '.modulo', '.passo', '.servizio', '.repo', '.principio', '.sezione-nota',
-        '.caso-capo__testo', '.caso-apertura__intro', '.risultato__note', '.idioma', '.oggetto', '.metodo__prove',
+        '.caso-capo__testo', '.caso-apertura__intro', '.risultato__note', '.idioma', '.oggetto', 
         '.chi-apertura__coda', '.fo-apertura__testo', '.term', '.lyric', '.flusso', '.orari', '.profilo', '.tecnologie',
-        '.scrivimi__elenco', '.diff', '.archivio__elenco > li', '.lavoro', '.lato', '.adesso', '.commit',
+        '.scrivimi__elenco', '.materia--inchiostro', '.tracce__fatti > div', '.archivio__elenco > li', '.lavoro', '.lato', '.adesso', '.commit',
         '.crediti__voce', '.privacy p', '.stile__blocco'
     ];
 
@@ -80,10 +80,12 @@
 
     if (typeof document === 'undefined') return;
 
+    /* --fuori-x può essere in px o in rem: letta senza unità, il foglio veniva più stretto del suo testo */
+    const lunghezza = v => (parseFloat(v) || 0) * (/rem\s*$/.test(v) ? parseFloat(getComputedStyle(document.documentElement).fontSize) : 1);
     function aggiorna(el) {
         const st = getComputedStyle(el);
-        const fx = parseFloat(st.getPropertyValue('--fuori-x')) || 0;
-        const fy = parseFloat(st.getPropertyValue('--fuori-y')) || 0;
+        const fx = lunghezza(st.getPropertyValue('--fuori-x'));
+        const fy = lunghezza(st.getPropertyValue('--fuori-y'));
         const w = el.offsetWidth + fx * 2, h = el.offsetHeight + fy * 2;
         if (w < 4 || h < 4) return;
         const chiave = `${Math.round(w)}x${Math.round(h)}`;

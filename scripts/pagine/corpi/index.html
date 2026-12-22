@@ -1,4 +1,4 @@
-<section class="muro" data-muro aria-labelledby="apertura-titolo">
+<section class="muro muro--lago" data-muro aria-labelledby="apertura-titolo">
     <div class="muro__palco">
         <div class="pulviscolo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         <div class="muro__dietro">
@@ -17,7 +17,7 @@
                 </svg></span></span></h1>
             <div class="muro__piede">
                 <p class="muro__frase" data-i18n-html="home.intro">Faccio siti, software e grafica. Di solito funzionano al primo colpo. <em>Di solito.</em></p>
-                <p class="muro__chi" data-i18n-html="home.who">Sviluppatore software in TecnoFerrari.<br>Ingegneria Informatica a UNIMORE.</p>
+                <p class="muro__chi" data-i18n-html="home.who">Full stack developer in TecnoFerrari.<br>Ingegneria Informatica a UNIMORE.</p>
                 <a class="muro__giu" href="#lavori"><span data-i18n="home.down">Quattro progetti</span> <span aria-hidden="true">↓</span></a>
             </div>
         </div>
@@ -25,6 +25,8 @@
         <p class="muro__guida" data-muro-guida aria-hidden="true" data-i18n="home.wallHint">Tocca l’acqua</p>
     </div>
 </section>
+<script>/* prima visita: sulla pagina bianca c'è lo stesso nome, scuro, esattamente sopra a quello vero */
+(()=>{const a=document.querySelector('[data-lago-avviso]'),h=document.querySelector('.muro__titolo');if(!a||a.hidden||!h)return;const n=document.createElement('div');n.className='muro__titolo lago-avviso__nome';n.setAttribute('aria-hidden','true');n.append(h.lastElementChild.cloneNode(true));n.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));a.append(n);const metti=()=>{if(!a.isConnected)return;const r=h.getBoundingClientRect();n.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px`};metti();addEventListener('resize',metti);addEventListener('load',metti,{once:true});document.fonts&&document.fonts.ready.then(metti)})();</script>
 
 <main id="main" class="pagina pagina--home">
 
@@ -109,7 +111,7 @@
         <li class="tappa"><a href="chi-sono/#siti-web" data-velo-n="03"><span class="tappa__n t-meta">02</span><span class="tappa__anno">2023 — 2026</span><span class="tappa__nome" data-velo-nome data-i18n="home.p2name">Sviluppo web freelance</span><span class="tappa__nota t-meta" data-i18n="home.p2">Siti, interfacce e SEO per attività locali</span></a></li>
         <li class="tappa"><a href="chi-sono/#siviglia" data-velo-n="03"><span class="tappa__n t-meta">03</span><span class="tappa__anno" data-i18n="home.p3date">mag — giu 2025</span><span class="tappa__nome" data-velo-nome data-i18n="home.p3name">Erasmus+ a Siviglia</span><span class="tappa__nota t-meta" data-i18n="home.p3">Starbotica · supporto IT e attività didattiche</span></a></li>
         <li class="tappa"><a href="chi-sono/#automazione" data-velo-n="03"><span class="tappa__n t-meta">04</span><span class="tappa__anno" data-i18n="home.p4date">ago — set 2026</span><span class="tappa__nome" data-velo-nome>Format SRL</span><span class="tappa__nota t-meta" data-i18n="home.p4">Software e automazione · PLC / SQL Server</span></a></li>
-        <li class="tappa"><a href="chi-sono/#oggi" data-velo-n="03"><span class="tappa__n t-meta">05</span><span class="tappa__anno" data-i18n="home.p5date">2026 — oggi</span><span class="tappa__nome" data-velo-nome>UNIMORE · TecnoFerrari · JEMORE</span><span class="tappa__nota t-meta" data-i18n="home.p5">Ingegneria Informatica, sviluppo software, junior enterprise</span></a></li>
+        <li class="tappa"><a href="chi-sono/#oggi" data-velo-n="03"><span class="tappa__n t-meta">05</span><span class="tappa__anno" data-i18n="home.p5date">2026 — oggi</span><span class="tappa__nome" data-velo-nome>UNIMORE · TecnoFerrari · JEMORE</span><span class="tappa__nota t-meta" data-i18n="home.p5">Ingegneria Informatica, sviluppo full stack, junior enterprise</span></a></li>
     </ol>
 </section>
 

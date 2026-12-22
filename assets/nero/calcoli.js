@@ -48,6 +48,12 @@
         return { rx: limita(-ny * 2 * max, max) + 0, ry: limita(nx * 2 * max, max) + 0 };
     }
 
+    /* un riquadro che scorre dentro la pagina può ancora muoversi nel verso della rotella? */
+    function puoScorrere({ alto, visibile, totale }, delta) {
+        if (!delta || totale - visibile <= 1) return false;
+        return delta > 0 ? alto + visibile < totale - 1 : alto > 0;
+    }
+
     window.OAKVX = window.OAKVX || {};
-    window.OAKVX.calcoli = { smorza, progresso, rumore, seme, inclinazione };
+    window.OAKVX.calcoli = { smorza, progresso, rumore, seme, inclinazione, puoScorrere };
 })();

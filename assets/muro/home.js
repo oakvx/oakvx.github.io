@@ -2,20 +2,11 @@
    Dietro al nome c'è il laghetto visto dall'alto (assets/lago/lago.js), lo stesso che fa da
    sfondo a tutto il sito (assets/lago/sfondo.js): qui è pulito, scorrendo si vela di scuro.
    L'acqua si increspa sotto il cursore, i koi nuotano, le papere galleggiano.
-   Con il movimento ridotto il laghetto è una foto ferma; senza WebGL o per i crawler resta
-   solo l'apertura su carta. */
+   Finché non è pronta c'è la pagina bianca (.lago-avviso); senza WebGL e per i crawler, la foto del laghetto (carta.css). */
 const root = document.documentElement;
 const sec = document.querySelector('[data-muro]');
 const calm = () => root.classList.contains('calm');
 const bot = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);
-
-/* testata chiara sulla carta dell'apertura, scura sul laghetto */
-let muroSu = false;
-function chiaro() {
-    if (!sec) return;
-    root.classList.toggle('su-chiaro', !muroSu && sec.getBoundingClientRect().bottom > 60);
-}
-addEventListener('scroll', chiaro, { passive: true });
 
 /* l'apertura entra: il nome si assesta, il punto rosso cade al suo posto, le righe salgono dalla maschera */
 function apri() {
@@ -83,11 +74,8 @@ async function avviaLago() {
         const lago = sfondo({
             home: true,
             onReady: () => {
-                // Il testo resta leggibile su carta finché l'acqua non ha disegnato.
                 requestAnimationFrame(() => requestAnimationFrame(() => {
-                    muroSu = true;
-                    chiaro();
-                    sec.classList.add('muro--vivo', 'muro--lago');
+                    sec.classList.add('muro--vivo');
                     if (calm() || !guida) return;
                     guida.classList.add('vista');
                     const basta = () => guida.classList.add('via');
@@ -100,22 +88,22 @@ async function avviaLago() {
         lago.ctl.start();
 
         // Scorrendo oltre l'apertura il laghetto si vela.
-        let giro = 0;
+        let giro = 0, y = scrollY, alta = sec.offsetHeight;
         const vela = () => {
             giro = 0;
-            const k = Math.min(1, Math.max(0, scrollY / (sec.offsetHeight * 0.85)));
+            const k = Math.min(1, Math.max(0, y / (alta * 0.85)));
             lago.velo(k * k * (3 - 2 * k) * 0.8);
         };
-        addEventListener('scroll', () => { if (!giro) giro = requestAnimationFrame(vela); }, { passive: true });
+        addEventListener('scroll', () => { y = scrollY; if (!giro) giro = requestAnimationFrame(vela); }, { passive: true });
+        addEventListener('resize', () => { alta = sec.offsetHeight; y = scrollY; vela(); });
         vela();
     } catch (e) {
-        // Se WebGL o un asset fallisce, la pagina su carta resta utilizzabile.
+        // Se WebGL o un asset fallisce, resta la foto.
         console.warn('Home: laghetto non disponibile', e);
     }
 }
 
 function avvia() {
-    chiaro();
     apri();
     rulli();
     anteprime();

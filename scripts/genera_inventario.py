@@ -194,25 +194,13 @@ def sostituisci(testo: str, inizio: str, fine: str, nuovo: str, nome: str) -> st
     return testo[:i + len(inizio)] + nuovo + testo[j:]
 
 
-STATO_CASSA = {'aperta': ('Disponibile', 'Available'), 'in-arrivo': ('In arrivo', 'Coming'),
-               'manutenzione': ('In manutenzione', 'Under maintenance')}
-PAROLE = {'inv.campata': ('campata', 'bay'), 'inv.posto': ('posto', 'slot'), 'inv.tutte': ('Tutte', 'All'),
-          'inv.ripiano.0': ('Ripiano basso', 'Bottom shelf'), 'inv.ripiano.1': ('Ripiano alto', 'Top shelf'),
-          'inv.ripiano.2': ('Ripiano in cima', 'Top-most shelf')}
-
-
 def contatori(inv: dict) -> dict[str, tuple[str, str]]:
     a = sum(1 for g in inv['giochi'] if g['stato'] == 'aperta')
-    b = sum(1 for g in inv['giochi'] if g['stato'] == 'in-arrivo')
-    return {'inv.conta.cartello': (f'{a} aperte · {b} in arrivo', f'{a} open · {b} coming'),
-            'inv.conta.aperte': (f'{a} casse aperte', f'{a} crates open'),
-            'inv.conta.arrivo': (f'{b} in arrivo', f'{b} coming')}
+    return {'inv.conta.aperte': (f'{a} giochi', f'{a} games')}
 
 
 def chiavi_en(inv: dict) -> list[tuple[str, str]]:
-    voci = [(k, v[1]) for k, v in PAROLE.items()] + [('inv.categorieAria', 'Categories')]
-    voci += [(f'inv.stato.{k}', v[1]) for k, v in STATO_CASSA.items()]
-    voci += [(k, v[1]) for k, v in contatori(inv).items()]
+    voci = [(k, v[1]) for k, v in contatori(inv).items()]
     for c in inv['categorie']:
         voci.append((f"inv.cat.{c['id']}", c['nome']['en']))
     for g in inv['giochi']:
@@ -250,58 +238,29 @@ def genera_laboratorio(inv: dict) -> str:
     return ''.join(out)
 
 
-def cassa_html(g: dict, pos: dict) -> str:
-    gid, n = g['id'], int(g['codice'].split('-')[1])
-    p = pos[g['codice']]
-    aperta = g['stato'] == 'aperta'
-    if aperta:
-        fronte = (f'<img src="%R%assets/magazzino/{esc(g["copertina"])}" width="800" height="413" alt="" loading="lazy" decoding="async">'
-                  f'<span class="cassa3d__etichetta"><span>{esc(g["codice"])}</span><span>FRAGILE</span></span>')
+def livello_html(g: dict, n: int, categoria: str) -> str:
+    gid, m = g['id'], int(g['codice'].split('-')[1])
+    img = f'<img class="ae__mini" src="%R%assets/magazzino/{esc(g["copertina"])}" width="800" height="413" alt="" loading="lazy" decoding="async">' if g.get('copertina') else '<span class="ae__mini"></span>'
+    dentro = (f'<span class="ae__numero" aria-hidden="true">{n}</span>{img}'
+              f'<span class="ae__testo"><span class="cassa__nome" data-velo-nome data-i18n="inv.{gid}.nome">{esc(g["nome"]["it"])}</span>'
+              f'<span class="ae__categoria" data-i18n="inv.cat.{g["categoria"]}">{esc(categoria)}</span></span>'
+              f'<span class="ae__traccia"><span class="ae__clip" style="--i: {n - 1}"><span class="cassa__riga" id="riga-{gid}" data-i18n="inv.{gid}.riga">{esc(g["riga"]["it"])}</span></span></span>')
+    if g['stato'] == 'aperta':
+        presa = f'<a class="cassa__presa" href="{esc(g["cartella"])}" data-velo-n="M.{m}">{dentro}</a>'
     else:
-        stato_it = STATO_CASSA[g['stato']][0].upper()
-        fronte = f'<span class="cassa3d__timbro" data-i18n="inv.stato.{g["stato"]}">{esc(stato_it)}</span>'
-    facce = ('<span class="cassa3d" aria-hidden="true"><span class="cassa3d__f cassa3d__retro"></span><span class="cassa3d__f cassa3d__sotto"></span>'
-             '<span class="cassa3d__f cassa3d__sx"></span><span class="cassa3d__f cassa3d__dx"></span><span class="cassa3d__f cassa3d__sopra"></span>'
-             f'<span class="cassa3d__f cassa3d__fronte">{fronte}</span></span>')
-    nome = f'<span class="gioco-card__nome" data-velo-nome data-i18n="inv.{gid}.nome">{esc(g["nome"]["it"])}</span>'
-    if aperta:
-        presa = f'<a class="cassa__presa" href="{esc(g["cartella"])}" data-velo-n="M.{n}" aria-describedby="riga-{gid}">{facce}{nome}</a>'
-    else:
-        presa = f'<button class="cassa__presa" type="button" aria-describedby="riga-{gid}">{facce}{nome}</button>'
-    return (f'                <li class="cassa" data-cassa="{gid}" data-categoria="{g["categoria"]}" data-stato="{g["stato"]}" data-codice="{g["codice"]}">\n'
-            f'                    {presa}\n'
-            f'                    <p class="cassa__cartellino t-meta"><b class="cassa__codice">{esc(g["codice"])}</b>'
-            f'<span class="cassa__posto"><span data-i18n="inv.campata">campata</span> {p["campata"]} · <span data-i18n="inv.posto">posto</span> {p["posto"]}</span></p>\n'
-            f'                    <p class="cassa__categoria t-meta" data-i18n="inv.cat.{g["categoria"]}">{esc(next(c for c in INV_CAT if c["id"] == g["categoria"])["nome"]["it"])}</p>\n'
-            f'                    <p class="gioco-card__riga" id="riga-{gid}" data-i18n="inv.{gid}.riga">{esc(g["riga"]["it"])}</p>\n'
-            f'                    <p class="cassa__stato t-meta" data-i18n="inv.stato.{g["stato"]}">{STATO_CASSA[g["stato"]][0]}</p>\n'
-            '                </li>\n')
-
-
-INV_CAT: list = []
+        presa = f'<button class="cassa__presa" type="button" disabled>{dentro}</button>'
+    return (f'            <li class="cassa" data-cassa="{gid}" data-categoria="{g["categoria"]}" data-stato="{g["stato"]}" data-codice="{g["codice"]}">\n'
+            f'                {presa}\n            </li>\n')
 
 
 def genera_scaffale(inv: dict) -> str:
-    INV_CAT[:] = inv['categorie']
-    pos = {p['codice']: p for p in inv['posizioni']}
-    usate = [c for c in inv['categorie'] if any(g['categoria'] == c['id'] for g in inv['giochi'])]
-    out = ['\n        <div class="scaffale__filtri" role="group" aria-label="Categorie" data-i18n-aria="inv.categorieAria">\n',
-           f'            <button type="button" class="scaffale__filtro" data-filtro="" aria-pressed="true"><span data-i18n="inv.tutte">Tutte</span> <b>{len(inv["giochi"])}</b></button>\n']
-    for c in usate:
-        n = sum(1 for g in inv['giochi'] if g['categoria'] == c['id'])
-        out.append(f'            <button type="button" class="scaffale__filtro" data-filtro="{c["id"]}" aria-pressed="false"><span data-i18n="inv.cat.{c["id"]}">{esc(c["nome"]["it"])}</span> <b>{n}</b></button>\n')
-    out.append('        </div>\n        <div class="scaffale__struttura">\n')
-    livelli = sorted({pos[g['codice']]['livello'] for g in inv['giochi']}, reverse=True)
-    for lv in livelli:
-        giochi = sorted((g for g in inv['giochi'] if pos[g['codice']]['livello'] == lv), key=lambda g: g['codice'])
-        it, _ = PAROLE.get(f'inv.ripiano.{lv}', (f'Ripiano {lv}', ''))
-        out.append(f'            <section class="ripiano" data-livello="{lv}" aria-labelledby="ripiano-{lv}">\n'
-                   f'                <h3 class="ripiano__nome t-meta" id="ripiano-{lv}" data-i18n="inv.ripiano.{lv}">{it}</h3>\n'
-                   '                <ul class="ripiano__casse">\n')
-        out += [cassa_html(g, pos) for g in giochi]
-        out.append('                </ul>\n            </section>\n')
-    out.append('        </div>\n        ')
-    return ''.join(out)
+    """I livelli della composizione: raggruppati per categoria, nell'ordine dell'inventario."""
+    nomi = {c['id']: c['nome']['it'] for c in inv['categorie']}
+    ordine = list(nomi)
+    giochi = sorted(inv['giochi'], key=lambda g: (ordine.index(g['categoria']), g['codice']))
+    return ('\n            <ul class="ae__livelli">\n'
+            + ''.join(livello_html(g, i, nomi[g['categoria']]) for i, g in enumerate(giochi, 1))
+            + '            </ul>\n            ')
 
 
 def riempi_contatori(inv: dict, corpo: str) -> str:

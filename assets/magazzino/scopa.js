@@ -258,8 +258,8 @@
         if (occupato) return;
         if (nome === 'sfida') { sfida(); return; }
         if (online) {
-            if (nome === 'esci') location.href = location.pathname;
-            else if (nome === 'entra') location.href = new URL('../?dopo=' + encodeURIComponent(location.pathname + location.search) + '#conto', location.href).href;
+            if (nome === 'esci') (window.OAKVX.vai || (u => { location.href = u; }))(location.pathname);
+            else if (nome === 'entra') (window.OAKVX.vai || (u => { location.href = u; }))(new URL('../?dopo=' + encodeURIComponent(location.pathname + location.search) + '#conto', location.href).href);
             else if (nome === 'copiaCodice') (navigator.clipboard ? navigator.clipboard.writeText(online.codice) : Promise.reject()).then(() => vista.annuncia(T.codiceCopiato)).catch(() => {});
             else if (nome === 'copia') (navigator.clipboard ? navigator.clipboard.writeText(linkStanza()) : Promise.reject()).then(() => { nota = ''; online.errore = ''; vista.annuncia(T.copiato); if (vista.dopo) vista.dopo(); }).catch(() => {});
             else if (nome === 'prossima') manda({ azione: 'prossima' });
@@ -431,6 +431,8 @@
         };
         mostrato = s;
         occupato = true;
+        // contro il computer, se hai caricato una foto si siede lei
+        if (!online && window.OAKVX.foto) window.OAKVX.foto.indirizzo().then(u => { if (u) scena.personaggio(u, true); });
         await scena.aggiorna(s, { scelta, segnate, attiva: attiva(), istantaneo: true });
         occupato = false;
         bottoni();
@@ -471,8 +473,8 @@
     async function sfida() {
         const sb = conto();
         const { data } = sb ? await sb.auth.getSession() : { data: {} };
-        if (!data || !data.session) { location.href = new URL('../?dopo=' + encodeURIComponent(location.pathname) + '#conto', location.href).href; return; }
-        try { const r = await chiama({ azione: 'crea' }); location.href = location.pathname + '?stanza=' + r.codice; }
+        if (!data || !data.session) { (window.OAKVX.vai || (u => { location.href = u; }))(new URL('../?dopo=' + encodeURIComponent(location.pathname) + '#conto', location.href).href); return; }
+        try { const r = await chiama({ azione: 'crea' }); (window.OAKVX.vai || (u => { location.href = u; }))(location.pathname + '?stanza=' + r.codice); }
         catch (e) { nota = e.message; disegna(); }
     }
     const usa3D = () => qui && window.OAKVX.regia && window.OAKVX.tavolo.usa3D();
@@ -494,7 +496,7 @@
     doc.querySelectorAll('[data-codice-form]').forEach(f => f.addEventListener('submit', e => {
         e.preventDefault();
         const c = (f.codice.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-        if (c.length === 5) location.href = location.pathname + '?stanza=' + c;
+        if (c.length === 5) (window.OAKVX.vai || (u => { location.href = u; }))(location.pathname + '?stanza=' + c);
         else f.codice.focus();
     }));
 

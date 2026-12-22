@@ -4,7 +4,7 @@
    chi vince ha la targhetta d'oro e le fiches del piatto gli scivolano davanti.
    Le regole stanno in texas.js: qui si mette in scena lo stato che arriva (aggiorna) e i gesti (mossa).
    Posti: 0 sei tu, verso chi guarda (+z); poi in senso orario 1 a sinistra, 2 in fondo, 3 a destra. */
-import { THREE, texDaSvg, texLegno, creaBase, calmo, liscia, tela, grana, pilaFiches, personaggioSeduto, PERSONAGGI, CREMISI, ORO, aspetta } from './scena3d.js';
+import { THREE, texDaSvg, texLegno, creaBase, calmo, liscia, tela, grana, pilaFiches, personaggioSeduto, sagomaSeduta, PERSONAGGI, CREMISI, ORO, aspetta } from './scena3d.js';
 
 const X = () => window.OAKVX.texas;
 const A = 1.42, B = .82;                              // i semiassi del panno
@@ -33,7 +33,7 @@ function mucchio(importo) {
 }
 const ellisse = (a, b) => { const s = new THREE.Shape(); s.absellipse(0, 0, a, b, 0, Math.PI * 2, false, 0); return s; };
 
-export async function creaScena(contenitore, { avversari, nomeTu = 'Tu', testi = {} } = {}) {
+export async function creaScena(contenitore, { avversari, nomeTu = 'Tu', testi = {}, foto = null } = {}) {
     const base = await creaBase(contenitore, {
         lampada: { y: 3.1, z: 0, intensita: 30, angolo: .85 },
         inquadra(camera, stretto) {
@@ -69,7 +69,8 @@ export async function creaScena(contenitore, { avversari, nomeTu = 'Tu', testi =
     /* --- i tre del magazzino, seduti fuori dal bordo --- */
     const persone = [null, null, null, null];
     avversari.forEach(async (a, k) => {
-        const i = k + 1, p = await personaggioSeduto(PERSONAGGI + a.modello, { altezza: .98 });
+        // chi hai caricato tu (foto.js) prende il posto di fronte
+        const i = k + 1, p = (foto && i === 2 && await sagomaSeduta(foto, { altezza: .78 })) || await personaggioSeduto(PERSONAGGI + a.modello, { altezza: .98 });
         if (!p) return;
         persone[i] = p; siedi(i);
         p.g.rotation.y = Math.atan2(-POSTI[i][0], -POSTI[i][1]);
@@ -79,7 +80,7 @@ export async function creaScena(contenitore, { avversari, nomeTu = 'Tu', testi =
     function siedi(i) {
         const p = persone[i]; if (!p) return;
         const d = punto(i, 1), fuori = new THREE.Vector3(POSTI[i][0], 0, POSTI[i][1]).multiplyScalar(.36);
-        p.g.position.set(d.x + fuori.x, -.26, d.z + fuori.z);
+        p.g.position.set(d.x + fuori.x, foto && i === 2 ? -.07 : -.26, d.z + fuori.z);
     }
     ogniFotogramma((t, dt) => persone.forEach(p => p && p.aggiorna(dt)));
 

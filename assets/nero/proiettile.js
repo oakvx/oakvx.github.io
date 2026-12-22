@@ -222,6 +222,11 @@
             setTimeout(via, ATTESA_PISTOLA_MS);
             return;
         }
+        if (giaAtteso && !(pistola && pistola.pronta())) {
+            // rete lenta: si cambia pagina e basta, senza un'animazione diversa dalla solita
+            location.href = href;
+            return;
+        }
         const el = creaLivello();
         el.classList.remove('arrivo');
         el.classList.add('attivo');
@@ -335,6 +340,9 @@
             spara(a.href);
         });
     }
+
+    /** Cambiare pagina da uno script: lo stesso sparo dei link. */
+    OAKVX.vai = href => { if (calmo()) location.href = href; else spara(href); };
 
     Object.assign(OAKVX.proiettile, { avvia, spara, collegaPistola, caricaPistola });
 })();

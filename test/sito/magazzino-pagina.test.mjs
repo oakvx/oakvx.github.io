@@ -26,10 +26,11 @@ for (const file of ['magazzino/index.html', 'en/magazzino/index.html']) {
         const pannello = html.slice(i, html.indexOf('id="pannello-conto"'));
         for (const g of ['blackjack/', 'briscola/', 'scopa/', 'scala-40/', 'data-scaffale']) assert.ok(pannello.includes(g), g);
         assert.ok(!html.includes('data-binario'), 'il vecchio nastro è sparito');
-        assert.equal((pannello.match(/<li class="cassa"/g) || []).length, 12, 'dodici casse sullo scaffale');
-        assert.equal((pannello.match(/<a class="cassa__presa"/g) || []).length, 10, 'dieci casse aperte con il link');
-        for (const id of ['dama', 'forza-4']) assert.ok(pannello.includes(`data-cassa="${id}" data-categoria="board" data-stato="in-arrivo"`), id);
-        assert.ok(html.includes('data-banco') && html.includes('data-banco-volo') && html.includes('data-banco-salta'), 'banco e volo');
+        assert.equal((pannello.match(/<li class="cassa"/g) || []).length, 10, 'dieci giochi');
+        assert.equal((pannello.match(/<a class="cassa__presa"/g) || []).length, 10, 'dieci giochi con il link');
+        assert.ok(!pannello.includes('data-stato="in-arrivo"'), 'solo giochi che si aprono');
+        assert.ok(html.includes('data-ae-monitor') && html.includes('data-ae-gioca'), 'monitor con «Gioca»');
+        assert.ok(!/cassa3d|scaffal|\bcrates?\b|shel(f|ves)|mgv-collage/i.test(html.replace(/data-scaffale|scaffale\.js|scaffale:\w+/g, '')), 'niente scatoloni');
         assert.ok(!html.includes('data-capannone') && !html.includes('data-magazzino-3d'), 'niente capannone 3D');
         assert.ok(html.includes(file.startsWith('en/') ? 'Minesweeper' : 'Campo minato'));
         assert.ok(!pannello.includes('../gioco/'));

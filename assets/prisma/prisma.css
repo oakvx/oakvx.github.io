@@ -55,6 +55,11 @@ html:not(.prism-on) :is(.prism-pista, .prism-palco, .prism-solido, .prism-faccia
 .prism-on .manifesto__testo .p-scorri {
     opacity: clamp(.16, calc(var(--prism-vista, 1) * 2.4 - var(--prism-k, 0) * 1.4), 1);
 }
+/* la luce segue già il movimento: una sfumatura in più ripartirebbe a ogni fotogramma */
+html.prism-on .manifesto__testo .p-scorri { transition: none; }
+/* versione leggera (prisma.js): ogni faccia è un foglio già dipinto che si gira e basta; le parole sono tutte accese */
+.prism-on.prism-piano .prism-faccia { will-change: transform, opacity; }
+.prism-on.prism-piano .manifesto__testo .p-scorri { opacity: 1; }
 .prism-on.calm .manifesto__testo .p-scorri { opacity: 1; }
 
 /* ---------- Lavori: titolo a sinistra, indice dei progetti alto quanto lo schermo ---------- */

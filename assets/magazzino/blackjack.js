@@ -202,7 +202,7 @@
         radice.innerHTML = '<div class="bj3d__scena"></div><div class="bj3d__barra"><p class="bj3d__msg" aria-live="polite"></p><p class="bj3d__saldo t-meta"></p><div class="bj3d__azioni"></div></div>';
         const contenitore = radice.querySelector('.bj3d__scena'), msg = radice.querySelector('.bj3d__msg'), saldoEl = radice.querySelector('.bj3d__saldo'), azioniEl = radice.querySelector('.bj3d__azioni');
         const modulo = await import(new URL('blackjack3d.js', qui).href);
-        const scena = await modulo.creaScena(contenitore);
+        const scena = await modulo.creaScena(contenitore, { foto: window.OAKVX.foto ? await window.OAKVX.foto.indirizzo() : null });
         function bottoni() {
             const v = vista();
             msg.textContent = v.messaggio;

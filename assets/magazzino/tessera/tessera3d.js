@@ -283,15 +283,18 @@ function avvia() {
         const fine = punti[N - 1];
         for (let i = 1; i < N; i++) {
             const q = punti[i];
-            tmp.copy(q.p).sub(q.v).multiplyScalar(.985);      // smorzamento dell'aria
+            tmp.copy(q.p).sub(q.v).multiplyScalar(.965);      // smorzamento dell'aria
             q.v.copy(q.p);
             q.p.add(tmp).addScaledVector(g, dt * dt * (i === N - 1 ? 1.6 : 1));
         }
-        if (presa) fine.p.lerp(bersaglio, .35);
-        else {
+        if (presa) {
+            // in mano la tessera segue il dito e basta: niente velocità che si somma a ogni passo
+            if (presa.mossa) fine.p.lerp(bersaglio, .16); else fine.p.copy(fine.v);
+            fine.v.copy(fine.p);
+        } else {
             // lasciata andare non schizza via: la velocità della tessera ha un tetto
             tmp.copy(fine.p).sub(fine.v);
-            const v = tmp.length(), max = .05;
+            const v = tmp.length(), max = .012;
             if (v > max) fine.v.copy(fine.p).addScaledVector(tmp, -max / v);
         }
         for (let k = 0; k < 18; k++) {
@@ -304,8 +307,8 @@ function avvia() {
                 else { a.addScaledVector(tmp, corr * .5); b.addScaledVector(tmp, -corr * .5); }
             }
         }
-        // l'imbardata torna verso il lato scelto con una molla appena smorzata
-        velImb += ((giro - imbardata) * 38 - velImb * 5.5) * dt;
+        // l'imbardata torna verso il lato scelto senza rimbalzare
+        velImb += ((giro - imbardata) * 42 - velImb * 12) * dt;
         imbardata += velImb * dt;
     }
     function posa() {
@@ -314,7 +317,11 @@ function avvia() {
         sole.target.position.copy(fine);
         sole.position.copy(fine).add(LUCE);
         tmp.copy(fine).sub(prima);
-        appeso.rotation.set(Math.atan2(tmp.z, -tmp.y) * .6, imbardata, Math.atan2(tmp.x, -tmp.y) * -1, 'YXZ');
+        // con il cordino molle (tessera alzata) la direzione non vuol dire più niente: si guarda solo quanto pende, con un limite
+        const giu = Math.max(Math.abs(tmp.y), SEG * 1.2);
+        const pende = (v, max) => THREE.MathUtils.clamp(Math.atan2(v, giu), -max, max);
+        const verso = Math.cos(imbardata);                   // girata sul retro, la stessa pendenza si vede al contrario
+        appeso.rotation.set(-pende(tmp.z, .3) * .6 * verso, imbardata, pende(tmp.x, .32) * verso, 'YXZ');
         // nastro: due bordi lungo i punti, che si attorcigliano verso il basso seguendo la tessera
         for (let i = 0; i < N; i++) {
             const q = punti[i].p, f = i / (N - 1), a = imbardata * f;
@@ -361,7 +368,7 @@ function avvia() {
             const perno = -cy * K + PERNO;
             SEG = (AGGANCIO.y - perno) / (N - 1);
             punti.forEach((q, i) => { q.p.set(AGGANCIO.x, AGGANCIO.y - i * SEG, 0); q.v.copy(q.p); });
-            if (!calmo) for (let i = 0; i < 240; i++) passo(1 / 60);
+            if (!calmo) for (let i = 0; i < 480; i++) passo(PASSO);
         }
         sveglia();
     }
@@ -389,6 +396,7 @@ function avvia() {
         if (!c) return;
         e.preventDefault();
         const p = suPiano(e);
+        bersaglio.copy(punti[N - 1].p);                      // finché non si trascina, resta dov'è
         presa = { x: e.clientX, y: e.clientY, mossa: false, dy: punti[N - 1].p.y - p.y, dx: punti[N - 1].p.x - p.x, colpo: c };
         radice.style.cursor = 'grabbing';
         sveglia();
@@ -401,14 +409,14 @@ function avvia() {
     addEventListener('pointermove', e => {
         if (!presa) { if (e.pointerType === 'mouse') radice.style.cursor = colpo(e) ? 'grab' : ''; return; }
         if (Math.hypot(e.clientX - presa.x, e.clientY - presa.y) > 6) presa.mossa = true;
-        if (calmo) return;
+        if (calmo || !presa.mossa) return;
         const p = suPiano(e), v = visibile();
         // la tessera resta dentro lo schermo: il perno non sale oltre il bordo e non scende troppo
         bersaglio.set(
             THREE.MathUtils.clamp(p.x + presa.dx, v.x0 + L * .55, v.x1 - L * .55),
             THREE.MathUtils.clamp(p.y + presa.dy, v.y0 + A * 1.05, v.y1 - .12),
-            .15);
-        velImb += (e.movementX || 0) * .02;
+            .06);
+        velImb = THREE.MathUtils.clamp(velImb + (e.movementX || 0) * .004, -1.2, 1.2);
         sveglia();
     });
     const lascia = () => {
@@ -430,7 +438,8 @@ function avvia() {
     new ResizeObserver(sistema).observe(document.body);
     addEventListener('scroll', () => { inquadra(); sveglia(); }, { passive: true });
 
-    let attivo = false, prima = 0, quieto = 0;
+    const PASSO = 1 / 120;       // passo fisso: la tessera si muove uguale a 60 e a 240 Hz
+    let attivo = false, prima = 0, quieto = 0, resto = 0;
     function sveglia() { if (!attivo) { attivo = true; prima = performance.now(); quieto = 0; requestAnimationFrame(ciclo); } }
     function ciclo(ora) {
         const dt = Math.min(.033, (ora - prima) / 1000 || .016);
@@ -439,8 +448,7 @@ function avvia() {
         else {
             // un filo d'aria, appena percettibile
             punti[N - 1].p.x += Math.sin(ora / 1700) * .00012;
-            const sub = 2;
-            for (let i = 0; i < sub; i++) passo(dt / sub);
+            for (resto += dt; resto >= PASSO; resto -= PASSO) passo(PASSO);
         }
         posa();
         motore.render(scena, camera);

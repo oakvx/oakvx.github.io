@@ -518,7 +518,7 @@
         contenitore.setAttribute('role', 'application');
         contenitore.setAttribute('aria-label', en ? 'Poker table. F fold, C check or call, R raise, A all-in.' : 'Tavolo da poker. F lascia, C passa o chiama, R rilancia, A tutto.');
         const modulo = await import(new URL('texas3d.js', qui).href);
-        const scena = await modulo.creaScena(contenitore, { avversari: AVVERSARI, nomeTu: T.tu, testi: { dealer: T.dealer, mosse: T.mosse } });
+        const scena = await modulo.creaScena(contenitore, { avversari: AVVERSARI, foto: window.OAKVX.foto ? await window.OAKVX.foto.indirizzo() : null, nomeTu: T.tu, testi: { dealer: T.dealer, mosse: T.mosse } });
         contenitore.addEventListener('keydown', tasto);
         function bottoni() {
             msg.textContent = messaggio(); infoEl.textContent = info();

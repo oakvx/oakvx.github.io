@@ -2,7 +2,7 @@
 /*
  * Contrasto dei testi sopra il laghetto (Playwright, solo in locale: serve WebGL, non gira in CI).
  *
- *   node scripts/controlla_contrasto.cjs [--solo /percorso/,/altro/] [--ore 07:00,12:00,18:30,22:30]
+ *   node scripts/controlla_contrasto.cjs [--solo /percorso/,/altro/] [--ore 07:00,12:00,18:30,22:30] [--meteo nebbia]
  *
  * Il fondo del sito cambia con l'ora (assets/lago/giorno.js), quindi il contrasto si misura
  * in ogni momento della giornata, forzato con ?ora=. Per ogni pagina e ogni ora:
@@ -25,6 +25,7 @@ const BASE = `http://localhost:${PORTA}`;
 const arg = (nome, base) => { const i = process.argv.indexOf(nome); return i > 0 ? process.argv[i + 1] : base; };
 const PAGINE = arg('--solo', '/,/chi-sono/,/lavori/,/servizi/,/metodo/,/contatti/,/fuori-orario/,/projects/synk/,/projects/piko/').split(',');
 const ORE = arg('--ore', '07:00,12:00,18:30,22:30').split(',');
+const METEO = arg('--meteo', 'sereno');   // fissato: il tempo vero di oggi cambierebbe le misure
 const VISTE = [
     { nome: 'desktop', viewport: { width: 1440, height: 900 } },
     { nome: 'telefono', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
@@ -122,7 +123,7 @@ async function main() {
             const pagina = await ctx.newPage();
             for (const rotta of PAGINE) {
                 for (const ora of ORE) {
-                    await pagina.goto(`${BASE}${rotta}?ora=${ora}`, { waitUntil: 'load' });
+                    await pagina.goto(`${BASE}${rotta}?ora=${ora}&meteo=${METEO}`, { waitUntil: 'load' });
                     await pagina.waitForTimeout(6000);
                     const testi = await pagina.evaluate(raccogli);
                     await pagina.addStyleTag({ content: '* { color: transparent !important; text-shadow: none !important; -webkit-text-stroke: 0 !important; caret-color: transparent !important; } .matita { visibility: hidden !important; }' });

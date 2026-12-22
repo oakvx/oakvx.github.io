@@ -17,7 +17,10 @@
 
    La luce segue l'ora di Sassuolo (giorno.js): alba da sinistra, giorno dall'alto,
    tramonto da destra, di notte la luna dietro al laghetto. Cielo, nebbia, quante lucciole
-   e quanti pollini cambiano con lei.
+   e quanti pollini cambiano con lei. Sopra ci va il tempo che fa (meteo.js): nuvole, nebbia,
+   pioggia che batte sull'acqua, neve che ci si scioglie.
+
+   Un tocco breve spaventa i koi; tenendo premuto cadono briciole e i koi vengono a mangiarle.
 
    Asset Poly Haven (CC0), ridotti per il web: papera.gltf (Rubber Duck Toy),
    arbusto.gltf (Shrub 01, diviso nelle singole piante e alleggerito), sassi.jpg (River Small Rocks).
@@ -27,6 +30,7 @@ import { GLTFLoader } from '../../gioco/vendor/three/addons/loaders/GLTFLoader.j
 import { RoomEnvironment } from '../../gioco/vendor/three/addons/environments/RoomEnvironment.js';
 import { mergeGeometries } from '../../gioco/vendor/three/addons/utils/BufferGeometryUtils.js';
 import { luceDelGiorno, minutiASassuolo } from './giorno.js';
+import { SERENO, conMeteo, mescolaTempo } from './meteo.js';
 
 const FOV = 40;
 const INCLINA = THREE.MathUtils.degToRad(15);   // la camera guarda un po' in avanti: i riflessi si vedono
@@ -302,6 +306,63 @@ const NEBBIA_FRAG = /* glsl */`
         gl_FragColor = vec4(nebbiaCol, nebbia * (0.25 + 0.75 * f) * bordo);
     }
 `;
+/* pioggia e neve: ogni goccia sa da sola dove si trova, dal tempo e dal suo seme. A ogni giro
+   cade in un punto nuovo. Più è forte, più gocce passano la soglia. */
+const CADUTA = /* glsl */`
+    attribute vec4 aSeme;     // x, z, fase, soglia (0..1)
+    uniform float t, forza, quota, giri;
+    uniform vec2 area;
+    varying float vA;
+    float caso(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+    vec3 dove(out float k) {
+        float g = t * giri * (0.85 + aSeme.w * 0.3) + aSeme.z * 20.0;
+        k = fract(g);
+        float n = mod(floor(g), 97.0);
+        return vec3((fract(aSeme.x + caso(vec2(n, aSeme.z))) * 2.0 - 1.0) * area.x, (1.0 - k) * quota,
+            (fract(aSeme.y + caso(vec2(aSeme.z, n))) * 2.0 - 1.0) * area.y);
+    }
+`;
+const PIOGGIA_VERT = /* glsl */`
+    attribute float aCoda;    // 0 = testa della goccia, 1 = coda più in alto
+    ${CADUTA}
+    void main() {
+        float k;
+        vec3 p = dove(k);
+        p.y += aCoda * 0.45;
+        p.x += p.y * 0.06;    // un filo di vento
+        vA = step(aSeme.w, forza) * (1.0 - aCoda) * smoothstep(0.0, 0.25, k);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+    }
+`;
+const NEVE_VERT = /* glsl */`
+    uniform float scala;
+    ${CADUTA}
+    void main() {
+        float k;
+        vec3 p = dove(k);
+        p.x += sin(t * 0.9 + aSeme.z * 40.0) * 0.18;
+        p.z += cos(t * 0.7 + aSeme.z * 31.0) * 0.14;
+        // appare in alto, tocca l'acqua e si scioglie
+        vA = step(aSeme.w, forza) * smoothstep(0.0, 0.15, k) * (1.0 - smoothstep(0.93, 1.0, k));
+        vec4 mv = modelViewMatrix * vec4(p, 1.0);
+        gl_Position = projectionMatrix * mv;
+        gl_PointSize = (9.0 + aSeme.x * 9.0) * scala / -mv.z;
+    }
+`;
+const PIOGGIA_FRAG = /* glsl */`
+    uniform vec3 colore; uniform float alfa; varying float vA;
+    void main() { if (vA < 0.01) discard; gl_FragColor = vec4(colore, vA * alfa); }
+`;
+const NEVE_FRAG = /* glsl */`
+    uniform vec3 colore; uniform float alfa; varying float vA;
+    void main() {
+        vec2 q = gl_PointCoord - 0.5;
+        float a = (1.0 - smoothstep(0.12, 0.5, length(q))) * vA * alfa;
+        if (a < 0.01) discard;
+        gl_FragColor = vec4(colore, a);
+    }
+`;
+
 /* punti luminosi morbidi: un nucleo e un alone, sommati alla luce che c'è già */
 const LUCI_VERT = /* glsl */`
     attribute float aLuce;
@@ -877,6 +938,46 @@ export function mount(canvas, opts = {}) {
     const luccioleAcqua = Array.from({ length: 12 }, () => new THREE.Vector4());
     let forzaLucciole = 1, forzaPollini = 0.5, energia = 0, attesaGruppo = rand(2, 4), freddo = 0;
 
+    /* ------------------------------------------------ pioggia e neve */
+    function caduta(n, neve) {
+        const estremi = neve ? 1 : 2;
+        const semi = new Float32Array(n * estremi * 4), coda = new Float32Array(n * estremi);
+        for (let i = 0; i < n; i++) {
+            const s = [Math.random(), Math.random(), Math.random(), (i + 0.5) / n];
+            for (let e = 0; e < estremi; e++) { semi.set(s, (i * estremi + e) * 4); coda[i * estremi + e] = e; }
+        }
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * estremi * 3), 3));
+        geo.setAttribute('aSeme', new THREE.BufferAttribute(semi, 4));
+        if (!neve) geo.setAttribute('aCoda', new THREE.BufferAttribute(coda, 1));
+        const mat = new THREE.ShaderMaterial({
+            uniforms: {
+                t: { value: 0 }, forza: { value: 0 }, area: { value: new THREE.Vector2(1, 1) }, scala: { value: 1 },
+                quota: { value: neve ? 3 : 4.5 }, giri: { value: neve ? 0.17 : 1.9 },
+                colore: { value: new THREE.Color() }, alfa: { value: neve ? 0.9 : 0.48 }
+            },
+            vertexShader: neve ? NEVE_VERT : PIOGGIA_VERT, fragmentShader: neve ? NEVE_FRAG : PIOGGIA_FRAG,
+            transparent: true, depthWrite: false, depthTest: false
+        });
+        const o = neve ? new THREE.Points(geo, mat) : new THREE.LineSegments(geo, mat);
+        o.frustumCulled = false;
+        o.renderOrder = 25;
+        o.visible = false;
+        sopra.add(o);
+        return o;
+    }
+    const pioggia = caduta(lite ? 110 : 260, false), neve = caduta(lite ? 90 : 220, true);
+
+    /* ------------------------------------------------------ briciole */
+    const MAX_BRICIOLE = lite ? 18 : 36;
+    const geoBriciola = new THREE.IcosahedronGeometry(0.046, 0);
+    const briciole = new THREE.InstancedMesh(geoBriciola, new THREE.MeshStandardMaterial({ color: '#e0b06a', roughness: 0.9 }), MAX_BRICIOLE);
+    briciole.frustumCulled = false;
+    briciole.count = 0;
+    galleggianti.add(briciole);
+    const cibo = [];              // x, z, quota, velocità, età
+    let premuto = null;           // il dito o il tasto giù sull'acqua
+
     /* ------------------------------------------- papere e pervinche */
     const papere = [];
     const piante = [];
@@ -1022,6 +1123,7 @@ export function mount(canvas, opts = {}) {
         acquaMat.uniforms.ris.value.set(W * dpr, Hh * dpr);
         nebbiaMat.uniforms.ris.value.set(W * dpr, Hh * dpr);
         nebbiaPiano.scale.set(RX * 2.4, 1, RZ * 2.4);
+        for (const o of [pioggia, neve]) { o.material.uniforms.area.value.set(RX, RZ); o.material.uniforms.scala.value = Hh * dpr / 170; }
         pollini.material.uniforms.scala.value = Hh * dpr / 170;
         lucciole.material.uniforms.scala.value = Hh * dpr / 170;
 
@@ -1127,6 +1229,29 @@ export function mount(canvas, opts = {}) {
         }
         cursore.x = x; cursore.z = z; cursore.attivo = true; cursore.ultimo = ora;
     };
+    // con il dito o il tasto giù: le briciole seguono; se ci si sposta prima, non si voleva dar da mangiare
+    const trascina = e => {
+        if (!premuto || e.pointerId !== premuto.id) return;
+        if (!premuto.versa) { if (Math.hypot(e.clientX - premuto.cx, e.clientY - premuto.cy) > 12) premuto = null; return; }
+        const m = mondo(e.clientX, e.clientY);
+        if (m) [premuto.x, premuto.z] = m;
+    };
+    const spaventa = (x, z) => {
+        for (const p of pesci) {
+            const d = Math.hypot(p.x - x, p.z - z);
+            if (d < 2.4) { p.paura = 1.6 + rand(0, 0.6); p.px = x; p.pz = z; }
+        }
+    };
+    // tocco breve: i koi scappano. Se stava dando da mangiare, no
+    const lascia = e => {
+        if (!premuto || e.pointerId !== premuto.id) return;
+        if (!premuto.versa) spaventa(premuto.x, premuto.z);
+        premuto = null;
+    };
+    const annulla = () => { premuto = null; };
+    const nienteSelezione = e => { if (premuto?.versa) e.preventDefault(); };
+    // sopra testi e altre tele tenere premuto serve ad altro (selezionare, trascinare)
+    const NON_ACQUA = 'p, h1, h2, h3, h4, h5, li, dt, dd, blockquote, figure, figcaption, pre, code, table, img, svg, video, canvas, dialog, [draggable="true"]';
     const esci = () => { cursore.attivo = false; };
     const tocca = e => {
         if (e.button > 0 || e.target.closest?.('a, button, input, textarea, select, label, summary, [contenteditable], [role="button"], .indice')) return;
@@ -1134,10 +1259,8 @@ export function mount(canvas, opts = {}) {
         if (!m) return;
         const [x, z] = m;
         goccia(x, z, 0.38, 0.07);
-        for (const p of pesci) {
-            const d = Math.hypot(p.x - x, p.z - z);
-            if (d < 2.4) { p.paura = 1.6 + rand(0, 0.6); p.px = x; p.pz = z; }
-        }
+        if (fermo || e.isPrimary === false || e.target.closest?.(NON_ACQUA)) spaventa(x, z);
+        else premuto = { id: e.pointerId, cx: e.clientX, cy: e.clientY, x, z, da: ora, versa: false, prossima: 0 };
         for (const p of papere) {
             const d = Math.hypot(p.x - x, p.z - z);
             if (d < 0.45) { p.schiaccia = 1; p.sv = 0; qua(p); p.salto = 1; }
@@ -1147,6 +1270,11 @@ export function mount(canvas, opts = {}) {
     host.addEventListener('pointermove', muovi, { passive: true });
     host.addEventListener('pointerleave', esci, { passive: true });
     host.addEventListener('pointerdown', tocca, { passive: true });
+    host.addEventListener('pointermove', trascina, { passive: true });
+    host.addEventListener('pointerup', lascia, { passive: true });
+    host.addEventListener('pointercancel', annulla, { passive: true });
+    window.addEventListener('blur', annulla);
+    document.addEventListener('selectstart', nienteSelezione);
 
     /* "qua!" sopra la papera toccata */
     const lingua = (document.documentElement.lang || 'it').startsWith('en') ? 'quack!' : 'qua!';
@@ -1179,13 +1307,32 @@ export function mount(canvas, opts = {}) {
                 if (d < 2.6 && d > 0.35) { vuole = Math.atan2(dz, dx); veloce = p.base * 0.9; }
                 else if (d <= 0.35) veloce = 0.08;
             }
+            // le briciole battono la curiosità: si va alla più vicina, rallentando all'arrivo
+            let fame = false;
+            if (cibo.length && p.paura <= 0) {
+                const bx = p.x + Math.cos(p.ang) * 0.3, bz = p.z + Math.sin(p.ang) * 0.3;
+                let vicina = null, dm = 5;
+                for (const b of cibo) {
+                    if (b.y > 0) continue;
+                    const d = Math.hypot(b.x - bx, b.z - bz);
+                    if (d < dm) { dm = d; vicina = b; }
+                }
+                if (vicina && dm < 0.17) {
+                    cibo.splice(cibo.indexOf(vicina), 1);
+                    goccia(vicina.x, vicina.z, 0.16, 0.03);
+                } else if (vicina) {
+                    fame = true;
+                    vuole = Math.atan2(vicina.z - p.z, vicina.x - p.x);
+                    veloce = p.base * (0.7 + Math.min(1.7, dm * 1.1));
+                }
+            }
             // non si scontrano
             for (const q of pesci) {
                 if (q === p) continue;
                 const dx = p.x - q.x, dz = p.z - q.z, d = Math.hypot(dx, dz);
                 if (d < 0.55 && d > 0) {
                     const via = Math.atan2(dz, dx);
-                    vuole += angolo(via - vuole) * 0.35 * (1 - d / 0.55);
+                    vuole += angolo(via - vuole) * (fame ? 0.12 : 0.35) * (1 - d / 0.55);
                 }
             }
             if (p.paura > 0) {
@@ -1194,7 +1341,7 @@ export function mount(canvas, opts = {}) {
                 veloce = p.base * 4.2;
             }
             const diff = angolo(vuole - p.ang);
-            const giro = Math.max(-1, Math.min(1, diff * 1.5)) * (p.paura > 0 ? 4.5 : 1.4);
+            const giro = Math.max(-1, Math.min(1, diff * 1.5)) * (p.paura > 0 ? 4.5 : fame ? 3.2 : 1.4);
             p.ang = angolo(p.ang + giro * dt);
             p.curva += (giro * 0.25 - p.curva) * Math.min(1, dt * 5);
             p.v += (veloce - p.v) * Math.min(1, dt * (p.paura > 0 ? 6 : 1.5));
@@ -1205,7 +1352,7 @@ export function mount(canvas, opts = {}) {
             p.uni.curva.value = p.curva;
             // ogni tanto sale a dare un bacio alla superficie
             p.bacio -= dt;
-            const quota = p.bacio < 1.2 ? -0.12 : p.y;
+            const quota = fame || p.bacio < 1.2 ? -0.12 : p.y;
             if (p.bacio < 0) { goccia(p.x + Math.cos(p.ang) * 0.3, p.z + Math.sin(p.ang) * 0.3, 0.12, 0.02); p.bacio = rand(6, 16); }
             p.g.position.set(p.x, p.g.position.y + (quota - p.g.position.y) * Math.min(1, dt * 1.6), p.z);
             p.g.rotation.y = -p.ang;
@@ -1301,6 +1448,62 @@ export function mount(canvas, opts = {}) {
             petali.setMatrixAt(i, mm.compose(pp, qq, ss));
         }
         petali.instanceMatrix.needsUpdate = true;
+    }
+
+    /* ----------------------------------------------------- briciole
+       Tenendo premuto ne cade una ogni tanto intorno al dito; galleggiano una dozzina di secondi,
+       poi si sfanno. */
+    function aggiornaBriciole(dt) {
+        if (premuto && !premuto.versa && ora - premuto.da > 0.35) premuto.versa = true;
+        if (premuto?.versa && ora >= premuto.prossima && cibo.length < MAX_BRICIOLE) {
+            const a = rand(0, 6.28), r = Math.sqrt(Math.random()) * 0.42;
+            cibo.push({ x: premuto.x + Math.cos(a) * r, z: premuto.z + Math.sin(a) * r, y: rand(0.9, 1.3), v: 0, eta: 0, rot: rand(0, 6), s: rand(0.7, 1.35) });
+            premuto.prossima = ora + rand(0.09, 0.18);
+        }
+        if (!cibo.length && !briciole.count) return;
+        for (let i = cibo.length - 1; i >= 0; i--) {
+            const b = cibo[i];
+            if (b.y > 0) {
+                b.v += 5 * dt; b.y -= b.v * dt;
+                if (b.y <= 0) { b.y = 0; goccia(b.x, b.z, 0.1, 0.014); }
+            } else if ((b.eta += dt) > 13) cibo.splice(i, 1);
+        }
+        cibo.forEach((b, i) => {
+            const h = b.y > 0 ? b.y : 0.012 + ondaQui(b.x, b.z)[0] * 0.03;
+            pp.set(b.x, h, b.z);
+            qq.setFromEuler(ee.set(b.rot, b.rot * 1.7 + b.y * 6, 0));
+            ss.setScalar(b.s * Math.min(1, (13 - b.eta) / 2));
+            briciole.setMatrixAt(i, mm.compose(pp, qq, ss));
+        });
+        briciole.count = cibo.length;
+        briciole.instanceMatrix.needsUpdate = true;
+    }
+
+    /* -------------------------------------------------- il tempo che fa
+       Cambia piano, in qualche secondo. Le gocce sull'acqua usano solo i posti lasciati liberi da
+       cursore, pesci e papere, e non fanno ondeggiare chi galleggia: sono troppo piccole. */
+    let tempoOra = opts.meteo || SERENO, tempoDa = tempoOra, tempoA = tempoOra, passaggio = 1, piovere = 0;
+    function mostraTempo() {
+        for (const [o, f] of [[pioggia, tempoOra.pioggia], [neve, tempoOra.neve]]) {
+            o.visible = !fermo && f > 0.01;
+            o.material.uniforms.forza.value = f;
+        }
+    }
+    function aggiornaMeteo(dt) {
+        if (passaggio < 1) {
+            passaggio = Math.min(1, passaggio + dt / 5);
+            tempoOra = mescolaTempo(tempoDa, tempoA, passaggio);
+            applicaLuce(minutiLuce);
+            mostraTempo();
+        }
+        const { pioggia: p, neve: n } = tempoOra;
+        if (fermo || (p < 0.01 && n < 0.01)) return;
+        pioggia.material.uniforms.t.value = neve.material.uniforms.t.value = ora % 3600;
+        piovere = Math.min(6, piovere + (p * (lite ? 70 : 150) + n * 12) * dt);
+        while (piovere >= 1) {
+            piovere--;
+            if (inCoda.length < 6) inCoda.push(p > n ? [rand(-RX, RX), rand(-RZ, RZ), rand(0.09, 0.14), rand(0.012, 0.03)] : [rand(-RX, RX), rand(-RZ, RZ), 0.09, 0.005]);
+        }
     }
 
     /* ------------------------------------------------------ pollini */
@@ -1447,9 +1650,10 @@ export function mount(canvas, opts = {}) {
 
     /* ------------------------------------------------------- la luce dell'ora */
     const SRGB = THREE.SRGBColorSpace;
-    let momento = 'notte';
+    let momento = 'notte', minutiLuce = 0;
     function applicaLuce(minuti) {
-        const L = luceDelGiorno(minuti);
+        minutiLuce = minuti;
+        const L = conMeteo(luceDelGiorno(minuti), tempoOra);
         momento = L.momento;
         luce.set(L.dir[0], L.dir[1], L.dir[2]);
         const u = acquaMat.uniforms;
@@ -1465,6 +1669,9 @@ export function mount(canvas, opts = {}) {
         renderer.toneMappingExposure = L.esposizione;
         nebbiaMat.uniforms.nebbia.value = L.nebbia * (opts.nebbia ?? 1);
         nebbiaMat.uniforms.nebbiaCol.value.setRGB(...L.nebbiaColore, SRGB);
+        // gocce e fiocchi prendono la luce del cielo: chiari di giorno, bluastri di notte
+        pioggia.material.uniforms.colore.value.setRGB(...L.nebbiaColore.map(v => v * 0.75 + 0.25));
+        neve.material.uniforms.colore.value.setRGB(...L.nebbiaColore.map(v => v * 0.5 + 0.5));
         forzaLucciole = L.lucciole; forzaPollini = L.pollini;
         for (const p of pesci) ombreggia(p.ombra, p.x, p.g.position.y, p.z);
     }
@@ -1546,6 +1753,7 @@ export function mount(canvas, opts = {}) {
             const colore = renderer.getClearColor(cc), alfa = renderer.getClearAlpha();
             acqua.visible = false;
             nebbiaPiano.visible = false;
+            pioggia.visible = neve.visible = false;
             galleggianti.scale.y = -1;
             lucciole.scale.y = -1; pollini.scale.y = -1;
             renderer.setClearColor(0x000000, 0);
@@ -1556,6 +1764,7 @@ export function mount(canvas, opts = {}) {
             galleggianti.scale.y = 1;
             lucciole.scale.y = 1; pollini.scale.y = 1;
             nebbiaPiano.visible = true;
+            mostraTempo();
             acqua.visible = true;
         }
         renderer.setRenderTarget(null);
@@ -1616,8 +1825,10 @@ export function mount(canvas, opts = {}) {
         aggiornaPapere(dt);
         aggiornaNinfee(dt);
         aggiornaPetali(dt);
+        aggiornaBriciole(dt);
         aggiornaPollini(dt);
         aggiornaLucciole(dt);
+        aggiornaMeteo(dt);   // per ultimo: la pioggia prende i posti rimasti nella coda delle gocce
     }
     function giro(tms) {
         raf = 0;
@@ -1659,6 +1870,7 @@ export function mount(canvas, opts = {}) {
         if (fermo) disegnaSeFermo();
     }
     resize(opts.width || innerWidth, opts.height || innerHeight);
+    mostraTempo();
 
     return {
         start() { partito = true; if (fermo) disegnaSeFermo(); else riparti(); },
@@ -1677,10 +1889,17 @@ export function mount(canvas, opts = {}) {
         },
         riflessi(si) { usaRiflessi = !!si; acquaMat.uniforms.haRiflessi.value = si && rtRiflessi ? 1 : 0; },
         // da fermo non ci sono fotogrammi da misurare: l'immagine si disegna subito alla risoluzione più alta concessa
-        still(si) { fermo = !!si; if (fermo) { cancelAnimationFrame(raf); raf = 0; if (fattore < tetto) risoluzione(tetto); disegnaSeFermo(); } else riparti(); },
+        still(si) { fermo = !!si; premuto = null; if (fermo && passaggio < 1) { passaggio = 1; tempoOra = tempoA; applicaLuce(minutiLuce); } mostraTempo(); if (fermo) { cancelAnimationFrame(raf); raf = 0; if (fattore < tetto) risoluzione(tetto); disegnaSeFermo(); } else riparti(); },
         /** minuti dalla mezzanotte: sposta la luce a quell'ora */
         luce(minuti) { applicaLuce(minuti); if (fermo && partito) disegna(); },
         get momento() { return momento; },
+        /** il tempo che fa (meteo.js): ci si arriva in qualche secondo, da fermo subito */
+        meteo(m) {
+            if (fermo || !partito) { tempoOra = tempoA = m; passaggio = 1; applicaLuce(minutiLuce); mostraTempo(); if (fermo && partito && caldo) disegna(); }
+            else { tempoDa = tempoOra; tempoA = m; passaggio = 0; }
+        },
+        /** quante briciole ci sono sull'acqua, per le prove */
+        get briciole() { return cibo.length; },
         /** pixel scorsi dalla pagina: le lucciole arrivano più spesso */
         scorri(px) { energia += Math.abs(px) / Math.max(1, Hh); },
         stato, riprendi, istantanea, luciSchermo,
@@ -1690,6 +1909,11 @@ export function mount(canvas, opts = {}) {
             host.removeEventListener('pointermove', muovi);
             host.removeEventListener('pointerleave', esci);
             host.removeEventListener('pointerdown', tocca);
+            host.removeEventListener('pointermove', trascina);
+            host.removeEventListener('pointerup', lascia);
+            host.removeEventListener('pointercancel', annulla);
+            window.removeEventListener('blur', annulla);
+            document.removeEventListener('selectstart', nienteSelezione);
             rtSotto?.dispose(); rtRiflessi?.dispose(); simA?.dispose(); simB?.dispose();
             renderer.dispose();
         }

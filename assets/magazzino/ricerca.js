@@ -1,6 +1,6 @@
 /* Magazzino: la ricerca sugli scaffali. Niente LLM, niente rete: parole del gioco e della categoria dall'inventario,
    qualche sinonimo, refusi con Damerau-Levenshtein e prefissi. In testa la parte pura (testata in Node), in coda il
-   campo di ricerca che accende le casse. */
+   campo di ricerca che accende i livelli trovati. */
 (() => {
     'use strict';
 
@@ -94,45 +94,35 @@
     const doc = window.document;
     const form = doc && doc.querySelector && doc.querySelector('[data-ricerca]');
     if (!form) return;
-    const campo = form.querySelector('input[type="search"]'), esito = form.querySelector('[data-ricerca-esito]');
-    const apri = form.querySelector('[data-ricerca-apri]');
+    const campo = form.querySelector('input[type="search"]'), esito = doc.querySelector('[data-ricerca-esito]');
     const L = doc.documentElement.lang === 'en' ? 'en' : 'it';
     const T = L === 'en'
-        ? { trovate: n => (n === 1 ? '1 crate found' : `${n} crates found`), niente: 'Nothing on these shelves. Try “cards” or “casino”.', apri: n => `Open ${n}` }
-        : { trovate: n => (n === 1 ? '1 cassa trovata' : `${n} casse trovate`), niente: 'Niente su questi scaffali. Prova con “carte” o “casinò”.', apri: n => `Apri ${n}` };
+        ? { trovate: n => (n === 1 ? '1 game' : `${n} games`), niente: 'No game like that. Try “cards” or “casino”.' }
+        : { trovate: n => (n === 1 ? '1 gioco' : `${n} giochi`), niente: 'Nessun gioco così. Prova con “carte” o “casinò”.' };
     const inv = () => OAKVX.inventario || { giochi: [], categorie: [] };
     const S = () => OAKVX.scaffale;
     let risultati = [], timer = 0;
 
     function svuota() {
-        risultati = []; esito.textContent = ''; apri.hidden = true;
+        risultati = []; esito.textContent = '';
         if (S()) S().pulisci();
     }
     function esegui({ scorri = false } = {}) {
         const q = campo.value;
         if (!normalizza(q)) { svuota(); return; }
         risultati = cerca(q, inv(), L);
-        if (!risultati.length) { if (S()) S().pulisci(); esito.textContent = T.niente; apri.hidden = true; return; }
+        if (!risultati.length) { if (S()) S().pulisci(); esito.textContent = T.niente; return; }
         const n = S() ? S().evidenzia(risultati.map(r => r.id), { scorri }) : risultati.length;
         esito.textContent = T.trovate(n);
-        const primo = risultati[0], g = inv().giochi.find(x => x.id === primo.id);
-        const forte = primo.punteggio >= 100 || (risultati.length === 1 && primo.punteggio >= 55);
-        apri.hidden = !(forte && g);
-        if (g) { apri.textContent = T.apri(g.nome[L]); apri.dataset.cassa = g.id; }
     }
 
     campo.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(esegui, 120); });
     campo.addEventListener('keydown', e => { if (e.key === 'Escape') { campo.value = ''; svuota(); } });
     form.addEventListener('submit', e => {
         e.preventDefault(); clearTimeout(timer);
-        esegui({ scorri: true });
-        if (risultati.length === 1 && S()) S().apri(risultati[0].id);
+        esegui();
+        if (risultati.length && S()) S().apri(risultati[0].id);
     });
-    apri.addEventListener('click', () => { if (apri.dataset.cassa && S()) S().apri(apri.dataset.cassa); });
-    form.querySelectorAll('[data-ricerca-esempio]').forEach(b => b.addEventListener('click', () => {
-        campo.value = b.textContent.trim(); esegui({ scorri: true });
-    }));
-
     const iniziale = new URLSearchParams(window.location.search).get('cerca');
     if (iniziale) { campo.value = iniziale; setTimeout(() => esegui({ scorri: true }), 0); }
 })();

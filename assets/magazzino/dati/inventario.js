@@ -80,23 +80,6 @@
    }
   },
   {
-   "id": "board",
-   "nome": {
-    "it": "Giochi da tavolo",
-    "en": "Board games"
-   },
-   "parole": {
-    "it": [
-     "tavolo",
-     "tavoliere"
-    ],
-    "en": [
-     "board",
-     "tabletop"
-    ]
-   }
-  },
-  {
    "id": "music",
    "nome": {
     "it": "Musica",
@@ -184,20 +167,6 @@
    "campata": 3,
    "livello": 0,
    "posto": 2
-  },
-  {
-   "codice": "B-06",
-   "corsia": "B",
-   "campata": 2,
-   "livello": 1,
-   "posto": 2
-  },
-  {
-   "codice": "B-07",
-   "corsia": "B",
-   "campata": 2,
-   "livello": 1,
-   "posto": 3
   }
  ],
  "giochi": [
@@ -587,79 +556,6 @@
      "songs",
      "listening",
      "year"
-    ]
-   }
-  },
-  {
-   "id": "dama",
-   "codice": "B-06",
-   "cartella": null,
-   "categoria": "board",
-   "stato": "in-arrivo",
-   "mazzo": null,
-   "nome": {
-    "it": "Dama",
-    "en": "Draughts"
-   },
-   "riga": {
-    "it": "Ancora negli scatoloni.",
-    "en": "Still in the boxes."
-   },
-   "copertina": null,
-   "emblema": "pedina",
-   "giocatori": [
-    2,
-    2
-   ],
-   "gettoni": false,
-   "aggiunto": null,
-   "parole": {
-    "it": [
-     "dama",
-     "pedine",
-     "scacchiera"
-    ],
-    "en": [
-     "checkers",
-     "draughts",
-     "board"
-    ]
-   }
-  },
-  {
-   "id": "forza-4",
-   "codice": "B-07",
-   "cartella": null,
-   "categoria": "board",
-   "stato": "in-arrivo",
-   "mazzo": null,
-   "nome": {
-    "it": "Forza 4",
-    "en": "Connect 4"
-   },
-   "riga": {
-    "it": "Ancora negli scatoloni.",
-    "en": "Still in the boxes."
-   },
-   "copertina": null,
-   "emblema": "disco-forza-4",
-   "giocatori": [
-    2,
-    2
-   ],
-   "gettoni": false,
-   "aggiunto": null,
-   "parole": {
-    "it": [
-     "forza",
-     "quattro",
-     "gettoni",
-     "colonne"
-    ],
-    "en": [
-     "connect",
-     "four",
-     "columns"
     ]
    }
   }

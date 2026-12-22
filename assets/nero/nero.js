@@ -25,7 +25,7 @@
             open: 'Apri',
             hold: 'Tieni',
             help: 'help     tutti i comandi\nwhoami   chi sono\nls       progetti\nskills   tecnologie e competenze\nlingue   lingue che parlo\nemail    il mio indirizzo\ngithub   il mio profilo GitHub\nclear    pulisci il terminale',
-            identity: 'Developer & graphic designer.\nSviluppatore C# e Blazor in TecnoFerrari.\nSassuolo, Italia.\nIngegneria Informatica @ UNIMORE.',
+            identity: 'Developer & graphic designer.\nFull stack developer in TecnoFerrari.\nSassuolo, Italia.\nIngegneria Informatica @ UNIMORE.',
             skills: 'Lavoro       C# / .NET / Blazor\nWeb          HTML / CSS / JavaScript\nBackend      Node.js / PHP\nDati         PostgreSQL / MySQL / T-SQL\nGrafica      social / interfacce\nAutomazione  PLC / SQL Server',
             languages: 'italiano     madrelingua\ninglese      C1\nspagnolo     B1\ngreco        B1\ncinese       A2',
             unknown: 'Comando non trovato. Digita help, non ti giudico.',
@@ -64,7 +64,7 @@
             open: 'Open',
             hold: 'Hold',
             help: 'help     all commands\nwhoami   about me\nls       projects\nskills   technologies and skills\nlingue   languages I speak\nemail    my address\ngithub   my GitHub profile\nclear    clear the terminal',
-            identity: 'Developer & graphic designer.\nC# and Blazor developer at TecnoFerrari.\nSassuolo, Italy.\nComputer Engineering @ UNIMORE.',
+            identity: 'Developer & graphic designer.\nFull stack developer at TecnoFerrari.\nSassuolo, Italy.\nComputer Engineering @ UNIMORE.',
             skills: 'Work         C# / .NET / Blazor\nWeb          HTML / CSS / JavaScript\nBackend      Node.js / PHP\nData         PostgreSQL / MySQL / T-SQL\nDesign       social / interfaces\nAutomation   PLC / SQL Server',
             languages: 'Italian      native\nEnglish      C1\nSpanish      B1\nGreek        B1\nChinese      A2',
             unknown: 'Command not found. Type help, I won’t judge.',
@@ -139,10 +139,9 @@
        ---------------------------------------------------------------------- */
     function initScorrimento() {
         const testata = $('[data-testata]');
-        let last = scrollY, ticking = false;
+        let last = scrollY, y = last, ticking = false;
         const update = () => {
             ticking = false;
-            const y = scrollY;
             if (testata && !root.classList.contains('indice-aperto')) {
                 testata.classList.toggle('sopra', y > 40);
                 testata.classList.toggle('nascosta', y > 280 && y > last + 4);
@@ -150,7 +149,8 @@
             }
             last = y;
         };
-        addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+        // la posizione si legge qui, prima che le animazioni del fotogramma tocchino la pagina: dopo, costerebbe un ricalcolo
+        addEventListener('scroll', () => { y = scrollY; if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
         update();
         testata?.addEventListener('focusin', () => testata.classList.remove('nascosta'));
     }
@@ -319,6 +319,15 @@
        una pista ferma sullo schermo traduce quello scorrimento in movimento laterale.
        Una sezione più alta dello schermo dispone il contenuto in colonne affiancate.
        Sotto gli 821px resta tutto verticale. */
+    function segnaContenuti() {
+        // chi contiene cosa, per il CSS (al posto di :has(), che farebbe ricalcolare la pagina a ogni scritta che cambia)
+        for (const [cosa, classe] of [['.capitolo', 'ha-capitolo'], ['.giochi', 'ha-giochi'], ['.social__griglia', 'ha-social'], ['.promesse', 'ha-promesse'], ['.gelatine', 'ha-gelatine']])
+            $$('section > ' + cosa).forEach(el => el.parentElement.classList.add(classe));
+        $$('.capitoli').forEach(el => { for (let p = el.parentElement; p && p.matches('main *'); p = p.parentElement) p.classList.add('ha-capitoli'); });
+        // una finestra aperta sopra la pagina vuole il cursore vero
+        $$('dialog').forEach(d => new MutationObserver(() => root.classList.toggle('modale', !!$('dialog:modal'))).observe(d, { attributes: true, attributeFilter: ['open'] }));
+    }
+
     function initPannelli() {
         const main = $('main.pagina');
         const pagina = document.body.dataset.pagina || '';
@@ -602,8 +611,8 @@
     function initParoleScorrevoli() {
         const blocks = $$('[data-scorri-parole]');
         if (!blocks.length) return;
-        const words = [];
-        blocks.forEach(block => {
+        const gruppi = blocks.map(block => {
+            const words = [];
             const walk = node => [...node.childNodes].forEach(child => {
                 if (child.nodeType === 3) {
                     const frag = document.createDocumentFragment();
@@ -620,17 +629,29 @@
                 } else if (child.nodeType === 1) walk(child);
             });
             walk(block);
+            return { block, words, luci: [] };
         });
-        let ticking = false;
         const update = () => {
-            ticking = false;
-            words.forEach(w => {
-                const v = inVista(w.getBoundingClientRect());
-                const d = (v.H * .62 - v.top) / (v.H * .35);
-                w.style.setProperty('--luce', Math.max(.16, Math.min(1, d)).toFixed(3));
+            if (root.classList.contains('prism-on')) return;   // lì le accende il prisma (prisma.css)
+            // prima si misura tutto, poi si scrive solo quello che è cambiato: alternando, il browser
+            // rifarebbe i conti della pagina a ogni parola. Un blocco fuori dallo schermo si misura una volta sola.
+            const nuove = gruppi.map(({ block, words }) => {
+                const b = inVista(block.getBoundingClientRect());
+                if (b.top > b.H) return words.map(() => '0.160');
+                if (b.bottom < 0) return words.map(() => '1.000');
+                return words.map(w => {
+                    const v = inVista(w.getBoundingClientRect());
+                    return Math.max(.16, Math.min(1, (v.H * .62 - v.top) / (v.H * .35))).toFixed(3);
+                });
             });
+            gruppi.forEach((g, i) => g.words.forEach((w, j) => {
+                if (g.luci[j] === nuove[i][j]) return;
+                g.luci[j] = nuove[i][j];
+                w.style.setProperty('--luce', nuove[i][j]);
+            }));
         };
-        addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+        // l'evento arriva una volta a fotogramma, prima delle animazioni: è il momento in cui misurare costa meno
+        addEventListener('scroll', update, { passive: true });
         addEventListener('nero:nastro', update);
         addEventListener('resize', update);
         update();
@@ -1141,11 +1162,20 @@
             else raf = requestAnimationFrame(loop);
             window.scrollTo({ top: current, behavior: 'instant' });
         };
+        // un riquadro sotto il puntatore che scorre da sé (il profilo del Magazzino) si tiene la rotella finché ha strada
+        const riquadroCheScorre = (el, d) => {
+            for (; el && el !== document.body && el !== root; el = el.parentElement) {
+                if (el.scrollHeight - el.clientHeight <= 1 || !/auto|scroll/.test(getComputedStyle(el).overflowY)) continue;
+                if (window.OAKVX.calcoli.puoScorrere({ alto: el.scrollTop, visibile: el.clientHeight, totale: el.scrollHeight }, d)) return true;
+            }
+            return false;
+        };
         addEventListener('wheel', e => {
             if (calm() || e.ctrlKey || e.defaultPrevented) return;
             if (root.classList.contains('indice-aperto') ) return;
             if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
             if (e.target.closest?.('.term__out, .profilo__scelte, dialog, textarea, select')) return;
+            if (!attivo && riquadroCheScorre(e.target, e.deltaY)) return;
             e.preventDefault();
             if (!attivo) current = target = scrollY;
             const d = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
@@ -1963,8 +1993,7 @@
             svg.addEventListener('click', e => { if (!e.target.closest('[data-trascina]')) parla(mascotta); });
         });
 
-        function perno(svg, pt) {
-            const m = svg.getScreenCTM();
+        function perno(svg, pt, m = svg.getScreenCTM()) {
             return m ? { x: m.a * pt.px + m.c * pt.py + m.e, y: m.b * pt.px + m.d * pt.py + m.f } : { x: 0, y: 0 };
         }
         let timerFumetto = 0;
@@ -1983,23 +2012,28 @@
             sveglia();
         }
 
-        let ultimo = performance.now();
+        let ultimo = performance.now(), matrici = null, misurate = 0, scorsa = -1e4;
+        addEventListener('scroll', () => { scorsa = performance.now(); }, { passive: true });
         const passo = now => {
             raf = 0;
+            // home in versione leggera (prisma.js): mentre si gira le mascotte aspettano
+            if (now - scorsa < 150 && root.classList.contains('prism-piano')) { raf = requestAnimationFrame(passo); return; }
             const dt = Math.min(.04, (now - ultimo) / 1000); ultimo = now;
             const quiete = calm();
             const dorme = !quiete && now - fermo > 6000;
             banda.classList.toggle('dorme', dorme);
             let attivo = false;
-            tutte.forEach(m => {
+            // dove stanno sullo schermo: due volte al secondo basta, e tutte insieme prima di muovere qualcosa
+            if (!matrici || now - misurate > 500) { matrici = tutte.map(m => m.svg.getScreenCTM()); misurate = now; }
+            tutte.forEach((m, i) => {
                 // battito di ciglia
                 if (!quiete && now > m.battito) { m.box.classList.add('batte'); setTimeout(() => m.box.classList.remove('batte'), 140); m.battito = now + 2200 + Math.random() * 4200; }
-                const mat = m.svg.getScreenCTM();
+                const mat = matrici[i];
                 m.parti.forEach(pt => {
                     if (pt.presa) { attivo = true; return; }
                     let bersaglio = 0;
                     if (!quiete && pt.guarda.length === 2 && mat && !(dorme && m.nome === 'gatto')) {
-                        const c = perno(m.svg, pt);
+                        const c = perno(m.svg, pt, mat);
                         // la testa si inclina verso il cursore: [orizzontale, verticale] per ogni mascotte
                         const [gh, gv] = pt.guarda;
                         bersaglio = Math.max(pt.min, Math.min(pt.max, ((mx - c.x) / innerWidth * gh + (my - c.y) / innerHeight * gv) * 40));
@@ -2011,15 +2045,17 @@
                         pt.a += pt.v * dt;
                         if (Math.abs(pt.v) > .05 || Math.abs(bersaglio - pt.a) > .05) attivo = true;
                     }
-                    pt.g.style.transform = pt.a ? `rotate(${pt.a.toFixed(2)}deg)` : '';
+                    const gira = pt.a ? `rotate(${pt.a.toFixed(1)}deg)` : '';
+                    if (gira !== pt.scritto) pt.g.style.transform = pt.scritto = gira;
                 });
                 if (mat) {
                     const inv = mat.inverse();
                     const lx = inv.a * mx + inv.c * my + inv.e, ly = inv.b * mx + inv.d * my + inv.f;
                     m.occhi.forEach(o => {
-                        if (quiete) { o.p.removeAttribute('transform'); return; }
+                        if (quiete) { o.p.removeAttribute('transform'); o.scritto = ''; return; }
                         const dx = lx - o.cx, dy = ly - o.cy, d = Math.hypot(dx, dy) || 1, s = Math.min(1, d / 60) * o.r;
-                        o.p.setAttribute('transform', `translate(${(dx / d * s).toFixed(2)} ${(dy / d * s).toFixed(2)})`);
+                        const dove = `translate(${(dx / d * s).toFixed(1)} ${(dy / d * s).toFixed(1)})`;
+                        if (dove !== o.scritto) o.p.setAttribute('transform', o.scritto = dove);
                     });
                 }
             });
@@ -2160,6 +2196,7 @@
         initCursore();
         initApertura();
         initRivela();
+        segnaContenuti();
         initPannelli();
         initParoleScorrevoli();
         initCopia();

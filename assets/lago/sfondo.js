@@ -4,6 +4,7 @@
    la pagina: muovendolo sopra i testi si increspa lo stesso; un clic fuori dai link fa un cerchio.
    In home il velo è trasparente sull'apertura e si scurisce scorrendo (home.js);
    nelle altre pagine resta scuro. Sotto il velo bastano 30 fotogrammi, meno risoluzione e niente riflessi a specchio.
+   Sui computer lenti la qualità cala da sola finché la pagina è fluida (ritmo.js).
 
    La luce segue l'ora di Sassuolo (giorno.js); ?ora=19:30 nell'indirizzo la fissa, per provarla.
    Sopra ci va il tempo che fa lì (meteo.js): il codice lo chiede già nero.js per la testata, qui si
@@ -12,6 +13,7 @@
    bagliori filtrano attraverso le parti scure della pagina, sempre sotto ai testi.
    Cambiando pagina il laghetto non riparte da capo: prima dello sparo si salvano posizioni e una
    foto piccola, la pagina nuova mostra la foto e rimette pesci, papere e ninfee dov'erano.
+   Immagini, modelli e Three.js restano nel browser (sw.js): si scaricano una volta sola.
 
    Movimento ridotto: una foto ferma. Senza WebGL o per i crawler: il nero di sempre. */
 import { mount } from './lago.js';
@@ -45,8 +47,13 @@ const meteoDaPagina = () => tempoDaCodice(root.dataset.meteo);
 
 /* i testi visibili, in pixel dello schermo: le lucciole in volo cercano di non passarci sopra */
 const TESTI = 'h1, h2, h3, h4, p, li, dt, dd, blockquote, figcaption, label, .t-meta, .prossimo';
+let zoneViste = null, zoneFino = 0;
+addEventListener('scroll', () => { zoneViste = null; }, { passive: true });
 function zoneTesto() {
-    const out = [];
+    // misurare i testi costringe il browser a rifare i conti della pagina: la stessa risposta vale per un po'
+    if (zoneViste && performance.now() < zoneFino) return zoneViste;
+    const out = zoneViste = [];
+    zoneFino = performance.now() + 5000;
     const H = innerHeight, W = innerWidth;
     for (const el of document.querySelectorAll(TESTI)) {
         if (out.length > 90) break;
@@ -67,9 +74,32 @@ function leggiStato() {
     } catch { return null; }
 }
 
+/* dalla seconda visita il laghetto esce dal deposito del browser (sw.js), non dalla rete */
+function conserva() {
+    const sw = navigator.serviceWorker;
+    if (!sw || !isSecureContext) return;
+    sw.register(new URL('../../sw.js', import.meta.url)).then(() => sw.ready)
+        .then(r => {
+            r.active?.postMessage(performance.getEntriesByType('resource').map(e => e.name));
+            localStorage.setItem('oakvx-lago-visto', '1');
+        })
+        .catch(() => {});
+}
+
+/* «sta arrivando il laghetto»: lo scrive la pagina alla prima visita (genera_pagine.py), qui si toglie */
+const avviso = () => document.querySelector('[data-lago-avviso]');
+const toglieAvviso = () => avviso()?.dispatchEvent(new Event('oakvx:via'));
+
+/* a che qualità si era arrivati (ritmo.js): la volta dopo si parte da lì, senza riprovare tutto da capo */
+const LIVELLO = 'oakvx-lago-livello';
+const leggiLivello = () => { try { return localStorage.getItem(LIVELLO); } catch { return null; } };
+/* ai livelli bassi si fermano anche i fronzoli della pagina: su quei computer costano più del laghetto (carta.css) */
+const alleggerisci = l => root.classList.toggle('leggero', l >= 4);
+const scriviLivello = l => { alleggerisci(l); try { localStorage.setItem(LIVELLO, `${l},${Date.now()}`); } catch {} };
+
 export function sfondo({ home = false, onReady } = {}) {
     if (attivo) return attivo;
-    if (bot || !webgl()) return null;
+    if (bot || !webgl()) { root.classList.add('lago-fermo'); toglieAvviso(); return null; }
     const telefono = matchMedia('(max-width: 820px), (pointer: coarse)').matches;
     const strato = document.createElement('div');
     strato.className = 'lago';
@@ -82,15 +112,8 @@ export function sfondo({ home = false, onReady } = {}) {
     luci.className = 'lago__luci';
     strato.append(tela, velo, luci);
 
-    // arrivando da un'altra pagina: la foto del laghetto copre l'attesa
+    // sotto c'è già il colore dell'acqua (carta.css): lei compare sopra quando ha disegnato
     const salvato = leggiStato();
-    let foto = null;
-    if (salvato?.foto && !calm()) {
-        foto = document.createElement('div');
-        foto.className = 'lago__foto';
-        foto.style.backgroundImage = `url("${salvato.foto}")`;
-        strato.insertBefore(foto, velo);
-    }
     document.body.prepend(strato);
 
     const fissata = oraFissata(), tempoFisso = meteoFissato();
@@ -100,7 +123,18 @@ export function sfondo({ home = false, onReady } = {}) {
     /* Le lucciole sopra il velo: un canvas a schermo intero in «screen». Quando non c'è niente da
        disegnare (nella home il velo è aperto) si spegne del tutto, così il browser non lo ricompone
        a ogni fotogramma; e si ripulisce solo se prima c'era qualcosa. */
-    let luciSporche = false;
+    let luciSporche = false, lume = null;
+    // il bagliore si disegna una volta sola e poi si timbra, più o meno forte
+    const creaLume = () => {
+        const c = document.createElement('canvas'); c.width = c.height = 96;
+        const x = c.getContext('2d'), g = x.createRadialGradient(48, 48, 0, 48, 48, 48);
+        g.addColorStop(0, 'rgba(255, 246, 196, .95)');
+        g.addColorStop(0.12, 'rgba(255, 227, 106, .7)');
+        g.addColorStop(0.4, 'rgba(255, 200, 70, .18)');
+        g.addColorStop(1, 'rgba(255, 190, 60, 0)');
+        x.fillStyle = g; x.fillRect(0, 0, 96, 96);
+        return c;
+    };
     const ridisegnaLuci = () => {
         if (!luciCtx) return;
         const w = luci.width, h = luci.height;
@@ -112,21 +146,17 @@ export function sfondo({ home = false, onReady } = {}) {
         luciSporche = true;
         luciCtx.globalCompositeOperation = 'lighter';
         const dpr = w / Math.max(1, innerWidth);
+        lume ||= creaLume();
         for (const [sx, sy, l, taglia] of lista) {
             const x = sx * w, y = sy * h, r = Math.max(6, taglia * 0.5 * dpr);
-            const g = luciCtx.createRadialGradient(x, y, 0, x, y, r);
-            const a = Math.min(1, l) * forza;
-            g.addColorStop(0, `rgba(255, 246, 196, ${(a * 0.95).toFixed(3)})`);
-            g.addColorStop(0.12, `rgba(255, 227, 106, ${(a * 0.7).toFixed(3)})`);
-            g.addColorStop(0.4, `rgba(255, 200, 70, ${(a * 0.18).toFixed(3)})`);
-            g.addColorStop(1, 'rgba(255, 190, 60, 0)');
-            luciCtx.fillStyle = g;
-            luciCtx.fillRect(x - r, y - r, r * 2, r * 2);
+            luciCtx.globalAlpha = Math.min(1, l) * forza;
+            luciCtx.drawImage(lume, x - r, y - r, r * 2, r * 2);
         }
+        luciCtx.globalAlpha = 1;
         luciCtx.globalCompositeOperation = 'source-over';
     };
     const misuraLuci = () => {
-        const d = Math.min(devicePixelRatio || 1, 1.5);
+        const d = 0.6;   // sono macchie sfocate: più pixel non si vedrebbero, e il browser li fonde con tutta la pagina
         luci.width = Math.round(innerWidth * d);
         luci.height = Math.round(innerHeight * d);
     };
@@ -143,26 +173,24 @@ export function sfondo({ home = false, onReady } = {}) {
             simRis: home ? 384 : 256,
             minuti: fissata ?? minutiASassuolo(),
             meteo: tempoFisso ?? meteoDaPagina(),
+            ricordo: leggiLivello(), suLivello: scriviLivello,
             zoneTesto,
             dopoDisegno: ridisegnaLuci,
             onReady: () => {
                 onReady?.();
-                if (foto) {
-                    // l'acqua vera prende il posto della foto al fotogramma dopo
-                    requestAnimationFrame(() => {
-                        foto.classList.add('lago__foto--via');
-                        setTimeout(() => foto.remove(), 700);
-                    });
-                }
+                requestAnimationFrame(() => { strato.classList.add('lago--pronto'); toglieAvviso(); });
+                conserva();
             },
         });
     } catch (e) {
         console.warn('lago: niente WebGL', e);
         strato.remove();
+        root.classList.add('lago-fermo');
+        toglieAvviso();
         return null;
     }
+    alleggerisci(ctl.livello);
     if (salvato?.stato) ctl.riprendi(salvato.stato);
-    root.classList.add('con-lago');
     root.dataset.momento = ctl.momento;
 
     // la luce gira con l'orologio, a meno che l'ora non sia fissata nell'indirizzo
@@ -202,7 +230,7 @@ export function sfondo({ home = false, onReady } = {}) {
     addEventListener('pointerover', e => {
         if (calm() || inAttesa || Date.now() - pronta.il < 2500 || !e.target.closest?.('a[href]')) return;
         inAttesa = true;
-        quandoLibero(() => { inAttesa = false; pronta.url = ctl.istantanea(telefono ? 0.4 : 0.55); pronta.il = Date.now(); }, { timeout: 300 });
+        quandoLibero(() => { inAttesa = false; ctl.istantanea(telefono ? 0.4 : 0.55, url => { pronta.url = url; pronta.il = Date.now(); }); }, { timeout: 300 });
     }, { passive: true });
     addEventListener('nero:sparo', () => salva(true));
     addEventListener('pagehide', () => salva(false));
@@ -227,8 +255,8 @@ export function sfondo({ home = false, onReady } = {}) {
         if (scuro === velato) return;
         velato = scuro;
         ctl.fps(scuro ? 30 : 0);
-        // sotto il velo scuro basta meno risoluzione; sull'apertura (home) l'acqua resta piena e fluida
-        ctl.qualita(scuro ? 0.7 : 1);
+        // sotto il velo scuro basta meno risoluzione. In home no: rifare le tele a metà scorrimento si sentirebbe
+        if (!home) ctl.qualita(scuro ? 0.7 : 1);
         if (home && !telefono) ctl.riflessi(!scuro);
     };
     imposta(home ? 0 : Number(getComputedStyle(root).getPropertyValue('--velo-pagina')) || 0.8);

@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="en" data-lang-en-url="/en/metodo/" data-static-lang="en" data-lang-it-url="/metodo/">
+<html lang="en" class="con-lago" data-lang-en-url="/en/metodo/" data-static-lang="en" data-lang-it-url="/metodo/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script type="importmap">{"imports":{"three":"/gioco/vendor/three/three.module.min.js"}}</script>
 <script>/(^|[#&])(access_token|error_description)=/.test(location.hash.slice(1))&&!/^[/](en[/])?magazzino[/]/.test(location.pathname)&&location.replace('/magazzino/'+location.hash)</script>
 <script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,paused=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);try{lang=localStorage.getItem('lang');paused=localStorage.getItem('motion')==='paused'}catch{}const q=new URLSearchParams(location.search).get('lang');if(q==='it'||q==='en'){lang=q;try{localStorage.setItem('lang',q)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.dataset.staticLang!=='en'&&r.dataset.langEnUrl&&!bot){location.replace(r.dataset.langEnUrl+location.hash);return}const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||paused)r.classList.add('calm');if(paused)r.classList.add('paused');try{const e=Date.now()-Number(sessionStorage.getItem('nero-sparo'));if(!reduce&&!paused&&e>=0&&e<3000)r.classList.add('sparo-arrivo')}catch{}})();</script>
+<script>(()=>{const r=document.documentElement;try{const q=/^(\d{1,2})[:.]?(\d{2})?$/.exec(new URLSearchParams(location.search).get('ora')||'');let o;if(q)o=+q[1]+(+q[2]||0)/60;else{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),n=t=>+p.find(x=>x.type===t).value;o=n('hour')+n('minute')/60}r.dataset.momento=o<6.25||o>=19.5?'notte':o<8?'alba':o<17.5?'giorno':'tramonto';const s=JSON.parse(sessionStorage.getItem('oakvx-lago')||'null');if(s&&s.foto&&Date.now()-s.t<45000&&!r.classList.contains('calm'))r.style.setProperty('--lago-attesa','url("'+s.foto+'")')}catch{}})();</script>
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#050505">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -56,6 +57,8 @@
 <script type="application/json" id="seo-translations">{"it":{"title":"Metodo | Gabriele Lucia (oakvx)","description":"Come lavora Gabriele Lucia: i principi che tornano in ogni suo progetto, con le prove prese dal codice.","canonical":"https://oakvx.github.io/metodo/","image":"https://oakvx.github.io/assets/social-metodo-it.png","image_alt":"Metodo — Gabriele Lucia / oakvx"},"en":{"title":"Method | Gabriele Lucia (oakvx)","description":"How Gabriele Lucia works: the principles that show up in every project, with evidence from the code.","canonical":"https://oakvx.github.io/en/metodo/","image":"https://oakvx.github.io/assets/social-metodo-en.png","image_alt":"Method — Gabriele Lucia / oakvx"}}</script>
 </head>
 <body data-pagina="metodo">
+<div class="lago-avviso" data-lago-avviso role="status" hidden><p data-i18n="lago.wait">Get ready, the pond is on its way</p></div>
+<script>(()=>{const a=document.querySelector('[data-lago-avviso]');let v=null;try{v=localStorage.getItem('oakvx-lago-visto')}catch{}const casa=document.body.dataset.pagina==='index',torna=v&&!/[?&]prima\b/.test(location.search);if(/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)||(torna&&!casa)||document.documentElement.style.getPropertyValue('--lago-attesa')){a.remove();return}a.classList.toggle('torna',!!torna);a.hidden=false;const via=()=>{a.classList.add('via');setTimeout(()=>a.remove(),1200)};const t0=performance.now();a.addEventListener('oakvx:via',()=>setTimeout(via,Math.max(0,(torna?600:1600)-performance.now()+t0)),{once:true});for(const t of ['pointerdown','wheel','touchmove','keydown'])addEventListener(t,via,{once:true,passive:true});setTimeout(()=>{if(!document.querySelector('.lago--pronto'))document.documentElement.classList.add('lago-fermo');via()},10000)})();</script>
 <a class="salta" href="#main" data-i18n="ui.skip">Skip to content</a>
 <header class="testata" data-testata>
     <a class="testata__marchio" href="/en/" data-matita aria-label="oakvx, back to the entrance" data-i18n-aria="ui.homeAria">
@@ -118,101 +121,44 @@
     <p class="chi-apertura__coda rivela" style="--ritardo:.5s" data-i18n="me.coda">I didn’t write them up front: I found them by looking back at what I’ve built. Each one with an example.</p>
 </section>
 
-<section class="sezione" aria-label="Regole">
-    <article class="capitolo" id="onesta">
-        <div class="capitolo__testa">
-            <div class="diff rivela">
-                <p class="diff__riga diff__riga--ctx t-meta"><span class="diff__segno" aria-hidden="true"> </span><span data-i18n="me.r1k">Honesty</span></p>
-                <p class="diff__riga diff__riga--meno"><span class="diff__segno" aria-hidden="true">-</span><span class="sr-only" data-i18n="me.diffMeno">Before:</span> <span data-i18n="me.r1x">Everything works, obviously.</span></p>
-                <h2 class="diff__riga diff__riga--piu"><span class="diff__segno" aria-hidden="true">+</span><span class="sr-only" data-i18n="me.diffPiu">Now:</span> <span data-i18n="me.r1">I write down what works. And what doesn't.</span></h2>
-            </div>
-        </div>
-        <div class="capitolo__corpo rivela">
-            <p data-i18n="me.r1text">Saying only what a program can do is advertising. I also write down what it can’t do yet, and if I’m not sure about something I say so.</p>
-            <ul class="metodo__prove t-meta">
-                <li data-i18n="me.r1a">yag — “What works today” and “What doesn't”, side by side</li>
-                <li data-i18n="me.r1b">middleManPS4 — it used to be called fwSpoofer, but it didn’t spoof anything, so I renamed it</li>
-                <li data-i18n="me.r1c">piko — the list of limits is longer than the list of features</li>
-            </ul>
-        </div>
-        <blockquote class="capitolo__citazione rivela" data-i18n="me.r1q">A command recorded as sent doesn't prove it was received.</blockquote>
-    </article>
-
-    <article class="capitolo" id="permesso">
-        <div class="capitolo__testa">
-            <div class="diff rivela">
-                <p class="diff__riga diff__riga--ctx t-meta"><span class="diff__segno" aria-hidden="true"> </span><span data-i18n="me.r2k">Consent</span></p>
-                <p class="diff__riga diff__riga--meno"><span class="diff__segno" aria-hidden="true">-</span><span class="sr-only" data-i18n="me.diffMeno">Before:</span> <span data-i18n="me.r2x">The user will surely agree.</span></p>
-                <h2 class="diff__riga diff__riga--piu"><span class="diff__segno" aria-hidden="true">+</span><span class="sr-only" data-i18n="me.diffPiu">Now:</span> <span data-i18n="me.r2">Nothing happens without asking.</span></h2>
-            </div>
-        </div>
-        <div class="capitolo__corpo rivela">
-            <p data-i18n="me.r2text">If a program does something for you, it asks you first. Not once in the settings: every time it matters.</p>
-            <ul class="metodo__prove t-meta">
-                <li data-i18n="me.r2a">piko — no run without a per-app permission and an approved plan</li>
-                <li data-i18n="me.r2b">piko — password and credential windows are refused</li>
-                <li data-i18n="me.r2c">synk — the waiting list only contacts people who gave consent, for 30 days at most</li>
-            </ul>
-        </div>
-        <blockquote class="capitolo__citazione rivela" data-i18n="me.r2q">No autonomous default.</blockquote>
-    </article>
-
-    <article class="capitolo" id="locale">
-        <div class="capitolo__testa">
-            <div class="diff rivela">
-                <p class="diff__riga diff__riga--ctx t-meta"><span class="diff__segno" aria-hidden="true"> </span><span data-i18n="me.r3k">Data</span></p>
-                <p class="diff__riga diff__riga--meno"><span class="diff__segno" aria-hidden="true">-</span><span class="sr-only" data-i18n="me.diffMeno">Before:</span> <span data-i18n="me.r3x">Everything in the cloud, we'll see later.</span></p>
-                <h2 class="diff__riga diff__riga--piu"><span class="diff__segno" aria-hidden="true">+</span><span class="sr-only" data-i18n="me.diffPiu">Now:</span> <span data-i18n="me.r3">Your data stays at your place.</span></h2>
-            </div>
-        </div>
-        <div class="capitolo__corpo rivela">
-            <p data-i18n="me.r3text">If something can run on your own computer, it runs there. Sending your data to someone else’s server needs a reason.</p>
-            <ul class="metodo__prove t-meta">
-                <li data-i18n="me.r3a">Brat Animator — no backend: audio and video never leave the tab</li>
-                <li data-i18n="me.r3b">synk — on-premise, PostgreSQL on the salon's PC; the local AI is off by default and never sees client notes</li>
-                <li data-i18n="me.r3c">piko — local inference only, screenshots one at a time and only on request</li>
-            </ul>
-        </div>
-        <blockquote class="capitolo__citazione rivela" data-i18n="me.r3q">Your own computer does the work.</blockquote>
-    </article>
-
-    <article class="capitolo" id="noioso">
-        <div class="capitolo__testa">
-            <div class="diff rivela">
-                <p class="diff__riga diff__riga--ctx t-meta"><span class="diff__segno" aria-hidden="true"> </span><span data-i18n="me.r4k">Tools</span></p>
-                <p class="diff__riga diff__riga--meno"><span class="diff__segno" aria-hidden="true">-</span><span class="sr-only" data-i18n="me.diffMeno">Before:</span> <span data-i18n="me.r4x">A new framework every Monday.</span></p>
-                <h2 class="diff__riga diff__riga--piu"><span class="diff__segno" aria-hidden="true">+</span><span class="sr-only" data-i18n="me.diffPiu">Now:</span> <span data-i18n="me.r4">Few parts, chosen well.</span></h2>
-            </div>
-        </div>
-        <div class="capitolo__corpo rivela">
-            <p data-i18n="me.r4text">I use proven tools instead of the latest thing, and I decide from the start what a project won’t do. The fewer the parts, the fewer the breakages.</p>
-            <ul class="metodo__prove t-meta">
-                <li data-i18n="me.r4a">yag — C17, libcurl, pthreads: it never runs a model and never will</li>
-                <li data-i18n="me.r4b">middleManPS4 — zero runtime dependencies, standard library only</li>
-                <li data-i18n="me.r4c">This site — written by hand, with no libraries to update every week</li>
-            </ul>
-        </div>
-        <blockquote class="capitolo__citazione rivela" data-i18n="me.r4q">That's not a limitation. That's the scope.</blockquote>
-    </article>
-
-    <article class="capitolo" id="incertezza">
-        <div class="capitolo__testa">
-            <div class="diff rivela">
-                <p class="diff__riga diff__riga--ctx t-meta"><span class="diff__segno" aria-hidden="true"> </span><span data-i18n="me.r5k">Uncertainty</span></p>
-                <p class="diff__riga diff__riga--meno"><span class="diff__segno" aria-hidden="true">-</span><span class="sr-only" data-i18n="me.diffMeno">Before:</span> <span data-i18n="me.r5x">It all went fine, trust me.</span></p>
-                <h2 class="diff__riga diff__riga--piu"><span class="diff__segno" aria-hidden="true">+</span><span class="sr-only" data-i18n="me.diffPiu">Now:</span> <span data-i18n="me.r5">If I don't know, it shows.</span></h2>
-            </div>
-        </div>
-        <div class="capitolo__corpo rivela">
-            <p data-i18n="me.r5text">Real things break halfway. I’d rather show you that something is still pending than pretend it all went fine.</p>
-            <ul class="metodo__prove t-meta">
-                <li data-i18n="me.r5a">synk — a slot is never assumed free if Calendar doesn't answer reliably</li>
-                <li data-i18n="me.r5b">synk — “queued” is not “synced”: pending and attention states are visible in the dashboard</li>
-                <li data-i18n="me.r5c">yag — the model list is not a health guarantee, and it says so</li>
-            </ul>
-        </div>
-        <blockquote class="capitolo__citazione rivela" data-i18n="me.r5q">Queued is not confirmed.</blockquote>
-    </article>
+<section class="sezione" aria-label="Rules" data-i18n-aria="me.regole">
+    <ol class="promesse">
+        <li class="promessa rivela" id="onesta">
+            <span class="promessa__n" aria-hidden="true">1</span>
+            <p class="promessa__scusa"><span class="sr-only" data-i18n="me.scusa">The excuse:</span> <s data-i18n="me.r1x">Everything works, obviously.</s></p>
+            <h2 data-i18n="me.r1">I write down what works. And what doesn’t.</h2>
+            <p data-i18n="me.r1text">Every project lists what it can’t do yet. If I’m not sure about something, that’s written down too.</p>
+            <p class="promessa__prova"><a href="/en/projects/piko/">piko</a><span data-i18n="me.r1a">The list of limits is longer than the list of features.</span></p>
+        </li>
+        <li class="promessa rivela" id="permesso">
+            <span class="promessa__n" aria-hidden="true">2</span>
+            <p class="promessa__scusa"><span class="sr-only" data-i18n="me.scusa">The excuse:</span> <s data-i18n="me.r2x">The user will surely agree.</s></p>
+            <h2 data-i18n="me.r2">Nothing happens without asking.</h2>
+            <p data-i18n="me.r2text">If a program does something for you, it asks every time it matters. Not just once, in the settings.</p>
+            <p class="promessa__prova"><a href="/en/projects/piko/">piko</a><span data-i18n="me.r2a">It writes the plan and waits for your yes before touching anything.</span></p>
+        </li>
+        <li class="promessa rivela" id="locale">
+            <span class="promessa__n" aria-hidden="true">3</span>
+            <p class="promessa__scusa"><span class="sr-only" data-i18n="me.scusa">The excuse:</span> <s data-i18n="me.r3x">Everything in the cloud, we’ll see later.</s></p>
+            <h2 data-i18n="me.r3">Your data stays at your place.</h2>
+            <p data-i18n="me.r3text">If something can run on your computer, it runs there. Sending it to someone else’s server takes a good reason.</p>
+            <p class="promessa__prova"><a href="/en/projects/brat-animator/">Brat Animator</a><span data-i18n="me.r3a">Audio and video never leave the browser tab.</span></p>
+        </li>
+        <li class="promessa rivela" id="noioso">
+            <span class="promessa__n" aria-hidden="true">4</span>
+            <p class="promessa__scusa"><span class="sr-only" data-i18n="me.scusa">The excuse:</span> <s data-i18n="me.r4x">A new framework every Monday.</s></p>
+            <h2 data-i18n="me.r4">Few parts, chosen well.</h2>
+            <p data-i18n="me.r4text">The fewer the parts, the fewer the breakages. I use proven tools and decide early what a project won’t do.</p>
+            <p class="promessa__prova"><a href="/en/projects/middleman/">middleManPS4</a><span data-i18n="me.r4a">Zero dependencies: just the standard library.</span></p>
+        </li>
+        <li class="promessa rivela" id="incertezza">
+            <span class="promessa__n" aria-hidden="true">5</span>
+            <p class="promessa__scusa"><span class="sr-only" data-i18n="me.scusa">The excuse:</span> <s data-i18n="me.r5x">It all went fine, trust me.</s></p>
+            <h2 data-i18n="me.r5">If I don’t know, it shows.</h2>
+            <p data-i18n="me.r5text">If something stopped halfway I show you, instead of pretending it went smoothly.</p>
+            <p class="promessa__prova"><a href="/en/projects/synk/">synk</a><span data-i18n="me.r5a">“Queued” doesn’t mean “confirmed”, and the dashboard says so.</span></p>
+        </li>
+    </ol>
 </section>
 
 <section class="sezione" aria-labelledby="processo-titolo">

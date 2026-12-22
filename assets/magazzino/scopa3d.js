@@ -3,7 +3,7 @@
    Finché i modelli non arrivano (o se non arrivano) restano il tavolo disegnato qui e il pupazzo di cartoncino.
    Le regole restano in scopa.js: qui si mette in scena lo stato che arriva, una mossa alla volta.
    Coordinate: y in alto, chi gioca sta verso +z e guarda verso -z; l'avversario siede dietro il bordo lontano. */
-import { THREE, tela, grana, texDaSvg, texLegno, texPanno, inScala, caricaGlb, personaggioSeduto, PERSONAGGI, creaBase, calmo, ora, liscia, aspetta, ORO, CREMISI } from './scena3d.js';
+import { THREE, tela, grana, texDaSvg, texLegno, texPanno, inScala, caricaGlb, personaggioSeduto, sagomaSeduta, PERSONAGGI, creaBase, calmo, ora, liscia, aspetta, ORO, CREMISI } from './scena3d.js';
 import { creaMazziere } from './blackjack3d.js';
 
 const OSTERIA = new URL('osteria/', import.meta.url).href;
@@ -125,13 +125,13 @@ export async function creaScena(contenitore, { onCarta, onTavolo } = {}) {
     /* l'avversario vero: personaggio Kenney seduto. Le braccia hanno un'animazione a parte (BRACCIA), così quando gioca
        la carta muove solo il braccio e resta seduto. */
     let avversario = null, urlAvversario = null;
-    async function personaggio(url) {
+    async function personaggio(url, foto = false) {
         url = url || PERSONAGGIO_PC;
         if (url === urlAvversario) return;
         urlAvversario = url;
-        const p = await personaggioSeduto(url);
+        const p = await (foto ? sagomaSeduta : personaggioSeduto)(url);
         if (!p || url !== urlAvversario) return;
-        p.g.position.set(0, -.24, TZ - TD / 2 - .34);       // il sedere sulla sedia, la testa ben sopra il tavolo
+        p.g.position.set(0, foto ? -.26 : -.24, TZ - TD / 2 - (foto ? .05 : .34));       // il sedere sulla sedia, la testa ben sopra il tavolo
         if (avversario) scena.remove(avversario.g); else scena.remove(mz.radice);
         avversario = p; scena.add(p.g);
         base.fumettoSu(p.testa, .42);

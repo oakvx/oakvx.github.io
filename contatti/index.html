@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="it" data-lang-en-url="/en/contatti/">
+<html lang="it" class="con-lago" data-lang-en-url="/en/contatti/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script type="importmap">{"imports":{"three":"/gioco/vendor/three/three.module.min.js"}}</script>
 <script>/(^|[#&])(access_token|error_description)=/.test(location.hash.slice(1))&&!/^[/](en[/])?magazzino[/]/.test(location.pathname)&&location.replace('/magazzino/'+location.hash)</script>
 <script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,paused=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);try{lang=localStorage.getItem('lang');paused=localStorage.getItem('motion')==='paused'}catch{}const q=new URLSearchParams(location.search).get('lang');if(q==='it'||q==='en'){lang=q;try{localStorage.setItem('lang',q)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.dataset.staticLang!=='en'&&r.dataset.langEnUrl&&!bot){location.replace(r.dataset.langEnUrl+location.hash);return}const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||paused)r.classList.add('calm');if(paused)r.classList.add('paused');try{const e=Date.now()-Number(sessionStorage.getItem('nero-sparo'));if(!reduce&&!paused&&e>=0&&e<3000)r.classList.add('sparo-arrivo')}catch{}})();</script>
+<script>(()=>{const r=document.documentElement;try{const q=/^(\d{1,2})[:.]?(\d{2})?$/.exec(new URLSearchParams(location.search).get('ora')||'');let o;if(q)o=+q[1]+(+q[2]||0)/60;else{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),n=t=>+p.find(x=>x.type===t).value;o=n('hour')+n('minute')/60}r.dataset.momento=o<6.25||o>=19.5?'notte':o<8?'alba':o<17.5?'giorno':'tramonto';const s=JSON.parse(sessionStorage.getItem('oakvx-lago')||'null');if(s&&s.foto&&Date.now()-s.t<45000&&!r.classList.contains('calm'))r.style.setProperty('--lago-attesa','url("'+s.foto+'")')}catch{}})();</script>
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#050505">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -57,6 +58,8 @@
 <script type="application/json" id="seo-translations">{"it": {"title": "Contatti | Gabriele Lucia (oakvx), developer a Sassuolo", "description": "Come scrivere a Gabriele Lucia (oakvx) per un sito, un programma o un logo: email, GitHub e TikTok. Risponde in italiano, inglese, spagnolo, greco e cinese.", "canonical": "https://oakvx.github.io/contatti/", "image": "https://oakvx.github.io/assets/social-contatti-it.png", "image_alt": "Contatti — Gabriele Lucia / oakvx"}, "en": {"title": "Contact | Gabriele Lucia (oakvx), developer in Italy", "description": "How to reach Gabriele Lucia (oakvx) about a website, a program or a logo: email, GitHub and TikTok. He replies in Italian, English, Spanish, Greek and Chinese.", "canonical": "https://oakvx.github.io/en/contatti/", "image": "https://oakvx.github.io/assets/social-contatti-en.png", "image_alt": "Contact — Gabriele Lucia / oakvx"}}</script>
 </head>
 <body data-pagina="contatti">
+<div class="lago-avviso" data-lago-avviso role="status" hidden><p data-i18n="lago.wait">Tieniti pronto, sta arrivando il laghetto</p></div>
+<script>(()=>{const a=document.querySelector('[data-lago-avviso]');let v=null;try{v=localStorage.getItem('oakvx-lago-visto')}catch{}const casa=document.body.dataset.pagina==='index',torna=v&&!/[?&]prima\b/.test(location.search);if(/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)||(torna&&!casa)||document.documentElement.style.getPropertyValue('--lago-attesa')){a.remove();return}a.classList.toggle('torna',!!torna);a.hidden=false;const via=()=>{a.classList.add('via');setTimeout(()=>a.remove(),1200)};const t0=performance.now();a.addEventListener('oakvx:via',()=>setTimeout(via,Math.max(0,(torna?600:1600)-performance.now()+t0)),{once:true});for(const t of ['pointerdown','wheel','touchmove','keydown'])addEventListener(t,via,{once:true,passive:true});setTimeout(()=>{if(!document.querySelector('.lago--pronto'))document.documentElement.classList.add('lago-fermo');via()},10000)})();</script>
 <a class="salta" href="#main" data-i18n="ui.skip">Vai al contenuto</a>
 <header class="testata" data-testata>
     <a class="testata__marchio" href="../" data-matita aria-label="oakvx, torna all’ingresso" data-i18n-aria="ui.homeAria">
@@ -117,7 +120,7 @@
 <section class="chi-apertura" aria-labelledby="contatti-titolo">
     <h1 class="chi-apertura__titolo" id="contatti-titolo" data-split data-i18n-html="ct.title">Dimmi cosa ti serve <em>e ti dico se posso farlo.</em></h1>
     <p class="chi-apertura__coda rivela" style="--ritardo:.5s" data-i18n="ct.coda">Basta un’email, poi ne parliamo con calma.</p>
-    <p class="stato chi-apertura__stato t-meta rivela" style="--ritardo:.6s" data-i18n="ct.status">Sviluppatore software in TecnoFerrari a Fiorano Modenese</p>
+    <p class="stato chi-apertura__stato t-meta rivela" style="--ritardo:.6s" data-i18n="ct.status">Full stack developer in TecnoFerrari a Fiorano Modenese</p>
 </section>
 
 <section class="sezione" aria-label="Canali">

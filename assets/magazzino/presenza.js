@@ -66,7 +66,7 @@
             if (error || !data || !data.codice) throw error || new Error('nessun codice');
             await canale.send({ type: 'broadcast', event: 'sfida', payload: { a: id, da: io.id, nome: io.nome, codice: data.codice } });
             avviso({ testo: T.inviata(nome) });
-            setTimeout(() => { location.href = scopaUrl(data.codice); }, 900);
+            setTimeout(() => { (window.OAKVX.vai || (u => { location.href = u; }))(scopaUrl(data.codice)); }, 900);
         } catch (e) { console.warn('sfida:', e); avviso({ testo: T.errore }); }
     }
 

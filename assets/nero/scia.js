@@ -19,6 +19,10 @@
         return fuori;
     }
 
+    /* Mentre la pagina carica i movimenti arrivano radi: unirli farebbe righe dritte da una parte all'altra dello schermo.
+       Un colpo di mouse veloce ma fluido (un evento a fotogramma) resta una scia. */
+    const salto = (a, b) => b.t - a.t > 45 && Math.hypot(b.x - a.x, b.y - a.y) > 90;
+
     function avvia() {
         if (!matchMedia('(pointer: fine)').matches) return;
         const root = document.documentElement;
@@ -50,13 +54,14 @@
             giro = 0;
             storia = [];
             pulisci();
+            canvas.hidden = true;
         }
 
         function disegna(ora) {
             giro = 0;
             storia = storia.filter(p => ora - p.t < DURATA);
             pulisci();
-            if (!storia.length || ora - ultimo > FERMO + DURATA) { storia = []; return; }
+            if (!storia.length || ora - ultimo > FERMO + DURATA) { storia = []; canvas.hidden = true; return; }   // spenta: il browser non la fonde più con la pagina
             const p = punti(storia, ora, DURATA);
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             ctx.lineCap = 'round';
@@ -76,8 +81,11 @@
             if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
             if (!visibile()) return;
             ultimo = performance.now();
-            storia.push({ x: e.clientX, y: e.clientY, t: ultimo });
+            const nuovo = { x: e.clientX, y: e.clientY, t: ultimo };
+            if (storia.length && salto(storia[storia.length - 1], nuovo)) storia = [];
+            storia.push(nuovo);
             if (storia.length > 120) storia.shift();
+            canvas.hidden = false;
             if (!giro) giro = requestAnimationFrame(disegna);
         }, { passive: true });
 
@@ -86,10 +94,11 @@
         document.addEventListener('visibilitychange', controlla);
         addEventListener('resize', misura);
         misura();
+        canvas.hidden = true;
     }
 
     window.OAKVX = window.OAKVX || {};
-    window.OAKVX.scia = { punti, avvia };
+    window.OAKVX.scia = { punti, salto, avvia };
 
     if (typeof document !== 'undefined' && typeof matchMedia === 'function' && document.addEventListener) {
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => avvia());

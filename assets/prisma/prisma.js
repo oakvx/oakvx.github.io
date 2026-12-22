@@ -144,6 +144,26 @@
 
     let pd = 0, vd = 0, pt = 0, giroId = 0, tPrec = 0;
 
+    /* ------------------------------------------------------------------
+       Versione leggera, per i computer che non ce la fanno: la faccia gira tutta d'un pezzo, già
+       dipinta, e i blocchi e le parole non si muovono per conto loro. L'impaginazione è la stessa,
+       quindi si può passare di qua a pagina aperta. Si parte così se il laghetto ricorda un computer
+       lento; altrimenti lo decidono i fotogrammi veri, mentre si gira.
+       ------------------------------------------------------------------ */
+    let piano = false;
+    const lento = K.creaLentezza();
+    function alleggerisci() {
+        if (piano) return;
+        piano = true;
+        root.classList.add('prism-piano');
+        rimettiPezzi();
+        vista.fill(-1);
+        facce.forEach(f => f.style.removeProperty('--prism-vista'));
+    }
+    function rimettiPezzi() {
+        pezzi.forEach(l => l.forEach(b => { b.x = pd; b.v = 0; if (b.scritto) { b.scritto = ''; b.el.style.translate = ''; } }));
+    }
+
     function scriviSolido(p) {
         solido.style.transform = K.solido(p, G);
         for (let j = 0; j < N; j++) {
@@ -154,15 +174,12 @@
             const f = facce[j];
             // un po' di buio quando la faccia si inclina: la profondità si legge meglio
             f.style.opacity = v < -0.49 ? '0' : (1 - Math.min(1, d) * 0.35).toFixed(3);
-            if (conParole[j]) f.style.setProperty('--prism-vista', Math.max(0, v).toFixed(3));
+            if (conParole[j] && !piano) f.style.setProperty('--prism-vista', Math.max(0, v).toFixed(3));
         }
     }
 
     function scriviStato(p) {
         barra.style.transform = `scaleX(${(N > 1 ? p / (N - 1) : 0).toFixed(4)})`;
-        // home.js schiarisce la testata finché l'apertura è sotto di lei, misurandola sullo schermo:
-        // girata, l'apertura ha misure proiettate. Lontano dalla prima faccia la testata resta scura.
-        if (p >= 0.5 && root.classList.contains('su-chiaro')) root.classList.remove('su-chiaro');
         const i = clamp(Math.round(p), 0, N - 1);
         if (i !== attuale) {
             if (attuale >= 0) facce[attuale].classList.remove('prism-faccia--attiva');
@@ -199,13 +216,14 @@
     function giro(ora) {
         giroId = 0;
         if (!attivo) return;
+        if (tPrec && !piano && lento((ora - tPrec) / 1000)) alleggerisci();
         const dt = tPrec ? Math.min(0.1, (ora - tPrec) / 1000) : 1 / 60;
         tPrec = ora;
         [pd, vd] = K.molla(pd, vd, pt, ROT_K, ROT_C, dt);
         let fermo = Math.abs(pd - pt) < 1e-4 && Math.abs(vd) < 1e-3;
         if (fermo) { pd = pt; vd = 0; }
         scriviSolido(pd);
-        const pezziVivi = muoviPezzi(dt);
+        const pezziVivi = !piano && muoviPezzi(dt);
         if (!fermo || pezziVivi) giroId = requestAnimationFrame(giro);
         else tPrec = 0;
     }
@@ -216,7 +234,7 @@
         scriviStato(p);
         if (subito) {
             pd = p; vd = 0;
-            pezzi.forEach(l => l.forEach(b => { b.x = p; b.v = 0; if (b.scritto) { b.scritto = ''; b.el.style.translate = ''; } }));
+            rimettiPezzi();
             scriviSolido(p);
             return;
         }
@@ -224,7 +242,10 @@
     }
 
     let raf = 0;
-    const disegna = () => { raf = 0; if (attivo) bersaglio(progresso()); };
+    // la posizione letta quando arriva lo scorrimento: nel fotogramma costerebbe un ricalcolo della pagina
+    let yVisto = 0;
+    const inProgresso = y => clamp((y - inizio) / H, 0, N - 1);
+    const disegna = () => { raf = 0; if (attivo) bersaglio(inProgresso(yVisto)); };
     const chiedi = () => { if (!raf) raf = requestAnimationFrame(disegna); };
 
     /* ------------------------------------------------------------------
@@ -254,8 +275,9 @@
         const t0 = performance.now();
         const passo = ora => {
             const k = Math.min(1, (ora - t0) / durata);
-            scorriA(da + delta * curva(k));
-            bersaglio(progresso());
+            const y = da + delta * curva(k);
+            scorriA(y);
+            bersaglio(inProgresso(y));
             if (k < 1) anim = requestAnimationFrame(passo);
             else { anim = 0; attesoY = -1; poi?.(); }
         };
@@ -291,13 +313,14 @@
 
     function suScroll() {
         if (!attivo) return;
+        const y = yVisto = scrollY;
         chiedi();
         if (anim) {
             // lo scorrimento che arriva dall'animazione stessa non conta
-            if (attesoY >= 0 && Math.abs(scrollY - attesoY) <= 2) return;
+            if (attesoY >= 0 && Math.abs(y - attesoY) <= 2) return;
             fineAnim();
         }
-        const ora = performance.now(), p = (scrollY - inizio) / H;
+        const ora = performance.now(), p = (y - inizio) / H;
         const dt = Math.max(1, ora - ultimoT);
         if (ultimoT && dt < 250) {
             const v = (p - ultimoPs) / (dt / 1000);
@@ -437,6 +460,7 @@
 
     function accendi() {
         if (attivo) return;
+        try { if (/^[3-6],/.test(localStorage.getItem('oakvx-lago-livello') || '')) alleggerisci(); } catch { /* niente memoria */ }
         const da = sezioneLineare();
         attivo = true;
         root.classList.add('prism-on');
@@ -456,7 +480,7 @@
         clearTimeout(timer);
         if (giroId) cancelAnimationFrame(giroId);
         giroId = 0; tPrec = 0;
-        pezzi.forEach(l => l.forEach(b => { b.v = 0; if (b.scritto) { b.scritto = ''; b.el.style.translate = ''; } }));
+        rimettiPezzi();
         attivo = false;
         root.classList.remove('prism-on');
         pista.style.height = '';

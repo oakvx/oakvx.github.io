@@ -124,3 +124,11 @@ test('il magazzino non carica il prisma', () => {
     assert.ok(magazzino.length > 0);
     for (const f of magazzino) assert.ok(!readFileSync(f, 'utf8').includes('prisma/'), f);
 });
+
+test('versione leggera: scatta se la rotazione arranca, non per un singhiozzo', () => {
+    const giri = (n, dt, l) => { let si = false; for (let i = 0; i < n; i++) si = l(typeof dt === 'function' ? dt(i) : dt) || si; return si; };
+    assert.equal(giri(400, 1 / 60, k.creaLentezza()), false);
+    assert.equal(giri(400, i => (i % 9 === 0 ? 0.2 : 1 / 60), k.creaLentezza()), false);
+    assert.equal(giri(400, 5, k.creaLentezza()), false);
+    assert.equal(giri(20, 1 / 25, k.creaLentezza()), true);
+});

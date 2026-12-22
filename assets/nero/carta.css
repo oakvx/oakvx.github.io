@@ -21,17 +21,65 @@
 /* --------------------------------------------------------------------------
    Il laghetto: foto d'attesa tra una pagina e l'altra, lucciole sopra il velo
    -------------------------------------------------------------------------- */
-.lago__foto {
-    position: absolute; inset: 0;
-    background-size: cover; background-position: center;
-    filter: saturate(1.05);
-    transition: opacity .6s ease;
+/* Prima dell'acqua vera c'è il suo colore, scuro, così nessun testo cambia tinta; in home c'è la pagina bianca (.lago-avviso).
+   --lago-attesa è l'ultima immagine della pagina da cui arrivi. La foto dell'ora di Sassuolo resta solo dove l'acqua non
+   può arrivare: senza JavaScript o senza WebGL (.lago-fermo). */
+.con-lago::before {
+    content: ""; position: fixed; inset: 0; z-index: -3; pointer-events: none;
+    background:
+        radial-gradient(120% 95% at 50% 45%, rgb(3 12 14 / .5), rgb(2 8 10 / .6) 88%),
+        var(--lago-attesa, var(--lago-foto)) center / cover #0b2329;
 }
-.lago__foto--via { opacity: 0; }
+.con-lago { --lago-foto: linear-gradient(#0b2329, #0b2329); }
+html.con-lago:is(.lago-fermo, :not(.js)) { --lago-foto: url("../lago/attesa/notte.jpg"); }
+html.con-lago:is(.lago-fermo, :not(.js))[data-momento="alba"] { --lago-foto: url("../lago/attesa/alba.jpg"); }
+html.con-lago:is(.lago-fermo, :not(.js))[data-momento="giorno"] { --lago-foto: url("../lago/attesa/giorno.jpg"); }
+html.con-lago:is(.lago-fermo, :not(.js))[data-momento="tramonto"] { --lago-foto: url("../lago/attesa/tramonto.jpg"); }
+/* in home l'apertura è senza velo */
+.con-lago.casa::before { background: var(--lago-attesa, var(--lago-foto)) center / cover #0b2329; }
+.lago { opacity: 0; transition: opacity .6s ease; }
+.lago--pronto { opacity: 1; }
+.calm .lago { transition: none; }
+/* prima visita: un biglietto dice che l'acqua vera sta arrivando */
+.lago-avviso {
+    position: fixed; z-index: 40; left: 50%; bottom: max(1.4rem, env(safe-area-inset-bottom)); translate: -50% 0; rotate: -1.2deg;
+    width: max-content; max-width: calc(100vw - 2rem); padding: .7rem 1.3rem .6rem;
+    background: #f1ead9; color: var(--china); text-align: center;
+    box-shadow: 0 .5rem 1.4rem rgb(0 0 0 / .4); pointer-events: none;
+    transition: opacity .6s;
+}
+.lago-avviso p { margin: 0; font: 400 1.65rem/1 var(--mano); }
+.lago-avviso[hidden] { display: none; }
+.lago-avviso.via { opacity: 0; }
+/* in home è tutta la pagina: bianca, col nome al suo posto, la scritta piccola in alto e una goccia che fa cerchi;
+   quando l'acqua è pronta si apre da lì e il nome scuro diventa quello chiaro */
+@property --buco { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+body[data-pagina="index"] .lago-avviso {
+    inset: 0; z-index: 900; translate: none; rotate: none; width: auto; max-width: none; padding: 1.5rem;
+    isolation: isolate; background: #f8f5ee; box-shadow: none; pointer-events: auto;
+    transition: --buco 1.1s cubic-bezier(.6, 0, .3, 1);
+}
+body[data-pagina="index"] .lago-avviso p { position: absolute; inset: calc(var(--testata) + 1.6rem) .5rem auto; font-size: clamp(1.3rem, 5.6vw, 1.55rem); white-space: nowrap; rotate: -1deg; }
+.con-lago .lago-avviso .lago-avviso__nome { position: absolute; margin: 0; color: #0B1A1C; text-shadow: none; text-align: left; }
+body[data-pagina="index"] .lago-avviso::before, body[data-pagina="index"] .lago-avviso::after {
+    content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: min(70vmin, 40rem); aspect-ratio: 1; margin: calc(min(70vmin, 40rem) / -2);
+    border: 2px solid #1f6f78; border-radius: 50%; opacity: 0; animation: goccia 2.6s ease-out infinite;
+}
+body[data-pagina="index"] .lago-avviso::after { animation-delay: 1.3s; }
+@keyframes goccia { from { scale: .1; opacity: .55; } to { scale: 1.7; opacity: 0; } }
+body[data-pagina="index"] .lago-avviso.via {
+    opacity: 1; --buco: 110%; pointer-events: none;
+    -webkit-mask: radial-gradient(circle farthest-corner at center, transparent var(--buco), #000 calc(var(--buco) + 1.5%));
+    mask: radial-gradient(circle farthest-corner at center, transparent var(--buco), #000 calc(var(--buco) + 1.5%));
+}
+/* al ritorno la scritta esce solo se l'acqua tarda */
+.lago-avviso.torna p { animation: avviso-tarda .4s 1.8s backwards; }
+@keyframes avviso-tarda { from { opacity: 0; } }
+.lago-avviso.via p { opacity: 0; transition: opacity .25s; }
+.calm .lago-avviso, .calm .lago-avviso::before, .calm .lago-avviso::after { animation: none !important; transition: none !important; }
 .lago__luci {
     position: absolute; inset: 0; width: 100%; height: 100%;
-    pointer-events: none;
-    mix-blend-mode: screen;
+    pointer-events: none;   /* niente mix-blend-mode: a Firefox costava 20 ms a fotogramma, anche a tela spenta */
 }
 /* il velo: più leggero di prima e con un respiro verso il centro, dove galleggiano i pannelli */
 .lago__velo {
@@ -41,6 +89,12 @@
 /* di giorno l'acqua è chiara: il velo stringe un po', così i titoli rosa restano leggibili */
 html:is([data-momento="giorno"], [data-momento="alba"]) .lago__velo { background: radial-gradient(120% 95% at 50% 45%, rgb(4 16 20 / .86), rgb(2 9 11 / .97) 88%); }
 html.calm .lago__luci { display: none; }
+/* i granelli in controluce, quando il laghetto è pronto, li disegna lui */
+.lago--pronto ~ * .pulviscolo { display: none; }
+/* computer lento (ritmo.js, livelli bassi): via quello che obbliga a ricomporre lo schermo di continuo */
+html.leggero :is(.lago__luci, .scia, .pulviscolo) { display: none; }
+html.leggero .falena { animation: none !important; filter: none; }
+html.leggero :is(.m-galleggia, [class*="servizi__segno"], [class*="servizi__segno"] *) { animation-play-state: paused !important; }
 
 /* la testata, scorrendo, non è più una fascia nera piena: un velo d'inchiostro sull'acqua */
 .con-lago .testata::before {
@@ -136,6 +190,8 @@ html.calm .lago__luci { display: none; }
     text-shadow: 0 2px 22px rgb(2 9 11 / .55), 0 0 2px rgb(2 9 11 / .35);
 }
 .con-lago .pezzo--carta :is(h1, h2, h3) { text-shadow: none; }
+/* nel prisma dietro c'è già il velo scuro: l'ombra non si vede, ma sfocarla su testi che si muovono costa caro */
+.con-lago.prism-on .prism-faccia :is(h1, h2, .sezione-titolo, .manifesto__testo):not(.muro__titolo) { text-shadow: none; }
 .con-lago .muro__titolo { text-shadow: 0 4px 34px rgb(2 9 11 / .35); }
 
 /* "Di solito." nella hero: era una parola evidenziata a inchiostro sulla carta; sull'acqua le due
@@ -175,38 +231,38 @@ html.calm .lago__luci { display: none; }
    Il menu a tendina (Indice): non più una tenda nera piena, ma una macchia d'inchiostro
    che si allarga dal pulsante e lascia vedere il laghetto, con le lucciole, sotto.
    -------------------------------------------------------------------------- */
-.con-lago .indice {
+html .indice {
     --da: calc(100% - var(--bordo) - 2.5rem) calc(var(--testata) / 2);
     background:
         radial-gradient(120% 90% at 85% 0%, rgb(6 18 21 / .9), rgb(2 8 10 / .95) 70%);
     clip-path: circle(0 at var(--da));
     transition: clip-path .85s var(--morbido), visibility 0s .85s;
 }
-.con-lago.indice-aperto .indice {
+html.indice-aperto .indice {
     clip-path: circle(150vmax at var(--da));
     transition: clip-path .85s var(--morbido), visibility 0s;
 }
 /* la pagina sotto si spegne: il menu è sopra l'acqua, non sopra i testi */
-.con-lago :is(main, .colophon, .muro, .pannelli-indice) { transition: opacity .45s ease; }
-.con-lago.indice-aperto :is(main, .colophon, .muro, .pannelli-indice) { opacity: 0; }
+html :is(main, .colophon, .muro, .pannelli-indice) { transition: opacity .45s ease; }
+html.indice-aperto :is(main, .colophon, .muro, .pannelli-indice) { opacity: 0; }
 /* le righe tra le voci: un tratto a matita, non un filo da tecnigrafo */
-.con-lago .indice__voci li { border-top: 0; position: relative; }
-.con-lago .indice__voci li::before, .con-lago .indice__voci li:last-child::after {
+html .indice__voci li { border-top: 0; position: relative; }
+html .indice__voci li::before, html .indice__voci li:last-child::after {
     content: ""; position: absolute; left: 0; right: 0; height: 6px; top: -3px; pointer-events: none;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='6' preserveAspectRatio='none'%3E%3Cpath d='M0 3.2 C40 2.1 80 4.1 120 3 S200 2.2 240 3.4 S330 4 400 2.8' fill='none' stroke='%23E8E6E1' stroke-opacity='.22' stroke-width='1.1'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
 }
-.con-lago .indice__voci li:last-child { border-bottom: 0; }
-.con-lago .indice__voci li:last-child::after { top: auto; bottom: -3px; }
-.con-lago .indice__n { font-family: var(--mano); font-size: 1.35rem; letter-spacing: 0; color: var(--bianco-60); }
+html .indice__voci li:last-child { border-bottom: 0; }
+html .indice__voci li:last-child::after { top: auto; bottom: -3px; }
+html .indice__n { font-family: var(--mano); font-size: 1.35rem; letter-spacing: 0; color: var(--bianco-60); }
 /* la pagina in cui sei: su un pezzo di carta, scritta a inchiostro (nero.js segna aria-current dopo
    il caricamento, quindi qui il bordo strappato è disegnato in CSS) */
-.con-lago .indice__voci a[aria-current="page"] .indice__nome {
+html .indice__voci a[aria-current="page"] .indice__nome {
     position: relative; isolation: isolate; justify-self: start;
     color: var(--loto-carta); font-style: normal;
     rotate: -1.2deg;
     filter: drop-shadow(0 8px 12px rgb(0 0 0 / .45));
 }
-.con-lago .indice__voci a[aria-current="page"] .indice__nome::before {
+html .indice__voci a[aria-current="page"] .indice__nome::before {
     content: ""; position: absolute; z-index: -1; inset: .02em -.3em -.04em;
     background: radial-gradient(120% 140% at 70% 0%, #F5F0E3, var(--foglio) 55%, var(--foglio-ombra));
     clip-path: polygon(0% 6%, 6% 2%, 11% 5%, 18% 1%, 26% 4%, 33% 0%, 41% 3%, 49% 1%, 57% 4%, 64% 0%, 72% 3%, 80% 1%, 87% 4%, 94% 1%, 100% 5%,
@@ -223,7 +279,7 @@ html.calm .lago__luci { display: none; }
 .indice__lato.pezzo--carta a:hover { color: var(--loto-carta); }
 .indice__lato.pezzo--carta .indice__animazioni::before { box-shadow: 0 0 0 3px rgb(168 50 94 / .2); }
 /* una macchia d'inchiostro grande, in fondo al menu, dietro le voci */
-.con-lago .indice::after {
+html .indice::after {
     content: ""; position: fixed; z-index: -1; pointer-events: none;
     width: min(70vw, 900px); aspect-ratio: 1; left: -12vw; bottom: -22vw;
     background: url("macchie/macchia-2.svg") center / contain no-repeat;
@@ -237,7 +293,7 @@ html.calm .lago__luci { display: none; }
 html { overflow-x: clip; }
 @media (max-width: 480px) {
     /* le pillole sporgono dal testo di circa 1rem per lato: dai 375px in su c'è posto per non farle toccare */
-    .testata__azioni, .testata__azioni:has([data-matita-pronta]) { gap: clamp(.8rem, calc(16vw - 2.4rem), 1.35rem); }
+    .testata__azioni, .testata__azioni.con-matita { gap: clamp(.8rem, calc(16vw - 2.4rem), 1.35rem); }
     :is(.testata__magazzino, .lingue, .testata__indice) { letter-spacing: .04em; }
     .testata__indice-segno { display: none; }
 }

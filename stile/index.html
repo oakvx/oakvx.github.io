@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="it" data-lang-en-url="/en/stile/">
+<html lang="it" class="con-lago" data-lang-en-url="/en/stile/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script type="importmap">{"imports":{"three":"/gioco/vendor/three/three.module.min.js"}}</script>
 <script>/(^|[#&])(access_token|error_description)=/.test(location.hash.slice(1))&&!/^[/](en[/])?magazzino[/]/.test(location.pathname)&&location.replace('/magazzino/'+location.hash)</script>
 <script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,paused=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);try{lang=localStorage.getItem('lang');paused=localStorage.getItem('motion')==='paused'}catch{}const q=new URLSearchParams(location.search).get('lang');if(q==='it'||q==='en'){lang=q;try{localStorage.setItem('lang',q)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.dataset.staticLang!=='en'&&r.dataset.langEnUrl&&!bot){location.replace(r.dataset.langEnUrl+location.hash);return}const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||paused)r.classList.add('calm');if(paused)r.classList.add('paused');try{const e=Date.now()-Number(sessionStorage.getItem('nero-sparo'));if(!reduce&&!paused&&e>=0&&e<3000)r.classList.add('sparo-arrivo')}catch{}})();</script>
+<script>(()=>{const r=document.documentElement;try{const q=/^(\d{1,2})[:.]?(\d{2})?$/.exec(new URLSearchParams(location.search).get('ora')||'');let o;if(q)o=+q[1]+(+q[2]||0)/60;else{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),n=t=>+p.find(x=>x.type===t).value;o=n('hour')+n('minute')/60}r.dataset.momento=o<6.25||o>=19.5?'notte':o<8?'alba':o<17.5?'giorno':'tramonto';const s=JSON.parse(sessionStorage.getItem('oakvx-lago')||'null');if(s&&s.foto&&Date.now()-s.t<45000&&!r.classList.contains('calm'))r.style.setProperty('--lago-attesa','url("'+s.foto+'")')}catch{}})();</script>
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#050505">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -57,6 +58,8 @@
 <script type="application/json" id="seo-translations">{"it": {"title": "Stile: la guida grafica del sito | Gabriele Lucia", "description": "La guida grafica di questo sito: palette nera e rosa ninfea, caratteri Archivo, Cascadia Code e Reenie Beanie, carta, inchiostro, componenti e movimento.", "canonical": "https://oakvx.github.io/stile/", "image": "https://oakvx.github.io/assets/social-stile-it.png", "image_alt": "Stile: la guida grafica del sito — Gabriele Lucia / oakvx"}, "en": {"title": "Style: the design guide of this site | Gabriele Lucia", "description": "The style guide of this site: a black and water-lily pink palette, Archivo, Cascadia Code and Reenie Beanie type, paper, ink, components and motion.", "canonical": "https://oakvx.github.io/en/stile/", "image": "https://oakvx.github.io/assets/social-stile-en.png", "image_alt": "Style: the design guide of this site — Gabriele Lucia / oakvx"}}</script>
 </head>
 <body data-pagina="stile">
+<div class="lago-avviso" data-lago-avviso role="status" hidden><p data-i18n="lago.wait">Tieniti pronto, sta arrivando il laghetto</p></div>
+<script>(()=>{const a=document.querySelector('[data-lago-avviso]');let v=null;try{v=localStorage.getItem('oakvx-lago-visto')}catch{}const casa=document.body.dataset.pagina==='index',torna=v&&!/[?&]prima\b/.test(location.search);if(/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)||(torna&&!casa)||document.documentElement.style.getPropertyValue('--lago-attesa')){a.remove();return}a.classList.toggle('torna',!!torna);a.hidden=false;const via=()=>{a.classList.add('via');setTimeout(()=>a.remove(),1200)};const t0=performance.now();a.addEventListener('oakvx:via',()=>setTimeout(via,Math.max(0,(torna?600:1600)-performance.now()+t0)),{once:true});for(const t of ['pointerdown','wheel','touchmove','keydown'])addEventListener(t,via,{once:true,passive:true});setTimeout(()=>{if(!document.querySelector('.lago--pronto'))document.documentElement.classList.add('lago-fermo');via()},10000)})();</script>
 <a class="salta" href="#main" data-i18n="ui.skip">Vai al contenuto</a>
 <header class="testata" data-testata>
     <a class="testata__marchio" href="../" data-matita aria-label="oakvx, torna all’ingresso" data-i18n-aria="ui.homeAria">
@@ -138,7 +141,7 @@
         <h2 class="sezione-titolo" id="tipo-titolo" data-split data-i18n-html="st.typeTitle">Un grottesco che urla, lo stesso che lavora, <em>un mono che tiene il conto.</em></h2>
     </header>
     <div class="stile__caratteri">
-        <article class="rivela"><p class="stile__campione-testo stile__serif">Aa <span class="stile__marker">Aa</span></p><h3 data-rosso>Archivo 900 · Permanent Marker</h3><p class="t-meta" data-i18n="st.f1">Titoli in Archivo nero alla larghezza massima; le scritte vecchie sul muro della home a pennarello</p></article>
+        <article class="rivela"><p class="stile__campione-testo stile__serif">Aa <span class="stile__marker">Aa</span></p><h3 data-rosso>Archivo 900 · Permanent Marker</h3><p class="t-meta" data-i18n="st.f1">Titoli in Archivo nero alla larghezza massima; a pennarello quello che si scrive sull’acqua</p></article>
         <article class="rivela"><p class="stile__campione-testo stile__sans" data-larghezza>Aa <span class="stile__stretto" data-larghezza>Aa</span> <span class="stile__largo" data-larghezza>Aa</span></p><h3 data-rosso>Archivo</h3><p class="t-meta" data-i18n="st.f2">Testo · asse di larghezza 62–125, usato come elemento grafico</p></article>
         <article class="rivela"><p class="stile__campione-testo stile__mono">Aa 01</p><h3 data-rosso>Cascadia Code</h3><p class="t-meta" data-i18n="st.f3">Metadati, numerazioni, il terminale</p></article>
     </div>
@@ -146,13 +149,27 @@
 
 <section class="sezione" aria-labelledby="forma-titolo">
     <header class="sezione-testa">
-        <p class="t-meta"><span data-i18n="st.formLabel">Forma</span></p>
-        <h2 class="sezione-titolo" id="forma-titolo" data-split data-i18n-html="st.formTitle">Un banco di lavoro, <em>non una dashboard.</em></h2>
+        <p class="t-meta"><span data-i18n="st.formLabel">Materiali</span></p>
+        <h2 class="sezione-titolo" id="forma-titolo" data-split data-i18n-html="st.formTitle">Carta, inchiostro <em>e matita.</em></h2>
     </header>
-    <ul class="moduli">
-        <li class="modulo rivela"><h3 data-i18n="st.r1t">Griglia</h3><p data-i18n="st.r1">Linee da 1px ogni 120px (80 sul telefono), ferme sotto ogni pagina. Le croci segnano gli angoli delle aperture.</p></li>
-        <li class="modulo rivela"><h3 data-i18n="st.r2t">Angoli, non riquadri</h3><p data-i18n="st.r2">I pannelli hanno quattro angoli segnati invece dei bordi pieni. Niente vetro, niente gradienti decorativi.</p></li>
-        <li class="modulo rivela"><h3 data-i18n="st.r3t">Scala</h3><p data-i18n="st.r3">Le misure seguono min(1vw, 1,9vh): su un monitor largo e basso seguono l’altezza, così niente esplode.</p></li>
+    <div class="materie">
+        <article class="materia materia--carta rivela"><h3 data-i18n="st.r1t">Carta</h3><p data-i18n="st.r1">I bordi strappati sono calcolati: ogni foglio ha il suo contorno, sempre lo stesso. Per etichette, note e schede brevi.</p></article>
+        <article class="materia materia--inchiostro rivela"><h3 data-i18n="st.r2t">Inchiostro</h3><p data-i18n="st.r2">Una macchia scura sotto i testi lunghi, così si leggono sopra l’acqua senza chiuderli in un riquadro.</p></article>
+        <article class="materia materia--matita rivela" data-matita><h3 data-i18n="st.r3t">Matita</h3><p data-i18n="st.r3">Pulsanti e sottolineature sono disegnati a mano: il tratto parte quando arrivi e non viene mai proprio dritto.</p></article>
+    </div>
+</section>
+
+<section class="sezione" aria-labelledby="luce-titolo">
+    <header class="sezione-testa">
+        <p class="t-meta"><span data-i18n="st.luceLabel">Luce</span></p>
+        <h2 class="sezione-titolo" id="luce-titolo" data-split data-i18n-html="st.luceTitle">Il laghetto <em>ha l’ora di Sassuolo.</em></h2>
+        <p class="sezione-nota rivela" data-i18n="st.luceNote">Luce, lucciole e tempo seguono quello che succede lì. Scegli un’ora per vederla.</p>
+    </header>
+    <ul class="luci-ore">
+        <li class="rivela"><a href="../?ora=7:00"><img src="../assets/lago/attesa/alba.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"><b data-i18n="st.alba">Alba</b><span class="t-meta">7:00</span></a></li>
+        <li class="rivela"><a href="../?ora=13:00"><img src="../assets/lago/attesa/giorno.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"><b data-i18n="st.giorno">Giorno</b><span class="t-meta">13:00</span></a></li>
+        <li class="rivela"><a href="../?ora=18:30"><img src="../assets/lago/attesa/tramonto.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"><b data-i18n="st.tramonto">Tramonto</b><span class="t-meta">18:30</span></a></li>
+        <li class="rivela"><a href="../?ora=0:30"><img src="../assets/lago/attesa/notte.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"><b data-i18n="st.notte">Notte</b><span class="t-meta">0:30</span></a></li>
     </ul>
 </section>
 
@@ -162,7 +179,7 @@
         <h2 class="sezione-titolo" id="moto-titolo" data-split data-i18n-html="st.motionTitle">Pochi momenti, <em>fatti bene.</em></h2>
     </header>
     <ul class="moduli">
-        <li class="modulo rivela"><h3 data-i18n="st.m1t">Sculture di punti</h3><p data-i18n="st.m1">Un piccolo motore WebGL senza librerie: una scultura organica, un Mii in sei pose, un 404. Tieni premuto e si rompono.</p></li>
+        <li class="modulo rivela"><h3 data-i18n="st.m1t">Il laghetto</h3><p data-i18n="st.m1">Koi, papere e ninfee in Three.js. L’acqua si increspa sotto il puntatore e cambiando pagina niente riparte da capo.</p></li>
         <li class="modulo rivela"><h3 data-i18n="st.m2t">Il proiettile</h3><p data-i18n="st.m2">Fra una pagina e l’altra spara una pistola 3D: rinculo a molla smorzata, carrello, bossolo e un proiettile inciso con «oakvx.» che ti vola addosso.</p></li>
         <li class="modulo rivela"><h3 data-i18n="st.m3t">Interruttore</h3><p data-i18n="st.m3">Con il movimento ridotto o «Ferma animazioni» si spegne tutto. Il sito funziona lo stesso.</p></li>
     </ul>

@@ -157,6 +157,38 @@ export async function personaggioSeduto(url, { altezza = .94 } = {}) {
     };
 }
 
+/** La sagoma di una foto (foto.js) seduta al posto del personaggio: stessa interfaccia di personaggioSeduto. */
+export async function sagomaSeduta(url, { altezza = 1.12 } = {}) {
+    const map = await new THREE.TextureLoader().loadAsync(url).catch(() => null);
+    if (!map) return null;
+    map.colorSpace = THREE.SRGBColorSpace;
+    const largo = altezza * map.image.width / map.image.height;
+    const geo = new THREE.PlaneGeometry(largo, altezza); geo.translate(0, altezza / 2, 0);
+    // si illumina da sola un po': sotto la lampada una faccia piatta verrebbe scura
+    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map, emissive: '#ffffff', emissiveMap: map, emissiveIntensity: .45, roughness: 1, transparent: true, alphaTest: .05 }));
+    const g = new THREE.Group(), testa = new THREE.Object3D();
+    testa.position.y = altezza * .72;
+    g.add(m, testa);
+    let t = 0, gesto = null;
+    return {
+        g, testa,
+        aggiorna(dt) {
+            if (calmo()) return;
+            t += dt;
+            m.scale.y = 1 + Math.sin(t * 1.7) * .006;      // respira
+            let x = 0, z = Math.sin(t * .8) * .012;
+            if (gesto) {
+                gesto.k += dt / .7;
+                const s = Math.sin(Math.min(1, gesto.k) * Math.PI);
+                if (gesto.nome === 'no') z += Math.sin(gesto.k * Math.PI * 4) * .07 * s; else x = .2 * s;
+                if (gesto.k >= 1) gesto = null;
+            }
+            m.rotation.set(x, 0, z);
+        },
+        fa(nome) { if (!calmo()) gesto = { nome, k: 0 }; }
+    };
+}
+
 /* ------------------------------------------------------------------ fiches */
 export const COLORI_FICHE = { 1: ['#e8e6e1', '#1d3f8f'], 5: ['#c81035', '#f4f1ea'], 10: ['#1f4fb8', '#f4f1ea'], 25: ['#1f7a3d', '#f4f1ea'], 100: ['#111', '#d8b45a'], 500: ['#5b2a86', '#f4f1ea'] };
 const matFiche = new Map();

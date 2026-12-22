@@ -6,8 +6,8 @@ import { carica } from './carica.mjs';
 const leggi = f => readFileSync(new URL('../../' + f, import.meta.url), 'utf8');
 const inv = JSON.parse(leggi('assets/magazzino/dati/inventario.json'));
 
-test('inventario: dodici casse, codici, posizioni e categorie coerenti', () => {
-    assert.equal(inv.giochi.length, 12);
+test('inventario: dieci casse, codici, posizioni e categorie coerenti', () => {
+    assert.equal(inv.giochi.length, 10);
     assert.equal(inv.giochi.filter(g => g.stato === 'aperta').length, 10);
     const codici = new Set(inv.posizioni.map(p => p.codice));
     for (const g of inv.giochi) {
@@ -30,7 +30,7 @@ test('inventario.js è lo stesso JSON', async () => {
 test('inventario.sql crea le sei tabelle e una riga per gioco', () => {
     const sql = leggi('assets/magazzino/dati/inventario.sql');
     for (const t of ['categories', 'locations', 'games', 'inventory', 'experiments', 'player_stats']) assert.match(sql, new RegExp(`CREATE TABLE ${t}\\b`));
-    assert.equal(sql.match(/INSERT INTO games\b/g).length, 12);
+    assert.equal(sql.match(/INSERT INTO games\b/g).length, 10);
     assert.equal(sql.match(/INSERT INTO experiments\b/g).length, 1);
     assert.match(sql, /'Texas hold’em'/);
 });

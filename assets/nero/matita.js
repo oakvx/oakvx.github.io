@@ -122,6 +122,7 @@
         svg.setAttribute('focusable', 'false');
         el.prepend(svg);
         el.setAttribute('data-matita-pronta', '');
+        el.closest('.testata__azioni')?.classList.add('con-matita');
         svg.addEventListener('animationend', finito);
         return svg;
     }

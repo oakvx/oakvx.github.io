@@ -1,4 +1,4 @@
-/* L'invito del Magazzino: alla prima visita, dopo la saracinesca, un biglietto propone il conto.
+/* L'invito del Magazzino: alla prima visita un biglietto propone il conto.
    Non compare se c'è già una sessione (Supabase) o se è già stato chiuso una volta.
    Si riapre da qualunque [data-invito-apri]. «Prendi le chiavi» porta alla scheda del conto. */
 (() => {
@@ -42,14 +42,7 @@
 
     doc.querySelectorAll('[data-invito-apri]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); apri(); }));
 
-    /* prima visita: aspetta che la saracinesca si sia tolta di mezzo */
+    /* prima visita */
     if (leggi(CHIAVE) || leggi(SESSIONE) || /access_token=|error_description=/.test(location.hash)) return;
-    const saracinesca = doc.querySelector('.saracinesca');
-    const libera = () => !saracinesca || saracinesca.hidden || getComputedStyle(saracinesca).display === 'none' || getComputedStyle(saracinesca).visibility === 'hidden';
-    const inizio = Date.now();
-    (function aspetta() {
-        if (leggi(CHIAVE) || dialogo.open) return;
-        if (libera()) { setTimeout(apri, 700); return; }
-        if (Date.now() - inizio < 15000) setTimeout(aspetta, 300);
-    })();
+    setTimeout(() => { if (!leggi(CHIAVE) && !dialogo.open) apri(); }, 700);
 })();

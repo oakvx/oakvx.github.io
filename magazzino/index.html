@@ -36,7 +36,6 @@
 <script src="../assets/magazzino/tessera/apri.js" defer></script>
 <script src="../assets/magazzino/distintivo.js" defer></script>
 <script src="../assets/magazzino/classifica.js" defer></script>
-<script src="../assets/magazzino/saracinesca.js" defer></script>
 <script src="../assets/magazzino/scaffale.js" defer></script>
 <script src="../assets/magazzino/ricerca.js" defer></script>
 <script src="../assets/magazzino/sql/porta.js" defer></script>
@@ -44,9 +43,11 @@
 <script src="../assets/magazzino/piastrelle.js" defer></script>
 <script src="../assets/vendor/supabase/supabase.js" defer></script>
 <script src="../assets/magazzino/avatar.js" defer></script>
+<script src="../assets/magazzino/foto.js" defer></script>
 <script src="../assets/magazzino/conto.js" defer></script>
 <script src="../assets/magazzino/presenza.js" defer></script>
 <script src="../assets/magazzino/disco.js" defer></script>
+<script src="../assets/magazzino/mosaico.js" defer></script>
 <script type="module" src="../assets/magazzino/disco3d.js"></script>
 <script type="module" src="../assets/nero/cursori.js"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -137,25 +138,6 @@
 
 <main id="main" class="pagina pagina--magazzino mgp">
 
-<div class="saracinesca" data-saracinesca aria-hidden="true">
-    <span class="saracinesca__rullo"></span>
-    <span class="saracinesca__stecca" style="--i:0"></span>
-    <span class="saracinesca__stecca" style="--i:1"></span>
-    <span class="saracinesca__stecca" style="--i:2"></span>
-    <span class="saracinesca__stecca" style="--i:3"></span>
-    <span class="saracinesca__stecca" style="--i:4"></span>
-    <span class="saracinesca__stecca" style="--i:5"></span>
-    <span class="saracinesca__stecca" style="--i:6"></span>
-    <span class="saracinesca__stecca" style="--i:7"></span>
-    <span class="saracinesca__stecca" style="--i:8"></span>
-    <span class="saracinesca__stecca" style="--i:9"></span>
-    <span class="saracinesca__stecca" style="--i:10"></span>
-    <span class="saracinesca__stecca" style="--i:11"></span>
-    <span class="saracinesca__stecca" style="--i:12"></span>
-    <span class="saracinesca__stecca" style="--i:13"></span>
-</div>
-<script>(()=>{const e=document.querySelector('[data-saracinesca]'),r=document.documentElement,q=new URLSearchParams(location.search).get('saracinesca');let v=false;try{v=sessionStorage.getItem('oakvx-saracinesca')==='1'}catch{}if(q==='0'||r.classList.contains('calm')||(v&&q!=='1')){e.hidden=true}else{r.classList.add('saracinesca-chiusa')}})();</script>
-
 <div class="mgp-griglia">
 
 <aside class="mgp-social" aria-label="Social" data-i18n-aria="mgp.socialAria">
@@ -231,178 +213,82 @@
 
     <div class="mgp-sezione" role="tabpanel" id="pannello-magazzino" aria-labelledby="scheda-magazzino" tabindex="0">
         <header class="mgp-sezione__testa mgv-apertura">
-            <div class="mgv-apertura__testo">
-                <h1 class="mgp-sezione__titolo mgv-titolo" id="magazzino-titolo" data-i18n-html="mg.title">Il magazzino</h1>
-                <p class="mgp-sezione__coda" data-i18n="mg.coda">Carte, casinò e qualche classico. Si gioca gratis, con gettoni che non valgono niente. Il conto serve solo a ricordarsi di te.</p>
-                <div class="mgv-azioni">
-                    <a class="mgv-bottone" href="#casse" data-no-velo><span data-i18n="scf.go">Vai agli scaffali</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                    <button class="mgv-collegamento" type="button" data-tessera hidden aria-haspopup="dialog" data-i18n="mg.card">La mia tessera</button>
-                    <button class="mgv-collegamento" type="button" data-invito-apri data-i18n="mgv.account">Fatti un conto</button>
-                </div>
-                <p class="mgp-saldo t-meta"><img class="mgp-saldo__fiche" src="../assets/magazzino/arte/fiche-1000.svg" width="28" height="28" alt=""> <span data-i18n="mg.chips">Gettoni</span> <b data-gettoni>1.000</b></p>
-            </div>
-            <div class="mgv-collage">
-                <div class="mgv-collage__piano" aria-hidden="true">
-                    <span class="mgv-timbro" data-i18n="mgv.open">APERTO</span>
-                </div>
-                <p class="mgv-biglietto"><span data-i18n-html="mgv.note">Ho messo qui i giochi a cui gioco quando dovrei lavorare.<br>Prendi una cassa, io sto al bancone. (non è vero non mi licenziate pls)</span><span class="mgv-biglietto__firma">— oakvx</span></p>
-                <figure class="mgv-polaroid">
-                    <img src="../assets/magazzino/profilo/avatar.webp" width="200" height="200" alt="oakvx">
-                    <figcaption data-i18n="mgv.keeper">il magazziniere</figcaption>
-                </figure>
-                <span class="mgv-pila" aria-hidden="true"><img src="../assets/magazzino/arte/fiche-100.svg" alt="" width="64" height="64"><img src="../assets/magazzino/arte/fiche-100.svg" alt="" width="64" height="64"><img src="../assets/magazzino/arte/fiche-25.svg" alt="" width="64" height="64"><img src="../assets/magazzino/arte/fiche-5.svg" alt="" width="64" height="64"><img src="../assets/magazzino/arte/fiche-500.svg" alt="" width="64" height="64"></span>
-                <img class="mgv-fiche-volante" src="../assets/magazzino/arte/fiche-25.svg" alt="" aria-hidden="true" width="72" height="72">
-                <figure class="mgp-lisciu">
-                    <img src="/assets/magazzino/arte/bastone.webp" width="250" height="998" alt="Bastone delle carte siciliane" data-i18n-alt="mgp.clubAlt">
-                    <figcaption lang="scn">vacci lisciu!</figcaption>
-                </figure>
+            <h1 class="mgp-sezione__titolo mgv-titolo" id="magazzino-titolo" data-i18n-html="mg.title">Il magazzino</h1>
+            <p class="mgp-sezione__coda" data-i18n="mg.coda">Carte, casinò e qualche classico. Si gioca gratis, con gettoni che non valgono niente.</p>
+            <div class="mgv-azioni">
+                <button class="mgv-azione" type="button" data-tessera hidden aria-haspopup="dialog" data-i18n="mg.card">La mia tessera</button>
+                <button class="mgv-azione" type="button" data-invito-apri data-i18n="mgv.account">Fatti un conto</button>
             </div>
         </header>
-
-        <section class="scaffale" id="casse" aria-labelledby="giochi-titolo" data-scaffale>
-            <div class="scaffale__testa">
-                <div class="mgv-cartello">
-                    <p class="mgv-cartello__conta" data-i18n="inv.conta.cartello">10 aperte · 2 in arrivo</p>
-                    <h2 class="mgp-giochi__titolo" id="giochi-titolo" data-i18n-html="mg.shelfAName">Le<br>casse</h2>
-                    <p class="mgv-cartello__aiuto" data-i18n="scf.hint">Tocca una cassa per tirarla giù dallo scaffale.</p>
-                </div>
-                <div class="mgv-sosta mgv-sosta--codice" aria-label="Tavolo con amici" data-i18n-aria="mgv.friendsAria" role="group">
-                    <form class="codice-form codice-form--chiaro" data-codice-form action="scopa/">
-                        <label for="codice-mg" data-i18n="gm.codeScopa">Ti hanno dato un codice per la Scopa?</label>
-                        <input id="codice-mg" name="codice" type="text" autocomplete="off" autocapitalize="characters" maxlength="5" pattern="[A-Za-z0-9]{5}" placeholder="AB3CD" required>
-                        <button type="submit" data-i18n="gm.codeGo">Entra</button>
-                    </form>
+        <section class="ae" id="casse" aria-labelledby="giochi-titolo" data-scaffale>
+            <div class="ae__testa">
+                <h2 class="ae__scheda" id="giochi-titolo"><span data-i18n="ae.comp">Giochi</span></h2>
+                <form class="ae__cerca" role="search" data-ricerca action="#casse">
+                    <label class="sr-only" for="cerca-casse" data-i18n="cerca.label">Cerca un gioco</label>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
+                    <input id="cerca-casse" name="cerca" type="search" autocomplete="off" enterkeyhint="search" placeholder="Cerca un gioco" data-i18n-placeholder="cerca.ph">
+                </form>
+            </div>
+            <div class="ae__monitor" data-ae-monitor data-categoria="sicilian">
+                <img class="ae__foto" data-ae-foto src="../assets/magazzino/copertine/briscola.webp" width="800" height="413" alt="">
+                <div class="ae__scelto">
+                    <div>
+                        <p class="ae__nome" data-ae-nome data-i18n="inv.briscola.nome">Briscola</p>
+                        <p class="ae__riga" data-ae-riga data-i18n="inv.briscola.riga">Carte siciliane, uno contro uno. Il computer non bara. Credo.</p>
+                    </div>
+                    <a class="ae__gioca" data-ae-gioca href="briscola/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span data-i18n="mg.play">Gioca</span></a>
                 </div>
             </div>
-            <form class="scaffale__cerca" role="search" data-ricerca action="#casse">
-                <label class="scaffale__cerca-etichetta" for="cerca-casse" data-i18n="cerca.label">Cerca sugli scaffali</label>
-                <div class="scaffale__cerca-riga">
-                    <input id="cerca-casse" name="cerca" type="search" autocomplete="off" enterkeyhint="search" placeholder="Voglio giocare a briscola" data-i18n-placeholder="cerca.ph">
-                    <button type="submit" class="scaffale__cerca-vai" data-i18n="cerca.go">Cerca</button>
-                </div>
-                <p class="scaffale__cerca-esempi"><span data-i18n="cerca.try">Prova:</span> <button type="button" data-ricerca-esempio data-i18n="cerca.e1">Scopa</button> <button type="button" data-ricerca-esempio data-i18n="cerca.e2">Giochi di carte</button> <button type="button" data-ricerca-esempio data-i18n="cerca.e3">Voglio giocare a briscola</button></p>
-                <p class="scaffale__cerca-esito" data-ricerca-esito aria-live="polite"></p>
-                <button type="button" class="banco__gioca scaffale__cerca-apri" data-ricerca-apri data-i18n="cerca.open" hidden>Apri la cassa</button>
-            </form>
-            <div class="scaffale__corpo">
+            <p class="ae__nota"><span data-ae-nota></span><span class="ae__esito" data-ricerca-esito aria-live="polite"></span></p>
+            <div class="ae__timeline">
             <!-- scaffale:inizio -->
-        <div class="scaffale__filtri" role="group" aria-label="Categorie" data-i18n-aria="inv.categorieAria">
-            <button type="button" class="scaffale__filtro" data-filtro="" aria-pressed="true"><span data-i18n="inv.tutte">Tutte</span> <b>12</b></button>
-            <button type="button" class="scaffale__filtro" data-filtro="sicilian" aria-pressed="false"><span data-i18n="inv.cat.sicilian">Carte siciliane</span> <b>2</b></button>
-            <button type="button" class="scaffale__filtro" data-filtro="cards" aria-pressed="false"><span data-i18n="inv.cat.cards">Carte francesi</span> <b>2</b></button>
-            <button type="button" class="scaffale__filtro" data-filtro="casino" aria-pressed="false"><span data-i18n="inv.cat.casino">Casinò</span> <b>3</b></button>
-            <button type="button" class="scaffale__filtro" data-filtro="puzzle" aria-pressed="false"><span data-i18n="inv.cat.puzzle">Rompicapo</span> <b>2</b></button>
-            <button type="button" class="scaffale__filtro" data-filtro="board" aria-pressed="false"><span data-i18n="inv.cat.board">Giochi da tavolo</span> <b>2</b></button>
-            <button type="button" class="scaffale__filtro" data-filtro="music" aria-pressed="false"><span data-i18n="inv.cat.music">Musica</span> <b>1</b></button>
-        </div>
-        <div class="scaffale__struttura">
-            <section class="ripiano" data-livello="1" aria-labelledby="ripiano-1">
-                <h3 class="ripiano__nome t-meta" id="ripiano-1" data-i18n="inv.ripiano.1">Ripiano alto</h3>
-                <ul class="ripiano__casse">
-                <li class="cassa" data-cassa="dama" data-categoria="board" data-stato="in-arrivo" data-codice="B-06">
-                    <button class="cassa__presa" type="button" aria-describedby="riga-dama"><span class="cassa3d" aria-hidden="true"><span class="cassa3d__f cassa3d__retro"></span><span class="cassa3d__f cassa3d__sotto"></span><span class="cassa3d__f cassa3d__sx"></span><span class="cassa3d__f cassa3d__dx"></span><span class="cassa3d__f cassa3d__sopra"></span><span class="cassa3d__f cassa3d__fronte"><span class="cassa3d__timbro" data-i18n="inv.stato.in-arrivo">IN ARRIVO</span></span></span><span class="gioco-card__nome" data-velo-nome data-i18n="inv.dama.nome">Dama</span></button>
-                    <p class="cassa__cartellino t-meta"><b class="cassa__codice">B-06</b><span class="cassa__posto"><span data-i18n="inv.campata">campata</span> 2 · <span data-i18n="inv.posto">posto</span> 2</span></p>
-                    <p class="cassa__categoria t-meta" data-i18n="inv.cat.board">Giochi da tavolo</p>
-                    <p class="gioco-card__riga" id="riga-dama" data-i18n="inv.dama.riga">Ancora negli scatoloni.</p>
-                    <p class="cassa__stato t-meta" data-i18n="inv.stato.in-arrivo">In arrivo</p>
-                </li>
-                <li class="cassa" data-cassa="forza-4" data-categoria="board" data-stato="in-arrivo" data-codice="B-07">
-                    <button class="cassa__presa" type="button" aria-describedby="riga-forza-4"><span class="cassa3d" aria-hidden="true"><span class="cassa3d__f cassa3d__retro"></span><span class="cassa3d__f cassa3d__sotto"></span><span class="cassa3d__f cassa3d__sx"></span><span class="cassa3d__f cassa3d__dx"></span><span class="cassa3d__f cassa3d__sopra"></span><span class="cassa3d__f cassa3d__fronte"><span class="cassa3d__timbro" data-i18n="inv.stato.in-arrivo">IN ARRIVO</span></span></span><span class="gioco-card__nome" data-velo-nome data-i18n="inv.forza-4.nome">Forza 4</span></button>
-                    <p class="cassa__cartellino t-meta"><b class="cassa__codice">B-07</b><span class="cassa__posto"><span data-i18n="inv.campata">campata</span> 2 · <span data-i18n="inv.posto">posto</span> 3</span></p>
-                    <p class="cassa__categoria t-meta" data-i18n="inv.cat.board">Giochi da tavolo</p>
-                    <p class="gioco-card__riga" id="riga-forza-4" data-i18n="inv.forza-4.riga">Ancora negli scatoloni.</p>
-                    <p class="cassa__stato t-meta" data-i18n="inv.stato.in-arrivo">In arrivo</p>
-                </li>
-                </ul>
-            </section>
-            <section class="ripiano" data-livello="0" aria-labelledby="ripiano-0">
-                <h3 class="ripiano__nome t-meta" id="ripiano-0" data-i18n="inv.ripiano.0">Ripiano basso</h3>
-                <ul class="ripiano__casse">
-                <li class="cassa" data-cassa="blackjack" data-categoria="casino" data-stato="aperta" data-codice="A-01">
-                    <a class="cassa__presa" href="blackjack/" data-velo-n="M.1" aria-describedby="riga-blackjack"><span class="cassa3d" aria-hidden="true"><span class="cassa3d__f cassa3d__retro"></span><span class="cassa3d__f cassa3d__sotto"></span><span class="cassa3d__f cassa3d__sx"></span><span class="cassa3d__f cassa3d__dx"></span><span class="cassa3d__f cassa3d__sopra"></span><span class="cassa3d__f cassa3d__fronte"><img src="../assets/magazzino/copertine/blackjack.webp" width="800" height="413" alt="" loading="lazy" decoding="async"><span class="cassa3d__etichetta"><span>A-01</span><span>FRAGILE</span></span></span></span><span class="gioco-card__nome" data-velo-nome data-i18n="inv.blackjack.nome">Blackjack</span></a>
-                    <p class="cassa__cartellino t-meta"><b class="cassa__codice">A-01</b><span class="cassa__posto"><span data-i18n="inv.campata">campata</span> 1 · <span data-i18n="inv.posto">posto</span> 1</span></p>
-                    <p class="cassa__categoria t-meta" data-i18n="inv.cat.casino">Casinò</p>
-                    <p class="gioco-card__riga" id="riga-blackjack" data-i18n="inv.blackjack.riga">Tu contro il banco, con gettoni che non valgono niente.</p>
-                    <p class="cassa__stato t-meta" data-i18n="inv.stato.aperta">Disponibile</p>
-                </li>
-                <li class="cassa" data-cassa="briscola" data-categoria="sicilian" data-stato="aperta" data-codice="A-02">
-                    <a class="cassa__presa" href="briscola/" data-velo-n="M.2" aria-describedby="riga-briscola"><span class="cassa3d" aria-hidden="true"><span class="cassa3d__f cassa3d__retro"></span><span class="cassa3d__f cassa3d__sotto"></span><span class="cassa3d__f cassa3d__sx"></span><span class="cassa3d__f cassa3d__dx"></span><span class="cassa3d__f cassa3d__sopra"></span><span class="cassa3d__f cassa3d__fronte"><img src="../assets/magazzino/copertine/briscola.webp" width="800" height="413" alt="" loading="lazy" decoding="async"><span class="cassa3d__etichetta"><span>A-02</span><span>FRAGILE</span></span></span></span><span class="gioco-card__nome" data-velo-nome data-i18n="inv.briscola.nome">Briscola</span></a>
-                    <p class="cassa__cartellino t-meta"><b class="cassa__codice">A-02</b><span class="cassa__posto"><span data-i18n="inv.campata">campata</span> 1 · <span data-i18n="inv.posto">posto</span> 2</span></p>
-                    <p class="cassa__categoria t-meta" data-i18n="inv.cat.sicilian">Carte siciliane</p>
-                    <p class="gioco-card__riga" id="riga-briscola" data-i18n="inv.briscola.riga">Carte siciliane, uno contro uno. Il computer non bara. Credo.</p>
-                    <p class="cassa__stato t-meta" data-i18n="inv.stato.aperta">Disponibile</p>
-                </li>
-                <li class="cassa" data-cassa="scopa" data-categoria="sicilian" data-stato="aperta" data-codice="A-03">
-                    <a class="cassa__presa" href="scopa/" data-velo-n="M.3" aria-describedby="riga-scopa"><span class="cassa3d" aria-hidden="true"><span class="cassa3d__f cassa3d__retro"></span><span class="cassa3d__f cassa3d__sotto"></span><span class="cassa3d__f cassa3d__sx"></span><span class="cassa3d__f cassa3d__dx"></span><span class="cassa3d__f cassa3d__sopra"></span><span class="cassa3d__f cassa3d__fronte"><img src="../assets/magazzino/copertine/scopa.webp" width="800" height="413" alt="" loading="lazy" decoding="async"><span class="cassa3d__etichetta"><span>A-03</span><span>FRAGILE</span></span></span></span><span class="gioco-card__nome" data-velo-nome data-i18n="inv.scopa.nome">Scopa</span></a>
-                    <p class="cassa__cartellino t-meta"><b class="cassa__codice">A-03</b><span class="cassa__posto"><span data-i18n="inv.campata">campata</span> 1 · <span data-i18n="inv.posto">posto</span> 3</span></p>
-                    <p class="cassa__categoria t-meta" data-i18n="inv.cat.sicilian">Carte siciliane</p>
-                    <p class="gioco-card__riga" id="riga-scopa" data-i18n="inv.scopa.riga">Carte siciliane, settebello e primiera. Il computer conta bene.</p>
-                    <p class="cassa__stato t-meta" data-i18n="inv.stato.aperta">Disponibile</p>
-                </li>
-                <li class="cassa" data-cassa="scala-40" data-categoria="cards" data-stato="aperta" data-codice="A-04">
-                    <a class="cassa__presa" href="scala-40/" data-velo-n="M.4" aria-describedby="riga-scala-40"><span class="cassa3d" aria-hidden="true"><span class="cassa3d__f cassa3d__retro"></span><span class="cassa3d__f cassa3d__sotto"></span><span class="cassa3d__f cassa3d__sx"></span><span class="cassa3d__f cassa3d__dx"></span><span class="cassa3d__f cassa3d__sopra"></span><span class="cassa3d__f cassa3d__fronte"><img src="../assets/magazzino/copertine/scala-40.webp" width="800" height="413" alt="" loading="lazy" decoding="async"><span class="cassa3d__etichetta"><span>A-04</span><span>FRAGILE</span></span></span></span><span class="gioco-card__nome" data-velo-nome data-i18n="inv.scala-40.nome">Scala 40</span></a>
-                    <p class="cassa__cartellino t-meta"><b class="cassa__codice">A-04</b><span class="cassa__posto"><span data-i18n="inv.campata">campata</span> 1 · <span data-i18n="inv.posto">posto</span> 4</span></p>
-                    <p class="cassa__categoria t-meta" data-i18n="inv.cat.cards">Carte francesi</p>
-                    <p class="gioco-card__riga" id="riga-scala-40" data-i18n="inv.scala-40.riga">Due mazzi, quattro jolly, apri con 40.</p>
-                    <p class="cassa__stato t-meta" data-i18n="inv.stato.aperta">Disponibile</p>
-                </li>
-                <li class="cassa" data-cassa="solitario" data-categoria="cards" data-stato="aperta" data-codice="A-05">
-                    <a class="cassa__presa" href="solitario/" data-velo-n="M.5" aria-describedby="riga-solitario"><span class="cassa3d" aria-hidden="true"><span class="cassa3d__f cassa3d__retro"></span><span class="cassa3d__f cassa3d__sotto"></span><span class="cassa3d__f cassa3d__sx"></span><span class="cassa3d__f cassa3d__dx"></span><span class="cassa3d__f cassa3d__sopra"></span><span class="cassa3d__f cassa3d__fronte"><img src="../assets/magazzino/copertine/solitario.webp" width="800" height="413" alt="" loading="lazy" decoding="async"><span class="cassa3d__etichetta"><span>A-05</span><span>FRAGILE</span></span></span></span><span class="gioco-card__nome" data-velo-nome data-i18n="inv.solitario.nome">Solitario</span></a>
-                    <p class="cassa__cartellino t-meta"><b class="cassa__codice">A-05</b><span class="cassa__posto"><span data-i18n="inv.campata">campata</span> 2 · <span data-i18n="inv.posto">posto</span> 1</span></p>
-                    <p class="cassa__categoria t-meta" data-i18n="inv.cat.cards">Carte francesi</p>
-                    <p class="gioco-card__riga" id="riga-solitario" data-i18n="inv.solitario.riga">Klondike con le francesi. Tocchi una carta e va da sola.</p>
-                    <p class="cassa__stato t-meta" data-i18n="inv.stato.aperta">Disponibile</p>
-                </li>
-                <li class="cassa" data-cassa="campo-minato" data-categoria="puzzle" data-stato="aperta" data-codice="A-06">
-                    <a class="cassa__presa" href="campo-minato/" data-velo-n="M.6" aria-describedby="riga-campo-minato"><span class="cassa3d" aria-hidden="true"><span class="cassa3d__f cassa3d__retro"></span><span class="cassa3d__f cassa3d__sotto"></span><span class="cassa3d__f cassa3d__sx"></span><span class="cassa3d__f cassa3d__dx"></span><span class="cassa3d__f cassa3d__sopra"></span><span class="cassa3d__f cassa3d__fronte"><img src="../assets/magazzino/copertine/campo-minato.webp" width="800" height="413" alt="" loading="lazy" decoding="async"><span class="cassa3d__etichetta"><span>A-06</span><span>FRAGILE</span></span></span></span><span class="gioco-card__nome" data-velo-nome data-i18n="inv.campo-minato.nome">Campo minato</span></a>
-                    <p class="cassa__cartellino t-meta"><b class="cassa__codice">A-06</b><span class="cassa__posto"><span data-i18n="inv.campata">campata</span> 2 · <span data-i18n="inv.posto">posto</span> 2</span></p>
-                    <p class="cassa__categoria t-meta" data-i18n="inv.cat.puzzle">Rompicapo</p>
-                    <p class="gioco-card__riga" id="riga-campo-minato" data-i18n="inv.campo-minato.riga">Tessere di cartone e qualche mina. Il primo tocco è gratis.</p>
-                    <p class="cassa__stato t-meta" data-i18n="inv.stato.aperta">Disponibile</p>
-                </li>
-                <li class="cassa" data-cassa="sudoku" data-categoria="puzzle" data-stato="aperta" data-codice="A-07">
-                    <a class="cassa__presa" href="sudoku/" data-velo-n="M.7" aria-describedby="riga-sudoku"><span class="cassa3d" aria-hidden="true"><span class="cassa3d__f cassa3d__retro"></span><span class="cassa3d__f cassa3d__sotto"></span><span class="cassa3d__f cassa3d__sx"></span><span class="cassa3d__f cassa3d__dx"></span><span class="cassa3d__f cassa3d__sopra"></span><span class="cassa3d__f cassa3d__fronte"><img src="../assets/magazzino/copertine/sudoku.webp" width="800" height="413" alt="" loading="lazy" decoding="async"><span class="cassa3d__etichetta"><span>A-07</span><span>FRAGILE</span></span></span></span><span class="gioco-card__nome" data-velo-nome data-i18n="inv.sudoku.nome">Sudoku</span></a>
-                    <p class="cassa__cartellino t-meta"><b class="cassa__codice">A-07</b><span class="cassa__posto"><span data-i18n="inv.campata">campata</span> 2 · <span data-i18n="inv.posto">posto</span> 3</span></p>
-                    <p class="cassa__categoria t-meta" data-i18n="inv.cat.puzzle">Rompicapo</p>
-                    <p class="gioco-card__riga" id="riga-sudoku" data-i18n="inv.sudoku.riga">Tessere di legno su una tavola d’acero. Una soluzione sola.</p>
-                    <p class="cassa__stato t-meta" data-i18n="inv.stato.aperta">Disponibile</p>
-                </li>
-                <li class="cassa" data-cassa="roulette" data-categoria="casino" data-stato="aperta" data-codice="A-08">
-                    <a class="cassa__presa" href="roulette/" data-velo-n="M.8" aria-describedby="riga-roulette"><span class="cassa3d" aria-hidden="true"><span class="cassa3d__f cassa3d__retro"></span><span class="cassa3d__f cassa3d__sotto"></span><span class="cassa3d__f cassa3d__sx"></span><span class="cassa3d__f cassa3d__dx"></span><span class="cassa3d__f cassa3d__sopra"></span><span class="cassa3d__f cassa3d__fronte"><img src="../assets/magazzino/copertine/roulette.webp" width="800" height="413" alt="" loading="lazy" decoding="async"><span class="cassa3d__etichetta"><span>A-08</span><span>FRAGILE</span></span></span></span><span class="gioco-card__nome" data-velo-nome data-i18n="inv.roulette.nome">Roulette</span></a>
-                    <p class="cassa__cartellino t-meta"><b class="cassa__codice">A-08</b><span class="cassa__posto"><span data-i18n="inv.campata">campata</span> 2 · <span data-i18n="inv.posto">posto</span> 4</span></p>
-                    <p class="cassa__categoria t-meta" data-i18n="inv.cat.casino">Casinò</p>
-                    <p class="gioco-card__riga" id="riga-roulette" data-i18n="inv.roulette.riga">Ruota di mogano, pallina d’avorio, gettoni finti. Il banco vince lo stesso.</p>
-                    <p class="cassa__stato t-meta" data-i18n="inv.stato.aperta">Disponibile</p>
-                </li>
-                <li class="cassa" data-cassa="texas" data-categoria="casino" data-stato="aperta" data-codice="A-09">
-                    <a class="cassa__presa" href="texas-holdem/" data-velo-n="M.9" aria-describedby="riga-texas"><span class="cassa3d" aria-hidden="true"><span class="cassa3d__f cassa3d__retro"></span><span class="cassa3d__f cassa3d__sotto"></span><span class="cassa3d__f cassa3d__sx"></span><span class="cassa3d__f cassa3d__dx"></span><span class="cassa3d__f cassa3d__sopra"></span><span class="cassa3d__f cassa3d__fronte"><img src="../assets/magazzino/copertine/texas-holdem.webp" width="800" height="413" alt="" loading="lazy" decoding="async"><span class="cassa3d__etichetta"><span>A-09</span><span>FRAGILE</span></span></span></span><span class="gioco-card__nome" data-velo-nome data-i18n="inv.texas.nome">Texas hold’em</span></a>
-                    <p class="cassa__cartellino t-meta"><b class="cassa__codice">A-09</b><span class="cassa__posto"><span data-i18n="inv.campata">campata</span> 3 · <span data-i18n="inv.posto">posto</span> 1</span></p>
-                    <p class="cassa__categoria t-meta" data-i18n="inv.cat.casino">Casinò</p>
-                    <p class="gioco-card__riga" id="riga-texas" data-i18n="inv.texas.riga">Sono in tre e bluffano male. Quasi sempre.</p>
-                    <p class="cassa__stato t-meta" data-i18n="inv.stato.aperta">Disponibile</p>
-                </li>
-                <li class="cassa" data-cassa="wrapped" data-categoria="music" data-stato="aperta" data-codice="A-10">
-                    <a class="cassa__presa" href="wrapped/" data-velo-n="M.10" aria-describedby="riga-wrapped"><span class="cassa3d" aria-hidden="true"><span class="cassa3d__f cassa3d__retro"></span><span class="cassa3d__f cassa3d__sotto"></span><span class="cassa3d__f cassa3d__sx"></span><span class="cassa3d__f cassa3d__dx"></span><span class="cassa3d__f cassa3d__sopra"></span><span class="cassa3d__f cassa3d__fronte"><img src="../assets/magazzino/copertine/wrapped.webp" width="800" height="413" alt="" loading="lazy" decoding="async"><span class="cassa3d__etichetta"><span>A-10</span><span>FRAGILE</span></span></span></span><span class="gioco-card__nome" data-velo-nome data-i18n="inv.wrapped.nome">Wrapped</span></a>
-                    <p class="cassa__cartellino t-meta"><b class="cassa__codice">A-10</b><span class="cassa__posto"><span data-i18n="inv.campata">campata</span> 3 · <span data-i18n="inv.posto">posto</span> 2</span></p>
-                    <p class="cassa__categoria t-meta" data-i18n="inv.cat.music">Musica</p>
-                    <p class="gioco-card__riga" id="riga-wrapped" data-i18n="inv.wrapped.riga">Lo zip di Spotify diventa il tuo anno in schede. Resta tutto nel browser.</p>
-                    <p class="cassa__stato t-meta" data-i18n="inv.stato.aperta">Disponibile</p>
-                </li>
-                </ul>
-            </section>
-        </div>
-        <!-- scaffale:fine -->
+            <ul class="ae__livelli">
+            <li class="cassa" data-cassa="briscola" data-categoria="sicilian" data-stato="aperta" data-codice="A-02">
+                <a class="cassa__presa" href="briscola/" data-velo-n="M.2"><span class="ae__numero" aria-hidden="true">1</span><img class="ae__mini" src="../assets/magazzino/copertine/briscola.webp" width="800" height="413" alt="" loading="lazy" decoding="async"><span class="ae__testo"><span class="cassa__nome" data-velo-nome data-i18n="inv.briscola.nome">Briscola</span><span class="ae__categoria" data-i18n="inv.cat.sicilian">Carte siciliane</span></span><span class="ae__traccia"><span class="ae__clip" style="--i: 0"><span class="cassa__riga" id="riga-briscola" data-i18n="inv.briscola.riga">Carte siciliane, uno contro uno. Il computer non bara. Credo.</span></span></span></a>
+            </li>
+            <li class="cassa" data-cassa="scopa" data-categoria="sicilian" data-stato="aperta" data-codice="A-03">
+                <a class="cassa__presa" href="scopa/" data-velo-n="M.3"><span class="ae__numero" aria-hidden="true">2</span><img class="ae__mini" src="../assets/magazzino/copertine/scopa.webp" width="800" height="413" alt="" loading="lazy" decoding="async"><span class="ae__testo"><span class="cassa__nome" data-velo-nome data-i18n="inv.scopa.nome">Scopa</span><span class="ae__categoria" data-i18n="inv.cat.sicilian">Carte siciliane</span></span><span class="ae__traccia"><span class="ae__clip" style="--i: 1"><span class="cassa__riga" id="riga-scopa" data-i18n="inv.scopa.riga">Carte siciliane, settebello e primiera. Il computer conta bene.</span></span></span></a>
+            </li>
+            <li class="cassa" data-cassa="scala-40" data-categoria="cards" data-stato="aperta" data-codice="A-04">
+                <a class="cassa__presa" href="scala-40/" data-velo-n="M.4"><span class="ae__numero" aria-hidden="true">3</span><img class="ae__mini" src="../assets/magazzino/copertine/scala-40.webp" width="800" height="413" alt="" loading="lazy" decoding="async"><span class="ae__testo"><span class="cassa__nome" data-velo-nome data-i18n="inv.scala-40.nome">Scala 40</span><span class="ae__categoria" data-i18n="inv.cat.cards">Carte francesi</span></span><span class="ae__traccia"><span class="ae__clip" style="--i: 2"><span class="cassa__riga" id="riga-scala-40" data-i18n="inv.scala-40.riga">Due mazzi, quattro jolly, apri con 40.</span></span></span></a>
+            </li>
+            <li class="cassa" data-cassa="solitario" data-categoria="cards" data-stato="aperta" data-codice="A-05">
+                <a class="cassa__presa" href="solitario/" data-velo-n="M.5"><span class="ae__numero" aria-hidden="true">4</span><img class="ae__mini" src="../assets/magazzino/copertine/solitario.webp" width="800" height="413" alt="" loading="lazy" decoding="async"><span class="ae__testo"><span class="cassa__nome" data-velo-nome data-i18n="inv.solitario.nome">Solitario</span><span class="ae__categoria" data-i18n="inv.cat.cards">Carte francesi</span></span><span class="ae__traccia"><span class="ae__clip" style="--i: 3"><span class="cassa__riga" id="riga-solitario" data-i18n="inv.solitario.riga">Klondike con le francesi. Tocchi una carta e va da sola.</span></span></span></a>
+            </li>
+            <li class="cassa" data-cassa="blackjack" data-categoria="casino" data-stato="aperta" data-codice="A-01">
+                <a class="cassa__presa" href="blackjack/" data-velo-n="M.1"><span class="ae__numero" aria-hidden="true">5</span><img class="ae__mini" src="../assets/magazzino/copertine/blackjack.webp" width="800" height="413" alt="" loading="lazy" decoding="async"><span class="ae__testo"><span class="cassa__nome" data-velo-nome data-i18n="inv.blackjack.nome">Blackjack</span><span class="ae__categoria" data-i18n="inv.cat.casino">Casinò</span></span><span class="ae__traccia"><span class="ae__clip" style="--i: 4"><span class="cassa__riga" id="riga-blackjack" data-i18n="inv.blackjack.riga">Tu contro il banco, con gettoni che non valgono niente.</span></span></span></a>
+            </li>
+            <li class="cassa" data-cassa="roulette" data-categoria="casino" data-stato="aperta" data-codice="A-08">
+                <a class="cassa__presa" href="roulette/" data-velo-n="M.8"><span class="ae__numero" aria-hidden="true">6</span><img class="ae__mini" src="../assets/magazzino/copertine/roulette.webp" width="800" height="413" alt="" loading="lazy" decoding="async"><span class="ae__testo"><span class="cassa__nome" data-velo-nome data-i18n="inv.roulette.nome">Roulette</span><span class="ae__categoria" data-i18n="inv.cat.casino">Casinò</span></span><span class="ae__traccia"><span class="ae__clip" style="--i: 5"><span class="cassa__riga" id="riga-roulette" data-i18n="inv.roulette.riga">Ruota di mogano, pallina d’avorio, gettoni finti. Il banco vince lo stesso.</span></span></span></a>
+            </li>
+            <li class="cassa" data-cassa="texas" data-categoria="casino" data-stato="aperta" data-codice="A-09">
+                <a class="cassa__presa" href="texas-holdem/" data-velo-n="M.9"><span class="ae__numero" aria-hidden="true">7</span><img class="ae__mini" src="../assets/magazzino/copertine/texas-holdem.webp" width="800" height="413" alt="" loading="lazy" decoding="async"><span class="ae__testo"><span class="cassa__nome" data-velo-nome data-i18n="inv.texas.nome">Texas hold’em</span><span class="ae__categoria" data-i18n="inv.cat.casino">Casinò</span></span><span class="ae__traccia"><span class="ae__clip" style="--i: 6"><span class="cassa__riga" id="riga-texas" data-i18n="inv.texas.riga">Sono in tre e bluffano male. Quasi sempre.</span></span></span></a>
+            </li>
+            <li class="cassa" data-cassa="campo-minato" data-categoria="puzzle" data-stato="aperta" data-codice="A-06">
+                <a class="cassa__presa" href="campo-minato/" data-velo-n="M.6"><span class="ae__numero" aria-hidden="true">8</span><img class="ae__mini" src="../assets/magazzino/copertine/campo-minato.webp" width="800" height="413" alt="" loading="lazy" decoding="async"><span class="ae__testo"><span class="cassa__nome" data-velo-nome data-i18n="inv.campo-minato.nome">Campo minato</span><span class="ae__categoria" data-i18n="inv.cat.puzzle">Rompicapo</span></span><span class="ae__traccia"><span class="ae__clip" style="--i: 7"><span class="cassa__riga" id="riga-campo-minato" data-i18n="inv.campo-minato.riga">Tessere di cartone e qualche mina. Il primo tocco è gratis.</span></span></span></a>
+            </li>
+            <li class="cassa" data-cassa="sudoku" data-categoria="puzzle" data-stato="aperta" data-codice="A-07">
+                <a class="cassa__presa" href="sudoku/" data-velo-n="M.7"><span class="ae__numero" aria-hidden="true">9</span><img class="ae__mini" src="../assets/magazzino/copertine/sudoku.webp" width="800" height="413" alt="" loading="lazy" decoding="async"><span class="ae__testo"><span class="cassa__nome" data-velo-nome data-i18n="inv.sudoku.nome">Sudoku</span><span class="ae__categoria" data-i18n="inv.cat.puzzle">Rompicapo</span></span><span class="ae__traccia"><span class="ae__clip" style="--i: 8"><span class="cassa__riga" id="riga-sudoku" data-i18n="inv.sudoku.riga">Tessere di legno su una tavola d’acero. Una soluzione sola.</span></span></span></a>
+            </li>
+            <li class="cassa" data-cassa="wrapped" data-categoria="music" data-stato="aperta" data-codice="A-10">
+                <a class="cassa__presa" href="wrapped/" data-velo-n="M.10"><span class="ae__numero" aria-hidden="true">10</span><img class="ae__mini" src="../assets/magazzino/copertine/wrapped.webp" width="800" height="413" alt="" loading="lazy" decoding="async"><span class="ae__testo"><span class="cassa__nome" data-velo-nome data-i18n="inv.wrapped.nome">Wrapped</span><span class="ae__categoria" data-i18n="inv.cat.music">Musica</span></span><span class="ae__traccia"><span class="ae__clip" style="--i: 9"><span class="cassa__riga" id="riga-wrapped" data-i18n="inv.wrapped.riga">Lo zip di Spotify diventa il tuo anno in schede. Resta tutto nel browser.</span></span></span></a>
+            </li>
+            </ul>
+            <!-- scaffale:fine -->
+            <span class="ae__testina" data-ae-testina aria-hidden="true"></span>
             </div>
         </section>
-        <div class="mgv-nastro" aria-hidden="true">
-            <div class="mgv-nastro__striscia"><div class="mgv-nastro__testo"><span data-i18n="mgv.t1">Aperto</span><span data-i18n="inv.conta.aperte">10 casse aperte</span><span data-i18n="inv.conta.arrivo">2 in arrivo</span><span data-i18n="mgv.t4">Gettoni finti</span><span data-i18n="mgv.t5">Niente soldi veri</span><span data-i18n="mgv.t1">Aperto</span><span data-i18n="inv.conta.aperte">10 casse aperte</span><span data-i18n="inv.conta.arrivo">2 in arrivo</span><span data-i18n="mgv.t4">Gettoni finti</span><span data-i18n="mgv.t5">Niente soldi veri</span></div></div>
-        </div>
+        <form class="codice-form codice-form--chiaro mgv-codice" data-codice-form action="scopa/">
+            <label for="codice-mg" data-i18n="gm.codeScopa">Ti hanno dato un codice per la Scopa?</label>
+            <input id="codice-mg" name="codice" type="text" autocomplete="off" autocapitalize="characters" maxlength="5" pattern="[A-Za-z0-9]{5}" placeholder="AB3CD" required>
+            <button type="submit" data-i18n="gm.codeGo">Entra</button>
+        </form>
     </div>
 
     <div class="mgp-sezione laboratorio" role="tabpanel" id="pannello-laboratorio" aria-labelledby="scheda-laboratorio" tabindex="0" hidden>
         <header class="mgp-sezione__testa">
             <h2 class="mgp-sezione__titolo" data-i18n-html="lab.title">Il laboratorio</h2>
-            <p class="mgp-sezione__coda" data-i18n="lab.coda">Il banco dove provo le cose prima di metterle in uno scaffale. Qualcuna esplode, è il bello.</p>
+            <p class="mgp-sezione__coda" data-i18n="lab.coda">Il banco dove provo le cose prima di metterle tra i giochi. Qualcuna esplode, è il bello.</p>
         </header>
         <ul class="banchi-lab">
             <!-- laboratorio:inizio -->
@@ -457,7 +343,7 @@
             <p class="mgp-sezione__coda" data-i18n="sql.coda">L’inventario del magazzino è un database SQLite vero, che gira nel tuo browser. Fai le domande in SQL.</p>
         </header>
         <div class="sql__porta" data-sql-porta>
-            <p class="sql__intro" data-i18n="sql.intro">Sei tabelle: giochi, categorie, casse, posti sullo scaffale, esperimenti del laboratorio e le tue partite. Si legge soltanto, e tutto resta nel tuo browser.</p>
+            <p class="sql__intro" data-i18n="sql.intro">Sei tabelle: giochi, categorie, codici, posti, esperimenti del laboratorio e le tue partite. Si legge soltanto, e tutto resta nel tuo browser.</p>
             <button class="mgv-bottone" type="button" data-sql-apri hidden><span data-i18n="sql.open">Apri la console</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
             <p class="conto__stato" data-sql-presto data-i18n="sql.nojs">Per la console serve JavaScript.</p>
             <p class="conto__stato" data-sql-senza data-i18n="sql.nowasm" hidden>Per la console serve un browser con WebAssembly. I giochi funzionano lo stesso.</p>
@@ -494,7 +380,7 @@
                     </div>
                 </div>
                 <div class="sql__azioni">
-                    <button class="mgv-collegamento" type="button" data-sql-trova data-i18n="sql.find" hidden>Trova sullo scaffale</button>
+                    <button class="mgv-collegamento" type="button" data-sql-trova data-i18n="sql.find" hidden>Mostra tra i giochi</button>
                 </div>
                 <div class="sql__risultato" data-sql-risultato tabindex="0" role="region" aria-label="Risultato" data-i18n-aria="sql.result"></div>
             </div>
@@ -524,6 +410,10 @@
             </form>
             <button class="conto__discord" type="button" data-conto-discord><svg class="dc__ico" aria-hidden="true"><use href="/assets/magazzino/arte/social.svg#si-discord"/></svg><span data-i18n="conto.discord">Entra con Discord</span></button>
             <p class="conto__stato" data-conto-stato aria-live="polite"></p>
+            <section class="conto__riquadro foto-ospite">
+                <button class="conto-personaggio conto-personaggio--foto" type="button" data-foto-apri aria-haspopup="dialog" aria-label="Carica il tuo" data-i18n-aria="foto.apri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                <div><h3 class="conto__titoletto" data-i18n="foto.title">Il tuo personaggio</h3><p class="conto__nota" data-i18n="foto.guest">Carica la foto di chi vuoi: tolgo lo sfondo e te lo trovi seduto davanti, a Scopa, Briscola e agli altri tavoli. Funziona anche senza conto.</p></div>
+            </section>
         </div>
         <div class="conto__dentro" data-conto-dentro hidden>
             <p class="conto__benvenuto" data-conto-benvenuto hidden role="status"></p>
@@ -542,7 +432,7 @@
                 <div class="conto__campi">
                     <label class="conto__etichetta" for="conto-nome" data-i18n="conto.name">Nome nel Magazzino</label>
                     <input id="conto-nome" type="text" minlength="3" maxlength="20" pattern="[A-Za-z0-9_.]{3,20}" autocomplete="nickname" data-conto-nome>
-                    <p class="conto__etichetta" id="conto-pg-et" data-i18n="conto.character">Il tuo personaggio</p>
+                    <p class="conto__etichetta" id="conto-pg-et" data-i18n="conto.character">I tuoi personaggi</p>
                     <div class="conto__personaggi" role="group" aria-labelledby="conto-pg-et" data-conto-personaggi></div>
                     <div class="conto__azioni">
                         <button class="conto__bottone" type="submit" data-i18n="conto.save">Salva</button>
@@ -579,23 +469,20 @@
 
 </div>
 
-<dialog class="banco" data-banco aria-labelledby="banco-nome">
-    <div class="banco__carta">
-        <button class="banco__chiudi" type="button" data-banco-chiudi aria-label="Chiudi" data-i18n-aria="inv.close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-        <div class="banco__cassa" data-banco-cassa aria-hidden="true"></div>
-        <p class="banco__codice t-meta" data-banco-codice></p>
-        <h2 class="banco__nome" id="banco-nome" data-banco-nome></h2>
-        <p class="banco__riga" data-banco-riga></p>
-        <dl class="banco__dati t-meta" data-banco-dati></dl>
-        <div class="banco__azioni">
-            <a class="banco__gioca" data-banco-gioca href="#" data-i18n="mg.play">Gioca</a>
-            <p class="banco__chiusa" data-banco-chiusa data-i18n="mgv.packed" hidden>Ancora negli scatoloni.</p>
-        </div>
+<dialog class="foto-editor" data-foto-editor aria-labelledby="foto-titolo">
+    <h2 class="foto-editor__titolo" id="foto-titolo" data-i18n="foto.title">Il tuo personaggio</h2>
+    <button class="foto-editor__chiudi" type="button" data-foto-chiudi aria-label="Chiudi" data-i18n-aria="inv.close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <div class="foto-editor__scena"><canvas width="640" height="640" tabindex="0" role="img" aria-label="Anteprima: trascina per spostare, oppure usa le frecce" data-i18n-aria="foto.canvas"></canvas><span class="foto-editor__tavolo" aria-hidden="true"></span></div>
+    <label class="foto-editor__file conto__secondario"><input class="sr-only" type="file" accept="image/*"><span data-i18n="foto.choose">Scegli una foto</span></label>
+    <label class="foto-editor__misura"><span data-i18n="foto.size">Grandezza</span><input type="range" min="0.3" max="3" step="0.01" value="1"></label>
+    <p class="conto__nota" data-i18n="foto.note">Lo sfondo sparisce da solo. La foto resta su questo dispositivo: online gli altri vedono il personaggio 3D.</p>
+    <div class="conto__azioni">
+        <button class="conto__bottone" type="button" data-foto-salva data-i18n="conto.save">Salva</button>
+        <button class="conto__secondario" type="button" data-foto-togli data-i18n="foto.remove" hidden>Togli la foto</button>
     </div>
+    <p class="conto__stato" data-foto-esito aria-live="polite"></p>
+    <p class="foto-editor__tavoli" data-foto-tavoli hidden><a href="scopa/">Scopa</a><a href="briscola/">Briscola</a><a href="scala-40/">Scala 40</a><a href="texas-holdem/">Texas hold’em</a><a href="blackjack/">Blackjack</a></p>
 </dialog>
-<div class="banco-volo" data-banco-volo hidden>
-    <button class="banco-volo__salta t-meta" type="button" data-banco-salta data-i18n="scf.skip">Salta animazione</button>
-</div>
 
 <dialog class="mgv-invito" data-invito aria-labelledby="invito-titolo">
     <div class="mgv-invito__carta">
@@ -603,7 +490,7 @@
         <figure class="mgv-invito__foto"><img src="../assets/magazzino/profilo/avatar.webp" width="200" height="200" alt="oakvx"></figure>
         <p class="mgv-invito__mano" data-i18n="inv.keys">oakvx ti ha lasciato le chiavi</p>
         <h2 class="mgv-invito__titolo" id="invito-titolo" data-i18n="inv.title">Il magazzino</h2>
-        <p class="mgv-invito__timbri"><span data-i18n="inv.conta.aperte">10 casse aperte</span><span data-i18n="mgv.t4">Gettoni finti</span></p>
+        <p class="mgv-invito__timbri"><span data-i18n="inv.conta.aperte">10 giochi</span><span data-i18n="mgv.t4">Gettoni finti</span></p>
         <p class="mgv-invito__testo" data-i18n="inv.text">Un conto solo per tutti i tavoli: saldo, classifica e amici restano tuoi, su ogni dispositivo.</p>
         <ul class="mgv-invito__punti">
             <li><img src="../assets/magazzino/arte/fiche-1000.svg" width="40" height="40" alt=""><span data-i18n-html="inv.p1"><b>1.000 gettoni</b> appena entri</span></li>
@@ -644,6 +531,14 @@
         </div>
     </div>
 </aside>
+
+<section class="mosaico" data-mosaico aria-labelledby="mosaico-titolo" hidden>
+    <header class="mosaico__testa">
+        <h2 class="mosaico__titolo" id="mosaico-titolo" data-i18n="mos.title">Ultimi album</h2>
+        <p class="mosaico__riga" data-i18n="mos.line">Basta una canzone e finisce qui tutto il disco.</p>
+    </header>
+    <ul class="mosaico__lista" data-mosaico-lista></ul>
+</section>
 
 <a class="prossimo" href="../" data-velo-n="01" data-cursore="Avanti">
     <span class="t-meta"><span data-i18n="mg.next">Torna alla parte seria</span><span>01</span></span>

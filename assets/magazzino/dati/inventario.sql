@@ -51,7 +51,6 @@ CREATE TABLE player_stats (
   chips_won INTEGER NOT NULL DEFAULT 0,
   updated_at TEXT
 );
-INSERT INTO categories VALUES ('board', 'Giochi da tavolo', 'Board games');
 INSERT INTO categories VALUES ('cards', 'Carte francesi', 'French cards');
 INSERT INTO categories VALUES ('casino', 'Casinò', 'Casino');
 INSERT INTO categories VALUES ('music', 'Musica', 'Music');
@@ -67,8 +66,6 @@ INSERT INTO locations VALUES ('A-07', 'A', 2, 0, 3);
 INSERT INTO locations VALUES ('A-08', 'A', 2, 0, 4);
 INSERT INTO locations VALUES ('A-09', 'A', 3, 0, 1);
 INSERT INTO locations VALUES ('A-10', 'A', 3, 0, 2);
-INSERT INTO locations VALUES ('B-06', 'B', 2, 1, 2);
-INSERT INTO locations VALUES ('B-07', 'B', 2, 1, 3);
 INSERT INTO games VALUES ('blackjack', 'A-01', 'Blackjack', 'Blackjack', 'casino', 'Tu contro il banco, con gettoni che non valgono niente.', 'You against the dealer, with chips worth nothing.', 'available', 'french', 1, 1, 1, '/magazzino/blackjack/', '2026-12-03');
 INSERT INTO games VALUES ('briscola', 'A-02', 'Briscola', 'Briscola', 'sicilian', 'Carte siciliane, uno contro uno. Il computer non bara. Credo.', 'Sicilian cards, one on one. The computer doesn''t cheat. I think.', 'available', 'sicilian', 2, 2, 0, '/magazzino/briscola/', '2026-12-03');
 INSERT INTO games VALUES ('scopa', 'A-03', 'Scopa', 'Scopa', 'sicilian', 'Carte siciliane, settebello e primiera. Il computer conta bene.', 'Sicilian cards, settebello and primiera. The computer counts well.', 'available', 'sicilian', 2, 2, 0, '/magazzino/scopa/', '2026-12-03');
@@ -79,8 +76,6 @@ INSERT INTO games VALUES ('sudoku', 'A-07', 'Sudoku', 'Sudoku', 'puzzle', 'Tesse
 INSERT INTO games VALUES ('roulette', 'A-08', 'Roulette', 'Roulette', 'casino', 'Ruota di mogano, pallina d’avorio, gettoni finti. Il banco vince lo stesso.', 'Mahogany wheel, ivory ball, fake chips. The house still wins.', 'available', NULL, 1, 1, 1, '/magazzino/roulette/', '2026-12-03');
 INSERT INTO games VALUES ('texas', 'A-09', 'Texas hold’em', 'Texas hold’em', 'casino', 'Sono in tre e bluffano male. Quasi sempre.', 'There are three of them and they bluff badly. Mostly.', 'available', 'french', 4, 4, 1, '/magazzino/texas-holdem/', '2026-12-03');
 INSERT INTO games VALUES ('wrapped', 'A-10', 'Wrapped', 'Wrapped', 'music', 'Lo zip di Spotify diventa il tuo anno in schede. Resta tutto nel browser.', 'Your Spotify zip becomes your year in cards. It all stays in the browser.', 'available', NULL, 1, 1, 0, '/magazzino/wrapped/', '2026-12-04');
-INSERT INTO games VALUES ('dama', 'B-06', 'Dama', 'Draughts', 'board', 'Ancora negli scatoloni.', 'Still in the boxes.', 'coming', NULL, 2, 2, 0, NULL, NULL);
-INSERT INTO games VALUES ('forza-4', 'B-07', 'Forza 4', 'Connect 4', 'board', 'Ancora negli scatoloni.', 'Still in the boxes.', 'coming', NULL, 2, 2, 0, NULL, NULL);
 INSERT INTO inventory VALUES ('A-01', 'blackjack', 'FRAGILE');
 INSERT INTO inventory VALUES ('A-02', 'briscola', 'FRAGILE');
 INSERT INTO inventory VALUES ('A-03', 'scopa', 'FRAGILE');
@@ -91,6 +86,4 @@ INSERT INTO inventory VALUES ('A-07', 'sudoku', 'FRAGILE');
 INSERT INTO inventory VALUES ('A-08', 'roulette', 'FRAGILE');
 INSERT INTO inventory VALUES ('A-09', 'texas', 'FRAGILE');
 INSERT INTO inventory VALUES ('A-10', 'wrapped', 'FRAGILE');
-INSERT INTO inventory VALUES ('B-06', 'dama', 'IN ARRIVO');
-INSERT INTO inventory VALUES ('B-07', 'forza-4', 'IN ARRIVO');
 INSERT INTO experiments VALUES ('quant-lab', 'Quant Lab', 'Quant Lab', 'in-preparazione', 'Un simulatore di trading autonomo con dati veri e capitale solo virtuale. Non ancora acceso.', 'An autonomous trading simulator with real data and virtual capital only. Not switched on yet.', NULL, NULL);

@@ -66,7 +66,8 @@
 .muro__titolo {
     align-self: center;
     margin-left: -.05em;
-    font: 900 expanded min(22.5vw, 42vh)/.86 var(--sans);
+    /* largo al massimo quanto la colonna (--bordo cresce sugli schermi grandi): 4.05 è la larghezza di «oakvx.» in em */
+    font: 900 expanded min(calc((100vw - 2 * var(--bordo)) / 4.05), 42vh)/.86 var(--sans);
     font-stretch: 125%;
     letter-spacing: -.055em;
     white-space: nowrap;
@@ -92,7 +93,6 @@
 .muro a:focus-visible { outline-color: var(--inchiostro); }
 @media (max-width: 820px) {
     .muro__piede { grid-template-columns: 1fr; gap: 1rem; }
-    .muro__titolo { font-size: 22vw; }
 }
 
 .muro__guida {
@@ -122,17 +122,6 @@
     /* sul telefono stanno nello stesso angolo: il suggerimento scende di una riga */
     .muro:has(.muro__adesso:not([hidden])) .muro__guida { top: calc(var(--testata) + 3vh + 2.6rem); }
 }
-
-/* testata leggibile sulla carta quando il muro è giù */
-.su-chiaro .testata {
-    --bianco: #111;
-    --bianco-60: rgb(17 17 17 / .7);
-    --bianco-40: rgb(17 17 17 / .6);
-    --linea: rgb(17 17 17 / .2);
-    color: #111;
-}
-.su-chiaro .testata::before { opacity: 0 !important; }
-.su-chiaro .pannelli-indice { opacity: 0; }
 
 /* --------------------------------------------------------------------------
    Progetti: un indice, come l'apertura. Nomi enormi in Archivo 900 larghissimo,

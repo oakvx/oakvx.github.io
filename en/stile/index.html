@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="en" data-lang-en-url="/en/stile/" data-static-lang="en" data-lang-it-url="/stile/">
+<html lang="en" class="con-lago" data-lang-en-url="/en/stile/" data-static-lang="en" data-lang-it-url="/stile/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script type="importmap">{"imports":{"three":"/gioco/vendor/three/three.module.min.js"}}</script>
 <script>/(^|[#&])(access_token|error_description)=/.test(location.hash.slice(1))&&!/^[/](en[/])?magazzino[/]/.test(location.pathname)&&location.replace('/magazzino/'+location.hash)</script>
 <script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,paused=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);try{lang=localStorage.getItem('lang');paused=localStorage.getItem('motion')==='paused'}catch{}const q=new URLSearchParams(location.search).get('lang');if(q==='it'||q==='en'){lang=q;try{localStorage.setItem('lang',q)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.dataset.staticLang!=='en'&&r.dataset.langEnUrl&&!bot){location.replace(r.dataset.langEnUrl+location.hash);return}const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||paused)r.classList.add('calm');if(paused)r.classList.add('paused');try{const e=Date.now()-Number(sessionStorage.getItem('nero-sparo'));if(!reduce&&!paused&&e>=0&&e<3000)r.classList.add('sparo-arrivo')}catch{}})();</script>
+<script>(()=>{const r=document.documentElement;try{const q=/^(\d{1,2})[:.]?(\d{2})?$/.exec(new URLSearchParams(location.search).get('ora')||'');let o;if(q)o=+q[1]+(+q[2]||0)/60;else{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),n=t=>+p.find(x=>x.type===t).value;o=n('hour')+n('minute')/60}r.dataset.momento=o<6.25||o>=19.5?'notte':o<8?'alba':o<17.5?'giorno':'tramonto';const s=JSON.parse(sessionStorage.getItem('oakvx-lago')||'null');if(s&&s.foto&&Date.now()-s.t<45000&&!r.classList.contains('calm'))r.style.setProperty('--lago-attesa','url("'+s.foto+'")')}catch{}})();</script>
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#050505">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -57,6 +58,8 @@
 <script type="application/json" id="seo-translations">{"it":{"title":"Stile: la guida grafica del sito | Gabriele Lucia","description":"La guida grafica di questo sito: palette nera e rosa ninfea, caratteri Archivo, Cascadia Code e Reenie Beanie, carta, inchiostro, componenti e movimento.","canonical":"https://oakvx.github.io/stile/","image":"https://oakvx.github.io/assets/social-stile-it.png","image_alt":"Stile: la guida grafica del sito — Gabriele Lucia / oakvx"},"en":{"title":"Style: the design guide of this site | Gabriele Lucia","description":"The style guide of this site: a black and water-lily pink palette, Archivo, Cascadia Code and Reenie Beanie type, paper, ink, components and motion.","canonical":"https://oakvx.github.io/en/stile/","image":"https://oakvx.github.io/assets/social-stile-en.png","image_alt":"Style: the design guide of this site — Gabriele Lucia / oakvx"}}</script>
 </head>
 <body data-pagina="stile">
+<div class="lago-avviso" data-lago-avviso role="status" hidden><p data-i18n="lago.wait">Get ready, the pond is on its way</p></div>
+<script>(()=>{const a=document.querySelector('[data-lago-avviso]');let v=null;try{v=localStorage.getItem('oakvx-lago-visto')}catch{}const casa=document.body.dataset.pagina==='index',torna=v&&!/[?&]prima\b/.test(location.search);if(/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)||(torna&&!casa)||document.documentElement.style.getPropertyValue('--lago-attesa')){a.remove();return}a.classList.toggle('torna',!!torna);a.hidden=false;const via=()=>{a.classList.add('via');setTimeout(()=>a.remove(),1200)};const t0=performance.now();a.addEventListener('oakvx:via',()=>setTimeout(via,Math.max(0,(torna?600:1600)-performance.now()+t0)),{once:true});for(const t of ['pointerdown','wheel','touchmove','keydown'])addEventListener(t,via,{once:true,passive:true});setTimeout(()=>{if(!document.querySelector('.lago--pronto'))document.documentElement.classList.add('lago-fermo');via()},10000)})();</script>
 <a class="salta" href="#main" data-i18n="ui.skip">Skip to content</a>
 <header class="testata" data-testata>
     <a class="testata__marchio" href="/en/" data-matita aria-label="oakvx, back to the entrance" data-i18n-aria="ui.homeAria">
@@ -138,7 +141,7 @@
         <h2 class="sezione-titolo" id="tipo-titolo" data-split data-i18n-html="st.typeTitle">A grotesque that shouts, the same one that works, <em>a mono that keeps count.</em></h2>
     </header>
     <div class="stile__caratteri">
-        <article class="rivela"><p class="stile__campione-testo stile__serif">Aa <span class="stile__marker">Aa</span></p><h3 data-rosso>Archivo 900 · Permanent Marker</h3><p class="t-meta" data-i18n="st.f1">Titles in black Archivo at full width; the old tags on the home wall in marker</p></article>
+        <article class="rivela"><p class="stile__campione-testo stile__serif">Aa <span class="stile__marker">Aa</span></p><h3 data-rosso>Archivo 900 · Permanent Marker</h3><p class="t-meta" data-i18n="st.f1">Titles in black Archivo at full width; Permanent Marker for what gets written on the water</p></article>
         <article class="rivela"><p class="stile__campione-testo stile__sans" data-larghezza>Aa <span class="stile__stretto" data-larghezza>Aa</span> <span class="stile__largo" data-larghezza>Aa</span></p><h3 data-rosso>Archivo</h3><p class="t-meta" data-i18n="st.f2">Text · width axis 62–125, used as a graphic element</p></article>
         <article class="rivela"><p class="stile__campione-testo stile__mono">Aa 01</p><h3 data-rosso>Cascadia Code</h3><p class="t-meta" data-i18n="st.f3">Metadata, numbers, the terminal</p></article>
     </div>
@@ -146,13 +149,27 @@
 
 <section class="sezione" aria-labelledby="forma-titolo">
     <header class="sezione-testa">
-        <p class="t-meta"><span data-i18n="st.formLabel">Form</span></p>
-        <h2 class="sezione-titolo" id="forma-titolo" data-split data-i18n-html="st.formTitle">A workbench, <em>not a dashboard.</em></h2>
+        <p class="t-meta"><span data-i18n="st.formLabel">Materials</span></p>
+        <h2 class="sezione-titolo" id="forma-titolo" data-split data-i18n-html="st.formTitle">Paper, ink <em>and pencil.</em></h2>
     </header>
-    <ul class="moduli">
-        <li class="modulo rivela"><h3 data-i18n="st.r1t">Grid</h3><p data-i18n="st.r1">1px lines every 120px (80 on phones), fixed under every page. Crosshairs mark the corners of the openings.</p></li>
-        <li class="modulo rivela"><h3 data-i18n="st.r2t">Corners, not boxes</h3><p data-i18n="st.r2">Panels have four marked corners instead of full borders. No glass, no decorative gradients.</p></li>
-        <li class="modulo rivela"><h3 data-i18n="st.r3t">Scale</h3><p data-i18n="st.r3">Sizes follow min(1vw, 1.9vh): on a wide, short monitor they follow the height, so nothing explodes.</p></li>
+    <div class="materie">
+        <article class="materia materia--carta rivela"><h3 data-i18n="st.r1t">Paper</h3><p data-i18n="st.r1">Torn edges are computed: every sheet has its own outline, always the same one. For labels, notes and short cards.</p></article>
+        <article class="materia materia--inchiostro rivela"><h3 data-i18n="st.r2t">Ink</h3><p data-i18n="st.r2">A dark stain under longer text, so you can read it over the water without boxing it in.</p></article>
+        <article class="materia materia--matita rivela" data-matita><h3 data-i18n="st.r3t">Pencil</h3><p data-i18n="st.r3">Buttons and underlines are drawn by hand: the stroke starts when you arrive and never comes out quite straight.</p></article>
+    </div>
+</section>
+
+<section class="sezione" aria-labelledby="luce-titolo">
+    <header class="sezione-testa">
+        <p class="t-meta"><span data-i18n="st.luceLabel">Light</span></p>
+        <h2 class="sezione-titolo" id="luce-titolo" data-split data-i18n-html="st.luceTitle">The pond <em>keeps Sassuolo time.</em></h2>
+        <p class="sezione-nota rivela" data-i18n="st.luceNote">Light, fireflies and weather follow what’s going on there. Pick a time to see it.</p>
+    </header>
+    <ul class="luci-ore">
+        <li class="rivela"><a href="/en/?ora=7%3A00"><img src="/assets/lago/attesa/alba.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"><b data-i18n="st.alba">Dawn</b><span class="t-meta">7:00</span></a></li>
+        <li class="rivela"><a href="/en/?ora=13%3A00"><img src="/assets/lago/attesa/giorno.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"><b data-i18n="st.giorno">Day</b><span class="t-meta">13:00</span></a></li>
+        <li class="rivela"><a href="/en/?ora=18%3A30"><img src="/assets/lago/attesa/tramonto.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"><b data-i18n="st.tramonto">Sunset</b><span class="t-meta">18:30</span></a></li>
+        <li class="rivela"><a href="/en/?ora=0%3A30"><img src="/assets/lago/attesa/notte.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"><b data-i18n="st.notte">Night</b><span class="t-meta">0:30</span></a></li>
     </ul>
 </section>
 
@@ -162,7 +179,7 @@
         <h2 class="sezione-titolo" id="moto-titolo" data-split data-i18n-html="st.motionTitle">Few moments, <em>done properly.</em></h2>
     </header>
     <ul class="moduli">
-        <li class="modulo rivela"><h3 data-i18n="st.m1t">Point sculptures</h3><p data-i18n="st.m1">A small WebGL engine with no libraries: an organic sculpture, a Mii in six poses, a 404. Press and hold and they break apart.</p></li>
+        <li class="modulo rivela"><h3 data-i18n="st.m1t">The pond</h3><p data-i18n="st.m1">Koi, ducks and water lilies in Three.js. The water ripples under the pointer and nothing starts over when you change page.</p></li>
         <li class="modulo rivela"><h3 data-i18n="st.m2t">The bullet</h3><p data-i18n="st.m2">Between pages a 3D pistol fires: damped-spring recoil, slide, casing, and a bullet engraved with “oakvx.” that flies at you.</p></li>
         <li class="modulo rivela"><h3 data-i18n="st.m3t">Off switch</h3><p data-i18n="st.m3">With reduced motion or “Pause animations”, all of it switches off. The site still works.</p></li>
     </ul>

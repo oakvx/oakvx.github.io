@@ -14,7 +14,7 @@ HERE = SITE / 'scripts' / 'pagine'
 
 PAGES = [
     # file, corpo, R, route, numero, chiave titolo, titolo, campo, extra script
-    ('index.html', 'index', './', '/', '01', 'nav.home', 'Ingresso', False, 'prisma/prisma.css muro/muro.css prima:prisma/prisma-calcoli.js prima:prisma/prisma.js module:muro/home.js nero/skyline-calcoli.js module:nero/skyline.js prisma/log.js'),
+    ('index.html', 'index', './', '/', '01', 'nav.home', 'Ingresso', False, 'prisma/prisma.css muro/muro.css prima:prisma/prisma-calcoli.js prima:prisma/prisma.js module:muro/home.js nero/skyline-calcoli.js module:nero/skyline.js prisma/log.js magazzino/disco.js muro/adesso.js'),
     ('chi-sono/index.html', 'chi-sono', '../', '/chi-sono/', '03', 'nav.about', 'Chi sono', False, 'module:nero/fogli.js nero/rotta.js'),
     ('projects/brat-animator/index.html', 'brat', '../../', '/projects/brat-animator/', '02.1', 'seg.brat', 'Brat Animator', False, 'prima:nero/linea-tempo.js'),
     ('projects/synk/index.html', 'synk', '../../', '/projects/synk/', '02.2', 'seg.synk', 'Synk', False, 'nero/prenota.js'),

@@ -31,6 +31,8 @@ import { RoomEnvironment } from '../../gioco/vendor/three/addons/environments/Ro
 import { mergeGeometries } from '../../gioco/vendor/three/addons/utils/BufferGeometryUtils.js';
 import { luceDelGiorno, minutiASassuolo } from './giorno.js';
 import { SERENO, conMeteo, mescolaTempo } from './meteo.js';
+import { KOI as CARATTERI, battuta, oggettiPer, postiPortali, toccato } from './abitanti.js';
+import { CON_FOTO, modello as modelloOggetto, portale } from './oggetti.js';
 
 const FOV = 40;
 const INCLINA = THREE.MathUtils.degToRad(15);   // la camera guarda un po' in avanti: i riflessi si vedono
@@ -740,6 +742,7 @@ function bocciolo(tinta) {
 /* =============================================================== montaggio */
 export function mount(canvas, opts = {}) {
     const lite = !!opts.lite;
+    const lingua = (document.documentElement.lang || 'it').startsWith('en') ? 'en' : 'it';
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: !lite, alpha: false, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, opts.maxDpr || 1.75));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -824,7 +827,7 @@ export function mount(canvas, opts = {}) {
     const pesci = [];
     const nPesci = lite ? 6 : 9;
     for (let i = 0; i < nPesci; i++) {
-        const [a, b, c] = KOI[i % KOI.length];
+        const [a, b, c] = KOI[i % KOI.length], chi = CARATTERI[i % CARATTERI.length];
         const uni = {
             fase: { value: rand(0, 6) }, ampiezza: { value: 0.06 }, curva: { value: 0 },
             cA: { value: new THREE.Color(a) }, cB: { value: new THREE.Color(b) }, cC: { value: new THREE.Color(c) },
@@ -841,9 +844,9 @@ export function mount(canvas, opts = {}) {
         pesce.scale.setScalar(scala);
         sotto.add(pesce);
         pesci.push({
-            g: pesce, uni, ombra: ombra(0.7 * scala, 0.35),
+            g: pesce, uni, chi, scala, ombra: ombra(0.7 * scala, 0.35),
             x: rand(-3, 3), z: rand(-2.5, 2.5), y: rand(-1.0, -0.35), ang: rand(0, 6.28), voglia: 0, timer: 0,
-            v: 0, base: rand(0.32, 0.55), paura: 0, px: 0, pz: 0, curva: 0, bacio: rand(4, 12)
+            v: 0, base: rand(0.36, 0.48) * chi.passo, attesa: 0, paura: 0, px: 0, pz: 0, curva: 0, bacio: rand(4, 12)
         });
         pesci[i].voglia = pesci[i].ang;
     }
@@ -978,6 +981,16 @@ export function mount(canvas, opts = {}) {
     const cibo = [];              // x, z, quota, velocità, età
     let premuto = null;           // il dito o il tasto giù sull'acqua
 
+    /* ------------------------------------------ le cose che galleggiano */
+    const oggetti = oggettiPer(lite).map(o => {
+        const g = new THREE.Group(), m = modelloOggetto(o.id, { lingua, fatto: () => fatto() });
+        g.add(m);
+        galleggianti.add(g);
+        return { ...o, g, m, x: 0, z: 0, vx: 0, vz: 0, rot: o.giro, vr: 0, su: 0, volte: 0, luce: m.userData.luce, ombra: ombra(o.raggio * 2.2, 0.3) };
+    });
+    const portali = { aperti: false, eta: 0, blu: portale('#2f9dff'), arancio: portale('#ff8a1f'), invitata: null };
+    sopra.add(portali.blu, portali.arancio);
+
     /* ------------------------------------------- papere e pervinche */
     const papere = [];
     const piante = [];
@@ -985,7 +998,7 @@ export function mount(canvas, opts = {}) {
     const caricatore = new GLTFLoader();
     const qui = (f) => new URL(f, import.meta.url).href;
     let pronti = 0;
-    const totale = 3 + TIPI_NINFEA.length;   // sassi, papera, arbusti e le texture delle foglie
+    const totale = 3 + TIPI_NINFEA.length + oggetti.filter(o => CON_FOTO.includes(o.id)).length;   // sassi, papera, arbusti, foglie, carta e piastrella
     // a carico completo si compilano tutti gli shader in parallelo, senza bloccare la pagina;
     // solo dopo il laghetto disegna (fino ad allora resta la foto della pagina prima, o il caricamento)
     let caldo = false;
@@ -1158,6 +1171,7 @@ export function mount(canvas, opts = {}) {
             // lontane dal centro, dove c'è il nome
             if (Math.abs(n.x) < hx * 0.45 && Math.abs(n.z) < hz * 0.35) n.z = Math.sign(n.uz || 1) * hz * rand(0.45, 0.8);
         }
+        for (const o of oggetti) { o.x = o.posto[0] * hx; o.z = o.posto[1] * hz; }
         // nessuna sopra l'altra
         for (let k = 0; k < 20; k++) for (const a of ninfee) for (const b of ninfee) {
             if (a === b) continue;
@@ -1239,7 +1253,7 @@ export function mount(canvas, opts = {}) {
     const spaventa = (x, z) => {
         for (const p of pesci) {
             const d = Math.hypot(p.x - x, p.z - z);
-            if (d < 2.4) { p.paura = 1.6 + rand(0, 0.6); p.px = x; p.pz = z; }
+            if (d < p.chi.paura) { p.paura = (1.6 + rand(0, 0.6)) * p.chi.durata; p.px = x; p.pz = z; }
         }
     };
     // tocco breve: i koi scappano. Se stava dando da mangiare, no
@@ -1261,6 +1275,7 @@ export function mount(canvas, opts = {}) {
         goccia(x, z, 0.38, 0.07);
         if (fermo || e.isPrimary === false || e.target.closest?.(NON_ACQUA)) spaventa(x, z);
         else premuto = { id: e.pointerId, cx: e.clientX, cy: e.clientY, x, z, da: ora, versa: false, prossima: 0 };
+        if (!e.target.closest?.(NON_ACQUA)) parla(x, z);
         for (const p of papere) {
             const d = Math.hypot(p.x - x, p.z - z);
             if (d < 0.45) { p.schiaccia = 1; p.sv = 0; qua(p); p.salto = 1; }
@@ -1277,41 +1292,126 @@ export function mount(canvas, opts = {}) {
     document.addEventListener('selectstart', nienteSelezione);
 
     /* "qua!" sopra la papera toccata */
-    const lingua = (document.documentElement.lang || 'it').startsWith('en') ? 'quack!' : 'qua!';
+    const verso = lingua === 'en' ? 'quack!' : 'qua!';
     const v3 = new THREE.Vector3();
     function qua(p) {
         if (!opts.host) return;
-        v3.set(p.x, 0.5, p.z).project(camera);
-        const r = canvas.getBoundingClientRect(), hr = opts.host.getBoundingClientRect();
         const el = document.createElement('span');
         el.className = 'lago__qua';
         el.setAttribute('aria-hidden', 'true');
-        el.textContent = lingua;
-        el.style.left = `${(v3.x * 0.5 + 0.5) * r.width + r.left - hr.left}px`;
-        el.style.top = `${(-v3.y * 0.5 + 0.5) * r.height + r.top - hr.top}px`;
+        el.textContent = verso;
+        const [sx, sy] = suSchermo(p.x, 0.5, p.z);
+        el.style.left = `${sx}px`; el.style.top = `${sy}px`;
         opts.host.append(el);
         setTimeout(() => el.remove(), 1300);
+    }
+    function suSchermo(x, y, z) {
+        v3.set(x, y, z).project(camera);
+        const r = canvas.getBoundingClientRect(), hr = opts.host.getBoundingClientRect();
+        return [(v3.x * 0.5 + 0.5) * r.width + r.left - hr.left, (-v3.y * 0.5 + 0.5) * r.height + r.top - hr.top];
+    }
+
+    /* il cartellino di chi è stato toccato: nome del koi o battuta dell'oggetto. Uno per volta */
+    let cartellino = null, scade = 0;
+    function dici(o, nome, testo) {
+        if (!opts.host) return;
+        cartellino?.remove();
+        clearTimeout(scade);
+        const el = cartellino = document.createElement('p');
+        el.className = 'lago__dice';
+        el.setAttribute('aria-hidden', 'true');
+        if (nome) { const b = document.createElement('b'); b.textContent = nome; el.append(b, ' '); }
+        el.append(testo);
+        opts.host.append(el);
+        // sopra la cosa toccata, senza uscire dallo schermo né finire sotto la testata
+        const [sx, sy] = suSchermo(o.x, 0, o.z), l = el.offsetWidth, h = el.offsetHeight, largo = opts.host.clientWidth;
+        const su = sy - h - 46;
+        el.style.left = `${Math.max(14, Math.min(largo - l - 14, sx - l / 2))}px`;
+        el.style.top = `${su > 76 ? su : sy + 46}px`;
+        scade = setTimeout(() => { el.classList.add('via'); scade = setTimeout(() => el.remove(), 400); }, 2200 + testo.length * 45);
+    }
+    function parla(x, z) {
+        if (toccato(papere, x, z, () => 0.45)) return;   // lei dice già la sua
+        const o = toccato(oggetti, x, z, o => o.raggio * 1.15);
+        if (o) {
+            dici(o, '', battuta(o, o.volte++, lingua));
+            // un colpetto: gira su sé stesso e scivola via dal dito
+            const dx = o.x - x, dz = o.z - z, d = Math.hypot(dx, dz) || 1;
+            o.vx += dx / d * 0.3; o.vz += dz / d * 0.3;
+            o.vr += (x > o.x ? 1 : -1) * (o.id === 'piede' ? 7 : 1.6);
+            o.su = 1;
+            if (o.id === 'portalgun') apriPortali();
+            return;
+        }
+        const p = toccato(pesci, x, z, p => 0.42 * p.scala);
+        if (p) dici(p, p.chi.nome, p.chi[lingua]);
+    }
+
+    /* La pistola apre due portali: la papera più vicina ci va, ma vale per chiunque ci passi sopra
+       (o sotto: i koi). Si chiudono da soli. */
+    const DURATA_PORTALI = 9;
+    function apriPortali() {
+        if (fermo || portali.aperti || !papere.length) return;
+        const gun = oggetti.find(o => o.id === 'portalgun');
+        const p = papere.reduce((a, b) => (Math.hypot(a.x - gun.x, a.z - gun.z) <= Math.hypot(b.x - gun.x, b.z - gun.z) ? a : b));
+        const dove = postiPortali(p, hx, hz);
+        for (const k of ['blu', 'arancio']) { portali[k].position.x = dove[k].x; portali[k].position.z = dove[k].z; portali[k].visible = true; goccia(dove[k].x, dove[k].z, 0.4, 0.05); }
+        portali.aperti = true; portali.eta = 0; portali.invitata = p;
+    }
+    function attraversa(o) {
+        if (!portali.aperti || portali.eta < 0.5 || portali.eta > DURATA_PORTALI - 0.5 || (o.salta || 0) > ora) return false;
+        for (const [da, a] of [[portali.blu, portali.arancio], [portali.arancio, portali.blu]]) {
+            if (Math.hypot(o.x - da.position.x, o.z - da.position.z) > 0.24) continue;
+            goccia(o.x, o.z, 0.3, 0.05);
+            o.x = a.position.x; o.z = a.position.z;
+            o.salta = ora + 2.5;
+            goccia(o.x, o.z, 0.34, 0.06);
+            return true;
+        }
+        return false;
+    }
+    function aggiornaPortali(dt) {
+        if (!portali.aperti) return;
+        portali.eta += dt;
+        const k = Math.max(0, Math.min(1, portali.eta / 0.45, (DURATA_PORTALI - portali.eta) / 0.45)), s = k * k * (3 - 2 * k);
+        for (const m of [portali.blu, portali.arancio]) {
+            m.material.uniforms.t.value = portali.eta;
+            m.material.uniforms.apri.value = s;
+            m.scale.setScalar(1.25 * (0.3 + 0.7 * s));
+        }
+        for (const p of pesci) attraversa(p);
+        for (const p of papere) if (attraversa(p)) { p.salto = 1; if (p === portali.invitata) portali.invitata = null; p.voglia = Math.atan2(-p.z, -p.x); }
+        const gun = oggetti.find(o => o.luce);
+        if (gun) gun.luce.color.set(portali.eta % 0.8 < 0.4 ? '#4fb4ff' : '#ff9a3c');
+        if (portali.eta >= DURATA_PORTALI) {
+            portali.aperti = portali.blu.visible = portali.arancio.visible = false;
+            portali.invitata = null;
+            gun?.luce.color.set('#4fb4ff');
+        }
     }
 
     /* ----------------------------------------------------- movimento */
     function aggiornaPesci(dt) {
         for (const p of pesci) {
             p.timer -= dt;
-            if (p.timer <= 0) { p.voglia = p.ang + rand(-1.3, 1.3); p.timer = rand(2, 5.5); }
+            if (p.timer <= 0) { p.voglia = p.ang + (Math.random() < p.chi.ripensa ? Math.PI : rand(-1.3, 1.3)); p.timer = rand(2, 5.5); }
             let vuole = p.voglia, veloce = p.base;
             // i bordi riportano verso il centro
             if (fuori(p.x, p.z, 0.86)) { vuole = Math.atan2(-p.z, -p.x); p.voglia = vuole; }
             // curiosi: il cursore fermo sull'acqua li attira
             if (cursore.attivo && p.paura <= 0 && ora - cursore.ultimo < 6) {
                 const dx = cursore.x - p.x, dz = cursore.z - p.z, d = Math.hypot(dx, dz);
-                if (d < 2.6 && d > 0.35) { vuole = Math.atan2(dz, dx); veloce = p.base * 0.9; }
+                if (d < -p.chi.curioso) { vuole = Math.atan2(-dz, -dx); veloce = p.base * 1.6; }   // a Null non piace
+                else if (d < p.chi.curioso && d > 0.35) { vuole = Math.atan2(dz, dx); veloce = p.base * 0.9; }
                 else if (d <= 0.35) veloce = 0.08;
             }
             // le briciole battono la curiosità: si va alla più vicina, rallentando all'arrivo
             let fame = false;
-            if (cibo.length && p.paura <= 0) {
+            // ognuno ci mette il suo ad accorgersene
+            p.attesa = cibo.length ? p.attesa + dt : 0;
+            if (cibo.length && p.paura <= 0 && p.attesa >= p.chi.calma) {
                 const bx = p.x + Math.cos(p.ang) * 0.3, bz = p.z + Math.sin(p.ang) * 0.3;
-                let vicina = null, dm = 5;
+                let vicina = null, dm = p.chi.vista;
                 for (const b of cibo) {
                     if (b.y > 0) continue;
                     const d = Math.hypot(b.x - bx, b.z - bz);
@@ -1323,7 +1423,7 @@ export function mount(canvas, opts = {}) {
                 } else if (vicina) {
                     fame = true;
                     vuole = Math.atan2(vicina.z - p.z, vicina.x - p.x);
-                    veloce = p.base * (0.7 + Math.min(1.7, dm * 1.1));
+                    veloce = p.base * (0.7 + Math.min(1.7, dm * 1.1)) * p.chi.fame;
                 }
             }
             // non si scontrano
@@ -1332,7 +1432,7 @@ export function mount(canvas, opts = {}) {
                 const dx = p.x - q.x, dz = p.z - q.z, d = Math.hypot(dx, dz);
                 if (d < 0.55 && d > 0) {
                     const via = Math.atan2(dz, dx);
-                    vuole += angolo(via - vuole) * (fame ? 0.12 : 0.35) * (1 - d / 0.55);
+                    vuole += angolo(via - vuole) * (fame ? 0.12 : 0.35) * (1 - d / 0.55) * p.chi.largo;
                 }
             }
             if (p.paura > 0) {
@@ -1375,6 +1475,7 @@ export function mount(canvas, opts = {}) {
                 const dx = p.x - q.x, dz = p.z - q.z, d = Math.hypot(dx, dz);
                 if (d < 0.9 && d > 0) { const via = Math.atan2(dz, dx); vuole += angolo(via - vuole) * 0.5 * (1 - d / 0.9); }
             }
+            if (p === portali.invitata) { vuole = Math.atan2(portali.blu.position.z - p.z, portali.blu.position.x - p.x); veloce = 0.42; }
             if (p.paura > 0) { p.paura -= dt; vuole = p.voglia; veloce = 0.75; }
             const diff = angolo(vuole - p.ang);
             p.ang = angolo(p.ang + Math.max(-1, Math.min(1, diff)) * (p.paura > 0 ? 3 : 0.9) * dt);
@@ -1426,6 +1527,34 @@ export function mount(canvas, opts = {}) {
             n.g.position.set(n.x, 0.015 + h * 0.035, n.z);
             n.g.rotation.set(gz * 0.04, n.rot, -gx * 0.04);
             ombreggia(n.ombra, n.x, 0, n.z);
+        }
+    }
+
+    /* Le cose vanno alla deriva intorno al loro posto: papere e ninfee le spostano, i tocchi pure */
+    const scosta = (o, x, z, min, quanto) => {
+        const dx = o.x - x, dz = o.z - z, d = Math.hypot(dx, dz);
+        if (d >= min || d === 0) return;
+        o.vx += dx / d * (min - d) * quanto; o.vz += dz / d * (min - d) * quanto;
+        o.vr += (Math.random() - 0.5) * quanto * 0.1;
+    };
+    function aggiornaOggetti(dt) {
+        for (const o of oggetti) {
+            for (const p of papere) scosta(o, p.x, p.z, o.raggio + 0.24, 14 * dt);
+            for (const n of ninfee) scosta(o, n.x, n.z, o.raggio + n.r, 5 * dt);
+            for (const q of oggetti) if (q !== o) scosta(o, q.x, q.z, o.raggio + q.raggio, 5 * dt);
+            const cx = o.posto[0] * hx + Math.sin(ora * 0.06 + o.giro * 9) * 0.22, cz = o.posto[1] * hz + Math.cos(ora * 0.05 + o.giro * 7) * 0.16;
+            o.vx += (cx - o.x) * 0.05 * dt; o.vz += (cz - o.z) * 0.05 * dt;
+            o.vr += Math.sin(ora * 0.13 + o.posto[0] * 5) * 0.01 * dt;
+            const freno = Math.exp(-dt * 0.9);
+            o.vx *= freno; o.vz *= freno; o.vr *= freno;
+            o.x += o.vx * dt; o.z += o.vz * dt; o.rot += o.vr * dt;
+            // con il cursore sopra si alza appena: si può toccare
+            const sotto = cursore.attivo && Math.hypot(cursore.x - o.x, cursore.z - o.z) < o.raggio ? 0.45 : 0;
+            o.su += (sotto - o.su) * Math.min(1, dt * 4);
+            const [h, gx, gz] = ondaQui(o.x, o.z);
+            o.g.position.set(o.x, 0.012 + Math.sin(ora * 1.2 + o.giro * 8) * 0.008 + h * 0.045 + o.su * 0.09, o.z);
+            o.g.rotation.set(gz * 0.05 + Math.sin(ora * 0.9 + o.giro * 5) * 0.03, o.rot, -gx * 0.05 + Math.cos(ora * 0.8 + o.giro * 3) * 0.03);
+            ombreggia(o.ombra, o.x, 0, o.z);
         }
     }
 
@@ -1686,7 +1815,8 @@ export function mount(canvas, opts = {}) {
             v: 1, ora, w: W, h: Hh,
             pesci: pesci.map(p => [p.x, p.z, p.ang, p.g.position.y, p.v, p.voglia, p.bacio]),
             papere: papere.map(p => [p.x, p.z, p.ang]),
-            ninfee: ninfee.map(n => [n.x, n.z, n.rot])
+            ninfee: ninfee.map(n => [n.x, n.z, n.rot]),
+            oggetti: oggetti.map(o => [o.x, o.z, o.rot])
         };
     }
     function applicaGalleggianti() {
@@ -1696,6 +1826,7 @@ export function mount(canvas, opts = {}) {
         if (Math.abs(s.w - W) > 2 || Math.abs(s.h - Hh) > 2) return;   // schermo diverso: ninfee e papere al loro posto
         papere.forEach((p, i) => { const q = s.papere?.[i]; if (q) { [p.x, p.z, p.ang] = q; p.voglia = p.ang; } });
         ninfee.forEach((n, i) => { const q = s.ninfee?.[i]; if (q) [n.x, n.z, n.rot] = q; });
+        oggetti.forEach((o, i) => { const q = s.oggetti?.[i]; if (q) [o.x, o.z, o.rot] = q; });
     }
     function riprendi(s) {
         if (!s || s.v !== 1) return;
@@ -1754,6 +1885,7 @@ export function mount(canvas, opts = {}) {
             acqua.visible = false;
             nebbiaPiano.visible = false;
             pioggia.visible = neve.visible = false;
+            portali.blu.visible = portali.arancio.visible = false;
             galleggianti.scale.y = -1;
             lucciole.scale.y = -1; pollini.scale.y = -1;
             renderer.setClearColor(0x000000, 0);
@@ -1765,6 +1897,7 @@ export function mount(canvas, opts = {}) {
             lucciole.scale.y = 1; pollini.scale.y = 1;
             nebbiaPiano.visible = true;
             mostraTempo();
+            portali.blu.visible = portali.arancio.visible = portali.aperti;
             acqua.visible = true;
         }
         renderer.setRenderTarget(null);
@@ -1824,6 +1957,8 @@ export function mount(canvas, opts = {}) {
         aggiornaPesci(dt);
         aggiornaPapere(dt);
         aggiornaNinfee(dt);
+        aggiornaOggetti(dt);
+        aggiornaPortali(dt);
         aggiornaPetali(dt);
         aggiornaBriciole(dt);
         aggiornaPollini(dt);
@@ -1900,12 +2035,18 @@ export function mount(canvas, opts = {}) {
         },
         /** quante briciole ci sono sull'acqua, per le prove */
         get briciole() { return cibo.length; },
+        /** dove sono koi e oggetti sullo schermo, e se i portali sono aperti: per le prove */
+        get abitanti() {
+            const dove = o => suSchermo(o.x, 0, o.z);
+            return { koi: pesci.map(p => [p.chi.nome, ...dove(p)]), oggetti: oggetti.map(o => [o.id, ...dove(o)]), papere: papere.map(dove), portali: portali.aperti };
+        },
         /** pixel scorsi dalla pagina: le lucciole arrivano più spesso */
         scorri(px) { energia += Math.abs(px) / Math.max(1, Hh); },
         stato, riprendi, istantanea, luciSchermo,
         dispose() {
             via = true;
             cancelAnimationFrame(raf);
+            clearTimeout(scade); cartellino?.remove();
             host.removeEventListener('pointermove', muovi);
             host.removeEventListener('pointerleave', esci);
             host.removeEventListener('pointerdown', tocca);

@@ -1359,7 +1359,6 @@
     function initStira() {
         const voci = [
             ...$$('.apertura__titolo').map(el => ({ el, da: 62, a: 100, compensa: true })),
-            ...$$('.strumenti__elenco').map(el => ({ el, da: 62, a: 78 })),
         ];
         if (!voci.length) return;
         const visibili = new Set();

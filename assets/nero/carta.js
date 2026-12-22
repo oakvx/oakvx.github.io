@@ -21,7 +21,7 @@
         '.muro__frase', '.muro__chi', '.ritratto__testo', '.scheda', '.chi-apertura__stato', '.capitolo', '.modulo', '.passo', '.servizio', '.repo', '.principio', '.sezione-nota',
         '.caso-capo__testo', '.caso-apertura__intro', '.risultato__note', '.idioma', '.oggetto', '.metodo__prove',
         '.chi-apertura__coda', '.fo-apertura__testo', '.term', '.lyric', '.flusso', '.orari', '.profilo', '.tecnologie',
-        '.scrivimi__elenco', '.diff', '.archivio__elenco > li', '.lavoro', '.area', '.lato', '.adesso', '.commit',
+        '.scrivimi__elenco', '.diff', '.archivio__elenco > li', '.lavoro', '.lato', '.adesso', '.commit',
         '.crediti__voce', '.privacy p', '.stile__blocco'
     ];
 

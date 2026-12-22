@@ -117,7 +117,7 @@
     const BLOCCHI = [
         '.muro__titolo', '.muro__piede > *',
         ':scope > .sezione-testa > *', ':scope > .manifesto > *', ':scope.manifesto > *',
-        '.progetto', '.archivio__piede', '.tappa', '.area', '.strumenti',
+        '.progetto', '.archivio__piede', '.tappa',
         '.cantiere__numero', '.cantiere__dati > div', '.prism-log__titolo', '.prism-log__elenco > li',
         '.cantiere__grafico', '.cantiere__skyline', '.cantiere__asse',
         '.colophon__testa > *', '.colophon__corpo > *', '.colophon__griglia > div',

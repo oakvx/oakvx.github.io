@@ -27,7 +27,7 @@ const uscita = path.join(radice, 'assets', 'cv', 'gabriele-lucia-cv.pdf');
     await page.goto(pathToFileURL(sorgente).href, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
     fs.mkdirSync(path.dirname(uscita), { recursive: true });
-    await page.pdf({ path: uscita, format: 'A4', printBackground: true, preferCSSPageSize: true });
+    await page.pdf({ path: uscita, format: 'A4', printBackground: true, preferCSSPageSize: true, tagged: true });
     await browser.close();
     console.log('Scritto ' + path.relative(radice, uscita));
 })();

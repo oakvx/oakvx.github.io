@@ -232,11 +232,12 @@ html.calm .lago__luci { display: none; }
 .indice { isolation: isolate; }
 
 /* sul telefono la testata non sborda: pillole più vicine */
-/* sul telefono niente scorre di lato: un contorno a matita che sbordava di pochi pixel allargava
+/* niente scorre di lato, a nessuna larghezza: un contorno a matita che sbordava di pochi pixel allargava
    tutta la pagina, e il pulsante dell'Indice finiva fuori dallo schermo */
-@media (max-width: 820px) { html { overflow-x: clip; } }
+html { overflow-x: clip; }
 @media (max-width: 480px) {
-    .testata__azioni, .testata__azioni:has([data-matita-pronta]) { gap: .8rem; }
+    /* le pillole sporgono dal testo di circa 1rem per lato: dai 375px in su c'è posto per non farle toccare */
+    .testata__azioni, .testata__azioni:has([data-matita-pronta]) { gap: clamp(.8rem, calc(16vw - 2.4rem), 1.35rem); }
     :is(.testata__magazzino, .lingue, .testata__indice) { letter-spacing: .04em; }
     .testata__indice-segno { display: none; }
 }

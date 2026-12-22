@@ -3,7 +3,7 @@
    Ogni oggetto è una sola geometria con i colori nei vertici (una chiamata di disegno), più
    eventuali facce stampate e parti che fanno luce. */
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeGeometries } from '../../gioco/vendor/three/addons/utils/BufferGeometryUtils.js';
 
 const qui = f => new URL(f, import.meta.url).href;
 

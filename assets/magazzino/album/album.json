@@ -1,5 +1,25 @@
 [
  {
+  "titolo": "Show Me Love",
+  "artista": "Robin S",
+  "copertina": null
+ },
+ {
+  "titolo": "Wounded Rhymes (Bonus Version)",
+  "artista": "Lykke Li",
+  "copertina": null
+ },
+ {
+  "titolo": "The Madman's Return",
+  "artista": "SNAP!",
+  "copertina": "827b4f9c-0198-41e0-aca0-ed590bb468af.jpg"
+ },
+ {
+  "titolo": "Jane!",
+  "artista": "The Long Faces",
+  "copertina": "1610973c-e6b3-4e0b-808f-586e7aaa0d83.jpg"
+ },
+ {
   "titolo": "The Slow Rush B-Sides & Remixes",
   "artista": "Tame Impala",
   "copertina": "4ba6d115-4f7a-4023-ae4a-577d4135c246.jpg"
@@ -33,11 +53,6 @@
   "titolo": "Dimmi cosa succede sulla terra (Remastered Version)",
   "artista": "Pino Daniele",
   "copertina": "41ee00cf-83e8-4981-8757-f4cc63d3c693.jpg"
- },
- {
-  "titolo": "Jane!",
-  "artista": "The Long Faces",
-  "copertina": "1610973c-e6b3-4e0b-808f-586e7aaa0d83.jpg"
  },
  {
   "titolo": "The Art of Loving",
@@ -103,20 +118,5 @@
   "titolo": "Black Panther The Album Music From And Inspired By",
   "artista": "Kendrick Lamar, SZA",
   "copertina": null
- },
- {
-  "titolo": "Pretty Boy, Dirty Boy",
-  "artista": "Maluma",
-  "copertina": "f9cb0220-7ddc-4d19-a5fe-2e84b8873f1e.jpg"
- },
- {
-  "titolo": "DeBÍ TiRAR MáS FOToS",
-  "artista": "Bad Bunny",
-  "copertina": "c9e6b642-a6d9-4b22-8ec1-16c47b6143fc.jpg"
- },
- {
-  "titolo": "Ciclone (feat. Elodie, Mariah, Gipsy Kings, Nicolás Reyes, Tonino Baliardo)",
-  "artista": "Takagi & Ketra, Elodie, Mariah Angeliq",
-  "copertina": "cb1fea62-11e2-473e-8a85-672b53997795.jpg"
  }
 ]

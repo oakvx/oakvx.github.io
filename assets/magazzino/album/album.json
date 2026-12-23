@@ -1,13 +1,18 @@
 [
  {
+  "titolo": "Un Verano Sin Ti",
+  "artista": "Bad Bunny",
+  "copertina": "aded3f90-b758-451a-aad7-711d5985b05f.jpg"
+ },
+ {
   "titolo": "Show Me Love",
   "artista": "Robin S",
-  "copertina": null
+  "copertina": "e4a48b30-d3f2-3968-8f2b-79f939afea14.jpg"
  },
  {
   "titolo": "Wounded Rhymes (Bonus Version)",
   "artista": "Lykke Li",
-  "copertina": null
+  "copertina": "2e66c8f3-401e-4318-9d34-88fe4222a071.jpg"
  },
  {
   "titolo": "The Madman's Return",
@@ -23,11 +28,6 @@
   "titolo": "The Slow Rush B-Sides & Remixes",
   "artista": "Tame Impala",
   "copertina": "4ba6d115-4f7a-4023-ae4a-577d4135c246.jpg"
- },
- {
-  "titolo": "Un Verano Sin Ti",
-  "artista": "Bad Bunny",
-  "copertina": "aded3f90-b758-451a-aad7-711d5985b05f.jpg"
  },
  {
   "titolo": "Mr. Morale & The Big Steppers",

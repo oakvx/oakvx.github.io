@@ -19,7 +19,7 @@
     /* macchie d'inchiostro: i blocchi di testo che stanno sopra l'acqua */
     const INCHIOSTRO = [
         '.muro__frase', '.muro__chi', '.ritratto__testo', '.scheda', '.chi-apertura__stato', '.capitolo', '.modulo', '.passo', '.servizio', '.repo', '.principio', '.sezione-nota',
-        '.caso-capo__testo', '.caso-apertura__intro', '.risultato__note', '.idioma', '.oggetto', 
+        '.caso-capo__testo', '.caso-capo__lato', '.caso-nota', '.caso-apertura__intro', '.risultato__note', '.idioma', '.oggetto', 
         '.chi-apertura__coda', '.fo-apertura__testo', '.term', '.lyric', '.flusso', '.orari', '.profilo', '.tecnologie',
         '.scrivimi__elenco', '.materia--inchiostro', '.tracce__fatti > div', '.archivio__elenco > li', '.lavoro', '.lato', '.adesso', '.commit',
         '.crediti__voce', '.privacy p', '.stile__blocco'

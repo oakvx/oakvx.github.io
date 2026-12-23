@@ -59,8 +59,8 @@
         <p class="orari__legenda t-meta"><span data-i18n="beautify.legend1">Barrato: già occupato</span><span data-i18n="beautify.legend2">Spento: il servizio non ci sta</span><span data-i18n="beautify.legend3">Simulazione con fasce di esempio</span></p>
     </div>
     <div class="agenda" data-agenda data-durate="2,3,2,1,4,2,3,1,2" data-capienza="5" aria-hidden="true"></div>
-    <p class="t-meta agenda__nota" data-i18n="beautify.agendaNote">Ogni appuntamento va nella prima corsia in cui entra senza toccare gli altri; se non entra in nessuna, ne apre una nuova.</p>
-    <p class="t-meta" style="margin-top:1rem" data-i18n="beautify.slotNote">La stessa idea del controllo condiviso tra agenda e prenotazione pubblica: slot ogni 30 minuti, confrontati con gli intervalli già occupati.</p>
+    <p class="t-meta caso-nota agenda__nota" data-i18n="beautify.agendaNote">Ogni appuntamento va nella prima corsia in cui entra senza toccare gli altri; se non entra in nessuna, ne apre una nuova.</p>
+    <p class="t-meta caso-nota" data-i18n="beautify.slotNote">La stessa idea del controllo condiviso tra agenda e prenotazione pubblica: slot ogni 30 minuti, confrontati con gli intervalli già occupati.</p>
 </section>
 
 <section class="sezione" aria-labelledby="beautify-architettura">
@@ -74,10 +74,6 @@
         <li class="modulo rivela"><h3 data-i18n="beautify.m2t">MySQL, lato dati</h3><p data-i18n="beautify.m2">Lo schema collega saloni, clienti, servizi e appuntamenti, con associazioni tra utenti e saloni e ruoli distinti.</p><span class="modulo__file t-meta">MySQL</span></li>
         <li class="modulo rivela"><h3 data-i18n="beautify.m3t">Gestionale</h3><p data-i18n="beautify.m3">Storico cliente, magazzino e analitiche. Il database contiene anche le tabelle per il recupero degli account.</p><span class="modulo__file t-meta">CRUD</span></li>
     </ul>
-    <div class="tecnologie">
-        <article class="tecnologia"><p class="t-meta" data-i18n="beautify.t1k">Logica lato server</p><h3>PHP</h3><p data-i18n="beautify.t1">Backend con mysqli, sessioni, permessi e operazioni CRUD.</p><a class="t-meta filo" href="https://www.php.net/manual/en/intro-whatis.php" target="_blank" rel="noopener noreferrer" data-i18n="case.docs">Documentazione</a></article>
-        <article class="tecnologia"><p class="t-meta" data-i18n="beautify.t2k">Dati e relazioni</p><h3>MySQL</h3><p data-i18n="beautify.t2">Le associazioni utente-salone permettono di gestire più attività con ruoli distinti.</p><a class="t-meta filo" href="https://dev.mysql.com/doc/refman/8.4/en/what-is-mysql.html" target="_blank" rel="noopener noreferrer" data-i18n="case.docs">Documentazione</a></article>
-    </div>
 </section>
 
 <section class="sezione risultato" aria-labelledby="beautify-risultato">

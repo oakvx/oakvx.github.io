@@ -1,13 +1,93 @@
 [
  {
-  "titolo": "Y Que Fue?",
-  "artista": "Don Miguelo",
-  "copertina": "8fc1f202-bcf9-47b0-91ba-8750c75af43d.jpg"
+  "titolo": "The Slow Rush B-Sides & Remixes",
+  "artista": "Tame Impala",
+  "copertina": "4ba6d115-4f7a-4023-ae4a-577d4135c246.jpg"
+ },
+ {
+  "titolo": "Un Verano Sin Ti",
+  "artista": "Bad Bunny",
+  "copertina": "aded3f90-b758-451a-aad7-711d5985b05f.jpg"
+ },
+ {
+  "titolo": "Mr. Morale & The Big Steppers",
+  "artista": "Kendrick Lamar",
+  "copertina": "d5659d9d-b3f1-4d86-9216-5846f1df9471.jpg"
+ },
+ {
+  "titolo": "Love Me Not / Love Is Blind",
+  "artista": "Ravyn Lenae",
+  "copertina": "d0bd6047-15cf-4a6d-a015-8cf68cef285d.jpg"
+ },
+ {
+  "titolo": "A Matter of Time: The Final Hour",
+  "artista": "Laufey",
+  "copertina": "e96cda5b-8d20-4e59-830a-b08c1dbf909e.jpg"
+ },
+ {
+  "titolo": "back to the basics",
+  "artista": "ceZk",
+  "copertina": null
+ },
+ {
+  "titolo": "Dimmi cosa succede sulla terra (Remastered Version)",
+  "artista": "Pino Daniele",
+  "copertina": "41ee00cf-83e8-4981-8757-f4cc63d3c693.jpg"
+ },
+ {
+  "titolo": "Jane!",
+  "artista": "The Long Faces",
+  "copertina": "1610973c-e6b3-4e0b-808f-586e7aaa0d83.jpg"
+ },
+ {
+  "titolo": "The Art of Loving",
+  "artista": "Olivia Dean",
+  "copertina": "42a30aa1-ba82-4177-ae5e-9c7b93f035f2.jpg"
+ },
+ {
+  "titolo": "Beatopia",
+  "artista": "beabadoobee",
+  "copertina": "709f3312-c7fc-4798-acde-9144d9460c09.jpg"
  },
  {
   "titolo": "Submarine",
   "artista": "The Marías",
   "copertina": "15e32d00-a602-4513-b46f-37c940270636.jpg"
+ },
+ {
+  "titolo": "JUMP",
+  "artista": "BLACKPINK",
+  "copertina": "a51a2790-d9d8-4a74-a665-212ff6ca648e.jpg"
+ },
+ {
+  "titolo": "Good Girl Gone Bad: Reloaded",
+  "artista": "Rihanna",
+  "copertina": "0bbca21e-43f6-4da7-8f3c-cebaea81da31.jpg"
+ },
+ {
+  "titolo": "Reggae Gold 2008",
+  "artista": "Reggae Gold",
+  "copertina": null
+ },
+ {
+  "titolo": "Loud",
+  "artista": "Rihanna",
+  "copertina": "7d3ebe0a-94a1-45a2-89f3-dc008837b338.jpg"
+ },
+ {
+  "titolo": "BRAT",
+  "artista": "Charli xcx",
+  "copertina": "ab55ac76-eee5-4f89-ac14-7bb9aa837bc8.jpg"
+ },
+ {
+  "titolo": "#willpower",
+  "artista": "will.i.am",
+  "copertina": "3df59ec7-6574-4ffa-9d96-2fad3be976d0.jpg"
+ },
+ {
+  "titolo": "Y Que Fue?",
+  "artista": "Don Miguelo",
+  "copertina": "8fc1f202-bcf9-47b0-91ba-8750c75af43d.jpg"
  },
  {
   "titolo": "Heaven or Las Vegas",
@@ -18,11 +98,6 @@
   "titolo": "Lose Control",
   "artista": "Teddy Swims",
   "copertina": "e68b78ac-a203-4e18-a0b3-12a5596886e1.jpg"
- },
- {
-  "titolo": "Jane!",
-  "artista": "The Long Faces",
-  "copertina": "1610973c-e6b3-4e0b-808f-586e7aaa0d83.jpg"
  },
  {
   "titolo": "Black Panther The Album Music From And Inspired By",
@@ -40,83 +115,8 @@
   "copertina": "c9e6b642-a6d9-4b22-8ec1-16c47b6143fc.jpg"
  },
  {
-  "titolo": "Beatopia",
-  "artista": "beabadoobee",
-  "copertina": "709f3312-c7fc-4798-acde-9144d9460c09.jpg"
- },
- {
   "titolo": "Ciclone (feat. Elodie, Mariah, Gipsy Kings, Nicolás Reyes, Tonino Baliardo)",
   "artista": "Takagi & Ketra, Elodie, Mariah Angeliq",
   "copertina": "cb1fea62-11e2-473e-8a85-672b53997795.jpg"
- },
- {
-  "titolo": "Confesiones",
-  "artista": "Monchy & Alexandra",
-  "copertina": "97a5e004-c3ef-411b-a2bc-3cc82d475a79.jpg"
- },
- {
-  "titolo": "Ahora Más Que Nunca",
-  "artista": "Adolescent's Orquesta",
-  "copertina": "55fda86f-424b-4337-992d-c304725647e3.jpg"
- },
- {
-  "titolo": "Show",
-  "artista": "Frankie Ruiz",
-  "copertina": "114a8aae-ce5a-4c53-9787-edab59fd0462.jpg"
- },
- {
-  "titolo": "Vente Pa' Ca (feat. Maluma)",
-  "artista": "Ricky Martin",
-  "copertina": "9205abbc-caec-4e94-bcf4-e8faa219bd81.jpg"
- },
- {
-  "titolo": "Downtown",
-  "artista": "Anitta, J Balvin",
-  "copertina": "efc69eeb-4f22-4e68-ae6f-f6e9f7447ceb.jpg"
- },
- {
-  "titolo": "Criminal",
-  "artista": "NATTI NATASHA, Ozuna",
-  "copertina": "54a407b7-d5ea-421d-ab3d-b575def7f335.jpg"
- },
- {
-  "titolo": "El Taxi (Video Version)",
-  "artista": "Osmani Garcia \"La Voz\", DJ Unic",
-  "copertina": null
- },
- {
-  "titolo": "Greatest Hits",
-  "artista": "Willie Colón",
-  "copertina": "12bb2d9c-6ee4-48d5-88b3-bc555155bed3.jpg"
- },
- {
-  "titolo": "Milk & Kisses",
-  "artista": "Cocteau Twins",
-  "copertina": "f6b923e9-e32c-4e60-a6dc-b5e09bad860b.jpg"
- },
- {
-  "titolo": "Who Really Cares",
-  "artista": "TV Girl",
-  "copertina": "6ed25a3d-6d9e-4ff2-b164-180608b8569b.jpg"
- },
- {
-  "titolo": "Twilight",
-  "artista": "bôa",
-  "copertina": "8bd70552-0a26-466e-bfaf-49f0e5b65e5d.jpg"
- },
- {
-  "titolo": "MI AMI MI ODI",
-  "artista": "Elodie",
-  "copertina": "d07f4761-f6e5-45e0-8182-17dc3ae883e4.jpg"
- },
- {
-  "titolo": "Fancy Some More?",
-  "artista": "PinkPantheress",
-  "copertina": "e30fca64-3f79-49f5-84d3-e6086fb7b80c.jpg"
- },
- {
-  "titolo": "SOS",
-  "artista": "SZA",
-  "copertina": "4e41fd97-eb16-455e-bcc3-8b867b7b84f0.jpg"
  }
 ]

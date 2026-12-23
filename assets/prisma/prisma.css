@@ -30,6 +30,10 @@ html:not(.prism-on) :is(.prism-pista, .prism-palco, .prism-solido, .prism-faccia
     backface-visibility: hidden; -webkit-backface-visibility: hidden;
     outline: none;
 }
+/* il prisma si guarda da dentro: <main> passa per il centro, fra chi guarda e la faccia davanti,
+   e senza questo si prende tutti i clic al posto dei link */
+.prism-on .prism-solido, .prism-on .prism-main { pointer-events: none; }
+.prism-on .prism-faccia--attiva { pointer-events: auto; }
 /* solo la faccia davanti si tocca: le altre girano e basta */
 .prism-on .prism-faccia:not(.prism-faccia--attiva),
 .prism-on .prism-faccia:not(.prism-faccia--attiva) * { pointer-events: none !important; }

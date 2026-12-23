@@ -1186,7 +1186,7 @@ html.sparo-arrivo::after {
 .pagina--caso.orizzontale .nastro-lato .caso-apertura__piede { grid-column: 2; grid-row: 2; align-self: center; }
 .pagina--caso.orizzontale .nastro-lato .caso-apertura__piede.nastro-una { grid-template-columns: repeat(12, 1fr) !important; }
 .pagina--caso.orizzontale .nastro-lato .caso-apertura__intro { grid-column: 1 / -1; max-width: 40rem; }
-.pagina--caso.orizzontale .nastro-lato .caso-scheda { grid-column: 1 / span 8; }
+.pagina--caso.orizzontale .nastro-lato .caso-scheda { grid-column: 1 / span 8; grid-row: auto; }
 .pagina--caso.orizzontale .nastro-lato .caso-link { grid-column: 9 / -1; align-self: start; }
 .pagina--caso.orizzontale .nastro-lato .caso-repo { grid-column: 1 / -1; margin-top: 0; }
 
@@ -1418,7 +1418,7 @@ html.sparo-arrivo::after {
     position: relative;
     min-height: 92vh; min-height: 92svh;
     display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gola); row-gap: 2rem;
-    align-content: end;
+    align-content: end; align-content: safe end;   /* se non ci sta non sale sotto la testata, e nero.js se ne accorge */
     padding: calc(var(--testata) + 3rem) var(--bordo) clamp(2.5rem, calc(var(--u) * 5), 3.04rem);
 }
 .caso-apertura__meta { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-self: start; }
@@ -1430,6 +1430,10 @@ html.sparo-arrivo::after {
     font-variation-settings: "opsz" 144, "SOFT" 50;
     overflow-wrap: anywhere;
 }
+/* con l'interlinea così stretta il riquadro di ogni parola tagliava le code (y, g) e il bordo destro dell'ultima lettera */
+.js .caso-apertura__titolo .parola { padding: .04em .12em .26em; margin: -.04em -.12em -.26em; }
+.js .caso-apertura__titolo .parola > span { transform: translateY(150%); }
+:is([data-progetto="yag"], [data-progetto="piko"], [data-progetto="synk"]) .caso-apertura__titolo { padding-bottom: .12em; }   /* le code non toccano la riga */
 .caso-apertura__piede {
     grid-column: 1 / -1;
     display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gola); row-gap: 2rem;
@@ -1439,10 +1443,10 @@ html.sparo-arrivo::after {
 .caso-scheda { grid-column: 7 / span 6; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem var(--gola); }
 .caso-scheda dt { color: var(--bianco-40); margin-bottom: .2rem; }
 .caso-scheda dd { font-size: .98rem; }
-.caso-link { grid-column: 1 / -1; display: flex; gap: 2rem; flex-wrap: wrap; }
+.caso-link { grid-column: 1 / -1; justify-self: start; display: flex; gap: .7rem; flex-wrap: wrap; }
 .caso-link a { font: 400 .78rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: .9rem 1.3rem; border: 1px solid var(--linea-forte); transition: background .4s, color .4s, border-color .4s; }
 .caso-link a:hover { background: var(--bianco); color: var(--nero); border-color: var(--bianco); }
-.caso-link a:first-child { background: var(--loto); border-color: var(--loto); }
+.caso-link a:first-child { background: var(--loto); border-color: var(--loto); color: var(--nero); }
 .caso-link a:first-child:hover { background: var(--bianco); border-color: var(--bianco); }
 @media (max-width: 900px) {
     .caso-apertura__intro, .caso-scheda { grid-column: 1 / -1; }
@@ -1527,6 +1531,7 @@ html:not(.js) .pk-stop { display: none; }
     min-height: 15rem;
     transition: background .5s;
 }
+@media (max-width: 700px) { .tecnologia { min-height: 0; } }   /* in colonna non serve pareggiare le altezze */
 .tecnologia:hover { background: var(--superficie); }
 .tecnologia h3 { font: 900 expanded calc(1.9rem * .7)/1 var(--sans); letter-spacing: -.03em; }
 .tecnologia p:not(.t-meta) { color: var(--bianco-60); font-size: .95rem; }
@@ -1559,6 +1564,8 @@ html:not(.js) .pk-stop { display: none; }
     font: 900 expanded calc(clamp(3.4rem, calc(var(--u) * 12), 9.88rem) * .7)/.85 var(--sans); letter-spacing: -.035em;
     transition: transform 1s var(--entra), color .4s;
 }
+/* "middleManPS4" è una parola sola e nel nastro usciva dallo schermo */
+@media (min-width: 821px) { [data-progetto="yag"] .prossimo__nome { font-size: min(calc(clamp(3.4rem, calc(var(--u) * 12), 9.88rem) * .7), 7vw); } }
 .prossimo:hover .prossimo__nome { transform: translateX(.08em); font-style: italic; color: var(--loto); }
 
 /* --- Brat Animator: titolo in sans compressa, minuscolo; testo che si anima a tempo. */
@@ -1659,7 +1666,7 @@ html:not(.js) .pk-stop { display: none; }
 }
 
 /* --- Beautify: maiuscole spaziate, griglia degli orari. */
-[data-progetto="beautify"] .caso-apertura__titolo { text-transform: uppercase; letter-spacing: -.02em; font-size: clamp(3.6rem, calc(var(--u) * 13.4), 11.4rem); }
+[data-progetto="beautify"] .caso-apertura__titolo { text-transform: uppercase; letter-spacing: -.02em; font-size: clamp(2.6rem, min(13.4vw, var(--u) * 13.4), 11.4rem); white-space: nowrap; }
 [data-progetto="beautify"] .caso-apertura__titolo em { color: var(--loto); }
 .beautify-logo { display: grid; place-items: center; padding: clamp(3rem, calc(var(--u) * 9), 6.08rem); background: var(--bianco); }
 .beautify-logo img { width: min(22rem, 60%); }
@@ -1725,8 +1732,8 @@ html:not(.js) .pk-stop { display: none; }
 }
 .js .luce.accesa img, .calm .luce img { -webkit-mask-image: none; mask-image: none; filter: none; }
 .luce__barra { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 0 var(--bordo); padding: .9rem 0; }
-.luce__interruttore { display: inline-flex; gap: .7rem; align-items: center; padding: .4rem 0; }
-.luce__interruttore i { position: relative; width: 2.4rem; height: 1.2rem; border: 1px solid var(--bianco-60); border-radius: 1rem; }
+.luce__interruttore { flex: none; white-space: nowrap; display: inline-flex; gap: .7rem; align-items: center; padding: .4rem 0; }
+.luce__interruttore i { flex: none; position: relative; width: 2.4rem; height: 1.2rem; border: 1px solid var(--bianco-60); border-radius: 1rem; }
 .luce__interruttore i::after { content: ""; position: absolute; top: 2px; left: 2px; width: calc(1.2rem - 6px); height: calc(1.2rem - 6px); border-radius: 50%; background: var(--bianco); transition: transform .5s var(--entra), background .3s; }
 .luce__interruttore[aria-pressed="true"] i::after { transform: translateX(1.2rem); background: var(--loto); }
 
@@ -2048,7 +2055,12 @@ html.calm .aperte--tre > .aperta { rotate: none; translate: none; }
     .caso-scheda > div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: .7rem 0; border-top: 1px solid var(--linea-forte); }
     .caso-scheda > div:last-child { border-bottom: 1px solid var(--linea); }
     .caso-scheda dt { margin: 0; }
+    /* a sinistra introduzione, link e linguaggi; a destra la scheda: così l'apertura sta anche su un portatile */
+    .caso-apertura__piede { grid-template-rows: auto auto 1fr; row-gap: 1.5rem; }
     .caso-apertura__intro { grid-column: 1 / span 6; }
+    .caso-scheda { grid-row: 1 / span 3; align-self: start; }
+    .caso-link, .caso-repo { grid-column: 1 / span 7; }
+    .caso-repo { margin-top: 0; }
 }
 
 /* Fuori orario: le console come oggetti appoggiati sul piano di lavoro */
@@ -2215,9 +2227,12 @@ body[data-pagina="contatti"] .colophon__testa,
 body[data-pagina="contatti"] .colophon__corpo { display: none; }
 
 /* Dati dai repository */
-/* tutta la riga della griglia del piede: senza, finiva in una colonna sola su dodici */
-.caso-repo { grid-column: 1 / -1; display: grid; gap: .7rem; margin-top: 1.6rem; max-width: 34rem; }
-.caso-repo .t-meta:first-child { display: flex; justify-content: space-between; gap: 1rem; }
+.caso-repo { display: grid; gap: .7rem; width: 100%; max-width: 34rem; }
+.caso-repo[hidden] { display: none; }   /* senza risposta di GitHub restava un riquadro vuoto */
+@media (max-width: 900px) { .caso-repo { grid-column: 1 / -1; } }
+.caso-repo .t-meta { color: var(--bianco-80); }
+.caso-repo .t-meta:first-child { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; }
+.caso-repo .t-meta:first-child > span { white-space: nowrap; }
 .caso-repo__barra { display: flex; height: 6px; gap: 2px; }
 .caso-repo__barra i { display: block; min-width: 2px; background: color-mix(in srgb, var(--loto) calc(100% - var(--i) * 18%), var(--grafite)); }
 
@@ -2877,6 +2892,7 @@ html.calm .rotta__linea { stroke-dasharray: none !important; stroke-dashoffset: 
 }
 .agenda__blocco:nth-child(3n+2) { background: color-mix(in srgb, var(--bianco) 14%, transparent); }
 .agenda__nota { margin-top: .6rem; }
+.caso-nota { margin-top: 1.2rem; max-width: 44rem; }
 .pagina--caso.orizzontale .nastro-lato .forbici { grid-column: 1; grid-row: 3; }
 html.calm .agenda__blocco { opacity: 1 !important; translate: none !important; }
 /* yag: pacchetti al cancello (canvas decorativo, ferma in calma da script) */
@@ -2888,6 +2904,8 @@ html.calm .agenda__blocco { opacity: 1 !important; translate: none !important; }
 html:not(.calm) .rotta--sotto { opacity: .14; }
 .rotta { transition: opacity .25s; }
 html.calm .rotta { transition: none; }
+/* middleManPS4: una riga sola dove c'è spazio */
+@media (min-width: 821px) { [data-progetto="middleman"] .caso-apertura__titolo { font-size: min(calc(var(--u) * 11.9), 10vw, 10.1rem); white-space: nowrap; } }
 /* middleManPS4: nodi e pacchetti (canvas decorativo, fermo in calma da script) */
 .js .mezzo { height: clamp(8rem, 20vw, 13rem); border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); margin: 1.5rem var(--bordo) 0; }
 .js .mezzo canvas { display: block; width: 100%; height: 100%; }

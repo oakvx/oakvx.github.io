@@ -208,6 +208,16 @@ html.leggero :is(.m-galleggia, [class*="servizi__segno"], [class*="servizi__segn
 
 /* la riga di stato in Contatti: dentro l'inchiostro, scritta più chiara */
 .chi-apertura__stato.pezzo--inchiostro { color: rgb(232 230 225 / .9); }
+/* il punto di partenza e le note dei casi stavano sull'acqua, quasi illeggibili: ora sono pezzi d'inchiostro */
+.caso-capo__lato.pezzo { border-left-color: transparent; padding-left: 0; }
+/* nelle colonne il fondo che sborda in alto finiva in fondo alla colonna prima, come una striscia scura vuota:
+   qui sta dentro il pannello, e il respiro lo dà l'imbottitura */
+.pagina--caso.orizzontale .nastro-colonne .pezzo { --fuori-y: 0px; break-inside: avoid; }
+.pagina--caso.orizzontale .nastro-colonne :is(.passo, .caso-nota, .caso-capo__testo, .caso-capo__lato).pezzo { padding-block: .9rem; }
+.pagina--caso.orizzontale .nastro-colonne .tecnologia { min-height: 0; }
+/* su uno schermo basso la demo di Brat Animator si spezzava, con la barra del tempo nella colonna dopo */
+.pagina--caso.orizzontale .nastro-colonne .lyric__palco { min-height: clamp(12rem, calc(100svh - 28rem), 22.8rem); }
+.con-lago .caso-apertura__piede > .caso-repo { background: rgb(4 13 15 / .92); }
 
 /* le scritte piccole che stanno sull'acqua senza pannello: un ritaglio d'inchiostro sotto */
 .con-lago :is(.chi-apertura, .caso-apertura, .fo-apertura, .crediti-apertura, .vuoto) > .t-meta > span,

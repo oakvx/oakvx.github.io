@@ -15,21 +15,21 @@
     "sha256": "3d0a578f6f5608d061f1896f8cc295e28afa8a82b9435f87313c5d86036f2463"
   },
   "brat-editor.webp": {
-    "source": "https://oakvx.github.io/bratAnimator/",
+    "source": "https://github.com/oakvx/bratAnimator (main, 53aeb23), served locally",
     "repository": "https://github.com/oakvx/bratAnimator",
     "dimensions": [
       1440,
       1000
     ],
-    "capture_date": "2026-10-18",
-    "kind": "real Brat Animator 4.0 UI screenshot",
+    "capture_date": "2026-12-23",
+    "kind": "real Brat Animator editor screenshot",
     "demo_text": [
       "[00:00.00] gabriele lucia",
       "[00:02.00] codice e grafica",
       "[00:04.00] demo portfolio"
     ],
-    "bytes": 39944,
-    "sha256": "e84b2c5b9d18ba129aa9ed567e2112c76ba292f10c28e08cd016705af74c36d3"
+    "bytes": 49780,
+    "sha256": "70357aa875365467e752100315c10de90750f8e3c7f6665e52d9718c6851f3b9"
   },
   "brat-editor-small.webp": {
     "source": "brat-editor.webp",
@@ -38,8 +38,8 @@
       720,
       500
     ],
-    "bytes": 13450,
-    "sha256": "43eebaef0323171ab7734b600085b7a4985d6b620026716b0551b787b2b7559c"
+    "bytes": 19484,
+    "sha256": "3b490563c5ac731c420e12b6b37d8febf09ab902c09cdcde97ca1f68fecb8592"
   },
   "synk-cover-small.webp": {
     "source": "synk-cover.webp",

@@ -132,3 +132,11 @@ test('versione leggera: scatta se la rotazione arranca, non per un singhiozzo', 
     assert.equal(giri(400, 5, k.creaLentezza()), false);
     assert.equal(giri(20, 1 / 25, k.creaLentezza()), true);
 });
+
+test('i contenitori del prisma lasciano passare i clic: <main> sta fra chi guarda e la faccia davanti', () => {
+    const css = leggi('assets/prisma/prisma.css').replace(/\/\*[^]*?\*\//g, '');
+    const regola = (sel, val) => [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].some(([, s, corpo]) =>
+        s.split(',').some(x => x.trim() === sel) && new RegExp(`pointer-events:\\s*${val}\\b`).test(corpo));
+    for (const c of ['.prism-solido', '.prism-main']) assert.ok(regola(`.prism-on ${c}`, 'none'), `${c} si prende i clic`);
+    assert.ok(regola('.prism-on .prism-faccia--attiva', 'auto'), 'la faccia davanti deve potersi toccare');
+});

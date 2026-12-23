@@ -22,9 +22,10 @@ try { ({ chromium } = require('playwright')); } catch {
 const radice = path.resolve(__dirname, '..', '..');
 const USCITE = {
     'cv-it.html': 'gabriele-lucia-cv-it.pdf',
-    'cv-en.html': 'gabriele-lucia-cv-en.pdf',
-    'cv.html': 'gabriele-lucia-cv.pdf' // versione precedente, due pagine: solo se chiesta per nome
+    'cv-en.html': 'gabriele-lucia-cv-en.pdf'
 };
+// Il primo indirizzo del CV, già in giro: resta valido e mostra la versione inglese.
+const INDIRIZZO_VECCHIO = 'gabriele-lucia-cv.pdf';
 const telefono = (process.env.TELEFONO || '').trim();
 const cartella = telefono ? path.join(__dirname, 'privato') : path.join(radice, 'assets', 'cv');
 const scelti = process.argv.slice(2);
@@ -54,6 +55,7 @@ const sorgenti = scelti.length ? scelti : ['cv-it.html', 'cv-en.html'];
         if (sbordo > 0) throw new Error(`${nome}: il testo esce dalla pagina di ${sbordo}px`);
         fs.mkdirSync(path.dirname(uscita), { recursive: true });
         await page.pdf({ path: uscita, format: 'A4', printBackground: true, preferCSSPageSize: true, tagged: true });
+        if (nome === 'cv-en.html' && !telefono) fs.copyFileSync(uscita, path.join(cartella, INDIRIZZO_VECCHIO));
         await page.close();
         console.log('Scritto ' + path.relative(radice, uscita));
     }

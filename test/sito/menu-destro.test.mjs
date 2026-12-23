@@ -53,3 +53,8 @@ test('pagina Contatti: ogni lingua rimanda al suo CV', () => {
     assert.match(pagina('contatti/index.html'), /href="\.\.\/assets\/cv\/gabriele-lucia-cv-it\.pdf"/);
     assert.match(pagina('en/contatti/index.html'), /href="\/assets\/cv\/gabriele-lucia-cv-en\.pdf"/);
 });
+
+test('vecchio indirizzo del CV: stesso file della versione inglese', () => {
+    const pdf = f => fs.readFileSync(new URL('../../assets/cv/' + f, import.meta.url));
+    assert.ok(pdf('gabriele-lucia-cv.pdf').equals(pdf('gabriele-lucia-cv-en.pdf')));
+});

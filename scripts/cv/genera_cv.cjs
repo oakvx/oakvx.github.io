@@ -3,6 +3,7 @@
 //   npx playwright install chromium
 //   node scripts/cv/genera_cv.cjs              italiano e inglese
 //   node scripts/cv/genera_cv.cjs cv-en.html   solo il file indicato
+//   TELEFONO="+39 ..." node scripts/cv/genera_cv.cjs   con il telefono, in scripts/cv/privato/ (fuori da git: il repository è pubblico)
 // Se playwright-core sta altrove: NODE_PATH=<cartella>/node_modules node scripts/cv/genera_cv.cjs
 // Per un Chromium già presente sul disco: CHROMIUM=<percorso di chrome> node scripts/cv/genera_cv.cjs
 
@@ -24,6 +25,8 @@ const USCITE = {
     'cv-en.html': 'gabriele-lucia-cv-en.pdf',
     'cv.html': 'gabriele-lucia-cv.pdf' // versione precedente, due pagine: solo se chiesta per nome
 };
+const telefono = (process.env.TELEFONO || '').trim();
+const cartella = telefono ? path.join(__dirname, 'privato') : path.join(radice, 'assets', 'cv');
 const scelti = process.argv.slice(2);
 const sorgenti = scelti.length ? scelti : ['cv-it.html', 'cv-en.html'];
 
@@ -31,10 +34,18 @@ const sorgenti = scelti.length ? scelti : ['cv-it.html', 'cv-en.html'];
     const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
     for (const nome of sorgenti) {
         if (!USCITE[nome]) throw new Error('Sorgente sconosciuto: ' + nome);
-        const uscita = path.join(radice, 'assets', 'cv', USCITE[nome]);
+        const uscita = path.join(cartella, USCITE[nome]);
         const page = await browser.newPage();
         await page.goto(pathToFileURL(path.join(__dirname, nome)).href, { waitUntil: 'networkidle' });
         await page.evaluate(() => document.fonts.ready);
+        if (telefono) await page.evaluate((numero) => {
+            const a = document.createElement('a');
+            a.href = 'tel:' + numero.replace(/\s/g, '');
+            a.textContent = numero;
+            const voce = document.createElement('li');
+            voce.append(a);
+            document.querySelector('.contatti a[href*="linkedin.com"]').closest('li').after(voce);
+        }, telefono);
         // Il foglio taglia ciò che esce: meglio fermarsi che pubblicare un CV con righe mancanti.
         const sbordo = await page.evaluate(() => {
             const c = document.querySelector('.foglio .corpo');

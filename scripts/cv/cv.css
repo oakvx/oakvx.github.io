@@ -16,7 +16,7 @@ p, h1, h2, h3, ul, dl, dt, dd { margin: 0; padding: 0; }
 ul { list-style: none; }
 a { color: inherit; text-decoration: none; }
 
-.foglio { width: 210mm; height: 297mm; margin: 0 auto; background: #fff; overflow: hidden; display: grid; grid-template-rows: 32mm 1fr; }
+.foglio { width: 210mm; height: 297mm; margin: 0 auto; background: #fff; overflow: hidden; display: grid; grid-template-rows: 35mm 1fr; }
 @media print { html, body { background: #fff; } }
 
 /* Testata: il laghetto della home */
@@ -26,7 +26,7 @@ h1 i { display: inline-block; width: .2em; height: .2em; margin-left: .07em; bac
 .ruolo { margin-top: 1.5mm; font-weight: 600; font-size: 12.5pt; line-height: 1.25; }
 .contatti { display: grid; grid-template-columns: max-content max-content; gap: .4mm 8mm; margin-top: 2mm; font-size: 9pt; line-height: 1.35; }
 
-.corpo { min-height: 0; padding: 5mm 16mm 6.5mm; display: flex; flex-direction: column; justify-content: space-between; }
+.corpo { min-height: 0; padding: 4.5mm 16mm 6mm; display: flex; flex-direction: column; justify-content: space-between; }
 .intro { font-size: 10.2pt; line-height: 1.45; color: var(--china); }
 
 .sezione { border-top: .8pt solid var(--china); padding-top: 2.2mm; }

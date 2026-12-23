@@ -3,3 +3,4 @@ gioco/test/out/
 __pycache__/
 .claude/settings.local.json
 .impeccable/config.local.json
+scripts/cv/privato/

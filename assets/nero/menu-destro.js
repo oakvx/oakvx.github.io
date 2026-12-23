@@ -1,5 +1,5 @@
 /* Menu col tasto destro: cinque comandi utili al posto di quello del browser.
-   posto() e voci() sono puri; avvia() costruisce il menu e ascolta il documento.
+   posto(), voci() e fileCv() sono puri; avvia() costruisce il menu e ascolta il documento.
    Resta il menu del browser su campi di testo, con Maiusc e senza puntatore preciso. */
 (function () {
     'use strict';
@@ -31,6 +31,9 @@
         return lista;
     }
 
+    /* un PDF per lingua; percorso dalla radice perché le pagine inglesi stanno sotto /en/ */
+    const fileCv = lingua => `/assets/cv/gabriele-lucia-cv-${lingua === 'en' ? 'en' : 'it'}.pdf`;
+
     function avvia() {
         if (!matchMedia('(pointer: fine)').matches) return;
         const root = document.documentElement;
@@ -46,7 +49,6 @@
             const b = document.querySelector('[data-cursori-toggle]');
             return b && !b.hidden ? b : null;
         };
-        const radice = () => document.querySelector('.testata__marchio')?.href || location.href;
 
         function chiudi(ripristina = true) {
             if (!menu) return;
@@ -67,7 +69,7 @@
             },
             cv() {
                 const a = document.createElement('a');
-                a.href = new URL('assets/cv/gabriele-lucia-cv.pdf', radice()).href;
+                a.href = fileCv(lingua());
                 a.download = '';
                 document.body.appendChild(a);
                 a.click();
@@ -150,7 +152,7 @@
     }
 
     window.OAKVX = window.OAKVX || {};
-    window.OAKVX.menuDestro = { posto, voci, avvia };
+    window.OAKVX.menuDestro = { posto, voci, fileCv, avvia };
 
     if (typeof document !== 'undefined' && typeof matchMedia === 'function' && document.addEventListener) {
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => avvia());

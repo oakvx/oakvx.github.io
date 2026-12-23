@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { carica } from './carica.mjs';
 
 const { menuDestro } = await carica('assets/nero/menu-destro.js');
@@ -39,4 +40,21 @@ test('voci: animazioni dipende da calmo', () => {
     assert.match(menuDestro.voci('it', true)[4].etichetta, /Riavvia/);
     assert.match(menuDestro.voci('it', false)[4].etichetta, /Ferma/);
     assert.match(menuDestro.voci('en', true)[4].etichetta, /Restart/);
+});
+
+test('fileCv: un PDF per lingua, dalla radice del sito, e il file esiste', () => {
+    assert.equal(menuDestro.fileCv('it'), '/assets/cv/gabriele-lucia-cv-it.pdf');
+    assert.equal(menuDestro.fileCv('en'), '/assets/cv/gabriele-lucia-cv-en.pdf');
+    for (const l of ['it', 'en']) assert.ok(fs.existsSync(new URL('../..' + menuDestro.fileCv(l), import.meta.url)));
+});
+
+test('pagina Contatti: ogni lingua rimanda al suo CV', () => {
+    const pagina = f => fs.readFileSync(new URL('../../' + f, import.meta.url), 'utf8');
+    assert.match(pagina('contatti/index.html'), /href="\.\.\/assets\/cv\/gabriele-lucia-cv-it\.pdf"/);
+    assert.match(pagina('en/contatti/index.html'), /href="\/assets\/cv\/gabriele-lucia-cv-en\.pdf"/);
+});
+
+test('vecchio indirizzo del CV: stesso file della versione inglese', () => {
+    const pdf = f => fs.readFileSync(new URL('../../assets/cv/' + f, import.meta.url));
+    assert.ok(pdf('gabriele-lucia-cv.pdf').equals(pdf('gabriele-lucia-cv-en.pdf')));
 });

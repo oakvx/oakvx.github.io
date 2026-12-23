@@ -1,0 +1,54 @@
+/* Stile condiviso da cv-it.html e cv-en.html. Il PDF si rigenera con: node scripts/cv/genera_cv.cjs
+   I font sono istanze statiche di assets/nero/fonts/archivo.woff2: il file variabile finirebbe nel PDF
+   come Type 3, che diversi lettori ATS estraggono male. In più è tolto il kerning con lo spazio ("HTTP gateway"). */
+@font-face { font-family: "Archivo CV"; src: url('fonts/archivo-regular.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: "Archivo CV"; src: url('fonts/archivo-semibold.woff2') format('woff2'); font-weight: 600; }
+@font-face { font-family: "Archivo CV"; src: url('fonts/archivo-bold.woff2') format('woff2'); font-weight: 700; }
+@font-face { font-family: "Archivo CV Largo"; src: url('fonts/archivo-expanded-black.woff2') format('woff2'); font-weight: 900; }
+
+@page { size: A4; margin: 0; }
+/* Colori del sito: china, carta e i due rosa delle ninfee (quello scuro per il testo su bianco) */
+:root { --china: #0B1A1C; --testo: #26343a; --tenue: #56636a; --carta: #F2EEE4; --loto: #EE6B9B; --loto-carta: #A8325E; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #e8e6e1; }
+body { font: 400 9.3pt/1.35 "Archivo CV", "Helvetica Neue", Arial, sans-serif; font-variant-ligatures: none; color: var(--testo); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+p, h1, h2, h3, ul, dl, dt, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+
+.foglio { width: 210mm; height: 297mm; margin: 0 auto; background: #fff; overflow: hidden; display: grid; grid-template-rows: 35mm 1fr; }
+@media print { html, body { background: #fff; } }
+
+/* Testata: il laghetto della home */
+.testa { padding: 0 16mm; display: flex; flex-direction: column; justify-content: center; background: var(--china) url('laghetto.jpg') center / cover; color: var(--carta); }
+h1 { font: 900 25pt/1 "Archivo CV Largo", "Archivo CV", Arial, sans-serif; letter-spacing: -.035em; }
+h1 i { display: inline-block; width: .2em; height: .2em; margin-left: .07em; background: var(--loto); }
+.ruolo { margin-top: 1.5mm; font-weight: 600; font-size: 12.5pt; line-height: 1.25; }
+.contatti { display: grid; grid-template-columns: max-content max-content; gap: .4mm 8mm; margin-top: 2mm; font-size: 9pt; line-height: 1.35; }
+
+.corpo { min-height: 0; padding: 4.5mm 16mm 6mm; display: flex; flex-direction: column; justify-content: space-between; }
+.intro { font-size: 10.2pt; line-height: 1.45; color: var(--china); }
+
+.sezione { border-top: .8pt solid var(--china); padding-top: 2.2mm; }
+h2 { margin-bottom: 1.6mm; font: 900 10.5pt/1.2 "Archivo CV Largo", "Archivo CV", Arial, sans-serif; color: var(--loto-carta); }
+
+/* Ogni voce: colonna stretta (date o tecnologie) e colonna di testo.
+   Nel codice il titolo viene prima della colonna stretta, così l'estrazione legge ruolo, azienda, date, descrizione. */
+.voce { display: grid; grid-template-columns: 36mm 1fr; column-gap: 3mm; }
+.voce + .voce { margin-top: 1.75mm; }
+.voce h3 { grid-column: 2; grid-row: 1; font-weight: 700; font-size: 9.8pt; line-height: 1.35; color: var(--china); }
+.voce h3 span { font-weight: 400; color: var(--testo); }
+.lato { grid-column: 1; grid-row: 1 / span 2; font-size: 8.6pt; line-height: 1.45; padding-top: .25mm; color: var(--tenue); }
+.voce ul, .voce > p:not(.lato) { grid-column: 2; grid-row: 2; }
+/* Niente position sui punti: Chromium li disegnerebbe per ultimi e nel PDF le descrizioni finirebbero in fondo, lontane dal ruolo. */
+.voce li { padding-left: 3mm; text-indent: -3mm; }
+.voce li::before { content: "•"; display: inline-block; width: 3mm; text-indent: 0; color: var(--loto-carta); }
+.link { color: var(--loto-carta); }
+.progetto { display: flex; justify-content: space-between; align-items: baseline; }
+.progetto b { font-weight: 700; }
+.progetto > span, .voce h3 .link { font-size: 8.8pt; }
+.voce h3 .link { font-weight: 400; color: var(--loto-carta); }
+
+.competenze div { display: grid; grid-template-columns: 36mm 1fr; column-gap: 3mm; }
+.competenze dt { font-weight: 700; font-size: 8.6pt; line-height: 1.5; white-space: nowrap; color: var(--china); }
+.competenze div + div { margin-top: .15mm; }

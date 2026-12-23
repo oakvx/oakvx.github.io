@@ -55,6 +55,10 @@ PAGE_FILES = [
     "magazzino/texas-holdem/index.html",
     "magazzino/wrapped/index.html",
 ]
+# Files, not pages, that exist once per language.
+EN_FILES = {
+    "/assets/cv/gabriele-lucia-cv-it.pdf": "/assets/cv/gabriele-lucia-cv-en.pdf",
+}
 SITEMAP_FILES = [
     "index.html",
     "chi-sono/index.html",
@@ -547,7 +551,7 @@ def translate_document(doc: Element, source_file: str, en: dict[str, str], dyn: 
                 elif path in ROUTE_TO_EN:
                     node.set("href", translated_url(path, query, fragment))
                 else:
-                    node.set("href", italian_href)
+                    node.set("href", root_url(EN_FILES.get(path, path), query, fragment))
         for attr in ("src", "poster", "formaction", "data-avatar-animated", "data-avatar-still", "data-ripiego", "data-anteprima"):
             value = node.get(attr)
             if value:

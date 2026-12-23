@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Gabriele Lucia - Software Engineer - Curriculum</title>
+<link rel="stylesheet" href="cv.css">
+</head>
+<body>
+<main class="foglio">
+    <header class="testa">
+        <h1>Gabriele Lucia<i></i></h1>
+        <p class="ruolo">Software Engineer</p>
+        <ul class="contatti">
+            <li><a href="mailto:gabrielelucia07@gmail.com">gabrielelucia07@gmail.com</a></li>
+            <li><a href="https://www.linkedin.com/in/gabrielelucia">linkedin.com/in/gabrielelucia</a></li>
+            <li><a href="https://github.com/oakvx">github.com/oakvx</a></li>
+            <li>Sassuolo (MO), Italia</li>
+            <li><a href="https://oakvx.github.io/">oakvx.github.io</a></li>
+        </ul>
+    </header>
+
+    <div class="corpo">
+        <p class="intro">Sviluppatore software in TecnoFerrari, dove lavoro su applicazioni industriali in C#, .NET e Blazor, e studente di Ingegneria Informatica a UNIMORE. Mi interessano soprattutto il backend e l’architettura software: nei progetti personali affronto concorrenza, protocolli API e consistenza dei dati.</p>
+
+        <section class="sezione">
+            <h2>Esperienza</h2>
+            <div class="voce">
+                <h3>Software Developer<span>, TecnoFerrari, Fiorano Modenese</span></h3>
+                <p class="lato">dic 2026 – oggi</p>
+                <ul>
+                    <li>Sviluppo di applicazioni software industriali in C#, .NET e Blazor.</li>
+                    <li>Contributo all’architettura modulare del software e all’integrazione con i database.</li>
+                    <li>Implementazione della validazione dei dati e della gestione degli errori.</li>
+                </ul>
+            </div>
+            <div class="voce">
+                <h3>Web Developer, area IT<span>, JEMORE, Modena e Reggio Emilia</span></h3>
+                <p class="lato">nov 2026 – oggi</p>
+                <ul>
+                    <li>Completato il progetto di prova dell’area IT nella junior enterprise studentesca di UNIMORE.</li>
+                </ul>
+            </div>
+            <div class="voce">
+                <h3>Apprendista software e automazione<span>, Format SRL, Sassuolo</span></h3>
+                <p class="lato">ago 2026 – set 2026</p>
+                <ul>
+                    <li>Script T-SQL su Microsoft SQL Server per backup, gestione e archiviazione dei dati.</li>
+                    <li>Supporto alla programmazione PLC e allo sviluppo di software per sistemi industriali.</li>
+                </ul>
+            </div>
+            <div class="voce">
+                <h3 class="progetto"><b>Sviluppatore web freelance<span>, Sassuolo e Scandiano</span></b> <span>Demo: <a class="link" href="https://oakvx.github.io/autoOfficina/">oakvx.github.io/autoOfficina</a></span></h3>
+                <p class="lato">set 2023 – giu 2026</p>
+                <ul>
+                    <li>Circa 10 siti web realizzati per attività locali: officine, centri estetici e utensilerie.</li>
+                    <li>HTML, CSS e JavaScript, a volte TypeScript; curate anche interfacce, pubblicazione e SEO.</li>
+                </ul>
+            </div>
+            <div class="voce">
+                <h3>Supporto IT<span> (Erasmus+), Starbotica, Siviglia</span></h3>
+                <p class="lato">mag 2025 – giu 2025</p>
+                <ul>
+                    <li>Assistenza su sistemi Windows, account Active Directory, reti locali e periferiche, e stesura di documentazione tecnica, lavorando in inglese e spagnolo.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="sezione">
+            <h2>Progetti personali</h2>
+            <div class="voce">
+                <h3 class="progetto"><b>YAG<span>, gateway per API AI (sperimentale)</span></b> <a class="link" href="https://github.com/oakvx/yag">github.com/oakvx/yag</a></h3>
+                <p class="lato">C17, pthreads, libcurl, CMake, React, TypeScript</p>
+                <ul>
+                    <li>Gateway HTTP multithread con routing per modello, autenticazione con chiavi API, coda limitata delle richieste e circuit breaker per i backend che falliscono.</li>
+                    <li>Traduce le chiamate Anthropic Messages e OpenAI Responses in Chat Completions, compresi gli stream SSE, e interrompe la richiesta al backend se il client si disconnette.</li>
+                    <li>Test di integrazione e fuzzing HTTP in CI, anche con AddressSanitizer e UBSan.</li>
+                </ul>
+            </div>
+            <div class="voce">
+                <h3 class="progetto"><b>Synk<span>, prenotazioni per saloni (release candidate)</span></b> <a class="link" href="https://github.com/oakvx/synkris">github.com/oakvx/synkris</a></h3>
+                <p class="lato">Node.js, PostgreSQL, PHP, Docker</p>
+                <ul>
+                    <li>Prenotazioni via WhatsApp; un vincolo di esclusione PostgreSQL impedisce a livello di database la doppia prenotazione dello stesso operatore.</li>
+                    <li>Allinea PostgreSQL e Google Calendar senza una transazione comune, con una transactional outbox (backoff, lease con fencing token) e una saga di compensazione.</li>
+                </ul>
+            </div>
+            <div class="voce">
+                <h3 class="progetto"><b>Piko<span>, agente AI locale per Windows (alpha)</span></b> <a class="link" href="https://github.com/oakvx/piko">github.com/oakvx/piko</a></h3>
+                <p class="lato">Python, FastAPI, SQLite, React, Tauri</p>
+                <ul>
+                    <li>Un modello locale propone un piano, eseguito via UI Automation solo dopo approvazione.</li>
+                    <li>Macchina a stati esplicita; stato della UI confrontato prima e dopo ogni azione di input.</li>
+                </ul>
+            </div>
+            <div class="voce">
+                <h3 class="progetto"><b>Brat Animator<span>, editor di lyric video nel browser</span></b> <a class="link" href="https://github.com/oakvx/bratAnimator">github.com/oakvx/bratAnimator</a></h3>
+                <p class="lato">JavaScript, Canvas, WebCodecs, IndexedDB</p>
+                <ul>
+                    <li>Editor multitraccia lato client, senza framework; anteprima ed export usano lo stesso renderer basato sul tempo. Codifica MP4 con WebCodecs, con ripiego su MediaRecorder.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="sezione">
+            <h2>Formazione</h2>
+            <div class="voce">
+                <h3>Laurea triennale in Ingegneria Informatica<span>, Università di Modena e Reggio Emilia</span></h3>
+                <p class="lato">2026 – oggi</p>
+            </div>
+            <div class="voce">
+                <h3>Diploma in Informatica e Telecomunicazioni<span>, IIS A. Volta, Sassuolo</span></h3>
+                <p class="lato">2021 – 2026</p>
+                <p>Progetto di diploma: <a class="link" href="https://oakvx.github.io/projects/beautify/">Beautify</a>, gestionale multi-salone in PHP e MySQL.</p>
+            </div>
+        </section>
+
+        <section class="sezione">
+            <h2>Competenze</h2>
+            <dl class="competenze">
+                <div><dt>Linguaggi</dt><dd>C#, SQL (T-SQL), JavaScript, TypeScript, PHP, Python, C, HTML, CSS</dd></div>
+                <div><dt>Framework e librerie</dt><dd>.NET, Blazor, Node.js, Express, React, FastAPI, Tauri</dd></div>
+                <div><dt>Database</dt><dd>SQL Server, PostgreSQL, MySQL, SQLite</dd></div>
+                <div><dt>Tool e infrastruttura</dt><dd>Git, GitHub Actions, Docker, CMake, Playwright</dd></div>
+                <div><dt>Lingue</dt><dd>Italiano (madrelingua), inglese (C1), spagnolo (B1), greco (B1), cinese (A2)</dd></div>
+            </dl>
+        </section>
+    </div>
+</main>
+</body>
+</html>

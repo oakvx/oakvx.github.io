@@ -399,7 +399,7 @@ window.OAKVX_EN = {
     'ct.mail': "the quickest way",
     'ct.status': "Full stack developer at TecnoFerrari in Fiorano Modenese",
     'ct.cv': 'CV',
-    'ct.cvNote': 'PDF · IT + EN',
+    'ct.cvNote': 'PDF · English',
     'ct.gh': "the code",
     'ct.helpTitle': "Three lines <em>are enough.</em>",
     'ct.h1': "What it is",

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gabriele Lucia - Software Engineer - CV</title>
+<link rel="stylesheet" href="cv.css">
+</head>
+<body>
+<main class="foglio">
+    <header class="testa">
+        <h1>Gabriele Lucia<i></i></h1>
+        <p class="ruolo">Software Engineer</p>
+        <ul class="contatti">
+            <li><a href="mailto:gabrielelucia07@gmail.com">gabrielelucia07@gmail.com</a></li>
+            <li><a href="https://www.linkedin.com/in/gabrielelucia">linkedin.com/in/gabrielelucia</a></li>
+            <li><a href="https://github.com/oakvx">github.com/oakvx</a></li>
+            <li>Sassuolo (Modena), Italy</li>
+            <li><a href="https://oakvx.github.io/en/">oakvx.github.io</a></li>
+        </ul>
+    </header>
+
+    <div class="corpo">
+        <p class="intro">Software developer at TecnoFerrari, working on industrial applications in C#, .NET and Blazor, while studying Computer Engineering at the University of Modena and Reggio Emilia. Mainly interested in backend development and software architecture; personal projects on concurrency, API protocols and data consistency.</p>
+
+        <section class="sezione">
+            <h2>Experience</h2>
+            <div class="voce">
+                <h3>Software Developer<span>, TecnoFerrari, Fiorano Modenese</span></h3>
+                <p class="lato">Dec 2026 – Present</p>
+                <ul>
+                    <li>Developing industrial software applications using C#, .NET and Blazor.</li>
+                    <li>Contributing to modular software architecture and database integration.</li>
+                    <li>Implementing data validation and error handling.</li>
+                </ul>
+            </div>
+            <div class="voce">
+                <h3>Web Developer, IT Area<span>, JEMORE, Modena and Reggio Emilia</span></h3>
+                <p class="lato">Nov 2026 – Present</p>
+                <ul>
+                    <li>Completed the IT area’s trial project in the university’s student-run junior enterprise.</li>
+                </ul>
+            </div>
+            <div class="voce">
+                <h3>Software and Automation Apprentice<span>, Format SRL, Sassuolo</span></h3>
+                <p class="lato">Aug 2026 – Sep 2026</p>
+                <ul>
+                    <li>Wrote T-SQL scripts on Microsoft SQL Server for data backup, management and archiving.</li>
+                    <li>Supported PLC programming and software development for industrial systems.</li>
+                </ul>
+            </div>
+            <div class="voce">
+                <h3 class="progetto"><b>Freelance Web Developer<span>, Sassuolo and Scandiano</span></b> <span>Demo: <a class="link" href="https://oakvx.github.io/autoOfficina/">oakvx.github.io/autoOfficina</a></span></h3>
+                <p class="lato">Sep 2023 – Jun 2026</p>
+                <ul>
+                    <li>Built about 10 websites for local businesses: car repair shops, beauty salons and tool shops.</li>
+                    <li>Used HTML, CSS, JavaScript and some TypeScript; handled design, deployment and SEO.</li>
+                </ul>
+            </div>
+            <div class="voce">
+                <h3>IT Support<span> (Erasmus+), Starbotica, Seville</span></h3>
+                <p class="lato">May 2025 – Jun 2025</p>
+                <ul>
+                    <li>Supported Windows systems, Active Directory accounts, local networks and peripherals, and wrote technical documentation, working in English and Spanish.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="sezione">
+            <h2>Personal Projects</h2>
+            <div class="voce">
+                <h3 class="progetto"><b>YAG<span>, AI API gateway (experimental)</span></b> <a class="link" href="https://github.com/oakvx/yag">github.com/oakvx/yag</a></h3>
+                <p class="lato">C17, pthreads, libcurl, CMake, React, TypeScript</p>
+                <ul>
+                    <li>Multithreaded HTTP gateway with per-model routing, API key authentication, a bounded request queue and a circuit breaker for failing backends.</li>
+                    <li>Translates Anthropic Messages and OpenAI Responses calls to Chat Completions, including live SSE streams, and aborts the upstream transfer when a client disconnects.</li>
+                    <li>Integration and HTTP fuzz tests run in CI, also under AddressSanitizer and UBSan.</li>
+                </ul>
+            </div>
+            <div class="voce">
+                <h3 class="progetto"><b>Synk<span>, booking system for salons (release candidate)</span></b> <a class="link" href="https://github.com/oakvx/synkris">github.com/oakvx/synkris</a></h3>
+                <p class="lato">Node.js, PostgreSQL, PHP, Docker</p>
+                <ul>
+                    <li>Takes bookings over WhatsApp; a PostgreSQL exclusion constraint prevents double-booking a staff member at database level, whichever component writes the appointment.</li>
+                    <li>Keeps PostgreSQL and Google Calendar in step without a shared transaction, using a transactional outbox (backoff, leases with fencing tokens) and a compensating saga.</li>
+                </ul>
+            </div>
+            <div class="voce">
+                <h3 class="progetto"><b>Piko<span>, local AI agent for Windows (alpha)</span></b> <a class="link" href="https://github.com/oakvx/piko">github.com/oakvx/piko</a></h3>
+                <p class="lato">Python, FastAPI, SQLite, React, Tauri</p>
+                <ul>
+                    <li>A local model proposes a structured plan, run via Windows UI Automation only after approval.</li>
+                    <li>Explicit session state machine, with UI state compared before and after each input action.</li>
+                </ul>
+            </div>
+            <div class="voce">
+                <h3 class="progetto"><b>Brat Animator<span>, lyric video editor in the browser</span></b> <a class="link" href="https://github.com/oakvx/bratAnimator">github.com/oakvx/bratAnimator</a></h3>
+                <p class="lato">JavaScript, Canvas, WebCodecs, IndexedDB</p>
+                <ul>
+                    <li>Client-side multitrack editor, no frameworks; preview and export share one renderer driven by media time. MP4 encoding uses WebCodecs, with MediaRecorder as a fallback.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="sezione">
+            <h2>Education</h2>
+            <div class="voce">
+                <h3>Bachelor’s Degree in Computer Engineering<span>, University of Modena and Reggio Emilia</span></h3>
+                <p class="lato">2026 – Present</p>
+            </div>
+            <div class="voce">
+                <h3>High School Diploma, Computer Science and Telecommunications<span>, IIS A. Volta</span></h3>
+                <p class="lato">2021 – 2026</p>
+                <p>Final project: <a class="link" href="https://oakvx.github.io/en/projects/beautify/">Beautify</a>, multi-salon management software in PHP and MySQL.</p>
+            </div>
+        </section>
+
+        <section class="sezione">
+            <h2>Skills</h2>
+            <dl class="competenze">
+                <div><dt>Programming Languages</dt><dd>C#, SQL (T-SQL), JavaScript, TypeScript, PHP, Python, C, HTML, CSS</dd></div>
+                <div><dt>Frameworks &amp; Libraries</dt><dd>.NET, Blazor, Node.js, Express, React, FastAPI, Tauri</dd></div>
+                <div><dt>Databases</dt><dd>SQL Server, PostgreSQL, MySQL, SQLite</dd></div>
+                <div><dt>Tools &amp; Infrastructure</dt><dd>Git, GitHub Actions, Docker, CMake, Playwright</dd></div>
+                <div><dt>Spoken Languages</dt><dd>Italian (native), English (C1), Spanish (B1), Greek (B1), Chinese (A2)</dd></div>
+            </dl>
+        </section>
+    </div>
+</main>
+</body>
+</html>

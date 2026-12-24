@@ -1,5 +1,15 @@
 [
  {
+  "titolo": "DeBÍ TiRAR MáS FOToS",
+  "artista": "Bad Bunny",
+  "copertina": "c9e6b642-a6d9-4b22-8ec1-16c47b6143fc.jpg"
+ },
+ {
+  "titolo": "El Dorado",
+  "artista": "Shakira",
+  "copertina": "86078d9c-f6d7-47f4-809f-13b862e24e7f.jpg"
+ },
+ {
   "titolo": "El Taxi (Video Version)",
   "artista": "Osmani Garcia \"La Voz\", DJ Unic",
   "copertina": null
@@ -108,15 +118,5 @@
   "titolo": "Beatopia",
   "artista": "beabadoobee",
   "copertina": "709f3312-c7fc-4798-acde-9144d9460c09.jpg"
- },
- {
-  "titolo": "JUMP",
-  "artista": "BLACKPINK",
-  "copertina": "a51a2790-d9d8-4a74-a665-212ff6ca648e.jpg"
- },
- {
-  "titolo": "Good Girl Gone Bad: Reloaded",
-  "artista": "Rihanna",
-  "copertina": "0bbca21e-43f6-4da7-8f3c-cebaea81da31.jpg"
  }
 ]

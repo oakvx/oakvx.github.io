@@ -1,5 +1,45 @@
 [
  {
+  "titolo": "El Taxi (Video Version)",
+  "artista": "Osmani Garcia \"La Voz\", DJ Unic",
+  "copertina": null
+ },
+ {
+  "titolo": "Delincuente",
+  "artista": "Tokischa, Anuel AA, Ñengo Flow",
+  "copertina": "0d961913-2043-4764-8471-1843963816e2.jpg"
+ },
+ {
+  "titolo": "Submarine",
+  "artista": "The Marías",
+  "copertina": "15e32d00-a602-4513-b46f-37c940270636.jpg"
+ },
+ {
+  "titolo": "Teleiosame",
+  "artista": "Marseaux, Solmeister, Brando",
+  "copertina": null
+ },
+ {
+  "titolo": "MI AMI MI ODI",
+  "artista": "Elodie",
+  "copertina": "d07f4761-f6e5-45e0-8182-17dc3ae883e4.jpg"
+ },
+ {
+  "titolo": "Fancy That",
+  "artista": "PinkPantheress",
+  "copertina": "71bc1cc0-0a54-4426-a30f-8cbc548eda3b.jpg"
+ },
+ {
+  "titolo": "Vente Pa' Ca (feat. Maluma)",
+  "artista": "Ricky Martin",
+  "copertina": "9205abbc-caec-4e94-bcf4-e8faa219bd81.jpg"
+ },
+ {
+  "titolo": "Downtown",
+  "artista": "Anitta, J Balvin",
+  "copertina": "efc69eeb-4f22-4e68-ae6f-f6e9f7447ceb.jpg"
+ },
+ {
   "titolo": "RELAX",
   "artista": "Calcutta",
   "copertina": "935e496b-debd-4825-bde1-f86893de319c.jpg"
@@ -70,11 +110,6 @@
   "copertina": "709f3312-c7fc-4798-acde-9144d9460c09.jpg"
  },
  {
-  "titolo": "Submarine",
-  "artista": "The Marías",
-  "copertina": "15e32d00-a602-4513-b46f-37c940270636.jpg"
- },
- {
   "titolo": "JUMP",
   "artista": "BLACKPINK",
   "copertina": "a51a2790-d9d8-4a74-a665-212ff6ca648e.jpg"
@@ -83,40 +118,5 @@
   "titolo": "Good Girl Gone Bad: Reloaded",
   "artista": "Rihanna",
   "copertina": "0bbca21e-43f6-4da7-8f3c-cebaea81da31.jpg"
- },
- {
-  "titolo": "Reggae Gold 2008",
-  "artista": "Reggae Gold",
-  "copertina": null
- },
- {
-  "titolo": "Loud",
-  "artista": "Rihanna",
-  "copertina": "7d3ebe0a-94a1-45a2-89f3-dc008837b338.jpg"
- },
- {
-  "titolo": "BRAT",
-  "artista": "Charli xcx",
-  "copertina": "ab55ac76-eee5-4f89-ac14-7bb9aa837bc8.jpg"
- },
- {
-  "titolo": "#willpower",
-  "artista": "will.i.am",
-  "copertina": "3df59ec7-6574-4ffa-9d96-2fad3be976d0.jpg"
- },
- {
-  "titolo": "Y Que Fue?",
-  "artista": "Don Miguelo",
-  "copertina": "8fc1f202-bcf9-47b0-91ba-8750c75af43d.jpg"
- },
- {
-  "titolo": "Heaven or Las Vegas",
-  "artista": "Cocteau Twins",
-  "copertina": "8d8bd2c6-f879-48a2-b632-fcce973df5f6.jpg"
- },
- {
-  "titolo": "Lose Control",
-  "artista": "Teddy Swims",
-  "copertina": "e68b78ac-a203-4e18-a0b3-12a5596886e1.jpg"
  }
 ]

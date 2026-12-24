@@ -1,5 +1,10 @@
 [
  {
+  "titolo": "RELAX",
+  "artista": "Calcutta",
+  "copertina": "935e496b-debd-4825-bde1-f86893de319c.jpg"
+ },
+ {
   "titolo": "Un Verano Sin Ti",
   "artista": "Bad Bunny",
   "copertina": "aded3f90-b758-451a-aad7-711d5985b05f.jpg"
@@ -113,10 +118,5 @@
   "titolo": "Lose Control",
   "artista": "Teddy Swims",
   "copertina": "e68b78ac-a203-4e18-a0b3-12a5596886e1.jpg"
- },
- {
-  "titolo": "Black Panther The Album Music From And Inspired By",
-  "artista": "Kendrick Lamar, SZA",
-  "copertina": null
  }
 ]

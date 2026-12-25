@@ -1,5 +1,15 @@
 [
  {
+  "titolo": "Odisea",
+  "artista": "Ozuna",
+  "copertina": "7e4e2d91-ea71-4ec2-8924-6ead1a9aa9a9.jpg"
+ },
+ {
+  "titolo": "Le Roi Est Mort, Vive Le Roi!",
+  "artista": "Enigma",
+  "copertina": "8dadf404-5cc3-4bec-8d9a-ddc9dccbfecf.jpg"
+ },
+ {
   "titolo": "Vente Pa' Ca (feat. Maluma)",
   "artista": "Ricky Martin",
   "copertina": "9205abbc-caec-4e94-bcf4-e8faa219bd81.jpg"
@@ -108,15 +118,5 @@
   "titolo": "Dimmi cosa succede sulla terra (Remastered Version)",
   "artista": "Pino Daniele",
   "copertina": "41ee00cf-83e8-4981-8757-f4cc63d3c693.jpg"
- },
- {
-  "titolo": "The Art of Loving",
-  "artista": "Olivia Dean",
-  "copertina": "42a30aa1-ba82-4177-ae5e-9c7b93f035f2.jpg"
- },
- {
-  "titolo": "Beatopia",
-  "artista": "beabadoobee",
-  "copertina": "709f3312-c7fc-4798-acde-9144d9460c09.jpg"
  }
 ]

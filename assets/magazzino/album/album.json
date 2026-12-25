@@ -1,5 +1,15 @@
 [
  {
+  "titolo": "El Efecto",
+  "artista": "Rauw Alejandro, Chencho Corleone",
+  "copertina": "d381019c-4b8e-4ac2-a7c0-5b1d9279539d.jpg"
+ },
+ {
+  "titolo": "Dimmi cosa succede sulla terra (Remastered Version)",
+  "artista": "Pino Daniele",
+  "copertina": "8d2e538b-ddb8-406a-9fa6-d84e7df417f5.jpg"
+ },
+ {
   "titolo": "Odisea",
   "artista": "Ozuna",
   "copertina": "7e4e2d91-ea71-4ec2-8924-6ead1a9aa9a9.jpg"
@@ -108,15 +118,5 @@
   "titolo": "A Matter of Time: The Final Hour",
   "artista": "Laufey",
   "copertina": "e96cda5b-8d20-4e59-830a-b08c1dbf909e.jpg"
- },
- {
-  "titolo": "back to the basics",
-  "artista": "ceZk",
-  "copertina": null
- },
- {
-  "titolo": "Dimmi cosa succede sulla terra (Remastered Version)",
-  "artista": "Pino Daniele",
-  "copertina": "41ee00cf-83e8-4981-8757-f4cc63d3c693.jpg"
  }
 ]

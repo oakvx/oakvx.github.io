@@ -1,5 +1,30 @@
 [
  {
+  "titolo": "Currents",
+  "artista": "Tame Impala",
+  "copertina": "8e7746ca-7832-41b2-a731-de5b0010f37d.jpg"
+ },
+ {
+  "titolo": "Massive Luxury Overdose (Swedish Version)",
+  "artista": "Army Of Lovers",
+  "copertina": "8a901dee-a9ec-4ca9-9ea1-666004db0fc2.jpg"
+ },
+ {
+  "titolo": "Views",
+  "artista": "Drake",
+  "copertina": "c0b81c58-6fcf-44b0-ac90-f32bbfbd3ce5.jpg"
+ },
+ {
+  "titolo": "Con Altura",
+  "artista": "ROSALÍA, J Balvin",
+  "copertina": "d5d25908-c5b9-4718-af6a-2e4990b4f432.jpg"
+ },
+ {
+  "titolo": "Show Me Love",
+  "artista": "Robin S",
+  "copertina": "e4a48b30-d3f2-3968-8f2b-79f939afea14.jpg"
+ },
+ {
   "titolo": "El Efecto",
   "artista": "Rauw Alejandro, Chencho Corleone",
   "copertina": "d381019c-4b8e-4ac2-a7c0-5b1d9279539d.jpg"
@@ -80,11 +105,6 @@
   "copertina": "aded3f90-b758-451a-aad7-711d5985b05f.jpg"
  },
  {
-  "titolo": "Show Me Love",
-  "artista": "Robin S",
-  "copertina": "e4a48b30-d3f2-3968-8f2b-79f939afea14.jpg"
- },
- {
   "titolo": "Wounded Rhymes (Bonus Version)",
   "artista": "Lykke Li",
   "copertina": "2e66c8f3-401e-4318-9d34-88fe4222a071.jpg"
@@ -98,25 +118,5 @@
   "titolo": "Jane!",
   "artista": "The Long Faces",
   "copertina": "1610973c-e6b3-4e0b-808f-586e7aaa0d83.jpg"
- },
- {
-  "titolo": "The Slow Rush B-Sides & Remixes",
-  "artista": "Tame Impala",
-  "copertina": "4ba6d115-4f7a-4023-ae4a-577d4135c246.jpg"
- },
- {
-  "titolo": "Mr. Morale & The Big Steppers",
-  "artista": "Kendrick Lamar",
-  "copertina": "d5659d9d-b3f1-4d86-9216-5846f1df9471.jpg"
- },
- {
-  "titolo": "Love Me Not / Love Is Blind",
-  "artista": "Ravyn Lenae",
-  "copertina": "d0bd6047-15cf-4a6d-a015-8cf68cef285d.jpg"
- },
- {
-  "titolo": "A Matter of Time: The Final Hour",
-  "artista": "Laufey",
-  "copertina": "e96cda5b-8d20-4e59-830a-b08c1dbf909e.jpg"
  }
 ]

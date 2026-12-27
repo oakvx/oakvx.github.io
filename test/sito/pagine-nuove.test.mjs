@@ -8,7 +8,7 @@ const radice = new URL('../../', import.meta.url);
 const leggi = f => fs.readFileSync(new URL(f, radice), 'utf8');
 // le ha scritte genera_sito.py quelle che hanno il laghetto dietro
 const pagine = ['', ...fs.readdirSync(radice, { recursive: true }).filter(f => /^(?!en\/|test\/|node_modules\/|scripts\/|docs\/).*\/index\.html$/.test(f))]
-    .map(f => f || 'index.html').filter(f => leggi(f).includes('data-acqua-strato')).sort();
+    .map(f => f || 'index.html').concat('404.html').filter(f => leggi(f).includes('data-acqua-strato')).sort();
 const tutte = pagine.flatMap(f => [f, 'en/' + f]);
 const testo = h => h.replace(/<head>[^]*?<\/head>/, '').replace(/<(script|style|svg)[^]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ');
 
@@ -25,7 +25,7 @@ for (const f of tutte) {
     });
     test(`${f}: gli indirizzi sono assoluti`, () => {
         for (const [, u] of h.matchAll(/\s(?:href|src)="([^"]*)"/g)) assert.match(u, /^(\/|#|https:|mailto:)/, u);
-        for (const [, u] of h.matchAll(/url\(([^)]+)\)/g)) { assert.match(u, /^\//, u); assert.ok(fs.existsSync(new URL('.' + u, radice)), u); }
+        for (const [, u] of h.matchAll(/url\((?!#)([^)]+)\)/g)) { assert.match(u, /^\//, u); assert.ok(fs.existsSync(new URL('.' + u, radice)), u); }
     });
     test(`${f}: niente Sassuolo e niente lineette lunghe`, () => {
         assert.doesNotMatch(h, /Sassuolo/i);
@@ -67,7 +67,8 @@ test('ogni progetto ha la sua porta, il suo ancoraggio e la sua prova', () => {
 });
 
 /* ---------------------------------------------------------------- i casi studio */
-const CASI = { yag: 'synk', synk: 'piko', piko: 'brat-animator', 'brat-animator': 'yag' };
+const CASI = { yag: 'synk', synk: 'piko', piko: 'brat-animator', 'brat-animator': 'yag', beautify: 'autoofficina', autoofficina: 'middleman', middleman: null };
+const MINORI = ['beautify', 'autoofficina', 'middleman'];
 for (const [caso, dopo] of Object.entries(CASI)) {
     for (const lingua of ['', 'en/']) {
         const h = leggi(`${lingua}projects/${caso}/index.html`), t = testo(h);
@@ -75,8 +76,10 @@ for (const [caso, dopo] of Object.entries(CASI)) {
             const titoli = [...h.matchAll(/<h2[^>]* id="t-(\w+)"/g)].map(m => m[1]);
             assert.deepEqual(titoli, ['problema', 'scelta', 'prova', 'manca']);
             for (const id of titoli) assert.ok(h.includes(`aria-labelledby="t-${id}"`), id);
-            assert.match(h, new RegExp(`data-porta="[^"]+" href="/${lingua}projects/${dopo}/"`));
-            assert.match(h, new RegExp(`data-torna[^>]*href="/${lingua}#|href="/${lingua}#\\w+"[^>]*data-torna`));
+            assert.match(h, new RegExp(`data-porta="[^"]+" href="/${lingua}${dopo ? `projects/${dopo}` : 'lavori'}/"`));
+            // si torna da dove si è partiti: la Home per i quattro grandi, l'archivio per gli altri
+            const su = MINORI.includes(caso) ? `/${lingua}lavori/(?:#\\w+)?` : `/${lingua}#\\w+`;
+            assert.match(h, new RegExp(`data-torna[^>]*href="${su}"|href="${su}"[^>]*data-torna`));
         });
         test(`${lingua}${caso}: le schermate esistono, hanno misure vere e una descrizione`, () => {
             const foto = [...h.matchAll(/<img [^>]*>/g)].map(m => m[0]);
@@ -85,6 +88,8 @@ for (const [caso, dopo] of Object.entries(CASI)) {
                 const [, src] = i.match(/src="([^"]+)"/);
                 assert.ok(fs.existsSync(new URL('.' + src, radice)), src);
                 assert.match(i, /width="\d+"/); assert.match(i, /height="\d+"/);
+                // la stessa schermata di notte sta sopra quella di giorno: la racconta la prima
+                if (/aria-hidden="true"/.test(i)) { assert.match(i, /alt=""/); continue; }
                 assert.ok(i.match(/alt="([^"]*)"/)[1].length > 20, src);
             }
         });
@@ -115,7 +120,7 @@ test('synk: undici boe rosa e otto gialle', () => {
 
 test('ogni frase delle pagine nuove ha il suo inglese, e nessuna traduzione è orfana', () => {
     const en = JSON.parse(leggi('scripts/pagine/sito/inglese.json'));
-    const usate = new Set(pagine.flatMap(f => [...leggi(f).matchAll(/data-i18n(?:-html|-aria|-alt)?="([\w.]+)"/g)].map(m => m[1])));
+    const usate = new Set(pagine.flatMap(f => [...leggi(f).matchAll(/data-i18n(?:-html|-aria|-alt)?="([\w.-]+)"/g)].map(m => m[1])));
     assert.deepEqual([...usate].filter(k => !(k in en)), [], 'senza inglese');
     assert.deepEqual(Object.keys(en).filter(k => !usate.has(k)), [], 'mai usate');
 });

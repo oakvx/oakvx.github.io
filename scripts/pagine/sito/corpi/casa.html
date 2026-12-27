@@ -147,6 +147,12 @@
     <h2 class="nome" id="t-contatti" data-lettere data-i18n-html="casa.scrivi">Scrivimi<em>.</em></h2>
     <div class="contatti__sotto">
         <p data-i18n="casa.scrivi2">Per un progetto, una domanda, o per dirmi che il sito non ti piace. Rispondo. Non subito, ma rispondo.</p>
+        <form class="biglietto" action="mailto:gabrielelucia07@gmail.com" method="get" enctype="text/plain">
+            <input type="hidden" name="subject" value="Ciao dal tuo portfolio">
+            <label for="messaggio" data-i18n-html="casa.righe"><b>Bastano tre righe:</b> cos’è, perché, quando.</label>
+            <textarea id="messaggio" name="body" rows="3" required></textarea>
+            <div><button class="tasto" type="submit"><span data-i18n="casa.invia">Invia</span><i class="aereo" data-aereo aria-hidden="true"></i></button><small data-i18n="casa.lingue">Parte come email. In italiano, inglese, spagnolo, greco o cinese: rispondo nella stessa lingua.</small></div>
+        </form>
         <div class="tasti">
             <a class="tasto tasto--loto" href="mailto:gabrielelucia07@gmail.com" data-copia="gabrielelucia07@gmail.com"><span data-copia-testo data-i18n="casa.email">Scrivi un’email</span></a>
             <a class="tasto" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub</a>

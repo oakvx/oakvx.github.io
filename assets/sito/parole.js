@@ -30,6 +30,20 @@ export const PAROLE = {
         brat: { pausa: 'Pausa', riproduci: 'Riproduci',
             errori: 'Il primo messaggio è quello vero dell’app. Gli altri due dovrebbe averli.', nessuno: 'Nessun altro errore. Per ora.'
         },
+        beautify: {
+            taglio: 'Taglio', colore: 'Colore', piega: 'Piega', tuo: 'Tu', libero: 'libero', pieno: 'già pieno', corto: 'il servizio non ci sta',
+            liberi: '{n} orari liberi per {durata} minuti.', uno: 'Un orario solo per {durata} minuti. Ci penserei poco.', nessuno: 'Nessun orario libero. O si assume, o si aspetta domani.',
+            preso: 'Presa la corsia {corsia}, {ora}. Tocca di nuovo per liberarla.', nonsta: '{durata} minuti dalle {ora} non ci stanno: si chiude prima.',
+            pieni: 'Alle {ora} sono già occupati tutti e {persone}.', solo: 'Alle {ora} l’unica persona che c’è ha già le mani occupate.'
+        },
+        spinotto: { spegni: 'Spegni la luce', accendi: 'Accendi la luce', torno: 'Torno subito', mai: 'Mai aperto' },
+        middle: {
+            v1: 'Non resta su. Sulla console vera l’osservatore non l’ho ancora provato.', v2: 'Non resta su. Ed è la candidata migliore a far saltare tutto.',
+            v3: 'Non resta su. Il server, su questo, non si è mai espresso.', rifiutato: 'rifiutato'
+        },
+        vedo: { scuro: 'scuro', chiaro: 'chiaro' },
+        memoria: { niente: 'Niente, per ora' },
+        repo: { push: 'ultimo push {quando}' },
         chi: {
             bandiera: 'La bandierina si può cliccare. A tuo rischio.', gira: 'Il blocco «ferma tutto» non l’ho mai messo.', pausa: 'Pausa. Cinque minuti, non di più.',
             ricomincia: 'e ricomincia', giro: 'giro {n}', voce: 'Scegli un logo e ti dico a cosa mi serve.'
@@ -75,6 +89,20 @@ export const PAROLE = {
         brat: { pausa: 'Pause', riproduci: 'Play',
             errori: 'The first message is the app’s real one, translated. It ought to have the other two.', nessuno: 'No more errors. For now.'
         },
+        beautify: {
+            taglio: 'Cut', colore: 'Colour', piega: 'Blow-dry', tuo: 'You', libero: 'free', pieno: 'already full', corto: 'the service does not fit',
+            liberi: '{n} free times for {durata} minutes.', uno: 'Just one time left for {durata} minutes. I wouldn’t think too long.', nessuno: 'No free times. Either hire someone or wait for tomorrow.',
+            preso: 'Lane {corsia} is yours at {ora}. Tap again to give it up.', nonsta: '{durata} minutes from {ora} don’t fit: closing time comes first.',
+            pieni: 'At {ora} all {persone} of them are already busy.', solo: 'At {ora} the only person there already has their hands full.'
+        },
+        spinotto: { spegni: 'Turn the light off', accendi: 'Turn the light on', torno: 'Back in five', mai: 'Never opened' },
+        middle: {
+            v1: 'It won’t stay on. I haven’t tried the observer on the real console yet.', v2: 'It won’t stay on. It’s also the best candidate to sink the whole thing.',
+            v3: 'It won’t stay on. The server has never commented on this.', rifiutato: 'refused'
+        },
+        vedo: { scuro: 'dark', chiaro: 'light' },
+        memoria: { niente: 'Nothing, for now' },
+        repo: { push: 'last push {quando}' },
         chi: {
             bandiera: 'You can click the green flag. At your own risk.', gira: 'I never added a “stop everything” block.', pausa: 'Break. Five minutes, no more.',
             ricomincia: 'and start again', giro: 'lap {n}', voce: 'Pick a logo and I’ll tell you what I use it for.'

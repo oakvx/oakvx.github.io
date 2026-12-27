@@ -50,17 +50,10 @@ test('ogni pagina carica calcoli e modulo, anche in en/ (percorsi assoluti o esi
         assert.match(h, /type="module" src="[^"]*nero\/cursori\.js"/, f);
         assert.match(h, /data-cursori-toggle/, f);
     }
-    // le pagine dei giochi non scaricano il modulo (e 404 e contatti sì)
+    // le pagine dei giochi non scaricano il modulo (la 404 sì)
     assert.doesNotMatch(leggi('magazzino/scopa/index.html'), /nero\/cursori\.js/);
     assert.match(leggi('404.html'), /nero\/cursori\.js/);
     assert.ok(fs.existsSync(new URL('../../assets/vendor/supabase/supabase.js', import.meta.url)));
-});
-
-test('privacy: sezione cursori in IT e EN, e #vedo intatto', () => {
-    assert.match(leggi('privacy/index.html'), /id="cursori"/);
-    assert.match(leggi('en/privacy/index.html'), /id="cursori"/);
-    assert.match(leggi('assets/nero/i18n-en.js'), /'pv\.cur2'/);
-    assert.match(leggi('privacy/index.html'), /Questo riquadro non invia e non salva niente\./);
 });
 
 const C = cursoriCalcoli;

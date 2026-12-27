@@ -97,7 +97,7 @@ def audit_page(relative: str, language: str, route: str, check_seo: bool = False
         if "?lang=en" in canonicals[0]:
             raise AssertionError(f"{relative}: canonical should not use the client-side language query")
         alternates = {(a.get("hreflang") or "").lower(): a.get("href", "") for a in parser.attrs.get("link", []) if "alternate" in (a.get("rel") or "").lower().split()}
-        if alternates.get("en") != canonicals[0] and not relative.endswith("fuori-orario/classic/index.html"):
+        if alternates.get("en") != canonicals[0]:
             raise AssertionError(f"{relative}: English hreflang must match the canonical URL")
         if not alternates.get("it", "").startswith(ORIGIN + "/"):
             raise AssertionError(f"{relative}: missing Italian hreflang alternate")
@@ -142,12 +142,12 @@ def audit_page(relative: str, language: str, route: str, check_seo: bool = False
 
 ENTRY_PAGES = (
     "index.html", "404.html", "chi-sono/index.html", "crediti/index.html", "privacy/index.html", "com-era/index.html",
-    "fuori-orario/index.html", "fuori-orario/classic/index.html",
+    "fuori-orario/index.html",
     "projects/autoofficina/index.html", "projects/beautify/index.html",
     "projects/brat-animator/index.html", "projects/synk/index.html",
-    "metodo/index.html", "lavori/index.html", "projects/piko/index.html",
+    "lavori/index.html", "projects/piko/index.html",
     "projects/yag/index.html", "projects/middleman/index.html",
-    "servizi/index.html", "sicurezza/index.html", "stile/index.html", "contatti/index.html",
+    "sicurezza/index.html", "stile/index.html",
     "magazzino/index.html", "magazzino/blackjack/index.html",
     "magazzino/briscola/index.html",
     "magazzino/scopa/index.html",

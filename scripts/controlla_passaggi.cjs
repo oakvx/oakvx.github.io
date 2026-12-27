@@ -5,7 +5,7 @@
  *
  *   node scripts/controlla_passaggi.cjs [--acqua]
  *
- * Avanti, indietro, «Torna ai lavori», ricarica, rete che cade, clic doppi e a metà strada; computer e telefono,
+ * Avanti, indietro, «Torna ai lavori», archivio, pagine a fondo sito, ricarica, rete che cade, clic doppi e a metà strada; computer e telefono,
  * italiano e inglese, con e senza movimento ridotto, senza WebGL. Con --acqua prova anche l'acqua viva: senza scheda
  * grafica è lenta, e si fa da sola. Esce con 1 se qualcosa non torna.
  */
@@ -203,6 +203,34 @@ const giro = lingua => async (p, deve) => {
                 await p.click('[data-dico-si]'); deve(await p.locator('[data-dico-si]').innerText() === 'Ripensaci', 'Dico sì');
                 await p.click('[data-ferma]'); deve(await p.evaluate(() => document.documentElement.classList.contains('paused')), 'Ferma le animazioni');
                 await p.click('[data-porta="brat"]'); await arriva(p, 'brat'); deve(await p.locator('[data-ferma]').innerText() === 'Riavvia le animazioni', 'l’etichetta segue lo stato');
+            }],
+            ['archivio: si apre un caso, si torna alla sua riga, si va avanti fino a «Tutti i lavori»', {}, async (p, deve) => {
+                await vai(p, '/lavori/'); await allaPorta(p, 'beautify', 0.4); const y = (await stato(p)).y;
+                await p.click('[data-porta="beautify"]'); await arriva(p, 'beautify'); await p.click('[data-torna]'); await arriva(p, 'lavori');
+                let s = await stato(p); deve(s.viva && Math.abs(s.y - y) <= 4 && s.fuoco === 'Abeautify', 'alla riga di partenza', [s, y]);
+                await p.click('[data-porta="beautify"]'); await arriva(p, 'beautify');
+                for (const dopo of ['spinotto', 'middle', 'lavori']) { await allaPorta(p, dopo); await p.click(`[data-porta="${dopo}"]`); await arriva(p, dopo); }
+                s = await stato(p); deve(s.dove === '/lavori/' && s.viva && s.pagine === 1 && !s.sporco && s.y === 0, 'di nuovo in archivio', s);
+            }],
+            ['un caso minore aperto da solo torna alla sua riga dell’archivio', {}, async (p, deve) => {
+                await vai(p, '/en/projects/middleman/'); await p.click('[data-torna]'); await arriva(p, 'lavori');
+                const s = await stato(p); deve(/^\/en\/lavori\/(#middle)?$/.test(s.dove) && s.viva && s.lingua === 'en' && s.fuoco === 'Amiddle', 'arrivo', s);
+            }],
+            ['le pagine a fondo sito passano una nell’altra', tel, async (p, deve) => {
+                await vai(p, '/');
+                for (const [dove, modulo] of [['sicurezza', 'sicurezza'], ['stile', 'stile'], ['privacy', 'privacy'], ['crediti', 'crediti'], ['com-era', 'comera']]) {
+                    await p.click(`footer [href="/${dove}/"]`); await arriva(p, modulo);
+                    const s = await stato(p); deve(s.dove === `/${dove}/` && s.viva && s.y === 0 && s.h1 === 1 && !s.sporco, dove, s);
+                }
+                for (let i = 0; i < 5; i++) { await p.goBack(); await attimo(120); }
+                await arriva(p, 'casa'); await attimo(1200); const s = await stato(p); deve(s.dove === '/' && s.i === 0 && !s.sporco, 'e indietro fino in Home', s);
+            }],
+            ['da Sicurezza al Metodo, e dal vecchio indirizzo del Metodo allo stesso punto', {}, async (p, deve) => {
+                await vai(p, '/sicurezza/'); await allaPorta(p, 'chi'); await p.click('[data-porta="chi"]'); await arriva(p, 'chi');
+                const cima = () => p.evaluate(() => Math.round(document.querySelector('#metodo').getBoundingClientRect().top));
+                deve((await stato(p)).dove === '/chi-sono/#metodo' && Math.abs(await cima()) <= 6, 'dalla porta', [await stato(p), await cima()]);
+                await p.goto(base() + '/metodo/'); await p.waitForURL('**/chi-sono/#metodo'); await p.waitForFunction(() => history.state?.k); await attimo(500);
+                deve(Math.abs(await cima()) <= 6, 'dal vecchio indirizzo', await cima());
             }],
         ];
         // quattro alla volta: di più e il computer rallenta, e i tempi non vogliono dire niente

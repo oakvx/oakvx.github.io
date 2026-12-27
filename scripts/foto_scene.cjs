@@ -9,7 +9,7 @@ const { chromium } = require('playwright');
 
 const radice = path.resolve(__dirname, '..'), dove = path.join(radice, 'assets/sito/foto');
 const TIPI = { '.js': 'text/javascript', '.html': 'text/html', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.gltf': 'model/gltf+json' };
-const PORTE = ['yag', 'synk', 'piko', 'brat', 'fuori'];
+const PORTE = ['yag', 'synk', 'piko', 'brat', 'fuori', 'beautify', 'spinotto', 'middle', 'lavori', 'chi'];
 
 (async () => {
     const { SCENE, APERTURE, leggiAcqua } = await import(path.join(radice, 'assets/sito/scene.js'));
@@ -23,6 +23,7 @@ const PORTE = ['yag', 'synk', 'piko', 'brat', 'fuori'];
     const scatti = [
         ['adesso-notte', 1380, SCENE.ora], ['adesso-alba', 420, SCENE.ora], ['adesso-giorno', 750, SCENE.ora], ['adesso-tramonto', 1110, SCENE.ora],
         ...['yag', 'synk', 'piko', 'brat', 'percorso'].map(n => [n, SCENE[n].m, SCENE[n]]),
+        ...['beautify', 'spinotto', 'middle', 'lavori'].map(n => [n, APERTURE[n].m, APERTURE[n]]),
         ...sezioni('chi'), ...sezioni('fuori')
     ].filter(([n]) => process.argv.length < 3 || process.argv.slice(2).includes(n));
     const srv = http.createServer((q, r) => {

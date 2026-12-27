@@ -4,7 +4,7 @@
  *
  *   node scripts/fotogrammi_pistola.cjs CARTELLA [ms,ms,...]
  *
- * Serve il sito su http://localhost:8765 (avvia `python3 -m http.server` se serve), apre /servizi/
+ * Serve il sito su http://localhost:8765 (avvia `python3 -m http.server` se serve), apre il Magazzino
  * a 1440×900 e a 390×844, carica la pistola e salva un PNG per ogni tempo della sequenza.
  */
 const fs = require('node:fs');
@@ -36,7 +36,7 @@ async function main() {
             await c.addInitScript(() => { try { sessionStorage.setItem('oakvx-ingresso', '1'); localStorage.setItem('lang', 'it'); } catch {} });
             const p = await c.newPage();
             p.on('pageerror', e => console.error('errore:', e.message));
-            await p.goto(BASE + 'servizi/');
+            await p.goto(BASE + 'magazzino/');
             await p.evaluate(async () => {
                 window.__pistola = await window.OAKVX.proiettile.caricaPistola();
                 document.querySelector('.sparo').classList.add('attivo');

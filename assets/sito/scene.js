@@ -19,11 +19,17 @@ export const SCENE = {
     percorso: { m: 1182, v: [0.6, 0.6, 0.6], velo: 0.46, tinta: [26, 8, 18], meteo: 'sereno' },
     contatti: { v: [0, 0, 1], velo: 0.45, tinta: [4, 16, 20], meteo: null }
 };
-/* le due pagine che parlano di me si aprono sulla loro acqua: poche parole, quindi poco velo */
+/* le pagine che in Home non hanno una sezione si aprono sulla loro acqua. Chi sono e Fuori orario: poche parole, quindi poco velo */
 export const APERTURE = {
+    beautify: { m: 1150, v: [0.3, -0.5, 0.42], velo: 0.56, tinta: [26, 10, 44], meteo: 'sereno' },
+    spinotto: { m: 735, v: [0.4, 0.4, 0.42], velo: 0.5, tinta: [5, 26, 18], meteo: 'sereno' },
+    middle: { m: 1425, v: [-0.4, -0.6, 0.42], velo: 0.48, tinta: [10, 18, 24], meteo: 'nebbia' },
+    lavori: { m: 610, v: [0, -0.2, 0.7], velo: 0.5, tinta: [6, 20, 26], meteo: 'sereno' },
     chi: { m: 432, v: [-1, 0.5, 0.28], velo: 0.06, tinta: [6, 18, 18], meteo: 'sereno' },
     fuori: { m: 1428, v: [-0.4, 0.2, 0.8], velo: 0.08, tinta: [4, 8, 22], meteo: 'sereno' }
 };
+/* le pagine a fondo sito stanno sull'acqua di adesso, col tempo che fa: scendendo l'inquadratura scivola */
+const ADESSO = { v: [-0.35, -0.55, 0.5], velo: 0.52, tinta: [4, 16, 20] };
 const FILA = ['ora', 'lavori', 'yag', 'synk', 'piko', 'brat', 'percorso', 'contatti'];
 
 const dopo = (m, base) => { while (m < base) m += GIORNO; return m; };
@@ -88,6 +94,7 @@ export const VELO_TELEFONO = 0.08;
 export function apertura(nome, opz) {
     const sua = APERTURE[nome];
     if (sua) return { nome, ...sua, v: [...sua.v], m: dopo(sua.m, opz?.adesso ?? 0), velo: sua.velo + (opz?.telefono ? VELO_TELEFONO : 0), passa: false };
+    if (!SCENE[nome]) return { nome, m: opz?.adesso ?? 0, ...ADESSO, v: [...ADESSO.v], velo: ADESSO.velo + (opz?.telefono ? VELO_TELEFONO : 0), meteo: opz?.meteoVero ?? 'sereno', passa: false };
     const s = scenaCasa(nome, { ...opz, telefono: false });
     return { ...s, v: [s.v[0], s.v[1], 0.42], velo: Math.max(0.5, s.velo) + (opz?.telefono ? 0.06 : 0), passa: false };
 }
@@ -106,6 +113,15 @@ export function metaCaso(y, H, inizio, rive) {
         fine = q.giu - H * 0.2;
     }
     return { ...inizio, ...da };
+}
+
+/** una pagina a fondo sito: la sua apertura che scivola di lato scendendo. giu va da 0 a 1 */
+export const metaPiccola = (inizio, giu) => ({ ...inizio, v: [inizio.v[0] + giu * 0.7, inizio.v[1] + giu * 1.1, inizio.v[2]] });
+
+/** l'ora di giorno m più vicina ad «adesso», avanti o indietro: per cambiare luce senza far girare il sole a vuoto */
+export function piuVicina(m, adesso) {
+    const giro = ((m - adesso) % GIORNO + GIORNO * 1.5) % GIORNO - GIORNO / 2;
+    return adesso + giro;
 }
 
 /** minuti → «HH:MM» */

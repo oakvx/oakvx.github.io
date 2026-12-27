@@ -1,13 +1,18 @@
 /* Parte su ogni pagina che vive sul laghetto: accende l'acqua, monta la pagina e a ogni fotogramma
    chiede a lei che scena vuole. Un ciclo solo per tutto. */
 import { creaAcqua } from './acqua.js';
+import { avviaGithub } from './linguaggi.js';
 import { creaDice } from './parole.js';
 import { avviaRotte } from './rotte.js';
 
 const MODULI = {
     casa: () => import('./pagine/casa.js'), yag: () => import('./pagine/yag.js'), synk: () => import('./pagine/synk.js'),
     piko: () => import('./pagine/piko.js'), brat: () => import('./pagine/brat.js'),
-    chi: () => import('./pagine/chi.js'), fuori: () => import('./pagine/fuori.js')
+    chi: () => import('./pagine/chi.js'), fuori: () => import('./pagine/fuori.js'),
+    beautify: () => import('./pagine/beautify.js'), spinotto: () => import('./pagine/spinotto.js'), middle: () => import('./pagine/middle.js'),
+    lavori: () => import('./pagine/lavori.js'), stile: () => import('./pagine/stile.js'), comera: () => import('./pagine/comera.js'),
+    sicurezza: () => import('./pagine/sicurezza.js'), privacy: () => import('./pagine/privacy.js'),
+    crediti: () => import('./pagine/crediti.js'), vuoto: () => import('./pagine/vuoto.js')
 };
 
 const root = document.documentElement, lingua = root.lang === 'en' ? 'en' : 'it', dice = creaDice(lingua);
@@ -29,6 +34,7 @@ async function carica(nome) {
 }
 function monta(radice) {
     montata = pronti.get(radice.dataset.modulo)?.monta(radice, sito) || {};
+    avviaGithub(radice, sito);
     etichette();
     sveglia();
 }

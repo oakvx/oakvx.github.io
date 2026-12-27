@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { carica } from './carica.mjs';
 import { KOI, OGGETTI, battuta, oggettiPer, postiPortali, toccato } from '../../assets/lago/abitanti.js';
 
 const leggi = f => readFileSync(new URL('../../' + f, import.meta.url), 'utf8');
@@ -55,15 +54,4 @@ test('i due portali stanno sull’acqua e lontani tra loro', () => {
         for (const p of [blu, arancio]) assert.ok(Math.abs(p.x) < hx && Math.abs(p.z) < hz);
         assert.ok(Math.hypot(blu.x - arancio.x, blu.z - arancio.z) > 1.5);
     }
-});
-
-test('riga "In ascolto": brano in corso, ultimo recente, o niente', async () => {
-    const { adesso } = await carica(['assets/magazzino/disco.js', 'assets/muro/adesso.js']);
-    const ora = 1_800_000_000, b = { titolo: 'Titolo', artista: 'Artista', ts: ora - 7200 };
-    assert.equal(adesso.riga({ inAscolto: true, brani: [{ ...b, ts: null }] }, ora, 'it').brano, 'Titolo — Artista');
-    assert.equal(adesso.riga({ inAscolto: false, brani: [b] }, ora, 'it').quando, '2 h fa');
-    assert.equal(adesso.riga({ inAscolto: false, brani: [b] }, ora, 'en').quando, '2 h ago');
-    assert.equal(adesso.riga({ inAscolto: false, brani: [{ ...b, ts: ora - 9 * 86400 }] }, ora, 'it'), null);
-    assert.equal(adesso.riga({ inAscolto: false, brani: [{ ...b, ts: null }] }, ora, 'it'), null);
-    assert.equal(adesso.riga({ inAscolto: false, brani: [] }, ora, 'it'), null);
 });

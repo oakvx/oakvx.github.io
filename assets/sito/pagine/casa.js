@@ -33,6 +33,11 @@ export function monta(radice, sito) {
     const lettere = [...svg.querySelectorAll('[data-galleggia]')].map(g => { const b = g.getBBox(); return { g, x: b.x + b.width / 2, y: b.y + b.height / 2 }; });
     let rive = null, riveFino = 0, fatto = null;
 
+    /* l'aeroplanino parte quando si invia, senza fermare il modulo; poi ne arriva un altro */
+    const aereo = radice.querySelector('[data-aereo]');
+    aereo.closest('form').addEventListener('submit', () => { if (!sito.calmo()) aereo.classList.add('aereo--parte'); });
+    aereo.addEventListener('animationend', () => aereo.classList.remove('aereo--parte'));
+
     function parola(t, y, H, calmo) {
         const alto = palco.offsetHeight, p = calmo ? 0 : tra(y / (alto * 1.14), 0, 1);
         if (p === 1 && fatto === 1) return;

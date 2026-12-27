@@ -1,14 +1,15 @@
 /* Si cambia pagina senza spegnere l'acqua: si scarica quella nuova, si monta, si passa dentro la «o».
    Gli indirizzi sono veri e ogni pagina è intera: se qualcosa non torna, si segue il link come al solito.
 
-   Ogni voce della cronologia ha uno stato { i, k, y, da, casa }: i è l'ordine (dice se si va avanti o indietro),
-   k il suo nome, y dov'era lo scorrimento, da quale link si è usciti, casa se la voce prima è la Home. */
+   Ogni voce della cronologia ha uno stato { i, k, y, da, prima }: i è l'ordine (dice se si va avanti o indietro),
+   k il suo nome, y dov'era lo scorrimento, da quale link si è usciti, prima l'indirizzo della pagina di prima. */
 import { daRiquadro } from './lettera-o.js';
 import { apri, chiudi, tuttoAperto } from './passaggio.js';
 
 const ALTROVE = /^\/(en\/)?(magazzino|gioco)(\/|$)/;
 const PAZIENZA = 6000;       // ms: oltre, si lascia fare al browser
 const pulito = u => u.pathname.replace(/index\.html$/, '').replace(/([^/])$/, '$1/') + u.search;
+const solo = u => pulito(u).split('?')[0];
 export const stessaPagina = (a, b) => a.origin === b.origin && pulito(a) === pulito(b);
 
 /** l'indirizzo da aprire passando dentro la «o», o null se il link lo deve seguire il browser */
@@ -44,6 +45,9 @@ export function avviaRotte(sito, pagine) {
     /* la posizione la rimettiamo sempre noi: anche ricaricando, o tornando qui da un altro sito */
     history.scrollRestoration = 'manual';
     if (voce.y) { scrollTo({ top: voce.y, behavior: 'instant' }); pagine.salto(); }
+    /* aprendo una pagina a un'àncora ci si arriva subito: si scivola solo dopo, cliccando */
+    const scivola = () => setTimeout(() => root.classList.add('scivola'), 60);
+    if (document.readyState === 'complete') scivola(); else addEventListener('load', scivola, { once: true });
     addEventListener('pagehide', () => { if (!corrente) ricorda(); });
     let presto = 0;
     addEventListener('scroll', () => {
@@ -127,10 +131,11 @@ export function avviaRotte(sito, pagine) {
         let liberato;
         corrente = { finisci() {}, fatto: new Promise(ok => { liberato = ok; }) };
 
+        const vecchioQui = qui;
         ricorda(arrivo ? {} : { da: uscita });
         if (arrivo) voce = arrivo;
         else {
-            voce = instanza({ i: (history.state?.i ?? voce.i) + 1, casa: eCasa(new URL(location.href)) });
+            voce = instanza({ i: (history.state?.i ?? voce.i) + 1, prima: solo(vecchioQui) });
             history.pushState(voce, '', url.href);
         }
         qui = new URL(url.href);
@@ -215,15 +220,14 @@ export function avviaRotte(sito, pagine) {
         const b = url.hash.length > 1 && r.querySelector('#' + CSS.escape(decodeURIComponent(url.hash.slice(1))));
         return b ? b.getBoundingClientRect().top - r.getBoundingClientRect().top + r.scrollTop : 0;
     };
-    const eCasa = u => /^\/(en\/)?(index\.html)?$/.test(u.pathname);
 
     document.addEventListener('click', e => {
         const link = e.target.closest?.('a[href]'), url = daSeguire(e, link, qui);
         if (!url) return;
         e.preventDefault();
         if ('torna' in link.dataset) {
-            // se la Home è la pagina di prima si torna davvero indietro, al punto esatto
-            if (voce.casa && !corrente) return history.back();
+            // se la pagina di prima è quella si torna davvero indietro, al punto esatto
+            if (voce.prima === solo(url) && !corrente) return history.back();
             const caso = radice.dataset.modulo, porta = r => r.querySelector(`[data-porta="${caso}"]`);
             return void vai(url, {
                 come: 'chiudi', su: porta,

@@ -28,7 +28,7 @@ const ROOT = path.resolve(__dirname, '..');
 const PORTA = 8765;
 const BASE = `http://localhost:${PORTA}`;
 const arg = (nome, base) => { const i = process.argv.indexOf(nome); return i > 0 ? process.argv[i + 1] : base; };
-const PAGINE = arg('--solo', '/,/projects/yag/,/projects/synk/,/projects/piko/,/projects/brat-animator/,/chi-sono/,/lavori/,/servizi/,/metodo/,/contatti/,/fuori-orario/').split(',');
+const PAGINE = arg('--solo', '/,/projects/yag/,/projects/synk/,/projects/piko/,/projects/brat-animator/,/chi-sono/,/fuori-orario/,/lavori/,/projects/beautify/,/projects/autoofficina/,/projects/middleman/,/sicurezza/,/stile/,/privacy/,/crediti/,/com-era/,/404.html').split(',');
 const ORE = arg('--ore', '12:00,18:30,22:30,07:00').split(',');
 const METEO = arg('--meteo', 'sereno');   // fissato: il tempo vero di oggi cambierebbe le misure
 const [PARTE, PARTI] = arg('--parte', '1/1').split('/').map(Number);
@@ -131,7 +131,7 @@ async function campiona({ foto, testi, w }) {
     });
 }
 
-const NASCONDI = '* { color: transparent !important; -webkit-text-stroke: 0 !important; caret-color: transparent !important; transition: none !important; } [data-sfumato] { background: none !important; } .matita { visibility: hidden !important; }';
+const NASCONDI = '* { color: transparent !important; -webkit-text-stroke: 0 !important; caret-color: transparent !important; transition: none !important; } [data-sfumato] { background: none !important; } .matita { visibility: hidden !important; } .m-mai li::after { display: none !important; }';   // la riga che barra le parole è voluta
 
 /* una tappa: i testi che si vedono adesso, contro i pixel che hanno dietro. Fogli e lettere galleggiano: chi si è mosso
    fra la lettura e lo scatto avrebbe dietro i pixel di qualcun altro, e si rimisura */

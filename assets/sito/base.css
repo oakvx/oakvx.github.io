@@ -19,7 +19,7 @@ html[data-momento="tramonto"] { --adesso: url(/assets/sito/foto/adesso-tramonto.
 
 *, ::before, ::after { box-sizing: border-box; }
 html { background: var(--inchiostro); color-scheme: dark; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-html:not(.calm) { scroll-behavior: smooth; }
+html.scivola:not(.calm) { scroll-behavior: smooth; }
 body { margin: 0; color: var(--carta); font: 400 18px/1.5 "Archivo", Arial, sans-serif; overflow-x: clip; }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }

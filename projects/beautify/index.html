@@ -1,35 +1,28 @@
 <!doctype html>
-<html lang="it" class="con-lago" data-lang-en-url="/en/projects/beautify/">
+<html lang="it" data-sito data-lang-en-url="/en/projects/beautify/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script type="importmap">{"imports":{"three":"/gioco/vendor/three/three.module.min.js"}}</script>
 <script>/(^|[#&])(access_token|error_description)=/.test(location.hash.slice(1))&&!/^[/](en[/])?magazzino[/]/.test(location.pathname)&&location.replace('/magazzino/'+location.hash)</script>
-<script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,paused=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);try{lang=localStorage.getItem('lang');paused=localStorage.getItem('motion')==='paused'}catch{}const q=new URLSearchParams(location.search).get('lang');if(q==='it'||q==='en'){lang=q;try{localStorage.setItem('lang',q)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.dataset.staticLang!=='en'&&r.dataset.langEnUrl&&!bot){location.replace(r.dataset.langEnUrl+location.hash);return}const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||paused)r.classList.add('calm');if(paused)r.classList.add('paused');try{const e=Date.now()-Number(sessionStorage.getItem('nero-sparo'));if(!reduce&&!paused&&e>=0&&e<3000)r.classList.add('sparo-arrivo')}catch{}})();</script>
-<script>(()=>{const r=document.documentElement;try{const q=/^(\d{1,2})[:.]?(\d{2})?$/.exec(new URLSearchParams(location.search).get('ora')||'');let o;if(q)o=+q[1]+(+q[2]||0)/60;else{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),n=t=>+p.find(x=>x.type===t).value;o=n('hour')+n('minute')/60}r.dataset.momento=o<6.25||o>=19.5?'notte':o<8?'alba':o<17.5?'giorno':'tramonto';const s=JSON.parse(sessionStorage.getItem('oakvx-lago')||'null');if(s&&s.foto&&Date.now()-s.t<45000&&!r.classList.contains('calm'))r.style.setProperty('--lago-attesa','url("'+s.foto+'")')}catch{}})();</script>
+<script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,ferma=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent),q=new URLSearchParams(location.search);try{lang=localStorage.getItem('lang');ferma=localStorage.getItem('motion')==='paused'}catch{}const l=q.get('lang');if(l==='it'||l==='en'){lang=l;try{localStorage.setItem('lang',l)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.lang!=='en'&&!bot){location.replace(r.dataset.langEnUrl+location.search.replace(/([?&])lang=en&?/,'$1').replace(/[?&]$/,'')+location.hash);return}if(ferma)r.classList.add('paused');if(ferma||matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('calm','foto');if(bot)r.classList.add('foto');try{const m=/^(\d{1,2})[:.]?(\d{2})?$/.exec(q.get('ora')||'');let o;if(m)o=+m[1]+(+m[2]||0)/60;else{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),n=t=>+p.find(x=>x.type===t).value;o=n('hour')+n('minute')/60}r.dataset.momento=o<6.25||o>=19.5?'notte':o<8?'alba':o<17.5?'giorno':'tramonto'}catch{}})();</script>
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#050505">
-<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../assets/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-<link rel="preload" href="../../assets/nero/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/nero/nero.css">
-<link rel="stylesheet" href="../../assets/nero/carta.css">
-<script src="../../assets/nero/calcoli.js" defer></script>
-<script src="../../assets/nero/cursori-calcoli.js" defer></script>
-<script src="../../assets/nero/matita.js" defer></script>
-<script src="../../assets/nero/carta.js" defer></script>
-<script src="../../assets/nero/scia.js" defer></script>
-<script src="../../assets/nero/menu-destro.js" defer></script>
-<script src="../../assets/nero/proiettile.js" defer></script>
-<script src="../../assets/nero/gelatina.js" defer></script>
-<script src="../../assets/nero/nero.js" defer></script>
-<script src="../../assets/nero/agenda.js" defer></script>
-<script type="module" src="../../assets/nero/cursori.js"></script>
-<script type="module" src="../../assets/lago/sfondo.js"></script>
+<meta name="theme-color" content="#0B2226">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/nero/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/sito/base.css">
+<link rel="stylesheet" href="/assets/sito/casa.css">
+<link rel="stylesheet" href="/assets/sito/casi.css">
+<link rel="stylesheet" href="/assets/sito/io.css">
+<link rel="stylesheet" href="/assets/sito/altre.css">
+<script src="/assets/nero/cursori-calcoli.js" defer></script>
+<script type="module" src="/assets/sito/avvio.js"></script>
+<script type="module" src="/assets/nero/cursori.js"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Beautify: gestionale PHP e MySQL | Gabriele Lucia</title>
-<meta name="description" content="Beautify, progetto di diploma di Gabriele Lucia: gestionale multisalone in PHP e MySQL per clienti, servizi, appuntamenti, magazzino e analitiche.">
+<title>Beautify: gestionale per più saloni | Gabriele Lucia</title>
+<meta name="description" content="Beautify gestisce clienti, servizi e appuntamenti di più saloni: un orario si chiude quando finiscono le persone, non al primo cliente. Progetto di diploma in PHP e MySQL.">
 <meta name="author" content="Gabriele Lucia">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://oakvx.github.io/projects/beautify/">
@@ -38,231 +31,142 @@
 <link rel="alternate" hreflang="x-default" href="https://oakvx.github.io/projects/beautify/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gabriele Lucia / oakvx">
-<meta property="og:title" content="Beautify: gestionale PHP e MySQL | Gabriele Lucia">
-<meta property="og:description" content="Beautify, progetto di diploma di Gabriele Lucia: gestionale multisalone in PHP e MySQL per clienti, servizi, appuntamenti, magazzino e analitiche.">
+<meta property="og:title" content="Beautify: gestionale per più saloni | Gabriele Lucia">
+<meta property="og:description" content="Beautify gestisce clienti, servizi e appuntamenti di più saloni: un orario si chiude quando finiscono le persone, non al primo cliente. Progetto di diploma in PHP e MySQL.">
 <meta property="og:url" content="https://oakvx.github.io/projects/beautify/">
 <meta property="og:locale" content="it_IT">
 <meta property="og:locale:alternate" content="en_GB">
-<meta property="og:image" content="https://oakvx.github.io/assets/social-beautify-it.png">
-<meta property="og:image:secure_url" content="https://oakvx.github.io/assets/social-beautify-it.png">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content="https://oakvx.github.io/assets/social-beautify-it.jpg">
+<meta property="og:image:secure_url" content="https://oakvx.github.io/assets/social-beautify-it.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Beautify — gestionale multisalone in PHP e MySQL, progetto di diploma di Gabriele Lucia.">
+<meta property="og:image:alt" content="Beautify: gestionale per più saloni | Gabriele Lucia">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Beautify: gestionale PHP e MySQL | Gabriele Lucia">
-<meta name="twitter:description" content="Beautify, progetto di diploma di Gabriele Lucia: gestionale multisalone in PHP e MySQL per clienti, servizi, appuntamenti, magazzino e analitiche.">
-<meta name="twitter:image" content="https://oakvx.github.io/assets/social-beautify-it.png">
-<meta name="twitter:image:alt" content="Beautify — gestionale multisalone in PHP e MySQL, progetto di diploma di Gabriele Lucia.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://oakvx.github.io/#person","name":"Gabriele Lucia","alternateName":"oakvx","url":"https://oakvx.github.io/chi-sono/","image":"https://oakvx.github.io/assets/avatars/showingoff-still.webp","sameAs":["https://github.com/oakvx","https://github.com/oakvxish","https://www.tiktok.com/@oakvx.sh","https://www.tiktok.com/@uvst.oakvx","https://www.instagram.com/oakvx.dev/","https://www.instagram.com/oakvx/"],"jobTitle":"Software engineer","worksFor":[{"@type":"Organization","name":"TecnoFerrari"},{"@type":"Organization","name":"JEMORE","description":"Junior enterprise","url":"https://jemore.it"}],"affiliation":{"@type":"CollegeOrUniversity","name":"Università degli Studi di Modena e Reggio Emilia","alternateName":"UNIMORE","url":"https://www.unimore.it/"},"knowsLanguage":["it","en","es","el","zh"]},{"@type":"WebSite","@id":"https://oakvx.github.io/#website","url":"https://oakvx.github.io/","name":"Gabriele Lucia / oakvx","alternateName":"oakvx","inLanguage":["it","en"],"publisher":{"@id":"https://oakvx.github.io/#person"}},{"@type":"WebPage","@id":"https://oakvx.github.io/projects/beautify/#webpage","url":"https://oakvx.github.io/projects/beautify/","name":"Beautify: gestionale PHP e MySQL | Gabriele Lucia","description":"Beautify, progetto di diploma di Gabriele Lucia: gestionale multisalone in PHP e MySQL per clienti, servizi, appuntamenti, magazzino e analitiche.","inLanguage":"it","isPartOf":{"@id":"https://oakvx.github.io/#website"},"author":{"@id":"https://oakvx.github.io/#person"},"primaryImageOfPage":{"@id":"https://oakvx.github.io/projects/beautify/#primaryimage"},"mainEntity":{"@id":"https://oakvx.github.io/projects/beautify/#project"},"about":{"@id":"https://oakvx.github.io/projects/beautify/#project"},"breadcrumb":{"@id":"https://oakvx.github.io/projects/beautify/#breadcrumb"}},{"@type":"ImageObject","@id":"https://oakvx.github.io/projects/beautify/#primaryimage","url":"https://oakvx.github.io/assets/social-beautify-it.png","contentUrl":"https://oakvx.github.io/assets/social-beautify-it.png","width":1200,"height":630,"caption":"Beautify — gestionale multisalone in PHP e MySQL, progetto di diploma di Gabriele Lucia.","inLanguage":"it"},{"@type":"CreativeWork","@id":"https://oakvx.github.io/projects/beautify/#project","name":"Beautify","description":"Beautify, progetto di diploma di Gabriele Lucia: gestionale multisalone in PHP e MySQL per clienti, servizi, appuntamenti, magazzino e analitiche.","creator":{"@id":"https://oakvx.github.io/#person"},"url":"https://oakvx.github.io/projects/beautify/","mainEntityOfPage":{"@id":"https://oakvx.github.io/projects/beautify/#webpage"}},{"@type":"BreadcrumbList","@id":"https://oakvx.github.io/projects/beautify/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oakvx.github.io/"},{"@type":"ListItem","position":2,"name":"Beautify","item":"https://oakvx.github.io/projects/beautify/"}]}]}</script>
-<script type="application/json" id="seo-translations">{"it":{"title":"Beautify: gestionale PHP e MySQL | Gabriele Lucia","description":"Beautify, progetto di diploma di Gabriele Lucia: gestionale multisalone in PHP e MySQL per clienti, servizi, appuntamenti, magazzino e analitiche.","canonical":"https://oakvx.github.io/projects/beautify/","image":"https://oakvx.github.io/assets/social-beautify-it.png","image_alt":"Beautify — gestionale multisalone in PHP e MySQL, progetto di diploma di Gabriele Lucia."},"en":{"title":"Beautify: PHP and MySQL salon CRM | Gabriele Lucia","description":"Beautify, Gabriele Lucia’s diploma project: a multi-salon PHP and MySQL CRM for customers, services, appointments, inventory and analytics.","canonical":"https://oakvx.github.io/en/projects/beautify/","image":"https://oakvx.github.io/assets/social-beautify-en.png","image_alt":"Beautify — a multi-salon PHP and MySQL CRM, Gabriele Lucia’s diploma project."}}</script>
+<meta name="twitter:title" content="Beautify: gestionale per più saloni | Gabriele Lucia">
+<meta name="twitter:description" content="Beautify gestisce clienti, servizi e appuntamenti di più saloni: un orario si chiude quando finiscono le persone, non al primo cliente. Progetto di diploma in PHP e MySQL.">
+<meta name="twitter:image" content="https://oakvx.github.io/assets/social-beautify-it.jpg">
+<meta name="twitter:image:alt" content="Beautify: gestionale per più saloni | Gabriele Lucia">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://oakvx.github.io/#person","name":"Gabriele Lucia","alternateName":"oakvx","url":"https://oakvx.github.io/chi-sono/","image":"https://oakvx.github.io/assets/avatars/showingoff-still.webp","sameAs":["https://github.com/oakvx","https://github.com/oakvxish","https://www.tiktok.com/@oakvx.sh","https://www.tiktok.com/@uvst.oakvx","https://www.instagram.com/oakvx.dev/","https://www.instagram.com/oakvx/"],"jobTitle":"Software engineer","worksFor":[{"@type":"Organization","name":"TecnoFerrari"},{"@type":"Organization","name":"JEMORE","description":"Junior enterprise","url":"https://jemore.it"}],"affiliation":{"@type":"CollegeOrUniversity","name":"Università degli Studi di Modena e Reggio Emilia","alternateName":"UNIMORE","url":"https://www.unimore.it/"},"knowsLanguage":["it","en","es","el","zh"]},{"@type":"WebSite","@id":"https://oakvx.github.io/#website","url":"https://oakvx.github.io/","name":"Gabriele Lucia / oakvx","alternateName":"oakvx","inLanguage":["it","en"],"publisher":{"@id":"https://oakvx.github.io/#person"}},{"@type":"WebPage","@id":"https://oakvx.github.io/projects/beautify/#webpage","url":"https://oakvx.github.io/projects/beautify/","name":"Beautify: gestionale per più saloni | Gabriele Lucia","description":"Beautify gestisce clienti, servizi e appuntamenti di più saloni: un orario si chiude quando finiscono le persone, non al primo cliente. Progetto di diploma in PHP e MySQL.","inLanguage":"it","isPartOf":{"@id":"https://oakvx.github.io/#website"},"author":{"@id":"https://oakvx.github.io/#person"},"primaryImageOfPage":{"@id":"https://oakvx.github.io/projects/beautify/#primaryimage"},"breadcrumb":{"@id":"https://oakvx.github.io/projects/beautify/#breadcrumb"},"mainEntity":{"@id":"https://oakvx.github.io/projects/beautify/#project"},"about":{"@id":"https://oakvx.github.io/projects/beautify/#project"}},{"@type":"ImageObject","@id":"https://oakvx.github.io/projects/beautify/#primaryimage","url":"https://oakvx.github.io/assets/social-beautify-it.jpg","contentUrl":"https://oakvx.github.io/assets/social-beautify-it.jpg","width":1200,"height":630,"caption":"Beautify: gestionale per più saloni | Gabriele Lucia","inLanguage":"it"},{"@type":"BreadcrumbList","@id":"https://oakvx.github.io/projects/beautify/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oakvx.github.io/"},{"@type":"ListItem","position":2,"name":"Tutti i lavori","item":"https://oakvx.github.io/lavori/"},{"@type":"ListItem","position":3,"name":"Beautify","item":"https://oakvx.github.io/projects/beautify/"}]},{"@type":"CreativeWork","@id":"https://oakvx.github.io/projects/beautify/#project","name":"Beautify","description":"Beautify gestisce clienti, servizi e appuntamenti di più saloni: un orario si chiude quando finiscono le persone, non al primo cliente. Progetto di diploma in PHP e MySQL.","creator":{"@id":"https://oakvx.github.io/#person"},"url":"https://oakvx.github.io/projects/beautify/","mainEntityOfPage":{"@id":"https://oakvx.github.io/projects/beautify/#webpage"},"hasPart":{"@id":"https://oakvx.github.io/projects/beautify/#source"}},{"@type":"SoftwareSourceCode","@id":"https://oakvx.github.io/projects/beautify/#source","name":"Beautify, codice sorgente","url":"https://github.com/oakvxish/maturita","codeRepository":"https://github.com/oakvxish/maturita","programmingLanguage":["PHP","SQL"],"creator":{"@id":"https://oakvx.github.io/#person"},"isPartOf":{"@id":"https://oakvx.github.io/projects/beautify/#project"}}]}</script>
+<script type="application/json" id="seo-translations">{"it": {"title": "Beautify: gestionale per più saloni | Gabriele Lucia", "description": "Beautify gestisce clienti, servizi e appuntamenti di più saloni: un orario si chiude quando finiscono le persone, non al primo cliente. Progetto di diploma in PHP e MySQL.", "canonical": "https://oakvx.github.io/projects/beautify/", "image": "https://oakvx.github.io/assets/social-beautify-it.jpg", "image_alt": "Beautify: gestionale per più saloni | Gabriele Lucia"}, "en": {"title": "Beautify: one system, many salons | Gabriele Lucia", "description": "Beautify runs clients, services and appointments for several salons: a time closes when the staff runs out, not at the first client. Diploma project in PHP and MySQL.", "canonical": "https://oakvx.github.io/en/projects/beautify/", "image": "https://oakvx.github.io/assets/social-beautify-en.jpg", "image_alt": "Beautify: one system, many salons | Gabriele Lucia"}}</script>
 </head>
 <body data-pagina="beautify">
-<div class="lago-avviso" data-lago-avviso role="status" hidden><p data-i18n="lago.wait">Tieniti pronto, sta arrivando il laghetto</p></div>
-<script>(()=>{const a=document.querySelector('[data-lago-avviso]');let v=null;try{v=localStorage.getItem('oakvx-lago-visto')}catch{}const casa=document.body.dataset.pagina==='index',torna=v&&!/[?&]prima\b/.test(location.search);if(/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)||(torna&&!casa)||document.documentElement.style.getPropertyValue('--lago-attesa')){a.remove();return}a.classList.toggle('torna',!!torna);a.hidden=false;const via=()=>{a.classList.add('via');setTimeout(()=>a.remove(),1200)};const t0=performance.now();a.addEventListener('oakvx:via',()=>setTimeout(via,Math.max(0,(torna?600:1600)-performance.now()+t0)),{once:true});for(const t of ['pointerdown','wheel','touchmove','keydown'])addEventListener(t,via,{once:true,passive:true});setTimeout(()=>{if(!document.querySelector('.lago--pronto'))document.documentElement.classList.add('lago-fermo');via()},10000)})();</script>
-<a class="salta" href="#main" data-i18n="ui.skip">Vai al contenuto</a>
-<header class="testata" data-testata>
-    <a class="testata__marchio" href="../../" data-matita aria-label="oakvx, torna all’ingresso" data-i18n-aria="ui.homeAria">
-        <span class="testata__nome">oak<b>v</b>x</span>
-        <span class="testata__ruolo t-meta" data-i18n="ui.role">Gabriele Lucia — sviluppo e design</span>
-    </a>
-    <div class="testata__azioni">
-        <p class="testata__ora t-meta"><span data-i18n="ui.place">Sassuolo</span> <time data-ora>--:--</time> <span data-meteo></span></p>
-        <a class="testata__magazzino" href="../../magazzino/" data-matita data-velo-n="M"><span data-velo-nome data-i18n="nav.warehouse">Magazzino</span></a>
-        <nav class="lingue t-meta" data-matita aria-label="Lingua" data-i18n-aria="ui.langAria">
-            <a href="https://oakvx.github.io/projects/beautify/" data-lang-switch="it" hreflang="it" lang="it" data-no-velo>IT</a><span aria-hidden="true">/</span><a href="../../en/projects/beautify/" data-lang-switch="en" hreflang="en" lang="en" data-no-velo>EN</a>
-        </nav>
-        <button class="testata__indice" type="button" data-matita aria-expanded="false" aria-controls="indice" data-apri-indice><span data-burger-label>Indice</span><span class="testata__indice-segno" aria-hidden="true"></span></button>
-    </div>
+<a class="salta" href="#main" data-i18n="s.salta">Vai al contenuto</a>
+<div class="acqua" data-acqua-strato aria-hidden="true" style="--attesa: url(/assets/sito/foto/beautify.webp)"><canvas class="acqua__tela"></canvas><div class="acqua__velo"></div></div>
+<canvas class="acqua-ferma" aria-hidden="true" hidden></canvas>
+<div class="pagina caso caso--beautify" id="pagina" data-modulo="beautify">
+<header class="testa" data-esce>
+    <a class="sotto testa__torna" href="/lavori/" data-torna data-i18n="s.torna">Torna ai lavori</a>
+    <nav aria-label="Pagine" data-i18n-aria="s.menu">
+        <a class="sotto" href="/#lavori" data-i18n="s.lavori">Lavori</a>
+        <a class="sotto" href="/chi-sono/" data-i18n="s.chi">Chi sono</a>
+        <a class="sotto" href="/fuori-orario/" data-i18n="s.fuori">Fuori orario</a>
+        <a class="sotto" href="/#contatti" data-i18n="s.contatti">Contatti</a>
+        <a class="sotto" href="/assets/cv/gabriele-lucia-cv-it.pdf">CV</a>
+        <a class="sotto" href="/projects/beautify/" hreflang="it" lang="it" data-lingua="it" aria-label="Italiano">IT</a><a class="sotto" href="/en/projects/beautify/" hreflang="en" lang="en" data-lingua="en" aria-label="English">EN</a>
+    </nav>
 </header>
-<div class="indice" id="indice" role="dialog" aria-modal="true" aria-label="Indice del sito" data-i18n-aria="nav.dialog" data-indice hidden>
-    <div class="indice__griglia">
-        <nav class="indice__voci" aria-label="Pagine" data-i18n-aria="nav.aria">
-            <ol>
-                <li><a href="../../" data-velo-n="01"><span class="indice__n t-meta">01</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.home">Ingresso</span></a></li>
-                <li><a href="../../#lavori" data-velo-n="02"><span class="indice__n t-meta">02</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.work">Lavori</span></a></li>
-                <li><a href="../../chi-sono/" data-velo-n="03"><span class="indice__n t-meta">03</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.about">Chi sono</span></a></li>
-                <li><a href="../../fuori-orario/" data-velo-n="04"><span class="indice__n t-meta">04</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.after">Fuori orario</span></a></li>
-                <li><a href="../../metodo/" data-velo-n="05"><span class="indice__n t-meta">05</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.method">Metodo</span></a></li>
-                <li><a href="../../servizi/" data-velo-n="06"><span class="indice__n t-meta">06</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.services">Servizi</span></a></li>
-                <li><a href="../../sicurezza/" data-velo-n="07"><span class="indice__n t-meta">07</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.security">Sicurezza</span></a></li>
-                <li><a href="../../stile/" data-velo-n="08"><span class="indice__n t-meta">08</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.style">Stile</span></a></li>
-                <li><a href="../../contatti/" data-velo-n="09"><span class="indice__n t-meta">09</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.contact">Contatti</span></a></li>
-            </ol>
-        </nav>
-        <div class="indice__lato">
-            <div>
-                <p class="t-meta" data-i18n="nav.cases">Casi studio</p>
-                <ul>
-                    <li><a class="filo" href="../../projects/yag/" data-velo-n="02.6"><span data-velo-nome>YAG</span></a></li>
-                    <li><a class="filo" href="../../projects/piko/" data-velo-n="02.5"><span data-velo-nome>Piko</span></a></li>
-                    <li><a class="filo" href="../../projects/synk/" data-velo-n="02.2"><span data-velo-nome>synk</span></a></li>
-                    <li><a class="filo" href="../../projects/middleman/" data-velo-n="02.7"><span data-velo-nome>middleManPS4</span></a></li>
-                    <li><a class="filo" href="../../projects/brat-animator/" data-velo-n="02.1"><span data-velo-nome>Brat Animator</span></a></li>
-                    <li><a class="filo" href="../../lavori/" data-velo-n="02"><span data-velo-nome data-i18n="nav.archive">Tutti i lavori</span></a></li>
-                </ul>
-            </div>
-            <div>
-                <p class="t-meta" data-i18n="nav.elsewhere">Altrove</p>
-                <ul>
-                    <li><a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-                    <li><a class="filo" href="mailto:gabrielelucia07@gmail.com">Email</a></li>
-                </ul>
-            </div>
-            <button class="indice__animazioni t-meta" type="button" data-motion-toggle aria-pressed="false"><span data-motion-label>Ferma animazioni</span></button>
-            <button class="indice__animazioni t-meta" type="button" data-cursori-toggle aria-pressed="false" hidden><span data-cursori-label data-i18n="cur.nascondi">Nascondi i cursori</span></button>
-        </div>
+<main id="main">
+<div class="caso__testa">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/beautify.webp); --velo: .5; --tinta: 26 10 44; --punto: 50% 0"></div>
+    <h1 class="nome" tabindex="-1">Beautify</h1>
+    <div class="caso__sotto">
+        <p class="caso__frase" data-i18n="beautify.frase">Più saloni, un gestionale solo. Nessuna sovrapposizione.</p>
+        <div><dl class="caso-scheda"><dt data-i18n="caso.ruolo">Ruolo</dt><dd data-i18n="beautify.ruolo">Ruolo tecnico principale: database e backend</dd><dt data-i18n="caso.stack">Stack</dt><dd data-i18n="beautify.stack">PHP, MySQL</dd><dt data-i18n="caso.stato">Stato</dt><dd data-i18n="beautify.stato">Progetto di diploma, 2026</dd></dl><p class="caso__link"><a class="tasto" href="https://github.com/oakvxish/maturita" target="_blank" rel="noopener noreferrer" data-i18n="caso.codice">Codice su GitHub</a></p>
+            <div class="caso-lingue" data-repo="oakvxish/maturita" hidden><p><span data-i18n="caso.linguaggi">Linguaggi, da GitHub</span> <span data-repo-info></span></p><div data-repo-barra aria-hidden="true"></div><ul data-repo-lingue></ul></div></div>
     </div>
 </div>
-
-<main id="main" class="pagina pagina--caso" data-progetto="beautify">
-
-<section class="caso-apertura" aria-labelledby="caso-titolo">
-    <p class="caso-apertura__meta t-meta"><span data-i18n="case.label3">Caso 03 / 07</span><span data-i18n="beautify.kind">Gestionale multisalone · progetto di diploma</span><span>2026</span></p>
-    <h1 class="caso-apertura__titolo" id="caso-titolo" data-split>Beauti<em>fy.</em></h1>
-    <div class="forbici" data-forbici aria-hidden="true">
-        <span class="forbici__linea"></span><span class="forbici__taglio"></span>
-        <svg class="forbici__ferri" viewBox="0 0 48 24" width="48" height="24" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="5.5" r="4"/><circle cx="8" cy="18.5" r="4"/><path d="M11.4 7.6 L46 17.5 M11.4 16.4 L46 6.5"/></g></svg>
+<section class="u-problema" data-acqua=".3 -.2 .42 0 .56" aria-labelledby="t-problema">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/beautify.webp); --velo: .5; --tinta: 26 10 44; --punto: 20% 30%"></div>
+    <h2 class="titolo" id="t-problema" data-i18n="caso.problema">Problema</h2>
+    <div class="u-saloni" data-saloni data-davanti="0">
+        <figure class="foglio" data-salone><img src="/assets/sito/schermi/beautify-ninfea.webp" width="2000" height="1250" loading="lazy" decoding="async" alt="La dashboard di Beautify con il Salone Ninfea attivo: dodici clienti, sette appuntamenti da confermare, 4.305 euro di incasso nel mese." data-i18n-alt="beautify.ninfea"></figure>
+        <figure class="foglio" data-salone><img src="/assets/sito/schermi/beautify-zenzero.webp" width="2000" height="1250" loading="lazy" decoding="async" alt="La stessa dashboard con Zenzero Barbiere attivo: cinque clienti, due appuntamenti da confermare, 1.600 euro di incasso nel mese." data-i18n-alt="beautify.zenzero"></figure>
     </div>
-    <div class="caso-apertura__piede">
-        <p class="caso-apertura__intro rivela" data-i18n="beautify.intro">Un gestionale per più saloni: clienti, servizi, orari e appuntamenti nello stesso posto. Il mio progetto di diploma, in PHP e MySQL.</p>
-        <dl class="caso-scheda t-meta rivela" style="--ritardo:.15s">
-            <div><dt data-i18n="case.role">Il mio ruolo</dt><dd data-i18n="beautify.role">Ruolo tecnico principale: database e backend</dd></div>
-            <div><dt>Stack</dt><dd>PHP / MySQL</dd></div>
-            <div><dt>Focus</dt><dd data-i18n="beautify.focus">CRUD e dati relazionali</dd></div>
-            <div><dt data-i18n="case.project">Progetto</dt><dd data-i18n="beautify.project">Progetto di diploma</dd></div>
-        </dl>
-        <p class="caso-link rivela" style="--ritardo:.25s"><a href="https://github.com/oakvxish/maturita" target="_blank" rel="noopener noreferrer">GitHub</a></p>
-        <div class="caso-repo rivela" data-repo="oakvxish/maturita" hidden><p class="t-meta"><span data-i18n="case.languages">Linguaggi, da GitHub</span><span data-repo-info></span></p><span class="caso-repo__barra" data-repo-barra aria-hidden="true"></span><p class="caso-repo__lingue t-meta" data-repo-lingue></p></div>
-    </div>
-</section>
-
-<figure class="caso-figura rivela-maschera">
-    <div class="beautify-logo"><img src="../../assets/beautify-logo.svg" width="400" height="400" alt="Logo originale di Beautify" data-i18n-alt="beautify.alt"></div>
-    <figcaption class="t-meta"><span data-i18n="beautify.caption">Beautify — logo originale del progetto</span><span>fig. 01</span></figcaption>
-</figure>
-
-<section class="sezione caso-capo" aria-labelledby="beautify-concept">
-    <p class="t-meta">Concept</p>
-    <h2 id="beautify-concept" data-split data-i18n-html="beautify.conceptTitle">Più saloni, <em>un gestionale solo. Nessuna sovrapposizione.</em></h2>
-    <div class="caso-capo__testo rivela">
-        <p data-i18n="beautify.concept1">Beautify gestisce clienti, appuntamenti, utenti e servizi per più saloni. Include prenotazione pubblica, magazzino e analitiche, con sezioni distinte per proprietari e dipendenti.</p>
-    </div>
-    <p class="caso-capo__lato rivela" data-i18n="beautify.problem">Il punto di partenza: più attività nello stesso sistema, dati che non si devono mescolare e orari che non si devono pestare i piedi.</p>
-</section>
-
-<section class="sezione" aria-labelledby="beautify-processo">
-    <div class="caso-capo">
-        <p class="t-meta"><span data-i18n="case.process">Processo</span></p>
-        <h2 id="beautify-processo" data-split data-i18n-html="beautify.processTitle">Come funziona, <em>dal login all’orario libero.</em></h2>
-    </div>
-    <ol class="passi">
-        <li class="passo rivela"><span class="passo__n" aria-hidden="true">i.</span><h3 data-i18n="beautify.s1">Un salone, i suoi utenti</h3><p data-i18n="beautify.s1text">Dopo il login la sessione identifica il salone attivo. Gli utenti possono essere collegati a più saloni; il ruolo di proprietario o dipendente decide le sezioni accessibili.</p></li>
-        <li class="passo rivela"><span class="passo__n" aria-hidden="true">ii.</span><h3 data-i18n="beautify.s2">Trovare un orario</h3><p data-i18n="beautify.s2text">Il flusso pubblico seleziona salone, servizio e data. La logica PHP calcola gli slot considerando durata, fasce di apertura e capienza del personale.</p></li>
-        <li class="passo rivela"><span class="passo__n" aria-hidden="true">iii.</span><h3 data-i18n="beautify.s3">Gestire i dati</h3><p data-i18n="beautify.s3text">Il backend usa mysqli per clienti, servizi, appuntamenti e impostazioni. Le query includono il salone attivo, così i dati delle attività restano separati.</p></li>
-    </ol>
-    <div class="orari rivela" data-orari>
-        <div class="orari__comandi">
-            <p class="t-meta" data-i18n="beautify.slotLabel">Durata del servizio</p>
-            <div class="orari__durate" role="group" aria-label="Durata del servizio" data-i18n-aria="beautify.slotLabel">
-                <button type="button" data-durata="30" aria-pressed="false">30 min</button>
-                <button type="button" data-durata="60" aria-pressed="true">60 min</button>
-                <button type="button" data-durata="90" aria-pressed="false">90 min</button>
-            </div>
-            <p class="orari__esito" aria-live="polite"></p>
-            <p class="t-meta" data-orari-nota aria-live="polite"></p>
+    <div class="riga">
+        <p class="testo" style="grid-column: 1 / span 6" data-i18n="beautify.problema">Più attività nello stesso sistema, dati che non si devono mescolare e orari che non si devono pestare i piedi.</p>
+        <div style="grid-column: 8 / -1">
+            <button class="tasto solo-js" type="button" data-cambia data-i18n="beautify.cambia">Cambia salone</button>
+            <p class="nota nota--grande u-nota" data-i18n="beautify.saloni">Stesso utente, due saloni: cambiano clienti, incassi e agenda. Se uno dei due vede i clienti dell’altro, ho sbagliato mestiere. Saloni e persone sono inventati, le schermate no.</p>
         </div>
-        <div class="orari__griglia" aria-label="Orari della giornata" data-i18n-aria="beautify.gridAria"></div>
-        <p class="orari__legenda t-meta"><span data-i18n="beautify.legend1">Barrato: già occupato</span><span data-i18n="beautify.legend2">Spento: il servizio non ci sta</span><span data-i18n="beautify.legend3">Simulazione con fasce di esempio</span></p>
     </div>
-    <div class="agenda" data-agenda data-durate="2,3,2,1,4,2,3,1,2" data-capienza="5" aria-hidden="true"></div>
-    <p class="t-meta caso-nota agenda__nota" data-i18n="beautify.agendaNote">Ogni appuntamento va nella prima corsia in cui entra senza toccare gli altri; se non entra in nessuna, ne apre una nuova.</p>
-    <p class="t-meta caso-nota" data-i18n="beautify.slotNote">La stessa idea del controllo condiviso tra agenda e prenotazione pubblica: slot ogni 30 minuti, confrontati con gli intervalli già occupati.</p>
 </section>
 
-<section class="sezione" aria-labelledby="beautify-architettura">
-    <div class="caso-capo">
-        <p class="t-meta"><span data-i18n="case.architecture">Architettura</span></p>
-        <h2 id="beautify-architettura" data-split data-i18n-html="beautify.archTitle">Lato server, <em>lato dati.</em></h2>
-        <p class="caso-capo__testo rivela" data-i18n="beautify.archText">Ho sviluppato il backend PHP e il database MySQL, con flussi CRUD, contesto del salone e controlli di disponibilità condivisi tra agenda e prenotazione pubblica.</p>
+<section data-acqua="-.5 .3 .5 45 .56" aria-labelledby="t-scelta">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/beautify.webp); --velo: .56; --tinta: 26 10 44; --punto: 70% 80%"></div>
+    <h2 class="titolo titolo--medio" id="t-scelta" data-titolo data-i18n="beautify.scelta">Scelta: conta le persone, non gli appuntamenti.</h2>
+    <p class="testo u-spiega" data-i18n="beautify.scelta2">Due clienti alla stessa ora non sono un errore, se a lavorare sono in due. Un orario si chiude quando finiscono le mani libere.</p>
+    <div class="solo-js" data-giornata>
+        <div class="u-comandi">
+            <div role="group" aria-labelledby="u-persone"><p id="u-persone" data-i18n="beautify.persone">Persone al lavoro</p>
+                <button type="button" data-persone="1" aria-pressed="false">1</button><button type="button" data-persone="2" aria-pressed="true">2</button><button type="button" data-persone="3" aria-pressed="false">3</button></div>
+            <div role="group" aria-labelledby="u-durata"><p id="u-durata" data-i18n="beautify.durata">Durata del servizio</p>
+                <button type="button" data-durata="30" aria-pressed="false">30 min</button><button type="button" data-durata="60" aria-pressed="true">60 min</button><button type="button" data-durata="90" aria-pressed="false">90 min</button></div>
+            <p class="u-esito" role="status" data-esito></p>
+        </div>
+        <div class="u-corsie" data-corsie aria-hidden="true"></div>
+        <div class="u-orari" data-orari role="group" aria-label="Orari della giornata" data-i18n-aria="beautify.orari"></div>
     </div>
-    <ul class="moduli">
-        <li class="modulo rivela"><h3 data-i18n="beautify.m1t">PHP, lato server</h3><p data-i18n="beautify.m1">Mysqli, sessioni, permessi e operazioni CRUD. Le pagine sono renderizzate dal server; i form inviano richieste GET e POST.</p><span class="modulo__file t-meta">PHP</span></li>
-        <li class="modulo rivela"><h3 data-i18n="beautify.m2t">MySQL, lato dati</h3><p data-i18n="beautify.m2">Lo schema collega saloni, clienti, servizi e appuntamenti, con associazioni tra utenti e saloni e ruoli distinti.</p><span class="modulo__file t-meta">MySQL</span></li>
-        <li class="modulo rivela"><h3 data-i18n="beautify.m3t">Gestionale</h3><p data-i18n="beautify.m3">Storico cliente, magazzino e analitiche. Il database contiene anche le tabelle per il recupero degli account.</p><span class="modulo__file t-meta">CRUD</span></li>
+    <p class="nota" data-i18n="beautify.legenda">Scegli un orario e il tuo appuntamento finisce nella prima corsia libera. Barrato: già pieno. Spento: il servizio non ci sta. Gli altri clienti sono di esempio, la regola è quella vera.</p>
+</section>
+
+<section data-acqua=".6 .5 .46 95 .55" aria-labelledby="t-prova">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/beautify.webp); --velo: .55; --tinta: 26 10 44; --punto: 100% 50%"></div>
+    <h2 class="titolo" id="t-prova" data-titolo data-i18n="caso.prova">Prova</h2>
+    <div class="u-taglio" data-taglio aria-hidden="true">
+        <div class="u-nastro" data-nastro><i>9:00</i><i>9:30</i><i>10:00</i><i>10:30</i><i>11:00</i><i>11:30</i><i>12:00</i><i>14:00</i><i>14:30</i><i>15:00</i><i>15:30</i><i>16:00</i><i>16:30</i><i>17:00</i><i>17:30</i><i>18:00</i><i>18:30</i></div>
+        <svg class="u-forbici" data-forbici viewBox="-150 -70 300 140" width="300" height="140">
+            <defs><linearGradient id="u-acciaio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7FAFB"/><stop offset=".5" stop-color="#AEBBC1"/><stop offset="1" stop-color="#66757C"/></linearGradient></defs>
+            <g data-lama="-1"><path d="M-14 -9 146 -1 -14 9z" fill="url(#u-acciaio)"/><path d="M-8 -8c-26 3-44 20-62 32l8 13c20-10 40-24 72-30z" fill="#17131F"/><ellipse cx="-96" cy="42" rx="36" ry="21" fill="none" stroke="#17131F" stroke-width="13" transform="rotate(-24 -96 42)"/></g>
+            <g data-lama="1"><path d="M-14 9 146 1 -14 -9z" fill="url(#u-acciaio)"/><path d="M-8 8c-26-3-44-20-62-32l8-13c20 10 40 24 72 30z" fill="#17131F"/><ellipse cx="-96" cy="-42" rx="36" ry="21" fill="none" stroke="#17131F" stroke-width="13" transform="rotate(24 -96 -42)"/></g>
+            <circle r="7" fill="#E6ECEE" stroke="#4B585E" stroke-width="2"/><path d="M-4 -4 4 4" stroke="#4B585E" stroke-width="2"/>
+        </svg>
+    </div>
+    <div class="riga">
+        <p class="testo testo--largo" style="grid-column: 6 / -1" data-i18n="beautify.prova">La giornata si taglia ogni 30 minuti, dal martedì al sabato, 9:00–12:30 e 14:00–19:00. Chi prenota deve arrivare con almeno 15 minuti di anticipo. L’agenda del salone e la pagina pubblica passano dagli stessi controlli, quindi si danno torto a vicenda molto poco.</p>
+    </div>
+    <div class="riga u-pagina">
+        <figure class="foglio schermo" data-lente style="grid-column: 1 / span 8; --taglio: 0 0"><img src="/assets/sito/schermi/beautify-appuntamenti.webp" width="2000" height="1250" loading="lazy" decoding="async" alt="La pagina appuntamenti di Beautify: 250 risultati, sette in attesa, 33 confermati, 187 completati e due slot paralleli." data-i18n-alt="beautify.app.alt"></figure>
+        <p class="nota nota--grande" style="grid-column: 9 / -1" data-i18n="beautify.app">«Slot paralleli: 2». Non è un’impostazione: sono le persone attive in quel salone.</p>
+    </div>
+    <ul class="u-parti">
+        <li data-i18n-html="beautify.m1"><b>PHP, lato server</b>mysqli, sessioni, permessi e CRUD. Proprietari e dipendenti vedono sezioni diverse.</li>
+        <li data-i18n-html="beautify.m2"><b>MySQL, lato dati</b>Dieci tabelle: saloni, utenti, clienti, servizi, appuntamenti. Un utente può stare in più saloni, i dati in uno solo.</li>
+        <li data-i18n-html="beautify.m3"><b>Il resto del gestionale</b>Storico cliente, magazzino, analitiche, prenotazione pubblica e recupero dell’account.</li>
     </ul>
 </section>
 
-<section class="sezione risultato" aria-labelledby="beautify-risultato">
-    <p class="t-meta"><span data-i18n="case.result">Risultato</span></p>
-    <h2 class="risultato__frase" id="beautify-risultato" data-split data-i18n-html="beautify.result">Un gestionale vero, <em>non il solito esercizio.</em></h2>
-    <p class="risultato__note rivela" data-i18n="beautify.resultText">La versione consegnata propone slot ogni 30 minuti e applica un anticipo minimo di 15 minuti; agenda e prenotazione pubblica usano gli stessi controlli.</p>
+<section class="u-fine" data-acqua="-.2 .8 .4 150 .56" aria-labelledby="t-manca">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/beautify.webp); --velo: .56; --tinta: 26 10 44; --punto: 40% 100%"></div>
+    <h2 class="titolo" id="t-manca" data-titolo data-i18n="caso.manca">Cosa manca</h2>
+    <ul class="riga u-manca">
+        <li style="grid-column: 1 / span 5" data-i18n-html="beautify.n1"><b>Un indirizzo</b>Gira in locale, con XAMPP. È un progetto di diploma, e lì è rimasto.</li>
+        <li style="grid-column: 7 / span 5" data-i18n-html="beautify.n2"><b>I test</b>Automatici, nessuno. Si provava cliccando, che è un metodo anche quello.</li>
+        <li style="grid-column: 2 / span 5" data-i18n-html="beautify.n3"><b>I nomi sulle corsie</b>Sa quante persone lavorano, non chi sono. L’agenda per operatore è ancora fra le cose da fare.</li>
+        <li style="grid-column: 8 / span 5" data-i18n-html="beautify.n4"><b>WhatsApp</b>Quello l’ho messo in <a class="sotto" href="/projects/synk/">Synk</a>, che è cominciato da qui.</li>
+    </ul>
+    <img class="u-logo" src="/assets/beautify-logo.svg" width="805" height="195" loading="lazy" decoding="async" alt="Logo originale di Beautify" data-i18n-alt="beautify.logo">
 </section>
-
-<a class="prossimo" href="../autoofficina/" data-velo-n="02.4" data-cursore="Avanti">
-    <span class="t-meta"><span data-i18n="case.next">Prossimo caso</span><span>04 / 07</span></span>
-    <span class="prossimo__nome" data-velo-nome>Spinotto Felice</span>
-</a>
-
+<section class="caso__dopo">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/beautify.webp); --velo: .5; --tinta: 26 10 44; --punto: 20% 100%"></div>
+    <p data-i18n="caso.dopo">Prossimo caso</p>
+    <a class="porta porta--grande" data-porta="spinotto" href="/projects/autoofficina/"><span class="porta-o" aria-hidden="true"><i style="background-image: url(/assets/sito/foto/spinotto-porta.webp)"></i><svg aria-hidden="true" viewBox="-385 -290 770 580"><path d="M 0 276 Q -109 276 -192 246 Q -275 215 -322 154 Q -369 93 -369 0 Q -369 -93 -322 -154 Q -275 -216 -192 -246 Q -109 -276 0 -276 Q 109 -276 192 -246 Q 275 -216 322 -154 Q 369 -93 369 0 Q 369 93 322 154 Q 275 215 192 246 Q 109 276 0 276 Z M 0 135 Q 49 135 79 118 Q 110 101 124 72 Q 138 44 138 10 L 138 -10 Q 138 -44 124 -72 Q 110 -101 79 -118 Q 49 -135 0 -135 Q -49 -135 -79 -118 Q -110 -101 -124 -72 Q -138 -44 -138 -10 L -138 10 Q -138 44 -124 72 Q -110 101 -79 118 Q -49 135 0 135 Z"></path></svg></span><span class="prossimo">Spinotto Felice</span></a>
+</section>
 </main>
-
-<footer class="colophon" id="contatti">
-    <div class="colophon__testa">
-        <p class="t-meta"><span data-i18n="foot.label">Contatti</span></p>
-        <h2 class="colophon__titolo" data-split data-i18n-html="foot.title">Scrivi<em>mi.</em></h2>
-    </div>
-    <div class="colophon__corpo">
-        <p class="colophon__sotto" data-i18n="foot.sub">Per un lavoro, un progetto o per dirmi che il sito non ti piace. Rispondo. Non subito, ma rispondo.</p>
-        <div class="colophon__contatto">
-            <a class="colophon__email filo" href="mailto:gabrielelucia07@gmail.com" data-cursore="Email">gabrielelucia07<span>@</span>gmail.com</a>
-            <div class="colophon__azioni t-meta">
-                <button type="button" data-copia-email data-i18n="foot.copy">Copia l’indirizzo (fa prima)</button>
-                <a href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub / oakvx <span class="freccia" aria-hidden="true"></span></a>
-            </div>
-        </div>
-    </div>
-    <div class="colophon__griglia">
-        <div>
-            <h3 class="t-meta" data-i18n="foot.index">Indice</h3>
-            <ul>
-                <li><a class="filo" href="../../" data-velo-n="01"><span data-velo-nome data-i18n="nav.home">Ingresso</span></a></li>
-                <li><a class="filo" href="../../#lavori" data-velo-n="02"><span data-velo-nome data-i18n="nav.work">Lavori</span></a></li>
-                <li><a class="filo" href="../../chi-sono/" data-velo-n="03"><span data-velo-nome data-i18n="nav.about">Chi sono</span></a></li>
-                <li><a class="filo" href="../../fuori-orario/" data-velo-n="04"><span data-velo-nome data-i18n="nav.after">Fuori orario</span></a></li>
-                <li><a class="filo" href="../../metodo/" data-velo-n="05"><span data-velo-nome data-i18n="nav.method">Metodo</span></a></li>
-                <li><a class="filo" href="../../lavori/" data-velo-n="02"><span data-velo-nome data-i18n="nav.archive">Tutti i lavori</span></a></li>
-                <li><a class="filo" href="../../servizi/" data-velo-n="06"><span data-velo-nome data-i18n="nav.services">Servizi</span></a></li>
-                <li><a class="filo" href="../../sicurezza/" data-velo-n="07"><span data-velo-nome data-i18n="nav.security">Sicurezza</span></a></li>
-                <li><a class="filo" href="../../stile/" data-velo-n="08"><span data-velo-nome data-i18n="nav.style">Stile</span></a></li>
-                <li><a class="filo" href="../../contatti/" data-velo-n="09"><span data-velo-nome data-i18n="nav.contact">Contatti</span></a></li>
-            </ul>
-        </div>
-        <div>
-            <h3 class="t-meta" data-i18n="nav.elsewhere">Altrove</h3>
-            <ul>
-                <li><a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">github.com/oakvx</a></li>
-                <li><a class="filo" href="https://github.com/oakvxish" target="_blank" rel="noopener noreferrer">github.com/oakvxish</a></li>
-            </ul>
-        </div>
-        <div>
-            <h3 class="t-meta" data-i18n="foot.where">Dove</h3>
-            <p data-i18n="foot.whereText">Sassuolo. Sì, quella delle piastrelle.</p>
-            <p class="t-meta">44.53° N — 10.78° E · <time data-ora>--:--</time></p>
-        </div>
-        <div>
-            <h3 class="t-meta" data-i18n="foot.notes">Note</h3>
-            <ul>
-                <li><a class="filo" href="../../crediti/" data-velo-n="N.2"><span data-velo-nome data-i18n="foot.credits">Crediti dei materiali</span></a></li>
-                <li><a class="filo" href="../../privacy/" data-velo-n="N.1"><span data-velo-nome data-i18n="foot.privacy">Privacy, cioè quasi niente</span></a></li>
-                <li><a class="filo" href="../../com-era/" data-velo-n="N.3"><span data-velo-nome data-i18n="foot.before">Com’era prima del nero</span></a></li>
-                <li><button class="filo" type="button" data-motion-toggle aria-pressed="false"><span data-motion-label>Ferma animazioni</span></button></li>
-                <li><a class="filo" href="#main" data-i18n="foot.top">Torna su</a></li>
-            </ul>
-        </div>
-    </div>
-    <p class="colophon__firma" aria-hidden="true">oak<b>v</b>x</p>
-    <p class="colophon__fondo t-meta"><span>© 2026 Gabriele Lucia</span><span data-i18n="foot.made">Scritto a mano. Nessun template è stato maltrattato.</span></p>
+<footer class="piede">
+    <p>© 2026 Gabriele Lucia</p>
+    <ul>
+        <li><a class="sotto" href="/sicurezza/" data-i18n="s.sicurezza">Sicurezza</a></li>
+        <li><a class="sotto" href="/stile/" data-i18n="s.stile">Stile</a></li>
+        <li><a class="sotto" href="/privacy/" data-i18n="s.privacy">Privacy</a></li>
+        <li><a class="sotto" href="/crediti/" data-i18n="s.crediti">Crediti</a></li>
+        <li><a class="sotto" href="/com-era/" data-i18n="s.comera">Com’era</a></li>
+        <li><button class="sotto solo-js" type="button" data-ferma aria-pressed="false" data-i18n="s.ferma">Ferma le animazioni</button></li>
+        <li><button class="sotto" type="button" data-cursori-toggle aria-pressed="false" hidden><span data-cursori-label data-i18n="s.cursori">Nascondi i cursori</span></button></li>
+    </ul>
 </footer>
-
+</div>
+<svg class="anello" aria-hidden="true"><path d="M 0 276 Q -109 276 -192 246 Q -275 215 -322 154 Q -369 93 -369 0 Q -369 -93 -322 -154 Q -275 -216 -192 -246 Q -109 -276 0 -276 Q 109 -276 192 -246 Q 275 -216 322 -154 Q 369 -93 369 0 Q 369 93 322 154 Q 275 215 192 246 Q 109 276 0 276 Z M 0 135 Q 49 135 79 118 Q 110 101 124 72 Q 138 44 138 10 L 138 -10 Q 138 -44 124 -72 Q 110 -101 79 -118 Q 49 -135 0 -135 Q -49 -135 -79 -118 Q -110 -101 -124 -72 Q -138 -44 -138 -10 L -138 10 Q -138 44 -124 72 Q -110 101 -79 118 Q -49 135 0 135 Z"></path></svg>
+<p class="orologio" aria-hidden="true"></p>
 </body>
 </html>

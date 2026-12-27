@@ -15,14 +15,14 @@ test('memoria.js non manda niente fuori', () => assert.doesNotMatch(leggi('asset
 
 test('il laghetto si vede dal primo istante, e le ore della foto sono quelle di giorno.js', async () => {
     const { luceDelGiorno } = await import('../../assets/lago/giorno.js');
-    const riga = leggi('index.html').match(/<script>(\(\(\)=>\{const r=document\.documentElement;try\{const q.*?)<\/script>/)[1];
+    const riga = leggi('stile/index.html').match(/<script>(\(\(\)=>\{const r=document\.documentElement;try\{const q.*?)<\/script>/)[1];
     for (let m = 0; m < 1440; m += 10) {
         const root = { dataset: {}, classList: { contains: () => false }, style: {} };
         const ora = `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
         new Function('document', 'location', 'sessionStorage', riga)({ documentElement: root }, { search: '?ora=' + ora }, { getItem: () => null });
         assert.equal(root.dataset.momento, luceDelGiorno(m).momento, ora);
     }
-    assert.match(leggi('index.html'), /<html lang="it" class="con-lago casa"/);
+    assert.match(leggi('stile/index.html'), /<html lang="it" class="con-lago/);
     assert.doesNotMatch(leggi('magazzino/index.html'), /class="con-lago/);
 });
 test('sw.js tiene solo il laghetto e Three.js, mai pagine o script del sito', () => {
@@ -30,8 +30,8 @@ test('sw.js tiene solo il laghetto e Three.js, mai pagine o script del sito', ()
     for (const si of ['/assets/lago/papera.bin', '/assets/lago/attesa/notte.jpg', '/gioco/vendor/three/three.module.min.js']) assert.ok(re.test(si), si);
     for (const no of ['/', '/index.html', '/assets/lago/lago.js', '/assets/nero/nero.js', '/assets/magazzino/conto.js']) assert.ok(!re.test(no), no);
 });
-test('la pagina bianca c’è in home finché manca l’acqua, si salta, e non copre chi arriva da un’altra pagina', () => {
-    for (const f of ['index.html', 'en/index.html']) {
+test('la pagina bianca c’è nelle pagine di prima finché manca l’acqua, si salta, e non copre chi arriva da un’altra pagina', () => {
+    for (const f of ['stile/index.html', 'en/stile/index.html']) {
         const h = leggi(f), js = h.match(/<script>(\(\(\)=>\{const a=document\.querySelector\('\[data-lago-avviso\]'\).*?)<\/script>/)[1];
         const prova = (visto, search = '', { pagina = 'index', attesa = '' } = {}) => {
             const a = { hidden: true, tolto: false, torna: false, classList: { toggle: (n, si) => { a.torna = si; } }, remove() { this.tolto = true; }, addEventListener() {} }, eventi = [];

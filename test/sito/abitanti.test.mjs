@@ -67,12 +67,3 @@ test('riga "In ascolto": brano in corso, ultimo recente, o niente', async () => 
     assert.equal(adesso.riga({ inAscolto: false, brani: [{ ...b, ts: null }] }, ora, 'it'), null);
     assert.equal(adesso.riga({ inAscolto: false, brani: [] }, ora, 'it'), null);
 });
-
-for (const file of ['index.html', 'en/index.html']) {
-    test(`${file}: riga degli ascolti nascosta finché non c'è un brano, e niente più sezione generica`, () => {
-        const html = leggi(file);
-        assert.match(html, /<a class="muro__adesso"[^>]*data-listenbrainz-user="oakvx"[^>]*hidden/);
-        assert.ok(html.indexOf('magazzino/disco.js') > 0 && html.indexOf('magazzino/disco.js') < html.indexOf('muro/adesso.js'));
-        assert.ok(!html.includes('id="strumenti"'));
-    });
-}

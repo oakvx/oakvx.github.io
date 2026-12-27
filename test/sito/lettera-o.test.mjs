@@ -30,3 +30,9 @@ test('il clip-path è un tracciato chiuso con un decimale al massimo', () => {
     const c = bordo(100, 200, 0.5);
     assert.match(c, /^path\("M/); assert.match(c, /Z"\)$/); assert.ok(!/\d\.\d\d/.test(c)); assert.ok(!/NaN|Infinity/.test(c));
 });
+
+test('il ritaglio gira con la lettera: di un quarto di giro il punto più in basso finisce a sinistra', () => {
+    const [x, y] = bordo(100, 200, 1, 90).match(/M(\S+) (\S+)/).slice(1).map(Number);
+    assert.deepEqual([x, y], [100 - 135, 200]);
+    assert.equal(bordo(100, 200, 1), bordo(100, 200, 1, 0));
+});

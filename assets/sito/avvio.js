@@ -2,6 +2,7 @@
    chiede a lei che scena vuole. Un ciclo solo per tutto. */
 import { creaAcqua } from './acqua.js';
 import { creaDice } from './parole.js';
+import { avviaRotte } from './rotte.js';
 
 const MODULI = {
     casa: () => import('./pagine/casa.js'), yag: () => import('./pagine/yag.js'), synk: () => import('./pagine/synk.js'),
@@ -13,14 +14,20 @@ const ridotto = matchMedia('(prefers-reduced-motion: reduce)'), piccolo = matchM
 const calmo = () => root.classList.contains('calm'), telefono = () => piccolo.matches;
 const strato = document.querySelector('[data-acqua-strato]');
 const acqua = creaAcqua({ strato, tela: strato.querySelector('canvas'), velo: strato.querySelector('.acqua__velo'), orologio: document.querySelector('.orologio'), calmo, telefono });
-const sito = { acqua, lingua, dice, calmo, telefono };
+/* mentre si passa da una pagina all'altra quella nuova è ferma in un riquadro: lo scorrimento è il suo, non della finestra */
+let finta = null;
+const sito = { acqua, lingua, dice, calmo, telefono, y: () => finta ?? scrollY };
 
 let montata = null, daFare = 2;
 const sveglia = () => { daFare = 2; };
 
-async function monta(radice) {
-    const carica = MODULI[radice.dataset.modulo];
-    montata = carica ? (await carica()).monta(radice, sito) : {};
+/* i moduli già scaricati: chi arriva da un'altra pagina li trova pronti (rotte.js) */
+const pronti = new Map();
+async function carica(nome) {
+    if (!pronti.has(nome) && MODULI[nome]) pronti.set(nome, await MODULI[nome]());
+}
+function monta(radice) {
+    montata = pronti.get(radice.dataset.modulo)?.monta(radice, sito) || {};
     etichette();
     sveglia();
 }
@@ -79,15 +86,29 @@ let prima = 0, y0 = scrollY;
 function giro(ms) {
     requestAnimationFrame(giro);
     if (document.hidden || !montata) return;
-    const t = ms / 1000, dt = Math.min(0.05, t - prima), H = innerHeight, y = scrollY, fermo = calmo();
+    const t = ms / 1000, dt = Math.min(0.05, t - prima), H = innerHeight, y = sito.y(), fermo = calmo();
     prima = t;
     // da fermi si ridisegna solo quando chi guarda fa qualcosa
     if (fermo && !montata.vivo && daFare-- <= 0) { daFare = 0; return; }
-    if (y !== y0) { acqua.scorri(y - y0); y0 = y; }
-    if (montata.scena && !root.classList.contains('foto')) acqua.segui(montata.scena(y, H), dt, false);
+    if (y !== y0) { if (finta === null) acqua.scorri(y - y0); y0 = y; }
+    // dentro la «o» che si apre l'inquadratura la porta avanti rotte.js
+    if (finta === null && montata.scena && !root.classList.contains('foto')) acqua.segui(montata.scena(y, H), dt, false);
     montata.fotogramma?.(t, dt, H, fermo);
 }
 
-monta(document.getElementById('pagina')).then(() => requestAnimationFrame(giro));
+const radice = document.getElementById('pagina');
+carica(radice.dataset.modulo).then(() => {
+    monta(radice);
+    avviaRotte(sito, {
+        carica, monta,
+        smonta() { montata?.smonta?.(); montata = null; },
+        /** la pagina in arrivo è a y dentro il suo riquadro; null: è al suo posto, conta la finestra */
+        finta(y) { finta = y; },
+        scena: y => montata.scena ? montata.scena(y, innerHeight) : acqua.qui,
+        /** la finestra è saltata altrove: non è chi guarda che scorre, l'acqua non si muove */
+        salto() { y0 = scrollY; sveglia(); }
+    });
+    requestAnimationFrame(giro);
+});
 acqua.accendi();
 avvisa();

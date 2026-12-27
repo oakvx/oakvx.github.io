@@ -12,10 +12,15 @@ export const DENTRO = ['M', 0, 135, 'Q', 49, 135, 79, 118, 'Q', 110, 101, 124, 7
 /** il disegno della lettera per un <path>, anello e foro */
 export const DISEGNO = [...FUORI, ...DENTRO].join(' ');
 
-/** il foro come clip-path, con il centro in (cx, cy) e u pixel per unità */
-export function bordo(cx, cy, u) {
-    let d = '', k = 0;
-    for (const c of DENTRO) d += typeof c === 'string' ? c : ((k++ % 2 ? cy : cx) + c * u).toFixed(1) + ' ';
+/** il foro come clip-path, con il centro in (cx, cy), u pixel per unità e girato come la lettera */
+export function bordo(cx, cy, u, gradi = 0) {
+    const c = Math.cos(gradi * Math.PI / 180) * u, s = Math.sin(gradi * Math.PI / 180) * u;
+    let d = '';
+    for (let i = 0; i < DENTRO.length;) {
+        if (typeof DENTRO[i] === 'string') { d += DENTRO[i++]; continue; }
+        const x = DENTRO[i++], y = DENTRO[i++];
+        d += (cx + x * c - y * s).toFixed(1) + ' ' + (cy + x * s + y * c).toFixed(1) + ' ';
+    }
     return `path("${d}")`;
 }
 

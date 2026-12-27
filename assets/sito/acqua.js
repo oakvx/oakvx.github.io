@@ -66,7 +66,7 @@ export function creaAcqua({ strato, tela, velo, orologio, calmo, telefono }) {
 
     /* i testi in vista: le lucciole cercano di non passarci sopra. Misurarli costa, la risposta vale per un po' */
     let zone = null, zoneFino = 0;
-    addEventListener('scroll', () => { zone = null; }, { passive: true });
+    for (const ev of ['scroll', 'sito:pagina']) addEventListener(ev, () => { zone = null; }, { passive: true });
     const zoneTesto = () => {
         if (zone && performance.now() < zoneFino) return zone;
         zoneFino = performance.now() + 5000;
@@ -150,13 +150,11 @@ export function creaAcqua({ strato, tela, velo, orologio, calmo, telefono }) {
         briciola(x, y, n) { if (viva) ctl.briciola(x, y, n); },
         inquadra(v) { if (viva) { ultimaVista = ''; ctl.vista(...v); } },
         scorri(px) { if (viva) ctl.scorri(px); },
-        /** il fotogramma di adesso, velo compreso, su un'altra tela: false se l'acqua non è viva */
+        /** il fotogramma di adesso, velo compreso, su un'altra tela; se l'acqua non è ancora viva, solo il velo */
         copia(c) {
-            if (!viva) return false;
-            ctl.copia(c, 0.8);
+            if (viva) ctl.copia(c, 0.8); else { c.width = innerWidth; c.height = innerHeight; }
             const x = c.getContext('2d');
             x.fillStyle = ultimoVelo; x.fillRect(0, 0, c.width, c.height);
-            return true;
         }
     };
 

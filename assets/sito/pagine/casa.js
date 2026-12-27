@@ -75,7 +75,7 @@ export function monta(radice, sito) {
         },
         get vivo() { return prove.some(p => p.vivo); },
         fotogramma(t, dt, H, calmo) {
-            parola(t, scrollY, H, calmo);
+            parola(t, sito.y(), H, calmo);
             muoviNomi(H, calmo);
             muoviZattere(t, H, calmo);
             percorso(H, calmo);

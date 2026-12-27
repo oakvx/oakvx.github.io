@@ -1,6 +1,6 @@
 # Overhaul del portfolio
 
-Direzione visiva approvata da oakvx il 2026-12-27 sul mockup animato di Home, caso studio e telefono («ok ma senza sassuolo»).
+Direzione visiva approvata da oakvx il 2026-12-27 sul mockup animato di Home, caso studio e telefono («ok ma senza sassuolo»). I casi studio sono stati rifatti lo stesso giorno dopo il suo commento «le sezioni sono troppo uguali», con schermate nuove: questa seconda versione è da approvare.
 Le voci segnate **(scelta mia)** non le ha decise lui: sono proposte da confermare leggendo questo documento.
 
 ## Perché
@@ -24,6 +24,7 @@ Chi arriva dal CV deve capire in un minuto quanto vale il lavoro. Oggi il CV dic
 
 - Una sezione con un colore piatto di sfondo («sa di principiante»).
 - Il laghetto ridotto a decorazione, o testi illeggibili sopra l'acqua.
+- Sezioni che si somigliano: titolo a sinistra, testo a destra, quattro volte di fila.
 - Un aspetto da template, frasi da «cerco lavoro», numeri inventati.
 - Battute nelle etichette, nel menu o nei metadati: l'ironia sta nei testi veri, e mai su chi visita.
 
@@ -34,9 +35,9 @@ Menu: **Lavori, Chi sono, Fuori orario, Contatti**, più CV e lingua. Niente ind
 | Indirizzo | Cosa diventa |
 |---|---|
 | `/` | Home nuova: apertura, quattro progetti, percorso, contatti |
-| `/projects/yag/`, `synk/`, `piko/`, `brat-animator/` | Casi studio nuovi, tutti con lo stesso schema |
+| `/projects/yag/`, `synk/`, `piko/`, `brat-animator/` | Casi studio nuovi: stesse quattro domande, messa in scena diversa per ognuno |
 | `/lavori/` | Archivio: middleManPS4, Beautify, Spinotto Felice e i lavori piccoli. Ci si arriva da una riga sotto Brat Animator, «Gli altri lavori», che nel mockup non c'è **(scelta mia)** |
-| `/projects/middleman/`, `beautify/`, `autoofficina/` | Stesso schema degli altri casi, senza demo in home |
+| `/projects/middleman/`, `beautify/`, `autoofficina/` | Stesse quattro domande, versione breve: almeno una scena propria e una schermata vera a testa **(scelta mia)** |
 | `/chi-sono/` | Storia, percorso lungo, metodo (cinque regole e quattro passi), strumenti |
 | `/fuori-orario/` | Contenuti di oggi, più «In ascolto» (ora in home), i commit del sito e l'ingresso al Magazzino |
 | `/sicurezza/`, `/stile/`, `/privacy/`, `/crediti/`, `/com-era/`, `404` | Stessi testi, impaginazione semplice sull'acqua. Link solo a fondo pagina |
@@ -86,7 +87,40 @@ Uno solo, fisso, dietro a tutte le pagine rifatte. Scorrendo cambiano ora, tempo
 
 ## Caso studio
 
-Schema unico: titolo e una frase; ruolo, stack, stato; **Problema, Scelta, Prova, Cosa manca**; un'immagine o la demo; prossimo caso. I testi si ricavano da quelli di oggi e dai README. Se un dato manca si chiede, non si inventa. Il contenuto che oggi è in più (processo, architettura) si tiene solo se serve a uno dei quattro punti.
+In comune restano solo l'apertura (nome, una frase, ruolo, stack, stato), le quattro domande **Problema, Scelta, Prova, Cosa manca** e la porta verso il prossimo caso. Il resto parla la lingua del progetto: composizione, misura dei caratteri e movimento cambiano a ogni sezione.
+
+| | Problema | Scelta | Prova | Cosa manca |
+|---|---|---|---|---|
+| **YAG** | Tre nastri con la stessa richiesta in tre protocolli. Scorrendo si raddrizzano finché i tre «ciao» finiscono in colonna | «Fa da porta, non da stanza.» Una porta disegnata in scala e un cursore per il peso della richiesta: oltre 1 MiB non passa | I 24 test veri: più il nome è grande, più ci ha messo. Poi la console | Al titolo manca una lettera, che sta sul fondo. Si ripesca, e ricade |
+| **Synk** | Messaggi di clienti, enormi e storti. Sotto, due agende legate da una corda: «Stacca Google» la spezza | Scena ferma mentre si scorre: due biglietti entrano nella stessa transazione, uno riparte verso Google, il gettone scaduto viene respinto | L'errore vero di PostgreSQL a tutta larghezza, le due prenotazioni che si scontrano sull'asse delle ore, la dashboard | Diciannove galleggianti, uno per rilievo: undici grandi, otto piccoli |
+| **Piko** | Una leva gigante, «Consenti tutto», che libera sedici cursori | Un percorso che si ferma ad «Aspetta te» finché non si preme «Dico sì» | La stessa schermata prima e dopo il sì, da trascinare | Il foglio del piano di Piko: «0 di 5 fatti» |
+| **Brat Animator** | Il problema scritto come un testo a tempo, dalle 14:00 alle 19:30 | «Niente framework, niente build, niente caricamenti»: le parole cadono in acqua | Cinque fotogrammi veri a tutta larghezza, da cambiare, e l'editor | Tre finestre d'errore in stile Windows 7, da chiudere. La prima è il messaggio vero dell'app |
+
+- **Il laghetto si muove anche qui.** Ogni sezione ha la sua inquadratura, qualche minuto in più e il suo tempo: Synk va dalle 23:00 con la pioggia alle 02:10 col sereno, Brat Animator dalle 12:30 alle 18:00. Il velo sta fra 0,45 e 0,56.
+- **Da fermo si legge tutto.** Con movimento ridotto le scene mostrano lo stato finale, la scena ferma di Synk diventa un elenco e i comandi funzionano lo stesso.
+- **Chi arriva da tastiera** usa leva, cursori, confronto e finestre come gli altri.
+
+### Schermate
+
+Fatte il 2026-12-27 facendo girare i progetti, non disegnate. Si tengono in WebP, con testo alternativo.
+
+| Progetto | Cosa si vede | Da dire sul sito |
+|---|---|---|
+| YAG | La console con una risposta di Qwen2.5 0.5B, che girava sulla stessa macchina | Il modello è vero, e minuscolo |
+| Synk | La pagina Appuntamenti, con righe sincronizzate, in coda e da verificare | Il salone e i nomi sono inventati |
+| Piko | La stessa sessione prima e dopo l'approvazione | La finestra comandata è finta, fatta per la prova |
+| Brat Animator | L'editor e cinque fotogrammi dell'anteprima | Testi d'esempio dell'app |
+
+### Fatti da correggere
+
+Rileggendo i README di oggi, due frasi del sito attuale non sono più vere:
+
+- **YAG**, «la compatibilità con modelli veri non è ancora verificata»: ora è provata con modelli piccoli su processore, con Claude Code e, con istruzioni precise, con Codex. Restano da provare modelli grandi, GPU, vLLM e LM Studio.
+- **Brat Animator**, l'export di riserva con MediaRecorder: non c'è più. Senza un codificatore H.264 l'app lo dice e si ferma.
+
+Le stesse frasi stanno anche nel CV e nei testi del gioco, che questo lavoro non tocca: si correggono solo se oakvx lo chiede.
+
+I testi si ricavano dai README e dal codice. Se un dato manca si chiede, non si inventa. I numeri che invecchiano (i 24 test di YAG, i 19 rilievi di Synk dell'8 novembre 2026) si ricontrollano prima di andare online.
 
 ## Passaggi fra le pagine: dentro la «o»
 
@@ -119,7 +153,7 @@ Schema unico: titolo e una frase; ruolo, stack, stato; **Problema, Scelta, Prova
 - I link sono veri `<a href>`: nuova scheda, tasto centrale, tasti indietro e avanti, pagina aperta direttamente e JavaScript spento devono funzionare. Se lo scaricamento fallisce si segue il link normale.
 - A ogni passaggio: titolo della pagina aggiornato, fuoco sul titolo, posizione ripristinata tornando indietro.
 - Codice nuovo in una cartella sua, a moduli piccoli (scene, passaggio, apertura, una demo per file, ognuna con avvio e spegnimento). Le pagine rifatte non caricano `nero.css` né `nero.js`, che restano per il Magazzino.
-- `lago.js` guadagna quattro comandi, già provati nel mockup: inquadratura, onda in un punto dello schermo, briciole in un punto dello schermo, copia del fotogramma. La qualità continua ad adattarsi da sola.
+- `lago.js` guadagna quattro comandi, già provati nel mockup: inquadratura, onda in un punto dello schermo, briciole in un punto dello schermo, copia del fotogramma. Le inquadrature nuove dentro i casi studio sono state provate solo come numeri, perché il controllo non aveva la grafica 3D: vanno riguardate sull'acqua vera. La qualità continua ad adattarsi da sola.
 - File e test che nessuna pagina usa più si tolgono, dopo aver controllato che il Magazzino non li usi.
 - Contrasto: 4,5:1 per il testo normale e 3:1 per quello grande, misurato sull'acqua in ogni scena con lo script che c'è già, da adattare.
 - Tutto si usa da tastiera; i messaggi delle demo sono annunciati ai lettori di schermo.
@@ -127,7 +161,7 @@ Schema unico: titolo e una frase; ruolo, stack, stato; **Problema, Scelta, Prova
 
 ## Come si verifica
 
-- Test automatici: calcolo delle scene (ore, inquadrature, velo), geometria della «o», logica delle demo, rimandi, assenza della parola «Sassuolo» nelle pagine rifatte.
+- Test automatici: calcolo delle scene (ore, inquadrature, velo), geometria della «o», logica delle demo e delle scene dei casi studio, rimandi, assenza della parola «Sassuolo» nelle pagine rifatte.
 - Nel browser: ogni passaggio avanti e indietro, computer e telefono, con e senza movimento ridotto, senza WebGL, in italiano e inglese.
 - I controlli del repository restano verdi.
 - **Fluidità:** nell'ambiente di prova, senza scheda grafica, il mockup va a circa 12 fotogrammi al secondo, quindi quella misura non dice niente di un dispositivo vero. La prova la fa oakvx sul suo computer e sul suo telefono, prima della pubblicazione.

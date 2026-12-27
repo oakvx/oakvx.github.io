@@ -118,7 +118,7 @@ Rileggendo i README di oggi, due frasi del sito attuale non sono più vere:
 - **YAG**, «la compatibilità con modelli veri non è ancora verificata»: ora è provata con modelli piccoli su processore, con Claude Code e, con istruzioni precise, con Codex. Restano da provare modelli grandi, GPU, vLLM e LM Studio.
 - **Brat Animator**, l'export di riserva con MediaRecorder: non c'è più. Senza un codificatore H.264 l'app lo dice e si ferma.
 
-Le stesse frasi stanno anche nel CV e nei testi del gioco, che questo lavoro non tocca: si correggono solo se oakvx lo chiede.
+MediaRecorder è citato anche nel CV e nei testi del gioco, che questo lavoro non tocca: si corregge lì solo se oakvx lo chiede.
 
 I testi si ricavano dai README e dal codice. Se un dato manca si chiede, non si inventa. I numeri che invecchiano (i 24 test di YAG, i 19 rilievi di Synk dell'8 novembre 2026) si ricontrollano prima di andare online.
 

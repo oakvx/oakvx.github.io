@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- «Un nuovo sito» solo alla fine: si lavora su `oakvx/gifted-mccarthy-ubxq6k`, PR #87 in bozza, nessun merge.
+- «Il sito pubblico cambia una volta sola, alla fine»: si lavora su `oakvx/gifted-mccarthy-ubxq6k`, PR #87 in bozza, nessun merge.
 - «Non si toccano Magazzino, tavoli e gioco 3D (cambiano solo i link del loro menu)». «Non cambiano il PDF del CV e i suoi testi».
 - «Nessun suono. Nessun framework né bundler».
 - «La parola "Sassuolo" non compare più nelle pagine rifatte», dati strutturati compresi. Ruolo ovunque: «Software engineer». Del lavoro attuale solo nome e ruolo.

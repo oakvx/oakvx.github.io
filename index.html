@@ -1,43 +1,26 @@
 <!doctype html>
-<html lang="it" class="con-lago casa" data-lang-en-url="/en/">
+<html lang="it" data-sito data-lang-en-url="/en/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script type="importmap">{"imports":{"three":"/gioco/vendor/three/three.module.min.js"}}</script>
 <script>/(^|[#&])(access_token|error_description)=/.test(location.hash.slice(1))&&!/^[/](en[/])?magazzino[/]/.test(location.pathname)&&location.replace('/magazzino/'+location.hash)</script>
-<script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,paused=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);try{lang=localStorage.getItem('lang');paused=localStorage.getItem('motion')==='paused'}catch{}const q=new URLSearchParams(location.search).get('lang');if(q==='it'||q==='en'){lang=q;try{localStorage.setItem('lang',q)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.dataset.staticLang!=='en'&&r.dataset.langEnUrl&&!bot){location.replace(r.dataset.langEnUrl+location.hash);return}const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||paused)r.classList.add('calm');if(paused)r.classList.add('paused');try{const e=Date.now()-Number(sessionStorage.getItem('nero-sparo'));if(!reduce&&!paused&&e>=0&&e<3000)r.classList.add('sparo-arrivo')}catch{}})();</script>
-<script>(()=>{const r=document.documentElement;try{const q=/^(\d{1,2})[:.]?(\d{2})?$/.exec(new URLSearchParams(location.search).get('ora')||'');let o;if(q)o=+q[1]+(+q[2]||0)/60;else{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),n=t=>+p.find(x=>x.type===t).value;o=n('hour')+n('minute')/60}r.dataset.momento=o<6.25||o>=19.5?'notte':o<8?'alba':o<17.5?'giorno':'tramonto';const s=JSON.parse(sessionStorage.getItem('oakvx-lago')||'null');if(s&&s.foto&&Date.now()-s.t<45000&&!r.classList.contains('calm'))r.style.setProperty('--lago-attesa','url("'+s.foto+'")')}catch{}})();</script>
+<script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,ferma=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent),q=new URLSearchParams(location.search);try{lang=localStorage.getItem('lang');ferma=localStorage.getItem('motion')==='paused'}catch{}const l=q.get('lang');if(l==='it'||l==='en'){lang=l;try{localStorage.setItem('lang',l)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.lang!=='en'&&!bot){location.replace(r.dataset.langEnUrl+location.search.replace(/([?&])lang=en&?/,'$1').replace(/[?&]$/,'')+location.hash);return}if(ferma)r.classList.add('paused');if(ferma||matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('calm','foto');if(bot)r.classList.add('foto');try{const m=/^(\d{1,2})[:.]?(\d{2})?$/.exec(q.get('ora')||'');let o;if(m)o=+m[1]+(+m[2]||0)/60;else{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),n=t=>+p.find(x=>x.type===t).value;o=n('hour')+n('minute')/60}r.dataset.momento=o<6.25||o>=19.5?'notte':o<8?'alba':o<17.5?'giorno':'tramonto'}catch{}})();</script>
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#050505">
-<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="./assets/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
-<link rel="preload" href="./assets/nero/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./assets/nero/nero.css">
-<link rel="stylesheet" href="./assets/nero/carta.css">
-<link rel="stylesheet" href="./assets/muro/muro.css">
-<link rel="stylesheet" href="./assets/prisma/prisma.css">
-<script src="./assets/nero/calcoli.js" defer></script>
-<script src="./assets/nero/cursori-calcoli.js" defer></script>
-<script src="./assets/nero/matita.js" defer></script>
-<script src="./assets/nero/carta.js" defer></script>
-<script src="./assets/nero/scia.js" defer></script>
-<script src="./assets/nero/menu-destro.js" defer></script>
-<script src="./assets/nero/proiettile.js" defer></script>
-<script src="./assets/nero/gelatina.js" defer></script>
-<script src="./assets/prisma/prisma-calcoli.js" defer></script>
-<script src="./assets/prisma/prisma.js" defer></script>
-<script src="./assets/nero/nero.js" defer></script>
-<script type="module" src="./assets/muro/home.js"></script>
-<script src="./assets/nero/skyline-calcoli.js" defer></script>
-<script type="module" src="./assets/nero/skyline.js"></script>
-<script src="./assets/prisma/log.js" defer></script>
-<script src="./assets/magazzino/disco.js" defer></script>
-<script src="./assets/muro/adesso.js" defer></script>
-<script type="module" src="./assets/nero/cursori.js"></script>
+<meta name="theme-color" content="#0B2226">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/nero/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/sito/base.css">
+<link rel="stylesheet" href="/assets/sito/casa.css">
+<link rel="stylesheet" href="/assets/sito/casi.css">
+<script src="/assets/nero/cursori-calcoli.js" defer></script>
+<script type="module" src="/assets/sito/avvio.js"></script>
+<script type="module" src="/assets/nero/cursori.js"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Gabriele Lucia (oakvx) | Developer e Graphic Designer</title>
-<meta name="description" content="Gabriele Lucia, developer e graphic designer a Sassuolo. Applicazioni web, grafica per social e interfacce. Studio Ingegneria Informatica a UNIMORE.">
+<title>oakvx, software engineer | Gabriele Lucia</title>
+<meta name="description" content="Portfolio di Gabriele Lucia (oakvx), software engineer: YAG, Synk, Piko e Brat Animator, ognuno con una demo da provare. Studia Ingegneria Informatica a UNIMORE.">
 <meta name="author" content="Gabriele Lucia">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://oakvx.github.io/">
@@ -46,8 +29,8 @@
 <link rel="alternate" hreflang="x-default" href="https://oakvx.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gabriele Lucia / oakvx">
-<meta property="og:title" content="Gabriele Lucia (oakvx) | Developer e Graphic Designer">
-<meta property="og:description" content="Gabriele Lucia, developer e graphic designer a Sassuolo. Applicazioni web, grafica per social e interfacce. Studio Ingegneria Informatica a UNIMORE.">
+<meta property="og:title" content="oakvx, software engineer | Gabriele Lucia">
+<meta property="og:description" content="Portfolio di Gabriele Lucia (oakvx), software engineer: YAG, Synk, Piko e Brat Animator, ognuno con una demo da provare. Studia Ingegneria Informatica a UNIMORE.">
 <meta property="og:url" content="https://oakvx.github.io/">
 <meta property="og:locale" content="it_IT">
 <meta property="og:locale:alternate" content="en_GB">
@@ -56,284 +39,203 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Gabriele Lucia / oakvx — portfolio di sviluppo web, grafica per social e interfacce.">
+<meta property="og:image:alt" content="oakvx, software engineer | Gabriele Lucia">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Gabriele Lucia (oakvx) | Developer e Graphic Designer">
-<meta name="twitter:description" content="Gabriele Lucia, developer e graphic designer a Sassuolo. Applicazioni web, grafica per social e interfacce. Studio Ingegneria Informatica a UNIMORE.">
+<meta name="twitter:title" content="oakvx, software engineer | Gabriele Lucia">
+<meta name="twitter:description" content="Portfolio di Gabriele Lucia (oakvx), software engineer: YAG, Synk, Piko e Brat Animator, ognuno con una demo da provare. Studia Ingegneria Informatica a UNIMORE.">
 <meta name="twitter:image" content="https://oakvx.github.io/assets/social-home-it.png">
-<meta name="twitter:image:alt" content="Gabriele Lucia / oakvx — portfolio di sviluppo web, grafica per social e interfacce.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://oakvx.github.io/#person","name":"Gabriele Lucia","alternateName":"oakvx","url":"https://oakvx.github.io/chi-sono/","image":"https://oakvx.github.io/assets/avatars/showingoff-still.webp","sameAs":["https://github.com/oakvx","https://github.com/oakvxish","https://www.tiktok.com/@oakvx.sh","https://www.tiktok.com/@uvst.oakvx","https://www.instagram.com/oakvx.dev/","https://www.instagram.com/oakvx/"],"jobTitle":"Developer e graphic designer","worksFor":[{"@type":"Organization","name":"TecnoFerrari","address":{"@type":"PostalAddress","addressLocality":"Fiorano Modenese","addressRegion":"MO","addressCountry":"IT"}},{"@type":"Organization","name":"JEMORE","description":"Junior enterprise","url":"https://jemore.it"}],"homeLocation":{"@type":"Place","name":"Sassuolo","address":{"@type":"PostalAddress","addressLocality":"Sassuolo","addressRegion":"MO","addressCountry":"IT"}},"affiliation":{"@type":"CollegeOrUniversity","name":"Università degli Studi di Modena e Reggio Emilia","alternateName":"UNIMORE","url":"https://www.unimore.it/"},"knowsLanguage":["it","en","es","el","zh"]},{"@type":"WebSite","@id":"https://oakvx.github.io/#website","url":"https://oakvx.github.io/","name":"Gabriele Lucia / oakvx","alternateName":"oakvx","inLanguage":["it","en"],"publisher":{"@id":"https://oakvx.github.io/#person"}},{"@type":"WebPage","@id":"https://oakvx.github.io/#webpage","url":"https://oakvx.github.io/","name":"Gabriele Lucia (oakvx) | Developer e Graphic Designer","description":"Gabriele Lucia, developer e graphic designer a Sassuolo. Applicazioni web, grafica per social e interfacce. Studio Ingegneria Informatica a UNIMORE.","inLanguage":"it","isPartOf":{"@id":"https://oakvx.github.io/#website"},"author":{"@id":"https://oakvx.github.io/#person"},"primaryImageOfPage":{"@id":"https://oakvx.github.io/#primaryimage"},"mainEntity":{"@id":"https://oakvx.github.io/#person"}},{"@type":"ImageObject","@id":"https://oakvx.github.io/#primaryimage","url":"https://oakvx.github.io/assets/social-home-it.png","contentUrl":"https://oakvx.github.io/assets/social-home-it.png","width":1200,"height":630,"caption":"Gabriele Lucia / oakvx — portfolio di sviluppo web, grafica per social e interfacce.","inLanguage":"it"}]}</script>
-<script type="application/json" id="seo-translations">{"it":{"title":"Gabriele Lucia (oakvx) | Developer e Graphic Designer","description":"Gabriele Lucia, developer e graphic designer a Sassuolo. Applicazioni web, grafica per social e interfacce. Studio Ingegneria Informatica a UNIMORE.","canonical":"https://oakvx.github.io/","image":"https://oakvx.github.io/assets/social-home-it.png","image_alt":"Gabriele Lucia / oakvx — portfolio di sviluppo web, grafica per social e interfacce."},"en":{"title":"Gabriele Lucia (oakvx) | Developer & Graphic Designer","description":"Gabriele Lucia, developer and graphic designer in Sassuolo, Italy. Web applications, social graphics and interfaces. Computer Engineering student at UNIMORE.","canonical":"https://oakvx.github.io/en/","image":"https://oakvx.github.io/assets/social-home-en.png","image_alt":"Gabriele Lucia / oakvx — portfolio of web development, social graphics and interface design."}}</script>
+<meta name="twitter:image:alt" content="oakvx, software engineer | Gabriele Lucia">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://oakvx.github.io/#person","name":"Gabriele Lucia","alternateName":"oakvx","url":"https://oakvx.github.io/chi-sono/","image":"https://oakvx.github.io/assets/avatars/showingoff-still.webp","sameAs":["https://github.com/oakvx","https://github.com/oakvxish","https://www.tiktok.com/@oakvx.sh","https://www.tiktok.com/@uvst.oakvx","https://www.instagram.com/oakvx.dev/","https://www.instagram.com/oakvx/"],"jobTitle":"Software engineer","worksFor":[{"@type":"Organization","name":"TecnoFerrari"},{"@type":"Organization","name":"JEMORE","description":"Junior enterprise","url":"https://jemore.it"}],"affiliation":{"@type":"CollegeOrUniversity","name":"Università degli Studi di Modena e Reggio Emilia","alternateName":"UNIMORE","url":"https://www.unimore.it/"},"knowsLanguage":["it","en","es","el","zh"]},{"@type":"WebSite","@id":"https://oakvx.github.io/#website","url":"https://oakvx.github.io/","name":"Gabriele Lucia / oakvx","alternateName":"oakvx","inLanguage":["it","en"],"publisher":{"@id":"https://oakvx.github.io/#person"}},{"@type":"ProfilePage","@id":"https://oakvx.github.io/#webpage","url":"https://oakvx.github.io/","name":"oakvx, software engineer | Gabriele Lucia","description":"Portfolio di Gabriele Lucia (oakvx), software engineer: YAG, Synk, Piko e Brat Animator, ognuno con una demo da provare. Studia Ingegneria Informatica a UNIMORE.","inLanguage":"it","isPartOf":{"@id":"https://oakvx.github.io/#website"},"author":{"@id":"https://oakvx.github.io/#person"},"primaryImageOfPage":{"@id":"https://oakvx.github.io/#primaryimage"},"mainEntity":{"@id":"https://oakvx.github.io/#person"}},{"@type":"ImageObject","@id":"https://oakvx.github.io/#primaryimage","url":"https://oakvx.github.io/assets/social-home-it.png","contentUrl":"https://oakvx.github.io/assets/social-home-it.png","width":1200,"height":630,"caption":"oakvx, software engineer | Gabriele Lucia","inLanguage":"it"}]}</script>
+<script type="application/json" id="seo-translations">{"it": {"title": "oakvx, software engineer | Gabriele Lucia", "description": "Portfolio di Gabriele Lucia (oakvx), software engineer: YAG, Synk, Piko e Brat Animator, ognuno con una demo da provare. Studia Ingegneria Informatica a UNIMORE.", "canonical": "https://oakvx.github.io/", "image": "https://oakvx.github.io/assets/social-home-it.png", "image_alt": "oakvx, software engineer | Gabriele Lucia"}, "en": {"title": "oakvx, software engineer | Gabriele Lucia", "description": "Portfolio of Gabriele Lucia (oakvx), software engineer: YAG, Synk, Piko and Brat Animator, each with a demo to try. Computer Engineering student at UNIMORE.", "canonical": "https://oakvx.github.io/en/", "image": "https://oakvx.github.io/assets/social-home-en.png", "image_alt": "oakvx, software engineer | Gabriele Lucia"}}</script>
 </head>
-<body data-pagina="index">
-<div class="lago-avviso" data-lago-avviso role="status" hidden><p data-i18n="lago.wait">Tieniti pronto, sta arrivando il laghetto</p></div>
-<script>(()=>{const a=document.querySelector('[data-lago-avviso]');let v=null;try{v=localStorage.getItem('oakvx-lago-visto')}catch{}const casa=document.body.dataset.pagina==='index',torna=v&&!/[?&]prima\b/.test(location.search);if(/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)||(torna&&!casa)||document.documentElement.style.getPropertyValue('--lago-attesa')){a.remove();return}a.classList.toggle('torna',!!torna);a.hidden=false;const via=()=>{a.classList.add('via');setTimeout(()=>a.remove(),1200)};const t0=performance.now();a.addEventListener('oakvx:via',()=>setTimeout(via,Math.max(0,(torna?600:1600)-performance.now()+t0)),{once:true});for(const t of ['pointerdown','wheel','touchmove','keydown'])addEventListener(t,via,{once:true,passive:true});setTimeout(()=>{if(!document.querySelector('.lago--pronto'))document.documentElement.classList.add('lago-fermo');via()},10000)})();</script>
-<a class="salta" href="#main" data-i18n="ui.skip">Vai al contenuto</a>
-<header class="testata" data-testata>
-    <a class="testata__marchio" href="./" data-matita aria-label="oakvx, torna all’ingresso" data-i18n-aria="ui.homeAria">
-        <span class="testata__nome">oak<b>v</b>x</span>
-        <span class="testata__ruolo t-meta" data-i18n="ui.role">Gabriele Lucia — sviluppo e design</span>
-    </a>
-    <div class="testata__azioni">
-        <p class="testata__ora t-meta"><span data-i18n="ui.place">Sassuolo</span> <time data-ora>--:--</time> <span data-meteo></span></p>
-        <a class="testata__magazzino" href="./magazzino/" data-matita data-velo-n="M"><span data-velo-nome data-i18n="nav.warehouse">Magazzino</span></a>
-        <nav class="lingue t-meta" data-matita aria-label="Lingua" data-i18n-aria="ui.langAria">
-            <a href="https://oakvx.github.io/" data-lang-switch="it" hreflang="it" lang="it" data-no-velo>IT</a><span aria-hidden="true">/</span><a href="./en/" data-lang-switch="en" hreflang="en" lang="en" data-no-velo>EN</a>
-        </nav>
-        <button class="testata__indice" type="button" data-matita aria-expanded="false" aria-controls="indice" data-apri-indice><span data-burger-label>Indice</span><span class="testata__indice-segno" aria-hidden="true"></span></button>
-    </div>
+<body data-pagina="casa">
+<a class="salta" href="#main" data-i18n="s.salta">Vai al contenuto</a>
+<div class="acqua" data-acqua-strato aria-hidden="true"><canvas class="acqua__tela"></canvas><div class="acqua__velo"></div></div>
+<canvas class="acqua-ferma" aria-hidden="true" hidden></canvas>
+<div class="pagina casa" id="pagina" data-modulo="casa">
+<header class="testa" data-esce>
+    <a class="testa__nome" href="/">Gabriele Lucia</a>
+    <nav aria-label="Pagine" data-i18n-aria="s.menu">
+        <a class="sotto" href="/#lavori" data-i18n="s.lavori">Lavori</a>
+        <a class="sotto" href="/chi-sono/" data-i18n="s.chi">Chi sono</a>
+        <a class="sotto" href="/fuori-orario/" data-i18n="s.fuori">Fuori orario</a>
+        <a class="sotto" href="/#contatti" data-i18n="s.contatti">Contatti</a>
+        <a class="sotto" href="/assets/cv/gabriele-lucia-cv-it.pdf">CV</a>
+        <a class="sotto" href="/" hreflang="it" lang="it" data-lingua="it" aria-label="Italiano">IT</a><a class="sotto" href="/en/" hreflang="en" lang="en" data-lingua="en" aria-label="English">EN</a>
+    </nav>
 </header>
-<div class="indice" id="indice" role="dialog" aria-modal="true" aria-label="Indice del sito" data-i18n-aria="nav.dialog" data-indice hidden>
-    <div class="indice__griglia">
-        <nav class="indice__voci" aria-label="Pagine" data-i18n-aria="nav.aria">
+<main id="main">
+<section class="apertura" data-riva="ora" aria-label="Apertura" data-i18n-aria="casa.apertura">
+    <div data-foto aria-hidden="true" style="--velo: 0; --tinta: 4 16 20"></div>
+    <div class="palco" data-palco>
+        <div class="palco__ombra" data-esce aria-hidden="true"></div>
+        <div class="palco__basso">
+            <h1 class="parola" aria-label="oakvx" tabindex="-1"><svg data-parolona aria-hidden="true" viewBox="30 -735 4095 750"><g data-zoom><g data-galleggia><path transform="translate(0 0) scale(1 -1)" d="M405 -12Q296 -12 213 18Q130 49 83 110Q36 171 36 264Q36 357 83 418Q130 480 213 510Q296 540 405 540Q514 540 597 510Q680 480 727 418Q774 357 774 264Q774 171 727 110Q680 49 597 18Q514 -12 405 -12ZM405 129Q454 129 484 146Q515 163 529 192Q543 220 543 254V274Q543 308 529 336Q515 365 484 382Q454 399 405 399Q356 399 326 382Q295 365 281 336Q267 308 267 274V254Q267 220 281 192Q295 163 326 146Q356 129 405 129Z"></path></g><g data-galleggia><path transform="translate(775 0) scale(1 -1)" d="M270 -12Q219 -12 175 -5Q131 2 98 20Q66 37 48 68Q30 98 30 146Q30 209 64 246Q97 282 159 300Q221 317 306 322Q392 327 497 327V338Q497 365 483 382Q469 398 444 406Q418 413 383 413Q362 413 336 410Q310 406 291 396Q272 387 272 368V364H44Q43 368 43 370Q43 373 43 377Q43 424 82 461Q122 498 200 519Q278 540 392 540Q497 540 570 522Q644 505 682 467Q721 429 721 365V168Q721 152 729 140Q737 129 753 129H808V8Q790 1 756 -6Q721 -12 683 -12Q629 -12 595 -2Q561 7 543 23Q525 39 517 58H509Q480 37 444 21Q409 5 366 -4Q323 -12 270 -12ZM337 114Q352 114 378 118Q404 121 432 130Q459 139 478 154Q497 169 497 193V226Q410 226 356 218Q301 209 276 194Q251 179 251 158Q251 139 264 130Q276 120 296 117Q316 114 337 114Z"></path></g><g data-galleggia><path transform="translate(1548 0) scale(1 -1)" d="M60 0V725H284V333L493 528H766L547 316L771 0H509L377 198L284 134V0Z"></path></g><g data-galleggia><path transform="translate(2286 0) scale(1 -1)" d="M254 0 0 528H244L333 305Q339 290 346 268Q354 246 362 224Q370 202 375 185H385Q391 203 399 226Q407 248 416 270Q424 292 430 307L515 528H750L496 0Z"></path></g><g data-galleggia><path transform="translate(3001 0) scale(1 -1)" d="M4 0 265 280 29 528H313L426 396H431L544 528H811L571 275L826 0H544L411 158H406L272 0Z"></path></g><g data-galleggia><path class="punto" transform="translate(3797 0) scale(1 -1)" d="M60 0V206H321V0Z"></path></g></g></svg></h1>
+            <div class="palco__sotto" data-esce>
+                <div>
+                    <p class="frase" data-i18n-html="casa.frase">Faccio software. Di solito funziona al primo colpo. <em>Di solito.</em></p>
+                    <p data-i18n="casa.ruolo">Software engineer. Lavoro in TecnoFerrari, studio Ingegneria Informatica a UNIMORE.</p>
+                </div>
+                <div class="tasti">
+                    <a class="tasto tasto--loto" href="#lavori" data-i18n="casa.quattro">Quattro progetti</a>
+                    <a class="tasto" href="/assets/cv/gabriele-lucia-cv-it.pdf">CV</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="lavori" id="lavori" data-riva="lavori" aria-labelledby="t-lavori">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/percorso.webp); --velo: .2; --tinta: 24 12 10"></div>
+    <h2 class="grande" id="t-lavori" data-i18n="casa.lavori">Quattro progetti. Ne avrei altri, ma questi reggono.</h2>
+    <p data-i18n="casa.lavori2">Non sono schermate: qui sotto funzionano. Rompili pure, tanto l’ho già fatto io.</p>
+</section>
+
+<section class="riva riva--colonna" id="yag" data-riva="yag" aria-labelledby="t-yag">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/yag.webp); --velo: .42; --tinta: 38 12 4"></div>
+    <div class="riva__testa">
+        <h3 class="nome" id="t-yag" data-lettere>YAG</h3>
+        <p class="frase" data-i18n="casa.yag.frase">Un gateway AI in C17. Una chiave sola davanti a tanti modelli.</p>
+    </div>
+    <div data-prova="pacchi">
+        <div class="pacchi" data-pacchi>
+            <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M4 14 C28 14 34 50 50 50 M4 50 H50 M4 86 C28 86 34 50 50 50 M50 50 C66 50 72 24 96 24"></path><path class="pacchi__verso-b" d="M50 50 C66 50 72 76 96 76"></path></svg>
+            <span class="targa targa--entra" style="top: 14%">Anthropic</span>
+            <span class="targa targa--entra" style="top: 50%">Responses</span>
+            <span class="targa targa--entra" style="top: 86%">OpenAI</span>
+            <span class="pacchi__yag foglio" data-battito>yag</span>
+            <span class="targa targa--esce" style="top: 24%" data-i18n="casa.yag.a">Modello A</span>
+            <button class="tasto pacchi__b" type="button" data-spegni aria-pressed="false" data-i18n="casa.yag.spegni">Spegni modello B</button>
+        </div>
+        <p class="riva__stato" role="status" data-stato data-i18n="casa.yag.stato">Entrano tre protocolli, ne esce uno solo. I triangoli e i quadrati diventano cerchi: è tutta lì la fatica.</p>
+    </div>
+    <div class="riva__piede">
+        <p data-i18n-html="casa.yag.difficolta"><strong>Difficoltà.</strong> Tradurre tre protocolli mentre lo stream è ancora aperto, senza che le chiavi dei server arrivino mai al browser.</p>
+        <p data-i18n-html="casa.yag.prova"><strong>Prova.</strong> Test di integrazione e fuzzing HTTP a ogni push, anche con AddressSanitizer e UBSan.</p>
+        <div><a class="porta" data-porta="yag" href="/projects/yag/"><span class="porta-o" aria-hidden="true"><i style="background-image: url(/assets/sito/foto/yag-porta.webp)"></i><svg aria-hidden="true" viewBox="-385 -290 770 580"><path d="M 0 276 Q -109 276 -192 246 Q -275 215 -322 154 Q -369 93 -369 0 Q -369 -93 -322 -154 Q -275 -216 -192 -246 Q -109 -276 0 -276 Q 109 -276 192 -246 Q 275 -216 322 -154 Q 369 -93 369 0 Q 369 93 322 154 Q 275 215 192 246 Q 109 276 0 276 Z M 0 135 Q 49 135 79 118 Q 110 101 124 72 Q 138 44 138 10 L 138 -10 Q 138 -44 124 -72 Q 110 -101 79 -118 Q 49 -135 0 -135 Q -49 -135 -79 -118 Q -110 -101 -124 -72 Q -138 -44 -138 -10 L -138 10 Q -138 44 -124 72 Q -110 101 -79 118 Q -49 135 0 135 Z"></path></svg></span><span><span data-i18n="s.apri">Apri il caso</span><br>YAG</span></a></div>
+    </div>
+</section>
+
+<section class="riva riva--colonna" id="synk" data-riva="synk" aria-labelledby="t-synk">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/synk.webp); --velo: .18; --tinta: 4 8 24"></div>
+    <div class="riva__testa riva__testa--rovescia">
+        <p class="frase" data-i18n="casa.synk.frase">Prenotazioni via WhatsApp per saloni. Database e Google Calendar devono andare d’accordo.</p>
+        <h3 class="nome" id="t-synk" data-lettere>Synk</h3>
+    </div>
+    <div class="agenda foglio zattera" data-zattera="-.5" data-prova="prenota">
+        <p data-i18n="casa.synk.scegli">Una operatrice, un pomeriggio. Scegli l’ora per un taglio da un’ora.</p>
+        <div class="agenda__ore">
+            <div class="agenda__griglia"><button class="casella" type="button" data-ora="0">14:00</button><button class="casella" type="button" data-ora="1">14:30</button><button class="casella" type="button" data-ora="2">15:00</button><button class="casella" type="button" data-ora="3">15:30</button><button class="casella" type="button" data-ora="4">16:00</button><button class="casella" type="button" data-ora="5">16:30</button><button class="casella" type="button" data-ora="6">17:00</button><button class="casella" type="button" data-ora="7">17:30</button></div>
+            <div data-blocchi>
+                <div class="blocco" style="left: 12.5%"><span data-i18n="casa.synk.taglio">Taglio</span></div>
+                <div class="blocco" style="left: 62.5%"><span data-i18n="casa.synk.colore">Colore</span></div>
+            </div>
+            <div class="blocco blocco--prova" data-nuovo aria-hidden="true"><span data-i18n="casa.synk.nuovo">Nuovo</span></div>
+        </div>
+        <p class="agenda__esito mono" role="status" data-esito data-i18n="casa.synk.esito">INSERT in attesa. Scegli un’ora.</p>
+    </div>
+    <div class="riva__piede">
+        <div><a class="porta" data-porta="synk" href="/projects/synk/"><span class="porta-o" aria-hidden="true"><i style="background-image: url(/assets/sito/foto/synk-porta.webp)"></i><svg aria-hidden="true" viewBox="-385 -290 770 580"><path d="M 0 276 Q -109 276 -192 246 Q -275 215 -322 154 Q -369 93 -369 0 Q -369 -93 -322 -154 Q -275 -216 -192 -246 Q -109 -276 0 -276 Q 109 -276 192 -246 Q 275 -216 322 -154 Q 369 -93 369 0 Q 369 93 322 154 Q 275 215 192 246 Q 109 276 0 276 Z M 0 135 Q 49 135 79 118 Q 110 101 124 72 Q 138 44 138 10 L 138 -10 Q 138 -44 124 -72 Q 110 -101 79 -118 Q 49 -135 0 -135 Q -49 -135 -79 -118 Q -110 -101 -124 -72 Q -138 -44 -138 -10 L -138 10 Q -138 44 -124 72 Q -110 101 -79 118 Q -49 135 0 135 Z"></path></svg></span><span><span data-i18n="s.apri">Apri il caso</span><br>Synk</span></a></div>
+        <p data-i18n-html="casa.synk.difficolta"><strong>Difficoltà.</strong> PostgreSQL e Google non condividono una transazione. Le garanzie vanno costruite a mano.</p>
+        <p data-i18n-html="casa.synk.prova"><strong>Prova.</strong> La doppia prenotazione la rifiuta il database, non il codice. Anche se il codice sbaglia.</p>
+    </div>
+</section>
+
+<section class="riva riva--due" id="piko" data-riva="piko" aria-labelledby="t-piko">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/piko.webp); --velo: .42; --tinta: 40 16 24"></div>
+    <div class="riva__testi">
+        <h3 class="nome nome--piko" id="t-piko" data-lettere>Piko</h3>
+        <p class="frase" data-i18n="casa.piko.frase">Un agente AI che usa il PC al posto tuo. Ma prima chiede.</p>
+        <p data-i18n-html="casa.piko.difficolta"><strong>Difficoltà.</strong> Farlo agire su un PC vero senza dargli le chiavi di tutto.</p>
+        <p data-i18n-html="casa.piko.prova"><strong>Prova.</strong> Confronta la finestra prima e dopo ogni azione. Se non torna, fallisce ad alta voce.</p>
+        <a class="porta" data-porta="piko" href="/projects/piko/"><span class="porta-o" aria-hidden="true"><i style="background-image: url(/assets/sito/foto/piko-porta.webp)"></i><svg aria-hidden="true" viewBox="-385 -290 770 580"><path d="M 0 276 Q -109 276 -192 246 Q -275 215 -322 154 Q -369 93 -369 0 Q -369 -93 -322 -154 Q -275 -216 -192 -246 Q -109 -276 0 -276 Q 109 -276 192 -246 Q 275 -216 322 -154 Q 369 -93 369 0 Q 369 93 322 154 Q 275 215 192 246 Q 109 276 0 276 Z M 0 135 Q 49 135 79 118 Q 110 101 124 72 Q 138 44 138 10 L 138 -10 Q 138 -44 124 -72 Q 110 -101 79 -118 Q 49 -135 0 -135 Q -49 -135 -79 -118 Q -110 -101 -124 -72 Q -138 -44 -138 -10 L -138 10 Q -138 44 -124 72 Q -110 101 -79 118 Q -49 135 0 135 Z"></path></svg></span><span><span data-i18n="s.apri">Apri il caso</span><br>Piko</span></a>
+    </div>
+    <div class="scrivania foglio zattera" data-zattera="1.2" data-prova="piano">
+        <div class="scrivania__icona"><svg aria-hidden="true" width="44" height="50" viewBox="0 0 44 50"><path d="M4 2h26l10 10v36H4z" fill="#F3F0E8" stroke="#0B2226" stroke-width="2.5"></path><path d="M30 2v10h10M11 22h22M11 30h22M11 38h14" fill="none" stroke="#0B2226" stroke-width="2.5"></path></svg><br><span data-i18n="casa.piko.blocco">Blocco note</span></div>
+        <div class="scrivania__finestra" aria-hidden="true"><b data-titolo-file data-i18n="casa.piko.senza">Senza titolo</b><p class="mono"><span data-scritto></span>|</p></div>
+        <div class="scrivania__piano">
+            <p role="status" data-stato data-i18n="casa.piko.stato">Piano pronto. Aspetto il tuo sì.</p>
             <ol>
-                <li><a href="./" data-velo-n="01"><span class="indice__n t-meta">01</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.home">Ingresso</span></a></li>
-                <li><a href="./#lavori" data-velo-n="02"><span class="indice__n t-meta">02</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.work">Lavori</span></a></li>
-                <li><a href="./chi-sono/" data-velo-n="03"><span class="indice__n t-meta">03</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.about">Chi sono</span></a></li>
-                <li><a href="./fuori-orario/" data-velo-n="04"><span class="indice__n t-meta">04</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.after">Fuori orario</span></a></li>
-                <li><a href="./metodo/" data-velo-n="05"><span class="indice__n t-meta">05</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.method">Metodo</span></a></li>
-                <li><a href="./servizi/" data-velo-n="06"><span class="indice__n t-meta">06</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.services">Servizi</span></a></li>
-                <li><a href="./sicurezza/" data-velo-n="07"><span class="indice__n t-meta">07</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.security">Sicurezza</span></a></li>
-                <li><a href="./stile/" data-velo-n="08"><span class="indice__n t-meta">08</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.style">Stile</span></a></li>
-                <li><a href="./contatti/" data-velo-n="09"><span class="indice__n t-meta">09</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.contact">Contatti</span></a></li>
+                <li data-i18n="casa.piko.p1">apri Blocco note</li>
+                <li data-i18n="casa.piko.p2">scrivi il testo indicato</li>
+                <li data-i18n="casa.piko.p3">salva come appunti.txt</li>
             </ol>
-        </nav>
-        <div class="indice__lato">
-            <div>
-                <p class="t-meta" data-i18n="nav.cases">Casi studio</p>
-                <ul>
-                    <li><a class="filo" href="./projects/yag/" data-velo-n="02.6"><span data-velo-nome>YAG</span></a></li>
-                    <li><a class="filo" href="./projects/piko/" data-velo-n="02.5"><span data-velo-nome>Piko</span></a></li>
-                    <li><a class="filo" href="./projects/synk/" data-velo-n="02.2"><span data-velo-nome>synk</span></a></li>
-                    <li><a class="filo" href="./projects/middleman/" data-velo-n="02.7"><span data-velo-nome>middleManPS4</span></a></li>
-                    <li><a class="filo" href="./projects/brat-animator/" data-velo-n="02.1"><span data-velo-nome>Brat Animator</span></a></li>
-                    <li><a class="filo" href="./lavori/" data-velo-n="02"><span data-velo-nome data-i18n="nav.archive">Tutti i lavori</span></a></li>
-                </ul>
-            </div>
-            <div>
-                <p class="t-meta" data-i18n="nav.elsewhere">Altrove</p>
-                <ul>
-                    <li><a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-                    <li><a class="filo" href="mailto:gabrielelucia07@gmail.com">Email</a></li>
-                </ul>
-            </div>
-            <button class="indice__animazioni t-meta" type="button" data-motion-toggle aria-pressed="false"><span data-motion-label>Ferma animazioni</span></button>
-            <button class="indice__animazioni t-meta" type="button" data-cursori-toggle aria-pressed="false" hidden><span data-cursori-label data-i18n="cur.nascondi">Nascondi i cursori</span></button>
-        </div>
-    </div>
-</div>
-
-<section class="muro muro--lago" data-muro aria-labelledby="apertura-titolo">
-    <div class="muro__palco">
-        <div class="pulviscolo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="muro__dietro">
-            <h1 class="muro__titolo" id="apertura-titolo"><span class="sr-only" data-i18n="home.h1Sr">Gabriele Lucia, in arte oakvx: sviluppatore e designer.</span><span aria-hidden="true">oakvx<span class="cremisi">.<svg class="falena" viewBox="0 0 120 90" aria-hidden="true" focusable="false" fill="none" stroke="#262930" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
-                    <g id="ala-loto">
-                        <path fill="#cb7584" d="M58 48Q24 38 25 61Q26 78 39 73L45 81Q55 77 58 48Z"/>
-                        <path fill="#ffdfbc" d="M59 49C54 34 31 16 6 14Q4 29 14 38L11 42Q22 57 43 53L57 56Z"/>
-                        <path d="M7 17Q18 43 43 51M55 49Q41 44 31 27M33 59L40 66M48 61L46 72"/>
-                        <path fill="#af4766" d="M24 33Q26 25 34 34Q38 44 28 41Z"/>
-                        <path stroke="#fff4de" d="M30 35L31 37M36 58L39 60"/>
-                    </g>
-                    <use href="#ala-loto" transform="translate(120 0) scale(-1 1)"/>
-                    <path d="M59 42Q56 24 45 21M61 42Q65 26 74 23"/>
-                    <path fill="#47363a" stroke="#fbe8c5" d="M60 39Q50 44 60 74Q70 46 60 39Z"/>
-                    <path stroke="#ffd99d" d="M87 10h10m-5-7v14M11 63h7m-3-5v10"/>
-                </svg></span></span></h1>
-            <div class="muro__piede">
-                <p class="muro__frase" data-i18n-html="home.intro">Faccio siti, software e grafica. Di solito funzionano al primo colpo. <em>Di solito.</em></p>
-                <p class="muro__chi" data-i18n-html="home.who">Full stack developer in TecnoFerrari.<br>Ingegneria Informatica a UNIMORE.</p>
-                <a class="muro__giu" href="#lavori"><span data-i18n="home.down">Quattro progetti</span> <span aria-hidden="true">↓</span></a>
+            <div class="tasti">
+                <button class="tasto tasto--basso scrivania__si" type="button" data-si data-i18n="casa.piko.si">Approva</button>
+                <button class="tasto tasto--basso scrivania__no" type="button" data-no data-i18n="casa.piko.no">Rifiuta</button>
             </div>
         </div>
-        <a class="muro__adesso" href="magazzino/" data-adesso data-listenbrainz-user="oakvx" hidden><span class="muro__adesso-che" data-adesso-ora data-i18n="home.nowPlaying" hidden>In ascolto</span><span class="muro__adesso-che" data-adesso-ultimo data-i18n="home.lastPlayed">Ultimo ascolto</span> <b data-adesso-brano></b> <span data-adesso-quando></span></a>
-        <p class="muro__guida" data-muro-guida aria-hidden="true" data-i18n="home.wallHint">Tocca l’acqua</p>
+        <svg class="scrivania__cursore" data-cursore aria-hidden="true" width="34" height="42" viewBox="0 0 34 42"><path d="M3 2v31l8-7 5 13 7-3-5-12h11z" fill="#FFFFFF" stroke="#0B2226" stroke-width="3" stroke-linejoin="round"></path></svg>
     </div>
 </section>
-<script>/* prima visita: sulla pagina bianca c'è lo stesso nome, scuro, esattamente sopra a quello vero */
-(()=>{const a=document.querySelector('[data-lago-avviso]'),h=document.querySelector('.muro__titolo');if(!a||a.hidden||!h)return;const n=document.createElement('div');n.className='muro__titolo lago-avviso__nome';n.setAttribute('aria-hidden','true');n.append(h.lastElementChild.cloneNode(true));n.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));a.append(n);const metti=()=>{if(!a.isConnected)return;const r=h.getBoundingClientRect();n.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px`};metti();addEventListener('resize',metti);addEventListener('load',metti,{once:true});document.fonts&&document.fonts.ready.then(metti)})();</script>
 
-<main id="main" class="pagina pagina--home">
-
-<section class="manifesto contenitore" aria-label="Metodo" data-i18n-aria="home.manifestoAria">
-    <p class="t-meta"><span data-i18n="home.manifestoLabel">Metodo</span></p>
-    <p class="manifesto__testo" data-scorri-parole data-i18n-html="home.manifesto">Ho iniziato per curiosità e sono rimasto per i problemi. Mi piace capire <em>cosa non funziona</em>, sistemarlo e far finta che fosse facile. Codice e grafica, per me, sono <span class="cremisi">lo stesso lavoro visto da due lati.</span></p>
-    <p class="manifesto__firma" data-i18n="home.manifestoSign">— oakvx, Sassuolo</p>
-    <div class="manifesto__azioni"><a class="manifesto__link" href="metodo/" data-velo-n="05"><span data-velo-nome data-i18n="home.methodLink">Come lavoro</span> <span class="freccia" aria-hidden="true"></span></a><a class="manifesto__link" href="chi-sono/" data-velo-n="03"><span data-velo-nome data-i18n="home.manifestoLink">La versione lunga</span> <span class="freccia" aria-hidden="true"></span></a></div>
+<section class="riva riva--colonna" id="brat" data-riva="brat" aria-labelledby="t-brat">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/brat.webp); --velo: .43; --tinta: 3 24 17"></div>
+    <h3 class="nome nome--brat" id="t-brat" data-lettere>Brat Animator</h3>
+    <div class="riva--due">
+        <div class="brat foglio zattera" data-zattera="-1.4" data-prova="testo">
+            <div class="brat__schermo" role="img" aria-label="Testo a tempo: gabriele lucia, codice e grafica, demo portfolio" data-i18n-aria="casa.brat.aria" data-schermo>
+                <div class="brat__riga" data-riga="0"><span>gabriele</span><span>lucia</span></div>
+                <div class="brat__riga brat__riga--prima" data-riga="2"><span data-i18n="casa.brat.t1">codice</span><span data-i18n="casa.brat.t2">e</span><span data-i18n="casa.brat.t3">grafica</span></div>
+                <div class="brat__riga" data-riga="4"><span>demo</span><span>portfolio</span></div>
+            </div>
+            <div class="brat__comandi">
+                <button class="tasto tasto--basso solo-js" type="button" data-suona data-i18n="casa.brat.pausa">Pausa</button>
+                <input class="solo-js" type="range" min="0" max="6" step="0.01" value="2.95" aria-label="Tempo del video" data-i18n-aria="casa.brat.tempo" data-tempo>
+            </div>
+        </div>
+        <div class="riva__testi">
+            <p class="frase" data-i18n="casa.brat.frase">Dal testo di una canzone al lyric video, senza uscire dalla scheda del browser.</p>
+            <p data-i18n-html="casa.brat.difficolta"><strong>Difficoltà.</strong> L’MP4 deve essere identico all’anteprima: stesso renderer, stesso orologio.</p>
+            <a class="porta" data-porta="brat" href="/projects/brat-animator/"><span class="porta-o" aria-hidden="true"><i style="background-image: url(/assets/sito/foto/brat-porta.webp)"></i><svg aria-hidden="true" viewBox="-385 -290 770 580"><path d="M 0 276 Q -109 276 -192 246 Q -275 215 -322 154 Q -369 93 -369 0 Q -369 -93 -322 -154 Q -275 -216 -192 -246 Q -109 -276 0 -276 Q 109 -276 192 -246 Q 275 -216 322 -154 Q 369 -93 369 0 Q 369 93 322 154 Q 275 215 192 246 Q 109 276 0 276 Z M 0 135 Q 49 135 79 118 Q 110 101 124 72 Q 138 44 138 10 L 138 -10 Q 138 -44 124 -72 Q 110 -101 79 -118 Q 49 -135 0 -135 Q -49 -135 -79 -118 Q -110 -101 -124 -72 Q -138 -44 -138 -10 L -138 10 Q -138 44 -124 72 Q -110 101 -79 118 Q -49 135 0 135 Z"></path></svg></span><span><span data-i18n="s.apri">Apri il caso</span><br>Brat Animator</span></a>
+        </div>
+    </div>
+    <p class="altri"><a class="sotto" href="/lavori/" data-i18n="casa.altri">Gli altri lavori</a></p>
 </section>
 
-<section class="sezione progetti" id="lavori" aria-labelledby="lavori-titolo">
-    <header class="sezione-testa">
-        <p class="t-meta"><span data-i18n="home.workLabel">Lavori</span></p>
-        <h2 class="sezione-titolo" id="lavori-titolo" data-split data-i18n-html="home.workTitle">Quattro progetti. <em>Ne avrei altri, ma questi reggono.</em></h2>
-        <p class="sezione-nota rivela" data-i18n="home.workNote">Un assistente che lavora sul tuo PC ma chiede sempre il permesso, un editor di lyric video, una porta unica per tanti modelli AI e un po’ di reverse engineering sulla PS4.</p>
-    </header>
-    <ol class="progetti__elenco">
-        <li class="progetto">
-            <a class="progetto__link" href="projects/piko/" data-cursore="Apri" data-velo-n="02.5">
-                <span class="progetto__n t-meta">01</span>
-                <span class="progetto__nome" data-velo-nome>Piko</span>
-                <span class="progetto__info">
-                    <span class="progetto__area" data-i18n="home.v2area">Agente AI sul tuo PC</span>
-                    <span class="progetto__desc" data-i18n="home.v2desc">Un agente locale che guarda lo schermo, scrive un piano e aspetta il tuo sì prima di toccare qualcosa.</span>
-                    <span class="progetto__stack"><i class="logo" title="Python" style="--c:#3776AB;--f:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></svg><span class="sr-only">Python</span></i><i class="logo" title="FastAPI" style="--c:#009688;--f:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .0387C5.3729.0384.0003 5.3931 0 11.9988c-.001 6.6066 5.372 11.9628 12 11.9625 6.628.0003 12.001-5.3559 12-11.9625-.0003-6.6057-5.3729-11.9604-12-11.96m-.829 5.4153h7.55l-7.5805 5.3284h5.1828L5.279 18.5436q2.9466-6.5444 5.892-13.0896"/></svg><span class="sr-only">FastAPI</span></i><i class="logo" title="SQLite" style="--c:#003B57;--f:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.678.521c-1.032-.92-2.28-.55-3.513.544a8.71 8.71 0 0 0-.547.535c-2.109 2.237-4.066 6.38-4.674 9.544.237.48.422 1.093.544 1.561a13.044 13.044 0 0 1 .164.703s-.019-.071-.096-.296l-.05-.146a1.689 1.689 0 0 0-.033-.08c-.138-.32-.518-.995-.686-1.289-.143.423-.27.818-.376 1.176.484.884.778 2.4.778 2.4s-.025-.099-.147-.442c-.107-.303-.644-1.244-.772-1.464-.217.804-.304 1.346-.226 1.478.152.256.296.698.422 1.186.286 1.1.485 2.44.485 2.44l.017.224a22.41 22.41 0 0 0 .056 2.748c.095 1.146.273 2.13.5 2.657l.155-.084c-.334-1.038-.47-2.399-.41-3.967.09-2.398.642-5.29 1.661-8.304 1.723-4.55 4.113-8.201 6.3-9.945-1.993 1.8-4.692 7.63-5.5 9.788-.904 2.416-1.545 4.684-1.931 6.857.666-2.037 2.821-2.912 2.821-2.912s1.057-1.304 2.292-3.166c-.74.169-1.955.458-2.362.629-.6.251-.762.337-.762.337s1.945-1.184 3.613-1.72C21.695 7.9 24.195 2.767 21.678.521m-18.573.543A1.842 1.842 0 0 0 1.27 2.9v16.608a1.84 1.84 0 0 0 1.835 1.834h9.418a22.953 22.953 0 0 1-.052-2.707c-.006-.062-.011-.141-.016-.2a27.01 27.01 0 0 0-.473-2.378c-.121-.47-.275-.898-.369-1.057-.116-.197-.098-.31-.097-.432 0-.12.015-.245.037-.386a9.98 9.98 0 0 1 .234-1.045l.217-.028c-.017-.035-.014-.065-.031-.097l-.041-.381a32.8 32.8 0 0 1 .382-1.194l.2-.019c-.008-.016-.01-.038-.018-.053l-.043-.316c.63-3.28 2.587-7.443 4.8-9.791.066-.069.133-.128.198-.194Z"/></svg><span class="sr-only">SQLite</span></i><i class="logo" title="Ollama" style="--c:#000000;--f:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.361 10.26a.894.894 0 0 0-.558.47l-.072.148.001.207c0 .193.004.217.059.353.076.193.152.312.291.448.24.238.51.3.872.205a.86.86 0 0 0 .517-.436.752.752 0 0 0 .08-.498c-.064-.453-.33-.782-.724-.897a1.06 1.06 0 0 0-.466 0zm-9.203.005c-.305.096-.533.32-.65.639a1.187 1.187 0 0 0-.06.52c.057.309.31.59.598.667.362.095.632.033.872-.205.14-.136.215-.255.291-.448.055-.136.059-.16.059-.353l.001-.207-.072-.148a.894.894 0 0 0-.565-.472 1.02 1.02 0 0 0-.474.007Zm4.184 2c-.131.071-.223.25-.195.383.031.143.157.288.353.407.105.063.112.072.117.136.004.038-.01.146-.029.243-.02.094-.036.194-.036.222.002.074.07.195.143.253.064.052.076.054.255.059.164.005.198.001.264-.03.169-.082.212-.234.15-.525-.052-.243-.042-.28.087-.355.137-.08.281-.219.324-.314a.365.365 0 0 0-.175-.48.394.394 0 0 0-.181-.033c-.126 0-.207.03-.355.124l-.085.053-.053-.032c-.219-.13-.259-.145-.391-.143a.396.396 0 0 0-.193.032zm.39-2.195c-.373.036-.475.05-.654.086-.291.06-.68.195-.951.328-.94.46-1.589 1.226-1.787 2.114-.04.176-.045.234-.045.53 0 .294.005.357.043.524.264 1.16 1.332 2.017 2.714 2.173.3.033 1.596.033 1.896 0 1.11-.125 2.064-.727 2.493-1.571.114-.226.169-.372.22-.602.039-.167.044-.23.044-.523 0-.297-.005-.355-.045-.531-.288-1.29-1.539-2.304-3.072-2.497a6.873 6.873 0 0 0-.855-.031zm.645.937a3.283 3.283 0 0 1 1.44.514c.223.148.537.458.671.662.166.251.26.508.303.82.02.143.01.251-.043.482-.08.345-.332.705-.672.957a3.115 3.115 0 0 1-.689.348c-.382.122-.632.144-1.525.138-.582-.006-.686-.01-.853-.042-.57-.107-1.022-.334-1.35-.68-.264-.28-.385-.535-.45-.946-.03-.192.025-.509.137-.776.136-.326.488-.73.836-.963.403-.269.934-.46 1.422-.512.187-.02.586-.02.773-.002zm-5.503-11a1.653 1.653 0 0 0-.683.298C5.617.74 5.173 1.666 4.985 2.819c-.07.436-.119 1.04-.119 1.503 0 .544.064 1.24.155 1.721.02.107.031.202.023.208a8.12 8.12 0 0 1-.187.152 5.324 5.324 0 0 0-.949 1.02 5.49 5.49 0 0 0-.94 2.339 6.625 6.625 0 0 0-.023 1.357c.091.78.325 1.438.727 2.04l.13.195-.037.064c-.269.452-.498 1.105-.605 1.732-.084.496-.095.629-.095 1.294 0 .67.009.803.088 1.266.095.555.288 1.143.503 1.534.071.128.243.393.264.407.007.003-.014.067-.046.141a7.405 7.405 0 0 0-.548 1.873c-.062.417-.071.552-.071.991 0 .56.031.832.148 1.279L3.42 24h1.478l-.05-.091c-.297-.552-.325-1.575-.068-2.597.117-.472.25-.819.498-1.296l.148-.29v-.177c0-.165-.003-.184-.057-.293a.915.915 0 0 0-.194-.25 1.74 1.74 0 0 1-.385-.543c-.424-.92-.506-2.286-.208-3.451.124-.486.329-.918.544-1.154a.787.787 0 0 0 .223-.531c0-.195-.07-.355-.224-.522a3.136 3.136 0 0 1-.817-1.729c-.14-.96.114-2.005.69-2.834.563-.814 1.353-1.336 2.237-1.475.199-.033.57-.028.776.01.226.04.367.028.512-.041.179-.085.268-.19.374-.431.093-.215.165-.333.36-.576.234-.29.46-.489.822-.729.413-.27.884-.467 1.352-.561.17-.035.25-.04.569-.04.319 0 .398.005.569.04a4.07 4.07 0 0 1 1.914.997c.117.109.398.457.488.602.034.057.095.177.132.267.105.241.195.346.374.43.14.068.286.082.503.045.343-.058.607-.053.943.016 1.144.23 2.14 1.173 2.581 2.437.385 1.108.276 2.267-.296 3.153-.097.15-.193.27-.333.419-.301.322-.301.722-.001 1.053.493.539.801 1.866.708 3.036-.062.772-.26 1.463-.533 1.854a2.096 2.096 0 0 1-.224.258.916.916 0 0 0-.194.25c-.054.109-.057.128-.057.293v.178l.148.29c.248.476.38.823.498 1.295.253 1.008.231 2.01-.059 2.581a.845.845 0 0 0-.044.098c0 .006.329.009.732.009h.73l.02-.074.036-.134c.019-.076.057-.3.088-.516.029-.217.029-1.016 0-1.258-.11-.875-.295-1.57-.597-2.226-.032-.074-.053-.138-.046-.141.008-.005.057-.074.108-.152.376-.569.607-1.284.724-2.228.031-.26.031-1.378 0-1.628-.083-.645-.182-1.082-.348-1.525a6.083 6.083 0 0 0-.329-.7l-.038-.064.131-.194c.402-.604.636-1.262.727-2.04a6.625 6.625 0 0 0-.024-1.358 5.512 5.512 0 0 0-.939-2.339 5.325 5.325 0 0 0-.95-1.02 8.097 8.097 0 0 1-.186-.152.692.692 0 0 1 .023-.208c.208-1.087.201-2.443-.017-3.503-.19-.924-.535-1.658-.98-2.082-.354-.338-.716-.482-1.15-.455-.996.059-1.8 1.205-2.116 3.01a6.805 6.805 0 0 0-.097.726c0 .036-.007.066-.015.066a.96.96 0 0 1-.149-.078A4.857 4.857 0 0 0 12 3.03c-.832 0-1.687.243-2.456.698a.958.958 0 0 1-.148.078c-.008 0-.015-.03-.015-.066a6.71 6.71 0 0 0-.097-.725C8.997 1.392 8.337.319 7.46.048a2.096 2.096 0 0 0-.585-.041Zm.293 1.402c.248.197.523.759.682 1.388.03.113.06.244.069.292.007.047.026.152.041.233.067.365.098.76.102 1.24l.002.475-.12.175-.118.178h-.278c-.324 0-.646.041-.954.124l-.238.06c-.033.007-.038-.003-.057-.144a8.438 8.438 0 0 1 .016-2.323c.124-.788.413-1.501.696-1.711.067-.05.079-.049.157.013zm9.825-.012c.17.126.358.46.498.888.28.854.36 2.028.212 3.145-.019.14-.024.151-.057.144l-.238-.06a3.693 3.693 0 0 0-.954-.124h-.278l-.119-.178-.119-.175.002-.474c.004-.669.066-1.19.214-1.772.157-.623.434-1.185.68-1.382.078-.062.09-.063.159-.012z"/></svg><span class="sr-only">Ollama</span></i><i class="logo" title="Tauri" style="--c:#24C8D8;--f:#111"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.912 0a8.72 8.72 0 0 0-8.308 6.139c1.05-.515 2.18-.845 3.342-.976 2.415-3.363 7.4-3.412 9.88-.097 2.48 3.315 1.025 8.084-2.883 9.45a6.131 6.131 0 0 1-.3 2.762 8.72 8.72 0 0 0 3.01-1.225A8.72 8.72 0 0 0 13.913 0zm.082 6.451a2.284 2.284 0 1 0-.15 4.566 2.284 2.284 0 0 0 .15-4.566zm-5.629.27a8.72 8.72 0 0 0-3.031 1.235 8.72 8.72 0 1 0 13.06 9.9131 10.173 10.174 0 0 1-3.343.965 6.125 6.125 0 1 1-7.028-9.343 6.114 6.115 0 0 1 .342-2.772zm1.713 6.27a2.284 2.284 0 0 0-2.284 2.283 2.284 2.284 0 0 0 2.284 2.284 2.284 2.284 0 0 0 2.284-2.284 2.284 2.284 0 0 0-2.284-2.284z"/></svg><span class="sr-only">Tauri</span></i></span>
-                </span>
-                <span class="freccia progetto__freccia" aria-hidden="true"></span>
-                <span class="progetto__anteprima" aria-hidden="true"><span class="piano"><span class="piano__titolo" data-i18n="home.v2m0">Piano · in attesa di approvazione</span><span class="piano__righe" data-i18n-html="home.v2m1">1. apri Blocco note<br>2. scrivi il testo indicato<br>3. salva come appunti.txt</span><span class="piano__tasti"><b data-i18n="home.v2m2">Approva</b><b data-i18n="home.v2m3">Rifiuta</b></span></span></span>
-            </a>
-        </li>
-        <li class="progetto">
-            <a class="progetto__link" href="projects/brat-animator/" data-cursore="Apri" data-velo-n="02.1">
-                <span class="progetto__n t-meta">02</span>
-                <span class="progetto__nome" data-velo-nome style="--lungo: 1">Brat Animator</span>
-                <span class="progetto__info">
-                    <span class="progetto__area" data-i18n="home.v5area">Video e grafica</span>
-                    <span class="progetto__desc" data-i18n="home.v5desc">Testi sincronizzati che diventano lyric video, tutto nel browser, con l’MP4 identico all’anteprima.</span>
-                    <span class="progetto__stack"><i class="logo" title="JavaScript" style="--c:#F7DF1E;--f:#111"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/></svg><span class="sr-only">JavaScript</span></i><i>Canvas 2D</i><i>WebCodecs</i><i>IndexedDB</i><i>7.css</i></span>
-                </span>
-                <span class="freccia progetto__freccia" aria-hidden="true"></span>
-                <span class="progetto__anteprima" aria-hidden="true"><img src="assets/work/brat-editor-small.webp" width="720" height="500" alt="" loading="lazy" decoding="async"></span>
-            </a>
-        </li>
-        <li class="progetto">
-            <a class="progetto__link" href="projects/yag/" data-cursore="Apri" data-velo-n="02.6">
-                <span class="progetto__n t-meta">03</span>
-                <span class="progetto__nome" data-velo-nome>YAG</span>
-                <span class="progetto__info">
-                    <span class="progetto__area" data-i18n="home.v1area">Gateway per modelli AI</span>
-                    <span class="progetto__desc" data-i18n="home.v1desc">Un gateway AI in C17: un indirizzo solo, tanti modelli dietro, e una console per chiavi e limiti.</span>
-                    <span class="progetto__stack"><i class="logo" title="C17" style="--c:#A8B9CC;--f:#111"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5921 9.1962s-.354-3.298-3.627-3.39c-3.2741-.09-4.9552 2.474-4.9552 6.14 0 3.6651 1.858 6.5972 5.0451 6.5972 3.184 0 3.5381-3.665 3.5381-3.665l6.1041.365s.36 3.31-2.196 5.836c-2.552 2.5241-5.6901 2.9371-7.8762 2.9201-2.19-.017-5.2261.034-8.1602-2.97-2.938-3.0101-3.436-5.9302-3.436-8.8002 0-2.8701.556-6.6702 4.047-9.5502C7.444.72 9.849 0 12.254 0c10.0422 0 10.7172 9.2602 10.7172 9.2602z"/></svg><span class="sr-only">C17</span></i><i class="logo" title="CMake" style="--c:#064F8C;--f:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.769.066L.067 23.206l12.76-10.843zM23.207 23.934L7.471 17.587 0 23.934zM24 23.736L12.298.463l1.719 19.24zM12.893 12.959l-5.025 4.298 5.62 2.248z"/></svg><span class="sr-only">CMake</span></i><i class="logo" title="libcurl" style="--c:#073551;--f:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M.803 14.8169c0-.5342.433-.9665.9665-.9665.5335 0 .9665.4323.9665.9665 0 .5335-.433.9657-.9665.9657-.5335 0-.9666-.4322-.9666-.9657m2.736 0c0-.1963-.0532-.376-.1119-.5525-.2344-.7024-.876-1.2169-1.6575-1.2169-.1249 0-.2344.0465-.3524.0708C.6149 13.2865 0 13.9646 0 14.817c0 .9764.7923 1.7694 1.7695 1.7694.9772 0 1.7694-.793 1.7694-1.7694m-1.7694-7.149c.5335 0 .9665.433.9665.9665 0 .5335-.433.9665-.9665.9665-.5343 0-.9666-.433-.9666-.9665 0-.5335.4323-.9665.9666-.9665m0 2.7359c.9772 0 1.7694-.7923 1.7694-1.7694 0-.1956-.0532-.376-.1119-.5525-.2344-.7024-.8767-1.2169-1.6575-1.2169-.1249 0-.2344.0465-.3524.0716C.6149 7.104 0 7.782 0 8.6344c0 .9771.7923 1.7694 1.7695 1.7694m13.221-5.694c-.5342 0-.9665-.433-.9665-.9664a.966.966 0 01.9666-.9665c.5335 0 .9658.4322.9658.9665 0 .5334-.4323.9664-.9658.9664m-9.6 16.5133c-.5335 0-.9666-.433-.9666-.9665 0-.5342.433-.9665.9666-.9665a.966.966 0 01.9665.9665c0 .5335-.4323.9665-.9665.9665m9.6-19.2491c-.978 0-1.7695.7922-1.7695 1.7694 0 .2085.0525.4025.1187.5882L5.039 18.5581c-.803.1681-1.4179.8462-1.4179 1.6985 0 .9772.7923 1.7694 1.7695 1.7694.9772 0 1.7694-.7922 1.7694-1.7694 0-.1963-.0525-.3759-.111-.5525l8.3427-14.2728c.7778-.1865 1.3683-.8531 1.3683-1.688 0-.977-.793-1.7693-1.7694-1.7693m7.24 2.7359c-.5343 0-.9666-.433-.9666-.9665a.966.966 0 01.9665-.9665c.5335 0 .9666.4322.9666.9665 0 .5334-.433.9665-.9666.9665M12.6313 21.223c-.5343 0-.9665-.433-.9665-.9665a.966.966 0 01.9665-.9665c.5335 0 .9658.4323.9658.9665 0 .5335-.4323.9665-.9658.9665M22.2305 1.974c-.9772 0-1.7694.7922-1.7694 1.7694 0 .2085.0525.4025.1187.5882l-8.3009 14.2265c-.8021.1681-1.417.8462-1.417 1.6985 0 .9772.7922 1.7694 1.7694 1.7694.9764 0 1.7687-.7922 1.7687-1.7694 0-.1963-.0525-.3759-.1111-.5525l8.3427-14.2728C23.4094 5.2448 24 4.5782 24 3.7433c0-.977-.7923-1.7693-1.7695-1.7693"/></svg><span class="sr-only">libcurl</span></i><i class="logo" title="React" style="--c:#61DAFB;--f:#111"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"/></svg><span class="sr-only">React</span></i><i class="logo" title="TypeScript" style="--c:#3178C6;--f:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/></svg><span class="sr-only">TypeScript</span></i></span>
-                </span>
-                <span class="freccia progetto__freccia" aria-hidden="true"></span>
-                <span class="progetto__anteprima" aria-hidden="true"><span class="schema"><span class="schema__titolo" data-i18n="home.v1m0">Flusso di una richiesta</span><span class="schema__riga"><b data-i18n="home.v1m1">chiave LAN</b><i>→</i><b>auth</b><i>→</i><b class="schema__forte" data-i18n="home.v1m2">adattatore OpenAI / Anthropic</b></span><span class="schema__piede"><span data-i18n="home.v1m3">instradamento per modello</span><span>backend 1 · backend 2</span></span></span></span>
-            </a>
-        </li>
-        <li class="progetto">
-            <a class="progetto__link" href="projects/middleman/" data-cursore="Apri" data-velo-n="02.7">
-                <span class="progetto__n t-meta">04</span>
-                <span class="progetto__nome" data-velo-nome style="--lungo: 1">middleManPS4</span>
-                <span class="progetto__info">
-                    <span class="progetto__area" data-i18n="home.v4area">Reverse engineering</span>
-                    <span class="progetto__desc" data-i18n="home.v4desc">Payload in C e strumenti Python per capire cosa fa davvero una PS4. Ogni risultato con la sua prova.</span>
-                    <span class="progetto__stack"><i class="logo" title="C" style="--c:#A8B9CC;--f:#111"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5921 9.1962s-.354-3.298-3.627-3.39c-3.2741-.09-4.9552 2.474-4.9552 6.14 0 3.6651 1.858 6.5972 5.0451 6.5972 3.184 0 3.5381-3.665 3.5381-3.665l6.1041.365s.36 3.31-2.196 5.836c-2.552 2.5241-5.6901 2.9371-7.8762 2.9201-2.19-.017-5.2261.034-8.1602-2.97-2.938-3.0101-3.436-5.9302-3.436-8.8002 0-2.8701.556-6.6702 4.047-9.5502C7.444.72 9.849 0 12.254 0c10.0422 0 10.7172 9.2602 10.7172 9.2602z"/></svg><span class="sr-only">C</span></i><i class="logo" title="Python" style="--c:#3776AB;--f:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></svg><span class="sr-only">Python</span></i><i>ELF</i><i class="logo" title="Orbis OS (PS4)" style="--c:#0070D1;--f:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.984 2.596v17.547l3.915 1.261V6.688c0-.69.304-1.151.794-.991.636.18.76.814.76 1.505v5.875c2.441 1.193 4.362-.002 4.362-3.152 0-3.237-1.126-4.675-4.438-5.827-1.307-.448-3.728-1.186-5.39-1.502zm4.656 16.241l6.296-2.275c.715-.258.826-.625.246-.818-.586-.192-1.637-.139-2.357.123l-4.205 1.5V14.98l.24-.085s1.201-.42 2.913-.615c1.696-.18 3.785.03 5.437.661 1.848.601 2.04 1.472 1.576 2.072-.465.6-1.622 1.036-1.622 1.036l-8.544 3.107V18.86zM1.807 18.6c-1.9-.545-2.214-1.668-1.352-2.32.801-.586 2.16-1.052 2.16-1.052l5.615-2.013v2.313L4.205 17c-.705.271-.825.632-.239.826.586.195 1.637.15 2.343-.12L8.247 17v2.074c-.12.03-.256.044-.39.073-1.939.331-3.996.196-6.038-.479z"/></svg><span class="sr-only">Orbis OS (PS4)</span></i><i class="logo logo--img" title="Ghidra" style="--c:#E5352B;--f:#fff"><span class="logo__img" aria-hidden="true"></span><span class="sr-only">Ghidra</span></i></span>
-                </span>
-                <span class="freccia progetto__freccia" aria-hidden="true"></span>
-                <span class="progetto__anteprima" aria-hidden="true"><span class="esadecimale"><span class="esadecimale__cmd">$ readelf -h payload.elf</span><span>00000000  <b>7f 45 4c 46</b> 02 01 01 09</span><span>Class:    ELF64</span><span>OS/ABI:   FreeBSD</span><span>Machine:  x86-64</span><span class="esadecimale__motto">evidence or it didn’t happen</span></span></span>
-            </a>
-        </li>
-    </ol>
-    <p class="archivio__piede t-meta"><a class="filo" href="lavori/" data-velo-n="02"><span data-velo-nome data-i18n="home.allWork">Tutti i lavori, compresi synk, Beautify e Spinotto Felice</span> <span class="freccia" aria-hidden="true"></span></a><a class="filo" href="https://github.com/oakvx?tab=repositories" target="_blank" rel="noopener noreferrer" data-i18n="home.codeAll">Il codice è tutto su GitHub</a></p>
-</section>
-
-<section class="sezione tappe" id="percorso" aria-labelledby="tappe-titolo">
-    <header class="sezione-testa">
-        <p class="t-meta"><span data-i18n="home.pathLabel">Percorso</span></p>
-        <h2 class="sezione-titolo" id="tappe-titolo" data-split data-i18n-html="home.pathTitle">Da Sassuolo a Siviglia <em>e ritorno.</em></h2>
-        <p class="sezione-nota rivela" data-i18n="home.pathNote">La scuola, i primi clienti, l’Erasmus in Spagna, le macchine industriali. Oggi lavoro, studio e faccio parte di una junior enterprise.</p>
-    </header>
-    <ol class="tappe__elenco">
-        <li class="tappa"><a href="chi-sono/#inizio" data-velo-n="03"><span class="tappa__n t-meta">01</span><span class="tappa__anno">2021 — 2026</span><span class="tappa__nome" data-velo-nome>IIS A. Volta</span><span class="tappa__nota t-meta" data-i18n="home.p1">Informatica e Telecomunicazioni · Sassuolo</span></a></li>
-        <li class="tappa"><a href="chi-sono/#siti-web" data-velo-n="03"><span class="tappa__n t-meta">02</span><span class="tappa__anno">2023 — 2026</span><span class="tappa__nome" data-velo-nome data-i18n="home.p2name">Sviluppo web freelance</span><span class="tappa__nota t-meta" data-i18n="home.p2">Siti, interfacce e SEO per attività locali</span></a></li>
-        <li class="tappa"><a href="chi-sono/#siviglia" data-velo-n="03"><span class="tappa__n t-meta">03</span><span class="tappa__anno" data-i18n="home.p3date">mag — giu 2025</span><span class="tappa__nome" data-velo-nome data-i18n="home.p3name">Erasmus+ a Siviglia</span><span class="tappa__nota t-meta" data-i18n="home.p3">Starbotica · supporto IT e attività didattiche</span></a></li>
-        <li class="tappa"><a href="chi-sono/#automazione" data-velo-n="03"><span class="tappa__n t-meta">04</span><span class="tappa__anno" data-i18n="home.p4date">ago — set 2026</span><span class="tappa__nome" data-velo-nome>Format SRL</span><span class="tappa__nota t-meta" data-i18n="home.p4">Software e automazione · PLC / SQL Server</span></a></li>
-        <li class="tappa"><a href="chi-sono/#oggi" data-velo-n="03"><span class="tappa__n t-meta">05</span><span class="tappa__anno" data-i18n="home.p5date">2026 — oggi</span><span class="tappa__nome" data-velo-nome>UNIMORE · TecnoFerrari · JEMORE</span><span class="tappa__nota t-meta" data-i18n="home.p5">Ingegneria Informatica, sviluppo full stack, junior enterprise</span></a></li>
+<section class="riva percorso" id="percorso" data-riva="percorso" aria-labelledby="t-percorso">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/percorso.webp); --velo: .4; --tinta: 26 8 18"></div>
+    <div class="percorso__testo">
+        <h2 class="grande" id="t-percorso" data-i18n="casa.percorso">Siviglia, andata e ritorno.</h2>
+        <p data-i18n="casa.percorso2">La scuola, i primi clienti, l’Erasmus in Spagna, le macchine industriali. Oggi lavoro, studio e faccio parte di una junior enterprise.</p>
+        <p><a class="sotto" href="/chi-sono/" data-i18n="casa.lunga">La versione lunga</a></p>
+    </div>
+    <ol class="tappe">
+        <li class="tappa" data-tappa><svg aria-hidden="true" viewBox="-385 -290 770 580"><path d="M 0 276 Q -109 276 -192 246 Q -275 215 -322 154 Q -369 93 -369 0 Q -369 -93 -322 -154 Q -275 -216 -192 -246 Q -109 -276 0 -276 Q 109 -276 192 -246 Q 275 -216 322 -154 Q 369 -93 369 0 Q 369 93 322 154 Q 275 215 192 246 Q 109 276 0 276 Z M 0 135 Q 49 135 79 118 Q 110 101 124 72 Q 138 44 138 10 L 138 -10 Q 138 -44 124 -72 Q 110 -101 79 -118 Q 49 -135 0 -135 Q -49 -135 -79 -118 Q -110 -101 -124 -72 Q -138 -44 -138 -10 L -138 10 Q -138 44 -124 72 Q -110 101 -79 118 Q -49 135 0 135 Z"></path></svg><div><h3>2021 – 2026</h3><p data-i18n-html="casa.t1"><strong>IIS A. Volta.</strong> Informatica e Telecomunicazioni.</p></div></li>
+        <li class="tappa" data-tappa><svg aria-hidden="true" viewBox="-385 -290 770 580"><path d="M 0 276 Q -109 276 -192 246 Q -275 215 -322 154 Q -369 93 -369 0 Q -369 -93 -322 -154 Q -275 -216 -192 -246 Q -109 -276 0 -276 Q 109 -276 192 -246 Q 275 -216 322 -154 Q 369 -93 369 0 Q 369 93 322 154 Q 275 215 192 246 Q 109 276 0 276 Z M 0 135 Q 49 135 79 118 Q 110 101 124 72 Q 138 44 138 10 L 138 -10 Q 138 -44 124 -72 Q 110 -101 79 -118 Q 49 -135 0 -135 Q -49 -135 -79 -118 Q -110 -101 -124 -72 Q -138 -44 -138 -10 L -138 10 Q -138 44 -124 72 Q -110 101 -79 118 Q -49 135 0 135 Z"></path></svg><div><h3>2023 – 2026</h3><p data-i18n-html="casa.t2"><strong>Sviluppo web freelance.</strong> Siti, interfacce e SEO per attività locali.</p></div></li>
+        <li class="tappa" data-tappa><svg aria-hidden="true" viewBox="-385 -290 770 580"><path d="M 0 276 Q -109 276 -192 246 Q -275 215 -322 154 Q -369 93 -369 0 Q -369 -93 -322 -154 Q -275 -216 -192 -246 Q -109 -276 0 -276 Q 109 -276 192 -246 Q 275 -216 322 -154 Q 369 -93 369 0 Q 369 93 322 154 Q 275 215 192 246 Q 109 276 0 276 Z M 0 135 Q 49 135 79 118 Q 110 101 124 72 Q 138 44 138 10 L 138 -10 Q 138 -44 124 -72 Q 110 -101 79 -118 Q 49 -135 0 -135 Q -49 -135 -79 -118 Q -110 -101 -124 -72 Q -138 -44 -138 -10 L -138 10 Q -138 44 -124 72 Q -110 101 -79 118 Q -49 135 0 135 Z"></path></svg><div><h3 data-i18n="casa.t3q">mag – giu 2025</h3><p data-i18n-html="casa.t3"><strong>Starbotica, Siviglia.</strong> Erasmus+, supporto IT in inglese e spagnolo.</p></div></li>
+        <li class="tappa" data-tappa><svg aria-hidden="true" viewBox="-385 -290 770 580"><path d="M 0 276 Q -109 276 -192 246 Q -275 215 -322 154 Q -369 93 -369 0 Q -369 -93 -322 -154 Q -275 -216 -192 -246 Q -109 -276 0 -276 Q 109 -276 192 -246 Q 275 -216 322 -154 Q 369 -93 369 0 Q 369 93 322 154 Q 275 215 192 246 Q 109 276 0 276 Z M 0 135 Q 49 135 79 118 Q 110 101 124 72 Q 138 44 138 10 L 138 -10 Q 138 -44 124 -72 Q 110 -101 79 -118 Q 49 -135 0 -135 Q -49 -135 -79 -118 Q -110 -101 -124 -72 Q -138 -44 -138 -10 L -138 10 Q -138 44 -124 72 Q -110 101 -79 118 Q -49 135 0 135 Z"></path></svg><div><h3 data-i18n="casa.t4q">ago – set 2026</h3><p data-i18n-html="casa.t4"><strong>Format SRL.</strong> Software e automazione: PLC e SQL Server.</p></div></li>
+        <li class="tappa" data-tappa><svg aria-hidden="true" viewBox="-385 -290 770 580"><path d="M 0 276 Q -109 276 -192 246 Q -275 215 -322 154 Q -369 93 -369 0 Q -369 -93 -322 -154 Q -275 -216 -192 -246 Q -109 -276 0 -276 Q 109 -276 192 -246 Q 275 -216 322 -154 Q 369 -93 369 0 Q 369 93 322 154 Q 275 215 192 246 Q 109 276 0 276 Z M 0 135 Q 49 135 79 118 Q 110 101 124 72 Q 138 44 138 10 L 138 -10 Q 138 -44 124 -72 Q 110 -101 79 -118 Q 49 -135 0 -135 Q -49 -135 -79 -118 Q -110 -101 -124 -72 Q -138 -44 -138 -10 L -138 10 Q -138 44 -124 72 Q -110 101 -79 118 Q -49 135 0 135 Z"></path></svg><div><h3 data-i18n="casa.t5q">2026 – oggi</h3><p data-i18n-html="casa.t5"><strong>TecnoFerrari, UNIMORE, JEMORE.</strong> Software developer, studente, junior enterprise.</p></div></li>
     </ol>
 </section>
 
-<section class="sezione cantiere" id="commit-sito" aria-labelledby="cantiere-titolo" data-commit-sito>
-    <header class="sezione-testa">
-        <p class="t-meta"><span data-i18n="home.siteLabel">Questo sito</span></p>
-        <h2 class="sezione-titolo" id="cantiere-titolo" data-split data-i18n-html="home.siteTitle">Questo sito <em>lo rifaccio di continuo.</em></h2>
-        <p class="sezione-nota rivela" data-i18n="home.siteNote">Ogni modifica salvata, giorno per giorno, presa in diretta da GitHub. Sì, certi giorni ho esagerato.</p>
-    </header>
-    <div class="cantiere__corpo">
-        <p class="cantiere__numero"><span data-commit-totale>692</span> <span class="t-meta" data-i18n="home.siteUnit">modifiche</span></p>
-        <dl class="cantiere__dati t-meta">
-            <div><dt data-i18n="home.siteFirst">Prima modifica</dt><dd data-commit-primo>4 nov 2026</dd></div>
-            <div><dt data-i18n="home.siteDays">Giorni di lavoro</dt><dd data-commit-giorni>32</dd></div>
-            <div><dt data-i18n="home.siteBest">Giorno record</dt><dd data-commit-record>206 · 27 nov 2026</dd></div>
-            <div><dt data-i18n="home.siteLast">Ultimo</dt><dd><a class="filo" href="https://github.com/oakvx/oakvx.github.io/commits" target="_blank" rel="noopener noreferrer" data-commit-ultimo>Update public social counts</a></dd></div>
-            <div><dt>TikTok @oakvx.sh</dt><dd><b data-vivo="tiktok">—</b> <span data-i18n="home.liveFollowers">follower</span></dd></div>
-            <div><dt data-i18n="home.liveRepos">Progetti pubblici</dt><dd data-api="repo">—</dd></div>
-            <div><dt data-i18n="home.liveActivity">Ultima attività su GitHub</dt><dd data-api="attivita">—</dd></div>
-        </dl>
-        <div class="prism-log">
-            <p class="t-meta prism-log__titolo">git log -5</p>
-            <ol class="prism-log__elenco t-meta" data-prism-log>
-                <li><a class="prism-log__voce" href="https://github.com/oakvx/oakvx.github.io/commit/1e1ec5ca79bdf1da0937d0deb8a598f639773d67" target="_blank" rel="noopener noreferrer"><code class="prism-log__sha">1e1ec5c</code><span class="prism-log__testo">Laghetto: di nuovo visibile, import di Three.js corretto in oggetti.js</span><time class="prism-log__data" datetime="2026-12-22">2026-12-22</time></a></li>
-                <li><a class="prism-log__voce" href="https://github.com/oakvx/oakvx.github.io/commit/8721b60dabc67de0e862c9aa8cf74f21c2db91b0" target="_blank" rel="noopener noreferrer"><code class="prism-log__sha">8721b60</code><span class="prism-log__testo">Laghetto: portal gun, piede di porco, koi con un nome e cosa sto ascoltando</span><time class="prism-log__data" datetime="2026-12-22">2026-12-22</time></a></li>
-                <li><a class="prism-log__voce" href="https://github.com/oakvx/oakvx.github.io/commit/20f5e5e5e37b9fee2880a714360a8c1bfd5b3fbf" target="_blank" rel="noopener noreferrer"><code class="prism-log__sha">20f5e5e</code><span class="prism-log__testo">Laghetto: il tempo vero di Sassuolo e le briciole ai koi</span><time class="prism-log__data" datetime="2026-12-22">2026-12-22</time></a></li>
-                <li><a class="prism-log__voce" href="https://github.com/oakvx/oakvx.github.io/commit/b9be92cacff1b1dcb3cad40c70392db6356d8d88" target="_blank" rel="noopener noreferrer"><code class="prism-log__sha">b9be92c</code><span class="prism-log__testo">Casi studio, testata e card TikTok: via sovrapposizioni e sbordi</span><time class="prism-log__data" datetime="2026-12-22">2026-12-22</time></a></li>
-                <li><a class="prism-log__voce" href="https://github.com/oakvx/oakvx.github.io/commit/605634a8aea491e3ef900a528af3cd3526cd3665" target="_blank" rel="noopener noreferrer"><code class="prism-log__sha">605634a</code><span class="prism-log__testo">CV: TecnoFerrari, full stack developer</span><time class="prism-log__data" datetime="2026-12-22">2026-12-22</time></a></li>
-            </ol>
+<section class="riva contatti" id="contatti" data-riva="contatti" aria-labelledby="t-contatti">
+    <div data-foto aria-hidden="true" style="--velo: .3; --tinta: 4 16 20"></div>
+    <h2 class="nome" id="t-contatti" data-lettere data-i18n-html="casa.scrivi">Scrivimi<em>.</em></h2>
+    <div class="contatti__sotto">
+        <p data-i18n="casa.scrivi2">Per un progetto, una domanda, o per dirmi che il sito non ti piace. Rispondo. Non subito, ma rispondo.</p>
+        <div class="tasti">
+            <a class="tasto tasto--loto" href="mailto:gabrielelucia07@gmail.com" data-copia="gabrielelucia07@gmail.com"><span data-copia-testo data-i18n="casa.email">Scrivi un’email</span></a>
+            <a class="tasto" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="tasto" href="https://www.linkedin.com/in/gabrielelucia" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
-        <div class="cantiere__grafico" data-commit-grafico role="img" aria-label="Modifiche per giorno" data-i18n-aria="home.siteChartAria"></div>
-        <div class="cantiere__skyline" data-skyline aria-hidden="true"></div>
-        <p class="cantiere__asse t-meta" aria-hidden="true"><span data-commit-da>4 nov 2026</span><span data-i18n="home.siteToday">oggi</span></p>
-        <p class="cantiere__stato t-meta" data-commit-stato aria-live="polite"></p>
     </div>
-    <script type="application/json" id="commit-sito-dati">{"totale": 692, "giorni": {"2026-11-04": 1, "2026-11-07": 6, "2026-11-09": 1, "2026-11-19": 2, "2026-11-21": 20, "2026-11-26": 57, "2026-11-27": 206, "2026-11-28": 14, "2026-11-29": 15, "2026-11-30": 40, "2026-12-01": 4, "2026-12-02": 17, "2026-12-03": 63, "2026-12-04": 8, "2026-12-05": 24, "2026-12-06": 29, "2026-12-07": 2, "2026-12-08": 52, "2026-12-09": 7, "2026-12-10": 12, "2026-12-11": 18, "2026-12-12": 2, "2026-12-13": 24, "2026-12-14": 3, "2026-12-15": 1, "2026-12-16": 2, "2026-12-17": 11, "2026-12-18": 4, "2026-12-19": 19, "2026-12-20": 8, "2026-12-21": 3, "2026-12-22": 17}, "ultimo": "Update public social counts"}</script>
 </section>
-
 </main>
-
-<footer class="colophon" id="contatti">
-    <div class="colophon__testa">
-        <p class="t-meta"><span data-i18n="foot.label">Contatti</span></p>
-        <h2 class="colophon__titolo" data-split data-i18n-html="foot.title">Scrivi<em>mi.</em></h2>
-    </div>
-    <div class="colophon__corpo">
-        <p class="colophon__sotto" data-i18n="foot.sub">Per un lavoro, un progetto o per dirmi che il sito non ti piace. Rispondo. Non subito, ma rispondo.</p>
-        <div class="colophon__contatto">
-            <a class="colophon__email filo" href="mailto:gabrielelucia07@gmail.com" data-cursore="Email">gabrielelucia07<span>@</span>gmail.com</a>
-            <div class="colophon__azioni t-meta">
-                <button type="button" data-copia-email data-i18n="foot.copy">Copia l’indirizzo (fa prima)</button>
-                <a href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub / oakvx <span class="freccia" aria-hidden="true"></span></a>
-            </div>
-        </div>
-    </div>
-    <div class="colophon__griglia">
-        <div>
-            <h3 class="t-meta" data-i18n="foot.index">Indice</h3>
-            <ul>
-                <li><a class="filo" href="./" data-velo-n="01"><span data-velo-nome data-i18n="nav.home">Ingresso</span></a></li>
-                <li><a class="filo" href="./#lavori" data-velo-n="02"><span data-velo-nome data-i18n="nav.work">Lavori</span></a></li>
-                <li><a class="filo" href="./chi-sono/" data-velo-n="03"><span data-velo-nome data-i18n="nav.about">Chi sono</span></a></li>
-                <li><a class="filo" href="./fuori-orario/" data-velo-n="04"><span data-velo-nome data-i18n="nav.after">Fuori orario</span></a></li>
-                <li><a class="filo" href="./metodo/" data-velo-n="05"><span data-velo-nome data-i18n="nav.method">Metodo</span></a></li>
-                <li><a class="filo" href="./lavori/" data-velo-n="02"><span data-velo-nome data-i18n="nav.archive">Tutti i lavori</span></a></li>
-                <li><a class="filo" href="./servizi/" data-velo-n="06"><span data-velo-nome data-i18n="nav.services">Servizi</span></a></li>
-                <li><a class="filo" href="./sicurezza/" data-velo-n="07"><span data-velo-nome data-i18n="nav.security">Sicurezza</span></a></li>
-                <li><a class="filo" href="./stile/" data-velo-n="08"><span data-velo-nome data-i18n="nav.style">Stile</span></a></li>
-                <li><a class="filo" href="./contatti/" data-velo-n="09"><span data-velo-nome data-i18n="nav.contact">Contatti</span></a></li>
-            </ul>
-        </div>
-        <div>
-            <h3 class="t-meta" data-i18n="nav.elsewhere">Altrove</h3>
-            <ul>
-                <li><a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">github.com/oakvx</a></li>
-                <li><a class="filo" href="https://github.com/oakvxish" target="_blank" rel="noopener noreferrer">github.com/oakvxish</a></li>
-            </ul>
-        </div>
-        <div>
-            <h3 class="t-meta" data-i18n="foot.where">Dove</h3>
-            <p data-i18n="foot.whereText">Sassuolo. Sì, quella delle piastrelle.</p>
-            <p class="t-meta">44.53° N — 10.78° E · <time data-ora>--:--</time></p>
-        </div>
-        <div>
-            <h3 class="t-meta" data-i18n="foot.notes">Note</h3>
-            <ul>
-                <li><a class="filo" href="./crediti/" data-velo-n="N.2"><span data-velo-nome data-i18n="foot.credits">Crediti dei materiali</span></a></li>
-                <li><a class="filo" href="./privacy/" data-velo-n="N.1"><span data-velo-nome data-i18n="foot.privacy">Privacy, cioè quasi niente</span></a></li>
-                <li><a class="filo" href="./com-era/" data-velo-n="N.3"><span data-velo-nome data-i18n="foot.before">Com’era prima del nero</span></a></li>
-                <li><button class="filo" type="button" data-motion-toggle aria-pressed="false"><span data-motion-label>Ferma animazioni</span></button></li>
-                <li><a class="filo" href="#main" data-i18n="foot.top">Torna su</a></li>
-            </ul>
-        </div>
-    </div>
-    <p class="colophon__firma" aria-hidden="true">oak<b>v</b>x</p>
-    <p class="colophon__fondo t-meta"><span>© 2026 Gabriele Lucia</span><span data-i18n="foot.made">Scritto a mano. Nessun template è stato maltrattato.</span></p>
+<footer class="piede">
+    <p>© 2026 Gabriele Lucia</p>
+    <ul>
+        <li><a class="sotto" href="/sicurezza/" data-i18n="s.sicurezza">Sicurezza</a></li>
+        <li><a class="sotto" href="/stile/" data-i18n="s.stile">Stile</a></li>
+        <li><a class="sotto" href="/privacy/" data-i18n="s.privacy">Privacy</a></li>
+        <li><a class="sotto" href="/crediti/" data-i18n="s.crediti">Crediti</a></li>
+        <li><a class="sotto" href="/com-era/" data-i18n="s.comera">Com’era</a></li>
+        <li><button class="sotto solo-js" type="button" data-ferma aria-pressed="false" data-i18n="s.ferma">Ferma le animazioni</button></li>
+        <li><button class="sotto" type="button" data-cursori-toggle aria-pressed="false" hidden><span data-cursori-label data-i18n="s.cursori">Nascondi i cursori</span></button></li>
+    </ul>
 </footer>
-
+</div>
+<svg class="anello" aria-hidden="true"><path d="M 0 276 Q -109 276 -192 246 Q -275 215 -322 154 Q -369 93 -369 0 Q -369 -93 -322 -154 Q -275 -216 -192 -246 Q -109 -276 0 -276 Q 109 -276 192 -246 Q 275 -216 322 -154 Q 369 -93 369 0 Q 369 93 322 154 Q 275 215 192 246 Q 109 276 0 276 Z M 0 135 Q 49 135 79 118 Q 110 101 124 72 Q 138 44 138 10 L 138 -10 Q 138 -44 124 -72 Q 110 -101 79 -118 Q 49 -135 0 -135 Q -49 -135 -79 -118 Q -110 -101 -124 -72 Q -138 -44 -138 -10 L -138 10 Q -138 44 -124 72 Q -110 101 -79 118 Q -49 135 0 135 Z"></path></svg>
+<p class="orologio" aria-hidden="true"></p>
 </body>
 </html>

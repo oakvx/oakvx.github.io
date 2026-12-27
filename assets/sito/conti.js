@@ -16,3 +16,14 @@ export function chiave(p, fotogrammi) {
     const t = b === a ? 0 : liscia(tra((p - a[0]) / (b[0] - a[0]), 0, 1));
     return a.slice(1).map((v, n) => mix(v, b[n + 1], t));
 }
+
+/** numeri a caso sempre uguali a parità di seme (mulberry32): le ninfee nascono dove stanno nelle foto */
+export function seminato(seme) {
+    let s = seme >>> 0;
+    return () => {
+        s = s + 0x6D2B79F5 | 0;
+        let t = Math.imul(s ^ s >>> 15, 1 | s);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+}

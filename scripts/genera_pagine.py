@@ -14,7 +14,6 @@ HERE = SITE / 'scripts' / 'pagine'
 
 PAGES = [
     # file, corpo, R, route, numero, chiave titolo, titolo, campo, extra script
-    ('index.html', 'index', './', '/', '01', 'nav.home', 'Ingresso', False, 'prisma/prisma.css muro/muro.css prima:prisma/prisma-calcoli.js prima:prisma/prisma.js module:muro/home.js nero/skyline-calcoli.js module:nero/skyline.js prisma/log.js magazzino/disco.js muro/adesso.js'),
     ('chi-sono/index.html', 'chi-sono', '../', '/chi-sono/', '03', 'nav.about', 'Chi sono', False, 'module:nero/fogli.js nero/rotta.js'),
     ('projects/brat-animator/index.html', 'brat', '../../', '/projects/brat-animator/', '02.1', 'seg.brat', 'Brat Animator', False, 'prima:nero/linea-tempo.js'),
     ('projects/synk/index.html', 'synk', '../../', '/projects/synk/', '02.2', 'seg.synk', 'Synk', False, 'nero/prenota.js'),
@@ -67,14 +66,11 @@ PERSON = {
         'https://www.instagram.com/oakvx.dev/',
         'https://www.instagram.com/oakvx/',
     ],
-    'jobTitle': 'Developer e graphic designer',
+    'jobTitle': 'Software engineer',
     'worksFor': [
-        {'@type': 'Organization', 'name': 'TecnoFerrari', 'address': {
-            '@type': 'PostalAddress', 'addressLocality': 'Fiorano Modenese', 'addressRegion': 'MO', 'addressCountry': 'IT'}},
+        {'@type': 'Organization', 'name': 'TecnoFerrari'},
         {'@type': 'Organization', 'name': 'JEMORE', 'description': 'Junior enterprise', 'url': 'https://jemore.it'},
     ],
-    'homeLocation': {'@type': 'Place', 'name': 'Sassuolo', 'address': {
-        '@type': 'PostalAddress', 'addressLocality': 'Sassuolo', 'addressRegion': 'MO', 'addressCountry': 'IT'}},
     'affiliation': {'@type': 'CollegeOrUniversity', 'name': 'Università degli Studi di Modena e Reggio Emilia',
                     'alternateName': 'UNIMORE', 'url': 'https://www.unimore.it/'},
     'knowsLanguage': ['it', 'en', 'es', 'el', 'zh'],

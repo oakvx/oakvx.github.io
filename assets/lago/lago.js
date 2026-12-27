@@ -1163,7 +1163,7 @@ export function mount(canvas, opts = {}) {
     const annulla = () => { premuto = null; };
     const nienteSelezione = e => { if (premuto?.versa) e.preventDefault(); };
     // sopra testi e altre tele tenere premuto serve ad altro (selezionare, trascinare)
-    const NON_ACQUA = 'p, h1, h2, h3, h4, h5, li, dt, dd, blockquote, figure, figcaption, pre, code, table, img, svg, video, canvas, dialog, [draggable="true"]';
+    const NON_ACQUA = '.foglio, p, h1, h2, h3, h4, h5, li, dt, dd, blockquote, figure, figcaption, pre, code, table, img, svg, video, canvas, dialog, [draggable="true"]';
     const esci = () => { cursore.attivo = false; };
     const tocca = e => {
         if (e.button > 0 || e.target.closest?.('a, button, input, textarea, select, label, summary, [contenteditable], [role="button"], .indice')) return;

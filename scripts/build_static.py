@@ -537,7 +537,7 @@ def translate_document(doc: Element, source_file: str, en: dict[str, str], dyn: 
                 alternate_en_route = ROUTE_TO_EN[alternate_route]
                 node.set("href", public(alternate_en_route if hreflang == "en" else alternate_route))
                 continue
-        if node.tag == "a" and node.get("href"):
+        if node.tag == "a" and node.get("href") and node.get("data-lingua") != "it":   # il cambio di lingua resta sull'italiano
             original = node.get("href") or ""
             resolved = resolve_local(original, route)
             if resolved:

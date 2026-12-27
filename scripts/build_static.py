@@ -471,6 +471,8 @@ def translate_document(doc: Element, source_file: str, en: dict[str, str], dyn: 
         placeholder_key = node.get("data-i18n-placeholder")
         if placeholder_key and placeholder_key in en:
             node.set("placeholder", str(en[placeholder_key]))
+        if node.has("data-numero"):
+            set_text(node, inner_text(node).replace(",", "."))
         if node.has("data-burger-label"):
             set_text(node, str(dyn.get("menuOpen", "Open menu")))
         if node.has("data-motion-label"):

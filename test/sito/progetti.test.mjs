@@ -13,7 +13,8 @@ for (const [pagina, repo] of Object.entries(REPO)) {
     test(`${pagina}: il codice è raggiungibile, in italiano e in inglese`, () => {
         for (const f of [`projects/${pagina}/index.html`, `en/projects/${pagina}/index.html`]) {
             assert.ok(leggi(f).includes(`href="https://github.com/${repo}"`), `${f}: manca il link a ${repo}`);
-            assert.ok(leggi(f).includes(`data-repo="${repo}"`), `${f}: mancano i linguaggi di ${repo}`);
+            // i casi rifatti dicono lo stack a parole: i linguaggi presi da GitHub restano a quelli di prima
+            if (!leggi(f).includes('data-acqua-strato')) assert.ok(leggi(f).includes(`data-repo="${repo}"`), `${f}: mancano i linguaggi di ${repo}`);
         }
     });
 }

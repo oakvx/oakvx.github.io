@@ -38,6 +38,7 @@
 .pacchi > svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--carta); stroke-width: 2.5; }
 .pacchi path { vector-effect: non-scaling-stroke; }
 .pacchi > i { position: absolute; left: 0; top: 0; width: 28px; height: 28px; margin: -14px 0 0 -14px; background: var(--carta); opacity: 0; will-change: transform; }
+.pacchi :is(.targa, .pacchi__yag, .pacchi__b) { z-index: 1; }   /* i pacchi passano sotto alle scritte */
 .targa { position: absolute; transform: translateY(-50%); padding: 12px 16px; background: var(--inchiostro); color: var(--carta); font-weight: 700; font-size: clamp(14px, 1.3vw, 18px); text-shadow: none; }
 .targa--entra { left: 0; } .targa--esce { right: 0; }
 .pacchi__yag { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: clamp(16px, 2vw, 30px) clamp(18px, 2.6vw, 40px); background: var(--carta); color: var(--inchiostro); font-weight: 900; font-stretch: 125%; font-size: clamp(24px, 3vw, 44px); line-height: 1; }

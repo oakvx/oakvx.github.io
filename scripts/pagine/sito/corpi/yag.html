@@ -1,0 +1,58 @@
+<section data-acqua="-.7 -.35 .42 0 .5" aria-labelledby="t-problema">
+    @@foto:yag:.5:38 12 4:20% 30%@@
+    <h2 class="titolo" id="t-problema" data-i18n="caso.problema">Problema</h2>
+    <div class="y-nastri" data-nastri aria-hidden="true">
+        <div class="y-nastro" data-nastro="-7" style="background: #F3F0E8"><div class="mono">POST /v1/chat/completions  {"model":"qwen2.5:0.5b","messages":[{"role":"user","content":"<b data-i18n="yag.ciao">ciao</b>"}],"stream":true}</div></div>
+        <div class="y-nastro" data-nastro="5" style="background: #EE6B9B"><div class="mono">POST /v1/responses  {"model":"qwen2.5:0.5b","stream":true,"instructions":"","input":"<b data-i18n="yag.ciao">ciao</b>","store":false}</div></div>
+        <div class="y-nastro" data-nastro="-3" style="background: #FFC531"><div class="mono">POST /v1/messages  {"model":"qwen2.5:0.5b","max_tokens":60,"messages":[{"role":"user","content":"<b data-i18n="yag.ciao">ciao</b>"}],"stream":true}</div></div>
+    </div>
+    <div class="riga">
+        <p class="testo" style="grid-column: 6 / -1" data-i18n="yag.problema">Chat Completions, Responses, Anthropic: tre modi di dire ciao, e ogni programma ne conosce uno solo. yag sta in mezzo, li capisce tutti e tre e passa il messaggio al modello che hai in casa. Le chiavi dei server restano dietro: al browser non arrivano mai.</p>
+    </div>
+</section>
+
+<section data-acqua=".1 .5 .62 35 .5" aria-labelledby="t-scelta">
+    @@foto:yag:.5:38 12 4:70% 80%@@
+    <h2 class="titolo" id="t-scelta" data-titolo data-i18n="yag.scelta">Scelta: fa da porta, non da stanza.</h2>
+    <div class="riga y-soglia">
+        <div style="grid-column: 1 / span 6">
+            <p class="testo" data-i18n="yag.scelta2">Non esegue modelli, non esegue strumenti, e non lo farà mai. È un solo binario in C17 con i limiti già dentro: al massimo 32 connessioni insieme, intestazioni fino a 16 KiB, e una porta larga quanto vedi.</p>
+            <div class="y-peso">
+                <label for="peso" data-i18n="yag.peso">Quanto pesa la tua richiesta</label><output for="peso" data-peso-quanto data-numero>1,9 MiB</output>
+                <input class="solo-js" id="peso" data-peso-cursore type="range" min="0" max="1" step="0.002" value="0.775">
+            </div>
+            <p class="y-esito" data-peso-esito data-i18n="yag.allarga">413 Request too large. Entra solo se allarghi tu la porta.</p>
+        </div>
+        <div class="y-porta" data-soglia aria-hidden="true">
+            <div class="y-pacco" data-pacco-peso></div>
+            <div class="y-otto"><span data-i18n-html="yag.otto">8 MiB, il massimo<br>che puoi concederle</span></div>
+            <div class="y-uno"></div>
+            <span class="y-parti" data-i18n-html="yag.uno">1 MiB,<br>di partenza</span>
+        </div>
+    </div>
+</section>
+
+<section data-acqua=".75 .1 .5 70 .55" aria-labelledby="t-prova">
+    @@foto:yag:.5:38 12 4:100% 50%@@
+    <div class="riga">
+        <h2 class="titolo titolo--medio" id="t-prova" style="grid-column: 1 / span 4" data-titolo data-i18n="caso.prova">Prova</h2>
+        <p class="testo testo--largo" style="grid-column: 6 / -1" data-i18n="yag.prova">Ventiquattro prove, tutte passate in 11,88 secondi sul codice pubblico. Qui sotto ci sono tutte: più il nome è grande, più ci ha messo.</p>
+    </div>
+    <ul class="y-prove" data-prove>@@prove@@</ul>
+    <div class="riga y-console">
+        <figure class="foglio schermo" data-lente style="grid-column: 1 / span 9; --taglio: 42% 0">@@immagine:yag:2000x1250:yag.console.alt:La console di yag: una chat in cui il modello qwen2.5 risponde con tre comandi Linux. In alto il percorso della richiesta: You, YAG, This computer.@@</figure>
+        <p class="nota nota--grande" style="grid-column: 10 / -1" data-i18n="yag.console">La console, con un modello vero dietro. È minuscolo, e dalle risposte si capisce. In alto c’è la strada che fa il messaggio: tu, yag, questo computer. Fine della strada.</p>
+    </div>
+</section>
+
+<section class="y-fine" data-acqua="-.3 .75 .46 115 .56" data-manca aria-labelledby="t-manca">
+    @@foto:yag:.5:38 12 4:40% 100%@@
+    <h2 class="titolo y-manca-titolo" id="t-manca" aria-label="Cosa manca" data-i18n-aria="caso.manca" data-i18n-html="yag.manca.titolo">Cosa m<span class="y-buco" aria-hidden="true"><span>a</span><span class="y-a" data-a>a</span></span>nca</h2>
+    <button class="tasto solo-js" type="button" data-ripesca data-i18n="yag.ripesca">Ripesca la lettera</button>
+    <ul class="y-manca riga">
+        <li style="grid-column: 1 / span 5" data-i18n-html="yag.m1"><b>Modelli grandi e GPU</b>Finora ha lavorato con modelli piccoli, sul processore. Con quelli ha retto Claude Code, e pure Codex, ma solo con istruzioni molto precise.</li>
+        <li class="y-giu" style="grid-column: 7 / span 5" data-i18n-html="yag.m2"><b>vLLM e LM Studio</b>Dovrebbero andare. «Dovrebbero» non è una prova.</li>
+        <li style="grid-column: 2 / span 5" data-i18n-html="yag.m3"><b>TLS</b>Non ce l’ha. Su internet non va messo, e in rete vuole qualcosa davanti che cifri.</li>
+        <li class="y-giu" style="grid-column: 8 / span 5" data-i18n-html="yag.m4"><b>Gli occhi di un altro</b>Nessuno di indipendente ne ha controllato la sicurezza. L’ho guardata io, che non valgo.</li>
+    </ul>
+</section>

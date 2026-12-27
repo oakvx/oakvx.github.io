@@ -6,18 +6,20 @@ import fs from 'node:fs';
 
 const radice = new URL('../../', import.meta.url);
 const leggi = f => fs.readFileSync(new URL(f, radice), 'utf8');
-const pagine = [...leggi('scripts/genera_sito.py').matchAll(/dict\(file='([^']+)'/g)].map(m => m[1]);
+// le ha scritte genera_sito.py quelle che hanno il laghetto dietro
+const pagine = ['', ...fs.readdirSync(radice, { recursive: true }).filter(f => /^(?!en\/|test\/|node_modules\/|scripts\/|docs\/).*\/index\.html$/.test(f))]
+    .map(f => f || 'index.html').filter(f => leggi(f).includes('data-acqua-strato')).sort();
 const tutte = pagine.flatMap(f => [f, 'en/' + f]);
 const testo = h => h.replace(/<head>[^]*?<\/head>/, '').replace(/<(script|style|svg)[^]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ');
 
-test('ci sono pagine da controllare', () => assert.ok(pagine.includes('index.html')));
+test('ci sono pagine da controllare', () => { for (const f of ['index.html', 'projects/yag/index.html', 'projects/synk/index.html', 'projects/piko/index.html', 'projects/brat-animator/index.html']) assert.ok(pagine.includes(f), f); });
 
 for (const f of tutte) {
     const h = leggi(f);
     test(`${f}: un solo h1, un solo main, un contenuto da scambiare`, () => {
         assert.equal((h.match(/<h1[\s>]/g) || []).length, 1);
         assert.equal((h.match(/<main[\s>]/g) || []).length, 1);
-        assert.match(h, /<div class="pagina \w+" id="pagina" data-modulo="\w+">/);
+        assert.match(h, /<div class="pagina [\w -]+" id="pagina" data-modulo="\w+">/);
         const id = [...h.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
         assert.deepEqual(id.filter((x, i) => id.indexOf(x) !== i), [], 'id ripetuti');
     });
@@ -61,5 +63,69 @@ test('ogni progetto ha la sua porta, il suo ancoraggio e la sua prova', () => {
         assert.match(h, new RegExp(`<section[^>]* id="${id}"`));
         assert.ok(h.includes(`data-porta="${id}" href="/projects/${dove}/"`), id);
         assert.ok(h.includes(`data-prova="${prova}"`), prova);
+    }
+});
+
+/* ---------------------------------------------------------------- i casi studio */
+const CASI = { yag: 'synk', synk: 'piko', piko: 'brat-animator', 'brat-animator': 'yag' };
+for (const [caso, dopo] of Object.entries(CASI)) {
+    for (const lingua of ['', 'en/']) {
+        const h = leggi(`${lingua}projects/${caso}/index.html`), t = testo(h);
+        test(`${lingua}${caso}: problema, scelta, prova, cosa manca, poi il caso dopo`, () => {
+            const titoli = [...h.matchAll(/<h2[^>]* id="t-(\w+)"/g)].map(m => m[1]);
+            assert.deepEqual(titoli, ['problema', 'scelta', 'prova', 'manca']);
+            for (const id of titoli) assert.ok(h.includes(`aria-labelledby="t-${id}"`), id);
+            assert.match(h, new RegExp(`data-porta="[^"]+" href="/${lingua}projects/${dopo}/"`));
+            assert.match(h, new RegExp(`data-torna[^>]*href="/${lingua}#|href="/${lingua}#\\w+"[^>]*data-torna`));
+        });
+        test(`${lingua}${caso}: le schermate esistono, hanno misure vere e una descrizione`, () => {
+            const foto = [...h.matchAll(/<img [^>]*>/g)].map(m => m[0]);
+            assert.ok(foto.length);
+            for (const i of foto) {
+                const [, src] = i.match(/src="([^"]+)"/);
+                assert.ok(fs.existsSync(new URL('.' + src, radice)), src);
+                assert.match(i, /width="\d+"/); assert.match(i, /height="\d+"/);
+                assert.ok(i.match(/alt="([^"]*)"/)[1].length > 20, src);
+            }
+        });
+        test(`${lingua}${caso}: ogni sezione dice al laghetto dove guardare`, async () => {
+            const { leggiAcqua } = await import('../../assets/sito/scene.js');
+            const scene = [...h.matchAll(/data-acqua="([^"]+)"/g)].map(m => leggiAcqua(m[1]));
+            assert.equal(scene.length, 4);
+            scene.reduce((a, b) => { assert.ok(b.m >= a.m, 'le ore vanno solo avanti'); return b; });
+        });
+        test(`${lingua}${caso}: niente promesse che il codice non mantiene`, () => {
+            assert.doesNotMatch(t, /MediaRecorder|open to work|disponibile per/i);
+            if (caso === 'synk') assert.match(t, lingua ? /Nineteen[^.]*8 November 2026/ : /Diciannove[^.]*8 novembre 2026/);
+        });
+    }
+}
+
+test('yag: ventiquattro prove, scritte come nel registro', () => {
+    const it = leggi('projects/yag/index.html').match(/data-prove>([^]*?)<\/ul>/)[1], en = leggi('en/projects/yag/index.html').match(/data-prove>([^]*?)<\/ul>/)[1];
+    assert.equal((it.match(/<li/g) || []).length, 24);
+    assert.match(it, />8,98 s</); assert.match(en, />8\.98 s</);
+});
+
+test('synk: undici boe rosa e otto gialle', () => {
+    const b = leggi('projects/synk/index.html').match(/data-boe19[^]*?<\/div>/)[0];
+    assert.equal((b.match(/var\(--loto\)/g) || []).length, 11);
+    assert.equal((b.match(/var\(--giallo\)/g) || []).length, 8);
+});
+
+test('ogni frase delle pagine nuove ha il suo inglese, e nessuna traduzione è orfana', () => {
+    const en = JSON.parse(leggi('scripts/pagine/sito/inglese.json'));
+    const usate = new Set(pagine.flatMap(f => [...leggi(f).matchAll(/data-i18n(?:-html|-aria|-alt)?="([\w.]+)"/g)].map(m => m[1])));
+    assert.deepEqual([...usate].filter(k => !(k in en)), [], 'senza inglese');
+    assert.deepEqual(Object.keys(en).filter(k => !usate.has(k)), [], 'mai usate');
+});
+
+test('quello che cambia da solo riparte dalla frase scritta nella pagina', async () => {
+    const { creaDice } = await import('../../assets/sito/parole.js');
+    for (const [lingua, cartella] of [['it', ''], ['en', 'en/']]) {
+        const dice = creaDice(lingua);
+        for (const [caso, chiavi] of [['yag', ['yag.allarga', 'yag.ripesca']], ['synk', ['synk.stacca', 'synk.libero', 'synk.daccordo']], ['piko', ['piko.consenti', 'piko.aspetto', 'piko.dico']], ['brat-animator', ['brat.errori']]]) {
+            for (const k of chiavi) assert.ok(testo(leggi(`${cartella}projects/${caso}/index.html`)).includes(dice(k)), `${lingua} ${k}`);
+        }
     }
 });

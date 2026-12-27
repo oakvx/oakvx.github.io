@@ -8,6 +8,7 @@ Nei corpi si usano poche scorciatoie:
   @@parola@@                    «oakvx.» in lettere enormi
   @@o@@                         la «o» da sola
   @@ore@@                       le caselle dell'agenda di Synk
+  @@prove@@ @@boe@@             le prove di YAG e i rilievi di Synk
   @@porta:yag:YAG@@             la porta di un caso studio, con dentro la sua luce
   @@porta-grande:yag@@          la stessa, in fondo al caso studio precedente
   @@foto:yag:.42:38 12 4@@      la foto ferma di una sezione: scena, velo, tinta (e, volendo, punto e misura)
@@ -22,8 +23,27 @@ from genera_pagine import BOOT, ORIGIN, PERSON, WEBSITE, json_ld
 SITE = Path(__file__).resolve().parents[1]
 QUI = SITE / 'scripts' / 'pagine' / 'sito'
 ORE = ['14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00', '17:30']
-CASI = {'yag': ('YAG', '/projects/yag/'), 'synk': ('Synk', '/projects/synk/'),
-        'piko': ('Piko', '/projects/piko/'), 'brat': ('Brat Animator', '/projects/brat-animator/')}
+GH = 'https://github.com/'
+# i quattro casi studio, nell'ordine in cui si passa dall'uno all'altro. link: (indirizzo, chiave, testo)
+CASI = {
+    'yag': dict(nome='YAG', route='/projects/yag/', dopo='synk', tinta='38 12 4', repo=GH + 'oakvx/yag', linguaggi=['C', 'TypeScript'],
+                frase='Un host, tanti modelli, ogni interfaccia.', ruolo='Host, console e client desktop',
+                stack='C17, libcurl, pthreads, React, TypeScript', stato='Sperimentale, v0.1.0-rc.2'),
+    'synk': dict(nome='Synk', route='/projects/synk/', dopo='piko', tinta='4 8 24', repo=GH + 'oakvx/synkris', linguaggi=['JavaScript', 'PHP', 'SQL'],
+                 frase='Uno slot non è mai dato per libero.', ruolo='Backend, modello dati, dashboard, rilascio',
+                 stack='Node.js, PHP 8.3, PostgreSQL 16, Docker', stato='In collaudo, v1.2.0-rc.6'),
+    'piko': dict(nome='Piko', route='/projects/piko/', dopo='brat', tinta='40 16 24', repo=GH + 'oakvx/piko', linguaggi=['Python', 'TypeScript'],
+                 frase='Fammi vedere. Lo faccio io. Dopo che dici sì.', ruolo='Tutto: backend, interfaccia, installer',
+                 stack='Python, FastAPI, SQLite, React, Tauri', stato='Alpha',
+                 link=(GH + 'oakvx/piko/releases', 'caso.versioni', 'Versioni da scaricare')),
+    'brat': dict(nome='Brat Animator', route='/projects/brat-animator/', dopo='yag', tinta='3 24 17', repo=GH + 'oakvx/bratAnimator', linguaggi=['JavaScript', 'HTML', 'CSS'],
+                 frase='Dal testo al video, senza uscire dal browser. Né dalla sedia.', ruolo='Sviluppo dell’applicazione',
+                 stack='JavaScript, Canvas, WebCodecs, IndexedDB', stato='Online, v5',
+                 link=(ORIGIN + '/bratAnimator/', 'caso.apri', 'Apri l’app')),
+}
+# i rilievi nelle dipendenze di Synk: dove galleggiano e se sono gravi (11) o moderati (8)
+BOE = [(3, 14, 1), (17, 52, 1), (9, 74, 1), (31, 6, 1), (37, 70, 1), (52, 82, 1), (58, 2, 1), (69, 60, 1), (80, 12, 1), (88, 44, 1), (80, 78, 1),
+       (21, 26, 0), (27, 84, 0), (45, 20, 0), (64, 34, 0), (72, 88, 0), (93, 76, 0), (2, 46, 0), (94, 22, 0)]
 
 # file, percorso, corpo, immagine social, (titolo, descrizione) in italiano e in inglese, tipo per i dati strutturati
 PAGINE = [
@@ -32,7 +52,32 @@ PAGINE = [
              'Portfolio di Gabriele Lucia (oakvx), software engineer: YAG, Synk, Piko e Brat Animator, ognuno con una demo da provare. Studia Ingegneria Informatica a UNIMORE.'),
          en=('oakvx, software engineer | Gabriele Lucia',
              'Portfolio of Gabriele Lucia (oakvx), software engineer: YAG, Synk, Piko and Brat Animator, each with a demo to try. Computer Engineering student at UNIMORE.')),
+    dict(corpo='yag', social='yag',
+         it=('yag: un gateway AI in C17 | Gabriele Lucia',
+             'yag sta in mezzo fra i programmi e i modelli: traduce Chat Completions, Responses e Anthropic, e tiene le chiavi lontane dal browser. Un solo binario in C17.'),
+         en=('yag: an AI gateway in C17 | Gabriele Lucia',
+             'yag sits between programs and models: it translates Chat Completions, Responses and Anthropic, and keeps the keys away from the browser. One C17 binary.')),
+    dict(corpo='synk', social='synk',
+         it=('Synk: prenotazioni via WhatsApp | Gabriele Lucia',
+             'Synk prende appuntamenti per i saloni via WhatsApp: PostgreSQL rifiuta le sovrapposizioni, Google Calendar viene avvisato dopo. Node.js, PHP, Docker.'),
+         en=('Synk: WhatsApp appointment booking | Gabriele Lucia',
+             'Synk books salon appointments over WhatsApp: PostgreSQL refuses overlaps, Google Calendar is told afterwards. Node.js, PHP, Docker.')),
+    dict(corpo='piko', social='piko',
+         it=('Piko: un agente locale che chiede il permesso | Gabriele Lucia',
+             'Piko guarda una finestra, scrive un piano di al massimo dodici azioni e si muove solo dopo il tuo sì. Tutto resta sul computer. Windows, Python, Tauri.'),
+         en=('Piko: a local agent that asks first | Gabriele Lucia',
+             'Piko looks at one window, writes a plan of at most twelve actions and moves only after your yes. Everything stays on the computer. Windows, Python, Tauri.')),
+    dict(corpo='brat', social='brat-animator',
+         it=('Brat Animator: lyric video nel browser | Gabriele Lucia',
+             'Brat Animator trasforma il testo di una canzone in un lyric video, senza uscire dal browser: anteprima ed export usano lo stesso disegno. JavaScript, Canvas, WebCodecs.'),
+         en=('Brat Animator: browser lyric video editor | Gabriele Lucia',
+             'Brat Animator turns the lyrics of a song into a lyric video without leaving the browser: preview and export share the same renderer. JavaScript, Canvas, WebCodecs.')),
 ]
+for p in PAGINE:
+    if p['corpo'] in CASI:
+        c = CASI[p['corpo']]
+        p.update(file=c['route'].strip('/') + '/index.html', route=c['route'], tipo='WebPage',
+                 briciole=[('Lavori', '/lavori/'), (c['nome'], c['route'])], progetto=(c['nome'], c['repo'], c['linguaggi']))
 
 
 def disegno_o() -> str:
@@ -55,8 +100,8 @@ PAROLA = ('<svg data-parolona aria-hidden="true" viewBox="30 -735 4095 750"><g d
 def porta(caso: str, nome: str, grande: bool = False) -> str:
     dentro = f'<span class="porta-o" aria-hidden="true"><i style="background-image: url(/assets/sito/foto/{caso}-porta.webp)"></i>{O}</span>'
     if grande:
-        return f'<a class="porta porta--grande" data-porta="{caso}" href="{CASI[caso][1]}">{dentro}<span class="prossimo">{nome}</span></a>'
-    return (f'<a class="porta" data-porta="{caso}" href="{CASI[caso][1]}">{dentro}'
+        return f'<a class="porta porta--grande" data-porta="{caso}" href="{CASI[caso]['route']}">{dentro}<span class="prossimo">{nome}</span></a>'
+    return (f'<a class="porta" data-porta="{caso}" href="{CASI[caso]['route']}">{dentro}'
             f'<span><span data-i18n="s.apri">Apri il caso</span><br>{nome}</span></a>')
 
 
@@ -72,10 +117,52 @@ def immagine(nome: str, misure: str, chiave: str, testo: str) -> str:
             f'alt="{testo}" data-i18n-alt="{chiave}">')
 
 
+def prove() -> str:
+    """Le prove di YAG, dal registro vero di ctest: più ci ha messo, più il nome è grande."""
+    fuori = []
+    for nome, secondi in json.loads((QUI / 'prove-yag.json').read_text(encoding='utf-8')):
+        k = (secondi / 8.98) ** .5
+        fuori.append(f'<li style="font-size: clamp({17 + 24 * k:.0f}px, {1.2 + 8 * k:.2f}vw, {18 + 120 * k:.0f}px)">{nome} '
+                     f'<small data-numero>{f"{secondi:.2f}".replace(".", ",")} s</small></li>')
+    return ''.join(fuori)
+
+
+def boe() -> str:
+    return ''.join(f'<i style="left: {x}%; top: {y}%; --d: clamp({"44px, 6vw, 88px" if grave else "24px, 3.1vw, 46px"}); --c: var(--{"loto" if grave else "giallo"})"></i>'
+                   for x, y, grave in BOE)
+
+
+def testa_caso(id_: str) -> str:
+    c = CASI[id_]
+    righe = ''.join(f'<dt data-i18n="caso.{k}">{nome}</dt><dd data-i18n="{id_}.{k}">{c[k]}</dd>' for k, nome in (('ruolo', 'Ruolo'), ('stack', 'Stack'), ('stato', 'Stato')))
+    fuori = 'target="_blank" rel="noopener noreferrer"'
+    altro = f'<a class="tasto tasto--loto" href="{c["link"][0]}" {fuori} data-i18n="{c["link"][1]}">{c["link"][2]}</a>' if 'link' in c else ''
+    return f"""<div class="caso__testa">
+    {foto(id_, '.5', c['tinta'], '50% 0')}
+    <h1 class="nome" tabindex="-1">{c['nome']}</h1>
+    <div class="caso__sotto">
+        <p class="caso__frase" data-i18n="{id_}.frase">{c['frase']}</p>
+        <div><dl class="caso-scheda">{righe}</dl><p class="caso__link">{altro}<a class="tasto" href="{c['repo']}" {fuori} data-i18n="caso.codice">Codice su GitHub</a></p></div>
+    </div>
+</div>
+"""
+
+
+def dopo_caso(id_: str) -> str:
+    c = CASI[id_]
+    return f"""<section class="caso__dopo">
+    {foto(id_, '.5', c['tinta'], '20% 100%')}
+    <p data-i18n="caso.dopo">Prossimo caso</p>
+    {porta(c['dopo'], CASI[c['dopo']]['nome'], True)}
+</section>
+"""
+
+
 def espandi(testo: str) -> str:
     testo = testo.replace('@@parola@@', PAROLA).replace('@@o@@', O)
     testo = testo.replace('@@ore@@', ''.join(f'<button class="casella" type="button" data-ora="{i}">{o}</button>' for i, o in enumerate(ORE)))
-    testo = re.sub(r'@@porta-grande:(\w+)@@', lambda m: porta(m[1], CASI[m[1]][0], True), testo)
+    testo = testo.replace('@@prove@@', prove()).replace('@@boe@@', boe())
+    testo = re.sub(r'@@porta-grande:(\w+)@@', lambda m: porta(m[1], CASI[m[1]]['nome'], True), testo)
     testo = re.sub(r'@@porta:(\w+):([^@]+)@@', lambda m: porta(m[1], m[2]), testo)
     testo = re.sub(r'@@foto:([\w-]+):([.\d]+):([\d ]+)(?::([^@]+))?@@', lambda m: foto(m[1], m[2], m[3], m[4] or ''), testo)
     testo = re.sub(r'@@immagine:([\w-]+):(\d+x\d+):([\w.]+):([^@]+)@@', lambda m: immagine(m[1], m[2], m[3], m[4]), testo)
@@ -146,6 +233,9 @@ def pagina(p: dict) -> str:
         sinistra = f'<a class="sotto testa__torna" href="/#{corpo}" data-torna data-i18n="s.torna">Torna ai lavori</a>'
     testata = leggi('testata.html').replace('%SINISTRA%', sinistra).replace('%ROUTE%', route).replace('%ROUTE_EN%', '/en' + route)
     testata = testata.replace(f'href="{route}" data-i18n', f'href="{route}" aria-current="page" data-i18n')
+    interno = leggi(f'corpi/{corpo}.html')
+    if corpo in CASI:
+        interno = testa_caso(corpo) + interno + dopo_caso(corpo)
     attesa = f' style="--attesa: url(/assets/sito/foto/{corpo}.webp)"' if corpo in CASI else ''
     return espandi(f"""<!doctype html>
 <html lang="it" data-sito data-lang-en-url="/en{route}">
@@ -173,9 +263,9 @@ def pagina(p: dict) -> str:
 <a class="salta" href="#main" data-i18n="s.salta">Vai al contenuto</a>
 <div class="acqua" data-acqua-strato aria-hidden="true"{attesa}><canvas class="acqua__tela"></canvas><div class="acqua__velo"></div></div>
 <canvas class="acqua-ferma" aria-hidden="true" hidden></canvas>
-<div class="pagina {corpo}" id="pagina" data-modulo="{corpo}">
+<div class="pagina {f'caso caso--{corpo}' if corpo in CASI else corpo}" id="pagina" data-modulo="{corpo}">
 {testata}<main id="main">
-{leggi(f'corpi/{corpo}.html')}</main>
+{interno}</main>
 {leggi('piede.html')}</div>
 <svg class="anello" aria-hidden="true"><path d="{disegno_o()}"></path></svg>
 <p class="orologio" aria-hidden="true"></p>

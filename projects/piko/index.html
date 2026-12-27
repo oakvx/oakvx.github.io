@@ -1,35 +1,26 @@
 <!doctype html>
-<html lang="it" class="con-lago" data-lang-en-url="/en/projects/piko/">
+<html lang="it" data-sito data-lang-en-url="/en/projects/piko/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script type="importmap">{"imports":{"three":"/gioco/vendor/three/three.module.min.js"}}</script>
 <script>/(^|[#&])(access_token|error_description)=/.test(location.hash.slice(1))&&!/^[/](en[/])?magazzino[/]/.test(location.pathname)&&location.replace('/magazzino/'+location.hash)</script>
-<script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,paused=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);try{lang=localStorage.getItem('lang');paused=localStorage.getItem('motion')==='paused'}catch{}const q=new URLSearchParams(location.search).get('lang');if(q==='it'||q==='en'){lang=q;try{localStorage.setItem('lang',q)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.dataset.staticLang!=='en'&&r.dataset.langEnUrl&&!bot){location.replace(r.dataset.langEnUrl+location.hash);return}const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||paused)r.classList.add('calm');if(paused)r.classList.add('paused');try{const e=Date.now()-Number(sessionStorage.getItem('nero-sparo'));if(!reduce&&!paused&&e>=0&&e<3000)r.classList.add('sparo-arrivo')}catch{}})();</script>
-<script>(()=>{const r=document.documentElement;try{const q=/^(\d{1,2})[:.]?(\d{2})?$/.exec(new URLSearchParams(location.search).get('ora')||'');let o;if(q)o=+q[1]+(+q[2]||0)/60;else{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),n=t=>+p.find(x=>x.type===t).value;o=n('hour')+n('minute')/60}r.dataset.momento=o<6.25||o>=19.5?'notte':o<8?'alba':o<17.5?'giorno':'tramonto';const s=JSON.parse(sessionStorage.getItem('oakvx-lago')||'null');if(s&&s.foto&&Date.now()-s.t<45000&&!r.classList.contains('calm'))r.style.setProperty('--lago-attesa','url("'+s.foto+'")')}catch{}})();</script>
+<script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,ferma=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent),q=new URLSearchParams(location.search);try{lang=localStorage.getItem('lang');ferma=localStorage.getItem('motion')==='paused'}catch{}const l=q.get('lang');if(l==='it'||l==='en'){lang=l;try{localStorage.setItem('lang',l)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.lang!=='en'&&!bot){location.replace(r.dataset.langEnUrl+location.search.replace(/([?&])lang=en&?/,'$1').replace(/[?&]$/,'')+location.hash);return}if(ferma)r.classList.add('paused');if(ferma||matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('calm','foto');if(bot)r.classList.add('foto');try{const m=/^(\d{1,2})[:.]?(\d{2})?$/.exec(q.get('ora')||'');let o;if(m)o=+m[1]+(+m[2]||0)/60;else{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),n=t=>+p.find(x=>x.type===t).value;o=n('hour')+n('minute')/60}r.dataset.momento=o<6.25||o>=19.5?'notte':o<8?'alba':o<17.5?'giorno':'tramonto'}catch{}})();</script>
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#050505">
-<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../assets/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-<link rel="preload" href="../../assets/nero/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/nero/nero.css">
-<link rel="stylesheet" href="../../assets/nero/carta.css">
-<script src="../../assets/nero/calcoli.js" defer></script>
-<script src="../../assets/nero/cursori-calcoli.js" defer></script>
-<script src="../../assets/nero/matita.js" defer></script>
-<script src="../../assets/nero/carta.js" defer></script>
-<script src="../../assets/nero/scia.js" defer></script>
-<script src="../../assets/nero/menu-destro.js" defer></script>
-<script src="../../assets/nero/proiettile.js" defer></script>
-<script src="../../assets/nero/gelatina.js" defer></script>
-<script src="../../assets/nero/nero.js" defer></script>
-<script src="../../assets/nero/stop.js" defer></script>
-<script type="module" src="../../assets/nero/cursori.js"></script>
-<script type="module" src="../../assets/lago/sfondo.js"></script>
+<meta name="theme-color" content="#0B2226">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/nero/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/sito/base.css">
+<link rel="stylesheet" href="/assets/sito/casa.css">
+<link rel="stylesheet" href="/assets/sito/casi.css">
+<script src="/assets/nero/cursori-calcoli.js" defer></script>
+<script type="module" src="/assets/sito/avvio.js"></script>
+<script type="module" src="/assets/nero/cursori.js"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>piko: un agente locale che chiede il permesso | Gabriele Lucia</title>
-<meta name="description" content="piko osserva l’app in primo piano, scrive un piano con un modello locale e agisce solo dopo l’approvazione. Windows, Python, Tauri.">
+<title>Piko: un agente locale che chiede il permesso | Gabriele Lucia</title>
+<meta name="description" content="Piko guarda una finestra, scrive un piano di al massimo dodici azioni e si muove solo dopo il tuo sì. Tutto resta sul computer. Windows, Python, Tauri.">
 <meta name="author" content="Gabriele Lucia">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://oakvx.github.io/projects/piko/">
@@ -38,8 +29,8 @@
 <link rel="alternate" hreflang="x-default" href="https://oakvx.github.io/projects/piko/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gabriele Lucia / oakvx">
-<meta property="og:title" content="piko: un agente locale che chiede il permesso | Gabriele Lucia">
-<meta property="og:description" content="piko osserva l’app in primo piano, scrive un piano con un modello locale e agisce solo dopo l’approvazione. Windows, Python, Tauri.">
+<meta property="og:title" content="Piko: un agente locale che chiede il permesso | Gabriele Lucia">
+<meta property="og:description" content="Piko guarda una finestra, scrive un piano di al massimo dodici azioni e si muove solo dopo il tuo sì. Tutto resta sul computer. Windows, Python, Tauri.">
 <meta property="og:url" content="https://oakvx.github.io/projects/piko/">
 <meta property="og:locale" content="it_IT">
 <meta property="og:locale:alternate" content="en_GB">
@@ -48,203 +39,113 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="piko: un agente locale che chiede il permesso — Gabriele Lucia / oakvx">
+<meta property="og:image:alt" content="Piko: un agente locale che chiede il permesso | Gabriele Lucia">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="piko: un agente locale che chiede il permesso | Gabriele Lucia">
-<meta name="twitter:description" content="piko osserva l’app in primo piano, scrive un piano con un modello locale e agisce solo dopo l’approvazione. Windows, Python, Tauri.">
+<meta name="twitter:title" content="Piko: un agente locale che chiede il permesso | Gabriele Lucia">
+<meta name="twitter:description" content="Piko guarda una finestra, scrive un piano di al massimo dodici azioni e si muove solo dopo il tuo sì. Tutto resta sul computer. Windows, Python, Tauri.">
 <meta name="twitter:image" content="https://oakvx.github.io/assets/social-piko-it.png">
-<meta name="twitter:image:alt" content="piko: un agente locale che chiede il permesso — Gabriele Lucia / oakvx">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://oakvx.github.io/#person","name":"Gabriele Lucia","alternateName":"oakvx","url":"https://oakvx.github.io/chi-sono/","image":"https://oakvx.github.io/assets/avatars/showingoff-still.webp","sameAs":["https://github.com/oakvx","https://github.com/oakvxish","https://www.tiktok.com/@oakvx.sh","https://www.tiktok.com/@uvst.oakvx","https://www.instagram.com/oakvx.dev/","https://www.instagram.com/oakvx/"],"jobTitle":"Software engineer","worksFor":[{"@type":"Organization","name":"TecnoFerrari"},{"@type":"Organization","name":"JEMORE","description":"Junior enterprise","url":"https://jemore.it"}],"affiliation":{"@type":"CollegeOrUniversity","name":"Università degli Studi di Modena e Reggio Emilia","alternateName":"UNIMORE","url":"https://www.unimore.it/"},"knowsLanguage":["it","en","es","el","zh"]},{"@type":"WebSite","@id":"https://oakvx.github.io/#website","url":"https://oakvx.github.io/","name":"Gabriele Lucia / oakvx","alternateName":"oakvx","inLanguage":["it","en"],"publisher":{"@id":"https://oakvx.github.io/#person"}},{"@type":"WebPage","@id":"https://oakvx.github.io/projects/piko/#webpage","url":"https://oakvx.github.io/projects/piko/","name":"piko: un agente locale che chiede il permesso | Gabriele Lucia","description":"piko osserva l’app in primo piano, scrive un piano con un modello locale e agisce solo dopo l’approvazione. Windows, Python, Tauri.","inLanguage":"it","isPartOf":{"@id":"https://oakvx.github.io/#website"},"author":{"@id":"https://oakvx.github.io/#person"},"primaryImageOfPage":{"@id":"https://oakvx.github.io/projects/piko/#primaryimage"},"breadcrumb":{"@id":"https://oakvx.github.io/projects/piko/#breadcrumb"},"mainEntity":{"@id":"https://oakvx.github.io/projects/piko/#project"},"about":{"@id":"https://oakvx.github.io/projects/piko/#project"}},{"@type":"ImageObject","@id":"https://oakvx.github.io/projects/piko/#primaryimage","url":"https://oakvx.github.io/assets/social-piko-it.png","contentUrl":"https://oakvx.github.io/assets/social-piko-it.png","width":1200,"height":630,"caption":"piko: un agente locale che chiede il permesso — Gabriele Lucia / oakvx","inLanguage":"it"},{"@type":"BreadcrumbList","@id":"https://oakvx.github.io/projects/piko/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oakvx.github.io/"},{"@type":"ListItem","position":2,"name":"piko","item":"https://oakvx.github.io/projects/piko/"}]},{"@type":"CreativeWork","@id":"https://oakvx.github.io/projects/piko/#project","name":"piko","description":"piko osserva l’app in primo piano, scrive un piano con un modello locale e agisce solo dopo l’approvazione. Windows, Python, Tauri.","creator":{"@id":"https://oakvx.github.io/#person"},"url":"https://oakvx.github.io/projects/piko/","mainEntityOfPage":{"@id":"https://oakvx.github.io/projects/piko/#webpage"},"hasPart":{"@id":"https://oakvx.github.io/projects/piko/#source"}},{"@type":"SoftwareSourceCode","@id":"https://oakvx.github.io/projects/piko/#source","name":"piko — codice sorgente","url":"https://github.com/oakvx/piko","codeRepository":"https://github.com/oakvx/piko","programmingLanguage":["Python"],"creator":{"@id":"https://oakvx.github.io/#person"},"isPartOf":{"@id":"https://oakvx.github.io/projects/piko/#project"}}]}</script>
-<script type="application/json" id="seo-translations">{"it": {"title": "piko: un agente locale che chiede il permesso | Gabriele Lucia", "description": "piko osserva l’app in primo piano, scrive un piano con un modello locale e agisce solo dopo l’approvazione. Windows, Python, Tauri.", "canonical": "https://oakvx.github.io/projects/piko/", "image": "https://oakvx.github.io/assets/social-piko-it.png", "image_alt": "piko: un agente locale che chiede il permesso — Gabriele Lucia / oakvx"}, "en": {"title": "piko: a local agent that asks first | Gabriele Lucia", "description": "piko looks at the foreground app, writes a plan with a local model and acts only after approval. Windows, Python, Tauri.", "canonical": "https://oakvx.github.io/en/projects/piko/", "image": "https://oakvx.github.io/assets/social-piko-en.png", "image_alt": "piko: a local agent that asks first — Gabriele Lucia / oakvx"}}</script>
+<meta name="twitter:image:alt" content="Piko: un agente locale che chiede il permesso | Gabriele Lucia">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://oakvx.github.io/#person","name":"Gabriele Lucia","alternateName":"oakvx","url":"https://oakvx.github.io/chi-sono/","image":"https://oakvx.github.io/assets/avatars/showingoff-still.webp","sameAs":["https://github.com/oakvx","https://github.com/oakvxish","https://www.tiktok.com/@oakvx.sh","https://www.tiktok.com/@uvst.oakvx","https://www.instagram.com/oakvx.dev/","https://www.instagram.com/oakvx/"],"jobTitle":"Software engineer","worksFor":[{"@type":"Organization","name":"TecnoFerrari"},{"@type":"Organization","name":"JEMORE","description":"Junior enterprise","url":"https://jemore.it"}],"affiliation":{"@type":"CollegeOrUniversity","name":"Università degli Studi di Modena e Reggio Emilia","alternateName":"UNIMORE","url":"https://www.unimore.it/"},"knowsLanguage":["it","en","es","el","zh"]},{"@type":"WebSite","@id":"https://oakvx.github.io/#website","url":"https://oakvx.github.io/","name":"Gabriele Lucia / oakvx","alternateName":"oakvx","inLanguage":["it","en"],"publisher":{"@id":"https://oakvx.github.io/#person"}},{"@type":"WebPage","@id":"https://oakvx.github.io/projects/piko/#webpage","url":"https://oakvx.github.io/projects/piko/","name":"Piko: un agente locale che chiede il permesso | Gabriele Lucia","description":"Piko guarda una finestra, scrive un piano di al massimo dodici azioni e si muove solo dopo il tuo sì. Tutto resta sul computer. Windows, Python, Tauri.","inLanguage":"it","isPartOf":{"@id":"https://oakvx.github.io/#website"},"author":{"@id":"https://oakvx.github.io/#person"},"primaryImageOfPage":{"@id":"https://oakvx.github.io/projects/piko/#primaryimage"},"breadcrumb":{"@id":"https://oakvx.github.io/projects/piko/#breadcrumb"},"mainEntity":{"@id":"https://oakvx.github.io/projects/piko/#project"},"about":{"@id":"https://oakvx.github.io/projects/piko/#project"}},{"@type":"ImageObject","@id":"https://oakvx.github.io/projects/piko/#primaryimage","url":"https://oakvx.github.io/assets/social-piko-it.png","contentUrl":"https://oakvx.github.io/assets/social-piko-it.png","width":1200,"height":630,"caption":"Piko: un agente locale che chiede il permesso | Gabriele Lucia","inLanguage":"it"},{"@type":"BreadcrumbList","@id":"https://oakvx.github.io/projects/piko/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oakvx.github.io/"},{"@type":"ListItem","position":2,"name":"Lavori","item":"https://oakvx.github.io/lavori/"},{"@type":"ListItem","position":3,"name":"Piko","item":"https://oakvx.github.io/projects/piko/"}]},{"@type":"CreativeWork","@id":"https://oakvx.github.io/projects/piko/#project","name":"Piko","description":"Piko guarda una finestra, scrive un piano di al massimo dodici azioni e si muove solo dopo il tuo sì. Tutto resta sul computer. Windows, Python, Tauri.","creator":{"@id":"https://oakvx.github.io/#person"},"url":"https://oakvx.github.io/projects/piko/","mainEntityOfPage":{"@id":"https://oakvx.github.io/projects/piko/#webpage"},"hasPart":{"@id":"https://oakvx.github.io/projects/piko/#source"}},{"@type":"SoftwareSourceCode","@id":"https://oakvx.github.io/projects/piko/#source","name":"Piko, codice sorgente","url":"https://github.com/oakvx/piko","codeRepository":"https://github.com/oakvx/piko","programmingLanguage":["Python","TypeScript"],"creator":{"@id":"https://oakvx.github.io/#person"},"isPartOf":{"@id":"https://oakvx.github.io/projects/piko/#project"}}]}</script>
+<script type="application/json" id="seo-translations">{"it": {"title": "Piko: un agente locale che chiede il permesso | Gabriele Lucia", "description": "Piko guarda una finestra, scrive un piano di al massimo dodici azioni e si muove solo dopo il tuo sì. Tutto resta sul computer. Windows, Python, Tauri.", "canonical": "https://oakvx.github.io/projects/piko/", "image": "https://oakvx.github.io/assets/social-piko-it.png", "image_alt": "Piko: un agente locale che chiede il permesso | Gabriele Lucia"}, "en": {"title": "Piko: a local agent that asks first | Gabriele Lucia", "description": "Piko looks at one window, writes a plan of at most twelve actions and moves only after your yes. Everything stays on the computer. Windows, Python, Tauri.", "canonical": "https://oakvx.github.io/en/projects/piko/", "image": "https://oakvx.github.io/assets/social-piko-en.png", "image_alt": "Piko: a local agent that asks first | Gabriele Lucia"}}</script>
 </head>
 <body data-pagina="piko">
-<div class="lago-avviso" data-lago-avviso role="status" hidden><p data-i18n="lago.wait">Tieniti pronto, sta arrivando il laghetto</p></div>
-<script>(()=>{const a=document.querySelector('[data-lago-avviso]');let v=null;try{v=localStorage.getItem('oakvx-lago-visto')}catch{}const casa=document.body.dataset.pagina==='index',torna=v&&!/[?&]prima\b/.test(location.search);if(/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)||(torna&&!casa)||document.documentElement.style.getPropertyValue('--lago-attesa')){a.remove();return}a.classList.toggle('torna',!!torna);a.hidden=false;const via=()=>{a.classList.add('via');setTimeout(()=>a.remove(),1200)};const t0=performance.now();a.addEventListener('oakvx:via',()=>setTimeout(via,Math.max(0,(torna?600:1600)-performance.now()+t0)),{once:true});for(const t of ['pointerdown','wheel','touchmove','keydown'])addEventListener(t,via,{once:true,passive:true});setTimeout(()=>{if(!document.querySelector('.lago--pronto'))document.documentElement.classList.add('lago-fermo');via()},10000)})();</script>
-<a class="salta" href="#main" data-i18n="ui.skip">Vai al contenuto</a>
-<header class="testata" data-testata>
-    <a class="testata__marchio" href="../../" data-matita aria-label="oakvx, torna all’ingresso" data-i18n-aria="ui.homeAria">
-        <span class="testata__nome">oak<b>v</b>x</span>
-        <span class="testata__ruolo t-meta" data-i18n="ui.role">Gabriele Lucia — sviluppo e design</span>
-    </a>
-    <div class="testata__azioni">
-        <p class="testata__ora t-meta"><span data-i18n="ui.place">Sassuolo</span> <time data-ora>--:--</time> <span data-meteo></span></p>
-        <a class="testata__magazzino" href="../../magazzino/" data-matita data-velo-n="M"><span data-velo-nome data-i18n="nav.warehouse">Magazzino</span></a>
-        <nav class="lingue t-meta" data-matita aria-label="Lingua" data-i18n-aria="ui.langAria">
-            <a href="https://oakvx.github.io/projects/piko/" data-lang-switch="it" hreflang="it" lang="it" data-no-velo>IT</a><span aria-hidden="true">/</span><a href="../../en/projects/piko/" data-lang-switch="en" hreflang="en" lang="en" data-no-velo>EN</a>
-        </nav>
-        <button class="testata__indice" type="button" data-matita aria-expanded="false" aria-controls="indice" data-apri-indice><span data-burger-label>Indice</span><span class="testata__indice-segno" aria-hidden="true"></span></button>
-    </div>
+<a class="salta" href="#main" data-i18n="s.salta">Vai al contenuto</a>
+<div class="acqua" data-acqua-strato aria-hidden="true" style="--attesa: url(/assets/sito/foto/piko.webp)"><canvas class="acqua__tela"></canvas><div class="acqua__velo"></div></div>
+<canvas class="acqua-ferma" aria-hidden="true" hidden></canvas>
+<div class="pagina caso caso--piko" id="pagina" data-modulo="piko">
+<header class="testa" data-esce>
+    <a class="sotto testa__torna" href="/#piko" data-torna data-i18n="s.torna">Torna ai lavori</a>
+    <nav aria-label="Pagine" data-i18n-aria="s.menu">
+        <a class="sotto" href="/#lavori" data-i18n="s.lavori">Lavori</a>
+        <a class="sotto" href="/chi-sono/" data-i18n="s.chi">Chi sono</a>
+        <a class="sotto" href="/fuori-orario/" data-i18n="s.fuori">Fuori orario</a>
+        <a class="sotto" href="/#contatti" data-i18n="s.contatti">Contatti</a>
+        <a class="sotto" href="/assets/cv/gabriele-lucia-cv-it.pdf">CV</a>
+        <a class="sotto" href="/projects/piko/" hreflang="it" lang="it" data-lingua="it" aria-label="Italiano">IT</a><a class="sotto" href="/en/projects/piko/" hreflang="en" lang="en" data-lingua="en" aria-label="English">EN</a>
+    </nav>
 </header>
-<div class="indice" id="indice" role="dialog" aria-modal="true" aria-label="Indice del sito" data-i18n-aria="nav.dialog" data-indice hidden>
-    <div class="indice__griglia">
-        <nav class="indice__voci" aria-label="Pagine" data-i18n-aria="nav.aria">
-            <ol>
-                <li><a href="../../" data-velo-n="01"><span class="indice__n t-meta">01</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.home">Ingresso</span></a></li>
-                <li><a href="../../#lavori" data-velo-n="02"><span class="indice__n t-meta">02</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.work">Lavori</span></a></li>
-                <li><a href="../../chi-sono/" data-velo-n="03"><span class="indice__n t-meta">03</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.about">Chi sono</span></a></li>
-                <li><a href="../../fuori-orario/" data-velo-n="04"><span class="indice__n t-meta">04</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.after">Fuori orario</span></a></li>
-                <li><a href="../../metodo/" data-velo-n="05"><span class="indice__n t-meta">05</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.method">Metodo</span></a></li>
-                <li><a href="../../servizi/" data-velo-n="06"><span class="indice__n t-meta">06</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.services">Servizi</span></a></li>
-                <li><a href="../../sicurezza/" data-velo-n="07"><span class="indice__n t-meta">07</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.security">Sicurezza</span></a></li>
-                <li><a href="../../stile/" data-velo-n="08"><span class="indice__n t-meta">08</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.style">Stile</span></a></li>
-                <li><a href="../../contatti/" data-velo-n="09"><span class="indice__n t-meta">09</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.contact">Contatti</span></a></li>
-            </ol>
-        </nav>
-        <div class="indice__lato">
-            <div>
-                <p class="t-meta" data-i18n="nav.cases">Casi studio</p>
-                <ul>
-                    <li><a class="filo" href="../../projects/yag/" data-velo-n="02.6"><span data-velo-nome>YAG</span></a></li>
-                    <li><a class="filo" href="../../projects/piko/" data-velo-n="02.5"><span data-velo-nome>Piko</span></a></li>
-                    <li><a class="filo" href="../../projects/synk/" data-velo-n="02.2"><span data-velo-nome>synk</span></a></li>
-                    <li><a class="filo" href="../../projects/middleman/" data-velo-n="02.7"><span data-velo-nome>middleManPS4</span></a></li>
-                    <li><a class="filo" href="../../projects/brat-animator/" data-velo-n="02.1"><span data-velo-nome>Brat Animator</span></a></li>
-                    <li><a class="filo" href="../../lavori/" data-velo-n="02"><span data-velo-nome data-i18n="nav.archive">Tutti i lavori</span></a></li>
-                </ul>
-            </div>
-            <div>
-                <p class="t-meta" data-i18n="nav.elsewhere">Altrove</p>
-                <ul>
-                    <li><a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-                    <li><a class="filo" href="mailto:gabrielelucia07@gmail.com">Email</a></li>
-                </ul>
-            </div>
-            <button class="indice__animazioni t-meta" type="button" data-motion-toggle aria-pressed="false"><span data-motion-label>Ferma animazioni</span></button>
-            <button class="indice__animazioni t-meta" type="button" data-cursori-toggle aria-pressed="false" hidden><span data-cursori-label data-i18n="cur.nascondi">Nascondi i cursori</span></button>
-        </div>
+<main id="main">
+<div class="caso__testa">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/piko.webp); --velo: .5; --tinta: 40 16 24; --punto: 50% 0"></div>
+    <h1 class="nome" tabindex="-1">Piko</h1>
+    <div class="caso__sotto">
+        <p class="caso__frase" data-i18n="piko.frase">Fammi vedere. Lo faccio io. Dopo che dici sì.</p>
+        <div><dl class="caso-scheda"><dt data-i18n="caso.ruolo">Ruolo</dt><dd data-i18n="piko.ruolo">Tutto: backend, interfaccia, installer</dd><dt data-i18n="caso.stack">Stack</dt><dd data-i18n="piko.stack">Python, FastAPI, SQLite, React, Tauri</dd><dt data-i18n="caso.stato">Stato</dt><dd data-i18n="piko.stato">Alpha</dd></dl><p class="caso__link"><a class="tasto tasto--loto" href="https://github.com/oakvx/piko/releases" target="_blank" rel="noopener noreferrer" data-i18n="caso.versioni">Versioni da scaricare</a><a class="tasto" href="https://github.com/oakvx/piko" target="_blank" rel="noopener noreferrer" data-i18n="caso.codice">Codice su GitHub</a></p></div>
     </div>
 </div>
+<section class="p-problema" data-acqua="-.2 .3 .5 0 .5 nebbia" aria-labelledby="t-problema">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/piko.webp); --velo: .5; --tinta: 40 16 24; --punto: 40% 30%"></div>
+    <div class="p-cursori" data-topi aria-hidden="true"></div>
+    <h2 class="titolo" id="t-problema" data-i18n="caso.problema">Problema</h2>
+    <button class="p-leva solo-js" type="button" role="switch" aria-checked="false" data-leva><i></i><span data-i18n="piko.consenti">Consenti tutto</span></button>
+    <p class="testo" data-vittima data-i18n="piko.problema">Quasi tutti gli agenti ti chiedono fiducia all’inizio, in blocco. Poi lavorano dove non li vedi, sul tuo computer, con le tue cose.</p>
+    <p class="p-esito" role="status" data-esito-leva></p>
+</section>
 
-<main id="main" class="pagina pagina--caso" data-progetto="piko">
+<section data-acqua=".5 -.2 .56 45 .5 nebbia" aria-labelledby="t-scelta">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/piko.webp); --velo: .5; --tinta: 40 16 24; --punto: 90% 60%"></div>
+    <h2 class="titolo p-scelta" id="t-scelta" data-titolo data-i18n="piko.scelta">Scelta: niente, senza un sì.</h2>
+    <div class="p-via" data-via>
+        <svg aria-hidden="true"><path data-via-tutta></path><path data-via-fatta></path></svg>
+        <ol>
+            <li class="su" style="left: 0" data-passo-via><i aria-hidden="true"></i><b data-i18n="piko.v1">Osserva</b><span data-i18n="piko.v1t">Una finestra sola, quella che scegli tu.</span></li>
+            <li class="giu" style="left: 20.5%" data-passo-via><i aria-hidden="true"></i><b data-i18n="piko.v2">Pianifica</b><span data-i18n="piko.v2t">Al massimo dodici azioni, scritte prima di muovere un dito.</span></li>
+            <li class="su" style="left: 41%" data-passo-via><i aria-hidden="true"></i><b data-i18n="piko.v3">Aspetta te</b><span role="status" data-dice-si data-i18n="piko.v3t">E non va avanti finché non rispondi. Provaci.</span><button class="tasto tasto--basso solo-js" type="button" data-dico-si data-i18n="piko.dico">Dico sì</button></li>
+            <li class="giu" style="left: 61.5%" data-passo-via><i aria-hidden="true"></i><b data-i18n="piko.v4">Esegue</b><span data-i18n="piko.v4t">Un’azione alla volta, solo in quella finestra.</span></li>
+            <li class="su" style="left: 82%" data-passo-via><i aria-hidden="true"></i><b data-i18n="piko.v5">Controlla</b><span data-i18n="piko.v5t">Rilegge la finestra. Se qualcosa non torna, si ferma.</span></li>
+        </ol>
+    </div>
+    <p class="testo testo--largo testo--destra" data-i18n="piko.scelta2">Tutto resta sul computer. E se il computer si riavvia a metà, la sessione risulta fallita: non riprende di nascosto quando torni.</p>
+</section>
 
-<section class="caso-apertura" aria-labelledby="caso-titolo">
-    <p class="caso-apertura__meta t-meta"><span data-i18n="pk.label">Caso 05 / 07</span><span data-i18n="pk.kind">Agente locale · Windows</span><span>2026</span></p>
-    <h1 class="caso-apertura__titolo" id="caso-titolo" data-split>piko<em>.</em></h1>
-    <div class="caso-apertura__piede">
-        <p class="caso-apertura__intro rivela" data-i18n="pk.intro">Un agente che usa il PC come lo useresti tu, e chiede prima di toccare qualsiasi cosa. Guarda l’app che hai davanti, scrive un piano con un modello locale, aspetta che tu lo legga e solo dopo clicca e scrive.</p>
-        <dl class="caso-scheda t-meta rivela" style="--ritardo:.15s">
-            <div><dt data-i18n="case.role">Il mio ruolo</dt><dd data-i18n="pk.role">Tutto: backend, interfaccia, installer</dd></div>
-            <div><dt>Stack</dt><dd>Python · FastAPI · SQLite · React · Tauri</dd></div>
-            <div><dt>Focus</dt><dd data-i18n="pk.focus">Consenso, UI Automation di Windows</dd></div>
-            <div><dt data-i18n="case.project">Progetto</dt><dd data-i18n="pk.status">Alpha preview</dd></div>
-        </dl>
-        <p class="caso-link rivela" style="--ritardo:.25s"><a href="https://github.com/oakvx/piko" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://github.com/oakvx/piko/releases" target="_blank" rel="noopener noreferrer" data-i18n="pk.releases">Release</a></p>
-        <div class="caso-repo rivela" data-repo="oakvx/piko" hidden><p class="t-meta"><span data-i18n="case.languages">Linguaggi, da GitHub</span><span data-repo-info></span></p><span class="caso-repo__barra" data-repo-barra aria-hidden="true"></span><p class="caso-repo__lingue t-meta" data-repo-lingue></p></div>
+<section data-acqua="-.6 -.5 .48 80 .5 sereno" aria-labelledby="t-prova">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/piko.webp); --velo: .5; --tinta: 40 16 24; --punto: 0% 20%"></div>
+    <div class="p-confronto foglio" data-confronto>
+        <img src="/assets/sito/schermi/piko-prima.webp" width="2000" height="1194" loading="lazy" decoding="async" alt="Piko prima dell’approvazione: due azioni da fare, zero su due controllate, stato in attesa del tuo sì." data-i18n-alt="piko.prima.alt">
+        <div data-dopo><img src="/assets/sito/schermi/piko-dopo.webp" width="2000" height="1194" loading="lazy" decoding="async" alt="La stessa schermata dopo l’approvazione: due su due controllate, stato fatto e controllato." data-i18n-alt="piko.dopo.alt"></div>
+        <u data-taglio aria-hidden="true"></u>
+        <input class="solo-js" type="range" min="0" max="100" step="0.5" value="52" aria-label="Confronta prima e dopo il sì" data-i18n-aria="piko.confronta">
+    </div>
+    <div class="riga p-sotto">
+        <h2 class="titolo titolo--medio" id="t-prova" style="grid-column: 1 / span 7" data-i18n="piko.prova">Prova: prima del sì, dopo il sì.</h2>
+        <p class="testo" style="grid-column: 8 / -1" data-i18n="piko.prova2">Trascina. A sinistra il piano aspetta, a destra ogni risultato è stato riletto. La schermata è vera, la finestra su cui lavora l’ho fatta apposta per la prova. Quella con un programma Windows vero gira a ogni push.</p>
     </div>
 </section>
 
-<section class="sezione caso-capo" aria-labelledby="pk-concept">
-    <p class="t-meta">Concept</p>
-    <h2 id="pk-concept" data-split data-i18n-html="pk.conceptTitle">Fammi vedere. <em>Lo faccio io.</em> Dopo che dici sì.</h2>
-    <div class="caso-capo__testo rivela">
-        <p data-i18n="pk.concept1">Quasi tutti gli agenti chiedono fiducia all’inizio e agiscono in sottofondo. piko fa il contrario: niente cloud, niente flusso dello schermo in background, nessuna azione senza approvazione.</p>
-        <p data-i18n="pk.concept2">Legge la finestra con la UI Automation di Windows, le stesse informazioni che usano i lettori di schermo. Screenshot solo quando li chiedi, uno alla volta.</p>
+<section data-acqua=".2 .8 .5 110 .5 sereno" aria-labelledby="t-manca">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/piko.webp); --velo: .5; --tinta: 40 16 24; --punto: 60% 100%"></div>
+    <div class="p-piano foglio" data-titolo>
+        <div class="p-piano__testa"><h2 id="t-manca" data-i18n="caso.manca">Cosa manca</h2><span data-i18n="piko.zero">0 di 5 fatti</span></div>
+        <ol>
+            <li><strong>1</strong><b data-i18n="piko.m1">Le finestre coperte</b><em data-i18n="piko.dafare">Da fare</em><span data-i18n="piko.m1t">Se un’altra finestra ci sta davanti, può leggere male quella sotto.</span></li>
+            <li><strong>2</strong><b data-i18n="piko.m2">I programmi che non parlano</b><em data-i18n="piko.dafare">Da fare</em><span data-i18n="piko.m2t">Vede solo quello che un’app racconta a Windows. Certe app non raccontano niente.</span></li>
+            <li><strong>3</strong><b data-i18n="piko.m3">Due programmi insieme</b><em data-i18n="piko.dafare">Da fare</em><span data-i18n="piko.m3t">Per ora uno. Copiare da qui e incollare di là è ancora compito tuo.</span></li>
+            <li><strong>4</strong><b data-i18n="piko.m4">Un freno che freni subito</b><em data-i18n="piko.dafare">Da fare</em><span data-i18n="piko.m4t">L’arresto di emergenza blocca la prossima azione, non quella già partita.</span></li>
+            <li><strong>5</strong><b data-i18n="piko.m5">Un Windows 11 appena installato</b><em data-i18n="piko.dafare">Da fare</em><span data-i18n="piko.m5t">I test girano su un Windows Server in affitto. Non è la stessa cosa.</span></li>
+        </ol>
+        <div class="p-piano__piede solo-js"><button class="tasto tasto--basso" type="button" data-approva data-i18n="piko.approva">Approva ed esegui</button><span role="status" data-esito-piano></span></div>
     </div>
-    <p class="caso-capo__lato rivela" data-i18n="pk.problem">Il punto di partenza: far agire un modello su un PC vero senza dargli le chiavi di tutto.</p>
 </section>
-
-<section class="sezione" aria-labelledby="pk-processo">
-    <div class="caso-capo">
-        <p class="t-meta"><span data-i18n="case.process">Processo</span></p>
-        <h2 id="pk-processo" data-split data-i18n-html="pk.processTitle">Cinque passaggi. <em>Uno è tuo.</em></h2>
-    </div>
-    <ol class="passi passi--cinque" data-passi-tuo="2">
-        <li class="passo rivela"><span class="passo__n" aria-hidden="true">i.</span><h3 data-i18n="pk.s1">Osserva</h3><p data-i18n="pk.s1text">Legge la finestra in primo piano con la UI Automation.</p></li>
-        <li class="passo rivela"><span class="passo__n" aria-hidden="true">ii.</span><h3 data-i18n="pk.s2">Pianifica</h3><p data-i18n="pk.s2text">Il modello locale restituisce un piano strutturato in JSON.</p></li>
-        <li class="passo rivela"><span class="passo__n" aria-hidden="true">iii.</span><h3 data-i18n="pk.s3">Approvi tu</h3><p data-i18n="pk.s3text">Non parte niente finché non l’hai letto e hai detto sì.</p><button class="passo__si" type="button" data-si hidden data-i18n="pk.si">Dico sì</button></li>
-        <li class="passo rivela"><span class="passo__n" aria-hidden="true">iv.</span><h3 data-i18n="pk.s4">Esegue</h3><p data-i18n="pk.s4text">Solo nelle app che hai autorizzato per questa sessione.</p></li>
-        <li class="passo rivela"><span class="passo__n" aria-hidden="true">v.</span><h3 data-i18n="pk.s5">Verifica</h3><p data-i18n="pk.s5text">Confronta la finestra prima e dopo ogni azione. Se non torna, fallisce ad alta voce.</p></li>
-    </ol>
+<section class="caso__dopo">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/piko.webp); --velo: .5; --tinta: 40 16 24; --punto: 20% 100%"></div>
+    <p data-i18n="caso.dopo">Prossimo caso</p>
+    <a class="porta porta--grande" data-porta="brat" href="/projects/brat-animator/"><span class="porta-o" aria-hidden="true"><i style="background-image: url(/assets/sito/foto/brat-porta.webp)"></i><svg aria-hidden="true" viewBox="-385 -290 770 580"><path d="M 0 276 Q -109 276 -192 246 Q -275 215 -322 154 Q -369 93 -369 0 Q -369 -93 -322 -154 Q -275 -216 -192 -246 Q -109 -276 0 -276 Q 109 -276 192 -246 Q 275 -216 322 -154 Q 369 -93 369 0 Q 369 93 322 154 Q 275 215 192 246 Q 109 276 0 276 Z M 0 135 Q 49 135 79 118 Q 110 101 124 72 Q 138 44 138 10 L 138 -10 Q 138 -44 124 -72 Q 110 -101 79 -118 Q 49 -135 0 -135 Q -49 -135 -79 -118 Q -110 -101 -124 -72 Q -138 -44 -138 -10 L -138 10 Q -138 44 -124 72 Q -110 101 -79 118 Q -49 135 0 135 Z"></path></svg></span><span class="prossimo">Brat Animator</span></a>
 </section>
-
-<section class="sezione pk-stop" aria-labelledby="pk-stop">
-    <h2 id="pk-stop" class="pk-stop__titolo" data-split data-i18n-html="pk.stopTitle">E se cambi idea, <em>basta un tasto.</em></h2>
-    <button class="pk-stop__bottone" type="button" data-stop aria-pressed="false"><span data-stop-ferma data-i18n="pk.stop">Ferma tutto</span><span data-stop-riparti hidden data-i18n="pk.riparti">Riparti</span></button>
-</section>
-
-<section class="sezione" aria-labelledby="pk-architettura">
-    <div class="caso-capo">
-        <p class="t-meta"><span data-i18n="case.architecture">Architettura</span></p>
-        <h2 id="pk-architettura" data-split data-i18n-html="pk.archTitle">Costruito per essere <em>fermato.</em></h2>
-    </div>
-    <ul class="moduli">
-        <li class="modulo rivela"><h3 data-i18n="pk.m1t">Stato della sessione</h3><p data-i18n="pk.m1">Una macchina a stati su SQLite. Una sessione interrotta da un riavvio viene segnata come fallita, mai ripresa in silenzio.</p><span class="modulo__file t-meta">Python · SQLite</span></li>
-        <li class="modulo rivela"><h3 data-i18n="pk.m2t">Permessi</h3><p data-i18n="pk.m2">Per sessione e per app. Le finestre di password e credenziali sono rifiutate a priori.</p><span class="modulo__file t-meta">UI Automation</span></li>
-        <li class="modulo rivela"><h3 data-i18n="pk.m3t">Insegna e Skill</h3><p data-i18n="pk.m3">Un registratore a tempo e con consenso trasforma una dimostrazione in una Skill in bozza: versionata, con rollback. Non registra mai i tasti digitati.</p><span class="modulo__file t-meta">JSON · SQLite</span></li>
-        <li class="modulo rivela"><h3>Workfield</h3><p data-i18n="pk.m4">L’interfaccia desktop, che parla con un’API raggiungibile solo in locale e protetta da token.</p><span class="modulo__file t-meta">React · Tauri</span></li>
-    </ul>
-</section>
-
-<section class="sezione risultato" aria-labelledby="pk-risultato">
-    <p class="t-meta"><span data-i18n="case.result">Risultato</span></p>
-    <h2 class="risultato__frase" id="pk-risultato" data-split data-i18n-html="pk.result">Un agente che <em>aspetta il tuo sì.</em> Ogni volta.</h2>
-    <p class="risultato__note rivela" data-i18n="pk.resultText">Ogni push produce un installer per Windows; le build verdi escono come prerelease con checksum SHA-256, dopo un test reale di UI Automation e uno di installazione e disinstallazione su Windows. È ancora un’alpha, e il README lo dice per prima cosa.</p>
-</section>
-
-<a class="prossimo" href="../yag/" data-velo-n="02.6" data-cursore="Avanti">
-    <span class="t-meta"><span data-i18n="case.next">Prossimo caso</span><span>06 / 07</span></span>
-    <span class="prossimo__nome" data-velo-nome>yag</span>
-</a>
-
 </main>
-
-<footer class="colophon" id="contatti">
-    <div class="colophon__testa">
-        <p class="t-meta"><span data-i18n="foot.label">Contatti</span></p>
-        <h2 class="colophon__titolo" data-split data-i18n-html="foot.title">Scrivi<em>mi.</em></h2>
-    </div>
-    <div class="colophon__corpo">
-        <p class="colophon__sotto" data-i18n="foot.sub">Per un lavoro, un progetto o per dirmi che il sito non ti piace. Rispondo. Non subito, ma rispondo.</p>
-        <div class="colophon__contatto">
-            <a class="colophon__email filo" href="mailto:gabrielelucia07@gmail.com" data-cursore="Email">gabrielelucia07<span>@</span>gmail.com</a>
-            <div class="colophon__azioni t-meta">
-                <button type="button" data-copia-email data-i18n="foot.copy">Copia l’indirizzo (fa prima)</button>
-                <a href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub / oakvx <span class="freccia" aria-hidden="true"></span></a>
-            </div>
-        </div>
-    </div>
-    <div class="colophon__griglia">
-        <div>
-            <h3 class="t-meta" data-i18n="foot.index">Indice</h3>
-            <ul>
-                <li><a class="filo" href="../../" data-velo-n="01"><span data-velo-nome data-i18n="nav.home">Ingresso</span></a></li>
-                <li><a class="filo" href="../../#lavori" data-velo-n="02"><span data-velo-nome data-i18n="nav.work">Lavori</span></a></li>
-                <li><a class="filo" href="../../chi-sono/" data-velo-n="03"><span data-velo-nome data-i18n="nav.about">Chi sono</span></a></li>
-                <li><a class="filo" href="../../fuori-orario/" data-velo-n="04"><span data-velo-nome data-i18n="nav.after">Fuori orario</span></a></li>
-                <li><a class="filo" href="../../metodo/" data-velo-n="05"><span data-velo-nome data-i18n="nav.method">Metodo</span></a></li>
-                <li><a class="filo" href="../../lavori/" data-velo-n="02"><span data-velo-nome data-i18n="nav.archive">Tutti i lavori</span></a></li>
-                <li><a class="filo" href="../../servizi/" data-velo-n="06"><span data-velo-nome data-i18n="nav.services">Servizi</span></a></li>
-                <li><a class="filo" href="../../sicurezza/" data-velo-n="07"><span data-velo-nome data-i18n="nav.security">Sicurezza</span></a></li>
-                <li><a class="filo" href="../../stile/" data-velo-n="08"><span data-velo-nome data-i18n="nav.style">Stile</span></a></li>
-                <li><a class="filo" href="../../contatti/" data-velo-n="09"><span data-velo-nome data-i18n="nav.contact">Contatti</span></a></li>
-            </ul>
-        </div>
-        <div>
-            <h3 class="t-meta" data-i18n="nav.elsewhere">Altrove</h3>
-            <ul>
-                <li><a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">github.com/oakvx</a></li>
-                <li><a class="filo" href="https://github.com/oakvxish" target="_blank" rel="noopener noreferrer">github.com/oakvxish</a></li>
-            </ul>
-        </div>
-        <div>
-            <h3 class="t-meta" data-i18n="foot.where">Dove</h3>
-            <p data-i18n="foot.whereText">Sassuolo. Sì, quella delle piastrelle.</p>
-            <p class="t-meta">44.53° N — 10.78° E · <time data-ora>--:--</time></p>
-        </div>
-        <div>
-            <h3 class="t-meta" data-i18n="foot.notes">Note</h3>
-            <ul>
-                <li><a class="filo" href="../../crediti/" data-velo-n="N.2"><span data-velo-nome data-i18n="foot.credits">Crediti dei materiali</span></a></li>
-                <li><a class="filo" href="../../privacy/" data-velo-n="N.1"><span data-velo-nome data-i18n="foot.privacy">Privacy, cioè quasi niente</span></a></li>
-                <li><a class="filo" href="../../com-era/" data-velo-n="N.3"><span data-velo-nome data-i18n="foot.before">Com’era prima del nero</span></a></li>
-                <li><button class="filo" type="button" data-motion-toggle aria-pressed="false"><span data-motion-label>Ferma animazioni</span></button></li>
-                <li><a class="filo" href="#main" data-i18n="foot.top">Torna su</a></li>
-            </ul>
-        </div>
-    </div>
-    <p class="colophon__firma" aria-hidden="true">oak<b>v</b>x</p>
-    <p class="colophon__fondo t-meta"><span>© 2026 Gabriele Lucia</span><span data-i18n="foot.made">Scritto a mano. Nessun template è stato maltrattato.</span></p>
+<footer class="piede">
+    <p>© 2026 Gabriele Lucia</p>
+    <ul>
+        <li><a class="sotto" href="/sicurezza/" data-i18n="s.sicurezza">Sicurezza</a></li>
+        <li><a class="sotto" href="/stile/" data-i18n="s.stile">Stile</a></li>
+        <li><a class="sotto" href="/privacy/" data-i18n="s.privacy">Privacy</a></li>
+        <li><a class="sotto" href="/crediti/" data-i18n="s.crediti">Crediti</a></li>
+        <li><a class="sotto" href="/com-era/" data-i18n="s.comera">Com’era</a></li>
+        <li><button class="sotto solo-js" type="button" data-ferma aria-pressed="false" data-i18n="s.ferma">Ferma le animazioni</button></li>
+        <li><button class="sotto" type="button" data-cursori-toggle aria-pressed="false" hidden><span data-cursori-label data-i18n="s.cursori">Nascondi i cursori</span></button></li>
+    </ul>
 </footer>
-
+</div>
+<svg class="anello" aria-hidden="true"><path d="M 0 276 Q -109 276 -192 246 Q -275 215 -322 154 Q -369 93 -369 0 Q -369 -93 -322 -154 Q -275 -216 -192 -246 Q -109 -276 0 -276 Q 109 -276 192 -246 Q 275 -216 322 -154 Q 369 -93 369 0 Q 369 93 322 154 Q 275 215 192 246 Q 109 276 0 276 Z M 0 135 Q 49 135 79 118 Q 110 101 124 72 Q 138 44 138 10 L 138 -10 Q 138 -44 124 -72 Q 110 -101 79 -118 Q 49 -135 0 -135 Q -49 -135 -79 -118 Q -110 -101 -124 -72 Q -138 -44 -138 -10 L -138 10 Q -138 44 -124 72 Q -110 101 -79 118 Q -49 135 0 135 Z"></path></svg>
+<p class="orologio" aria-hidden="true"></p>
 </body>
 </html>

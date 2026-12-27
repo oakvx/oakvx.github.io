@@ -15,8 +15,6 @@ HERE = SITE / 'scripts' / 'pagine'
 PAGES = [
     # file, corpo, R, route, numero, chiave titolo, titolo, campo, extra script
     ('chi-sono/index.html', 'chi-sono', '../', '/chi-sono/', '03', 'nav.about', 'Chi sono', False, 'module:nero/fogli.js nero/rotta.js'),
-    ('projects/brat-animator/index.html', 'brat', '../../', '/projects/brat-animator/', '02.1', 'seg.brat', 'Brat Animator', False, 'prima:nero/linea-tempo.js'),
-    ('projects/synk/index.html', 'synk', '../../', '/projects/synk/', '02.2', 'seg.synk', 'Synk', False, 'nero/prenota.js'),
     ('projects/beautify/index.html', 'beautify', '../../', '/projects/beautify/', '02.3', 'seg.beautify', 'Beautify', False, 'nero/agenda.js'),
     ('projects/autoofficina/index.html', 'autoofficina', '../../', '/projects/autoofficina/', '02.4', 'seg.spinotto', 'Spinotto Felice', False, 'nero/garage-calcoli.js module:nero/garage.js'),
     ('fuori-orario/index.html', 'fuori-orario', '../', '/fuori-orario/', '04', 'nav.after', 'Fuori orario', False, 'github-stats.js nero/ventaglio.js nero/torcia.js module:nero/ventaglio3d.js'),
@@ -27,8 +25,6 @@ PAGES = [
     ('com-era/index.html', 'com-era', '../', '/com-era/', 'N.3', 'foot.before', 'Com’era', False, 'nero/maschera.js'),
     ('metodo/index.html', 'metodo', '../', '/metodo/', '05', 'nav.method', 'Metodo', False, ''),
     ('lavori/index.html', 'lavori', '../', '/lavori/', '02', 'nav.archive', 'Tutti i lavori', False, 'nero/anteprima.js'),
-    ('projects/piko/index.html', 'piko', '../../', '/projects/piko/', '02.5', 'seg.piko', 'piko', False, 'nero/stop.js'),
-    ('projects/yag/index.html', 'yag', '../../', '/projects/yag/', '02.6', 'seg.yag', 'yag', False, 'nero/pacchetti.js'),
     ('projects/middleman/index.html', 'middleman', '../../', '/projects/middleman/', '02.7', 'seg.middleman', 'middleManPS4', False, 'nero/mezzo.js'),
     ('servizi/index.html', 'servizi', '../', '/servizi/', '06', 'nav.services', 'Servizi', False, ''),
     ('sicurezza/index.html', 'sicurezza', '../', '/sicurezza/', '07', 'nav.security', 'Sicurezza', False, 'nero/memoria.js nero/lucchetto-calcoli.js module:nero/lucchetto.js'),

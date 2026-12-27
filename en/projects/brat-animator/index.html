@@ -1,35 +1,26 @@
 <!doctype html>
-<html lang="en" class="con-lago" data-lang-en-url="/en/projects/brat-animator/" data-static-lang="en" data-lang-it-url="/projects/brat-animator/">
+<html lang="en" data-sito data-lang-en-url="/en/projects/brat-animator/" data-static-lang="en" data-lang-it-url="/projects/brat-animator/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script type="importmap">{"imports":{"three":"/gioco/vendor/three/three.module.min.js"}}</script>
 <script>/(^|[#&])(access_token|error_description)=/.test(location.hash.slice(1))&&!/^[/](en[/])?magazzino[/]/.test(location.pathname)&&location.replace('/magazzino/'+location.hash)</script>
-<script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,paused=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);try{lang=localStorage.getItem('lang');paused=localStorage.getItem('motion')==='paused'}catch{}const q=new URLSearchParams(location.search).get('lang');if(q==='it'||q==='en'){lang=q;try{localStorage.setItem('lang',q)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.dataset.staticLang!=='en'&&r.dataset.langEnUrl&&!bot){location.replace(r.dataset.langEnUrl+location.hash);return}const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||paused)r.classList.add('calm');if(paused)r.classList.add('paused');try{const e=Date.now()-Number(sessionStorage.getItem('nero-sparo'));if(!reduce&&!paused&&e>=0&&e<3000)r.classList.add('sparo-arrivo')}catch{}})();</script>
-<script>(()=>{const r=document.documentElement;try{const q=/^(\d{1,2})[:.]?(\d{2})?$/.exec(new URLSearchParams(location.search).get('ora')||'');let o;if(q)o=+q[1]+(+q[2]||0)/60;else{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),n=t=>+p.find(x=>x.type===t).value;o=n('hour')+n('minute')/60}r.dataset.momento=o<6.25||o>=19.5?'notte':o<8?'alba':o<17.5?'giorno':'tramonto';const s=JSON.parse(sessionStorage.getItem('oakvx-lago')||'null');if(s&&s.foto&&Date.now()-s.t<45000&&!r.classList.contains('calm'))r.style.setProperty('--lago-attesa','url("'+s.foto+'")')}catch{}})();</script>
+<script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,ferma=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent),q=new URLSearchParams(location.search);try{lang=localStorage.getItem('lang');ferma=localStorage.getItem('motion')==='paused'}catch{}const l=q.get('lang');if(l==='it'||l==='en'){lang=l;try{localStorage.setItem('lang',l)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.lang!=='en'&&!bot){location.replace(r.dataset.langEnUrl+location.search.replace(/([?&])lang=en&?/,'$1').replace(/[?&]$/,'')+location.hash);return}if(ferma)r.classList.add('paused');if(ferma||matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('calm','foto');if(bot)r.classList.add('foto');try{const m=/^(\d{1,2})[:.]?(\d{2})?$/.exec(q.get('ora')||'');let o;if(m)o=+m[1]+(+m[2]||0)/60;else{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),n=t=>+p.find(x=>x.type===t).value;o=n('hour')+n('minute')/60}r.dataset.momento=o<6.25||o>=19.5?'notte':o<8?'alba':o<17.5?'giorno':'tramonto'}catch{}})();</script>
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#0B2226">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/nero/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/nero/nero.css">
-<link rel="stylesheet" href="/assets/nero/carta.css">
-<script src="/assets/nero/calcoli.js" defer></script>
+<link rel="stylesheet" href="/assets/sito/base.css">
+<link rel="stylesheet" href="/assets/sito/casa.css">
+<link rel="stylesheet" href="/assets/sito/casi.css">
 <script src="/assets/nero/cursori-calcoli.js" defer></script>
-<script src="/assets/nero/matita.js" defer></script>
-<script src="/assets/nero/carta.js" defer></script>
-<script src="/assets/nero/scia.js" defer></script>
-<script src="/assets/nero/menu-destro.js" defer></script>
-<script src="/assets/nero/proiettile.js" defer></script>
-<script src="/assets/nero/gelatina.js" defer></script>
-<script src="/assets/nero/linea-tempo.js" defer></script>
-<script src="/assets/nero/nero.js" defer></script>
+<script type="module" src="/assets/sito/avvio.js"></script>
 <script type="module" src="/assets/nero/cursori.js"></script>
-<script type="module" src="/assets/lago/sfondo.js"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Brat Animator: browser lyric video editor | Gabriele Lucia</title>
-<meta name="description" content="Brat Animator, Gabriele Lucia’s browser-based lyric video editor: LRC lyrics, a timeline, Canvas text animation and MP4/WebM export.">
+<meta name="description" content="Brat Animator turns the lyrics of a song into a lyric video without leaving the browser: preview and export share the same renderer. JavaScript, Canvas, WebCodecs.">
 <meta name="author" content="Gabriele Lucia">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://oakvx.github.io/en/projects/brat-animator/">
@@ -39,7 +30,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gabriele Lucia / oakvx">
 <meta property="og:title" content="Brat Animator: browser lyric video editor | Gabriele Lucia">
-<meta property="og:description" content="Brat Animator, Gabriele Lucia’s browser-based lyric video editor: LRC lyrics, a timeline, Canvas text animation and MP4/WebM export.">
+<meta property="og:description" content="Brat Animator turns the lyrics of a song into a lyric video without leaving the browser: preview and export share the same renderer. JavaScript, Canvas, WebCodecs.">
 <meta property="og:url" content="https://oakvx.github.io/en/projects/brat-animator/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="it_IT">
@@ -48,220 +39,118 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Brat Animator — a lyric video editor with LRC lyrics, a timeline, Canvas rendering and video export.">
+<meta property="og:image:alt" content="Brat Animator: browser lyric video editor | Gabriele Lucia">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Brat Animator: browser lyric video editor | Gabriele Lucia">
-<meta name="twitter:description" content="Brat Animator, Gabriele Lucia’s browser-based lyric video editor: LRC lyrics, a timeline, Canvas text animation and MP4/WebM export.">
+<meta name="twitter:description" content="Brat Animator turns the lyrics of a song into a lyric video without leaving the browser: preview and export share the same renderer. JavaScript, Canvas, WebCodecs.">
 <meta name="twitter:image" content="https://oakvx.github.io/assets/social-brat-animator-en.png">
-<meta name="twitter:image:alt" content="Brat Animator — a lyric video editor with LRC lyrics, a timeline, Canvas rendering and video export.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://oakvx.github.io/#person","name":"Gabriele Lucia","alternateName":"oakvx","url":"https://oakvx.github.io/en/chi-sono/","image":"https://oakvx.github.io/assets/avatars/showingoff-still.webp","sameAs":["https://github.com/oakvx","https://github.com/oakvxish","https://www.tiktok.com/@oakvx.sh","https://www.tiktok.com/@uvst.oakvx","https://www.instagram.com/oakvx.dev/","https://www.instagram.com/oakvx/"],"jobTitle":"Software engineer","worksFor":[{"@type":"Organization","name":"TecnoFerrari"},{"@type":"Organization","name":"JEMORE","description":"Junior enterprise","url":"https://jemore.it"}],"affiliation":{"@type":"CollegeOrUniversity","name":"Università degli Studi di Modena e Reggio Emilia","alternateName":"UNIMORE","url":"https://www.unimore.it/"},"knowsLanguage":["it","en","es","el","zh"]},{"@type":"WebSite","@id":"https://oakvx.github.io/#website","url":"https://oakvx.github.io/en/","name":"Gabriele Lucia / oakvx","alternateName":"oakvx","inLanguage":["it","en"],"publisher":{"@id":"https://oakvx.github.io/#person"}},{"@type":"WebPage","@id":"https://oakvx.github.io/en/projects/brat-animator#webpage","url":"https://oakvx.github.io/en/projects/brat-animator/","name":"Brat Animator: browser lyric video editor | Gabriele Lucia","description":"Brat Animator, Gabriele Lucia’s browser-based lyric video editor: LRC lyrics, a timeline, Canvas text animation and MP4/WebM export.","inLanguage":"en","isPartOf":{"@id":"https://oakvx.github.io/#website"},"author":{"@id":"https://oakvx.github.io/#person"},"primaryImageOfPage":{"@id":"https://oakvx.github.io/en/projects/brat-animator#primaryimage"},"mainEntity":{"@id":"https://oakvx.github.io/en/projects/brat-animator#project"},"about":{"@id":"https://oakvx.github.io/en/projects/brat-animator#project"},"breadcrumb":{"@id":"https://oakvx.github.io/en/projects/brat-animator#breadcrumb"}},{"@type":"ImageObject","@id":"https://oakvx.github.io/en/projects/brat-animator#primaryimage","url":"https://oakvx.github.io/assets/social-brat-animator-en.png","contentUrl":"https://oakvx.github.io/assets/social-brat-animator-en.png","width":1200,"height":630,"caption":"Brat Animator — a lyric video editor with LRC lyrics, a timeline, Canvas rendering and video export.","inLanguage":"en"},{"@type":"CreativeWork","@id":"https://oakvx.github.io/en/projects/brat-animator#project","name":"Brat Animator","description":"Brat Animator, Gabriele Lucia’s browser-based lyric video editor: LRC lyrics, a timeline, Canvas text animation and MP4/WebM export.","creator":{"@id":"https://oakvx.github.io/#person"},"url":"https://oakvx.github.io/bratAnimator/","mainEntityOfPage":{"@id":"https://oakvx.github.io/en/projects/brat-animator#webpage"},"hasPart":{"@id":"https://oakvx.github.io/en/projects/brat-animator#source"}},{"@type":"SoftwareSourceCode","@id":"https://oakvx.github.io/en/projects/brat-animator#source","name":"Brat Animator — source code","url":"https://github.com/oakvx/bratAnimator","codeRepository":"https://github.com/oakvx/bratAnimator","programmingLanguage":["JavaScript"],"creator":{"@id":"https://oakvx.github.io/#person"},"isPartOf":{"@id":"https://oakvx.github.io/en/projects/brat-animator#project"}},{"@type":"BreadcrumbList","@id":"https://oakvx.github.io/en/projects/brat-animator#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oakvx.github.io/en/"},{"@type":"ListItem","position":2,"name":"Brat Animator","item":"https://oakvx.github.io/en/projects/brat-animator/"}]}]}</script>
-<script type="application/json" id="seo-translations">{"it":{"title":"Brat Animator: lyric video nel browser | Gabriele Lucia","description":"Brat Animator, editor di Gabriele Lucia per creare lyric video nel browser: testi LRC, timeline, animazioni Canvas ed export MP4/WebM.","canonical":"https://oakvx.github.io/projects/brat-animator/","image":"https://oakvx.github.io/assets/social-brat-animator-it.png","image_alt":"Brat Animator — editor di lyric video con testi LRC, timeline, rendering Canvas ed esportazione video."},"en":{"title":"Brat Animator: browser lyric video editor | Gabriele Lucia","description":"Brat Animator, Gabriele Lucia’s browser-based lyric video editor: LRC lyrics, a timeline, Canvas text animation and MP4/WebM export.","canonical":"https://oakvx.github.io/en/projects/brat-animator/","image":"https://oakvx.github.io/assets/social-brat-animator-en.png","image_alt":"Brat Animator — a lyric video editor with LRC lyrics, a timeline, Canvas rendering and video export."}}</script>
+<meta name="twitter:image:alt" content="Brat Animator: browser lyric video editor | Gabriele Lucia">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://oakvx.github.io/#person","name":"Gabriele Lucia","alternateName":"oakvx","url":"https://oakvx.github.io/en/chi-sono/","image":"https://oakvx.github.io/assets/avatars/showingoff-still.webp","sameAs":["https://github.com/oakvx","https://github.com/oakvxish","https://www.tiktok.com/@oakvx.sh","https://www.tiktok.com/@uvst.oakvx","https://www.instagram.com/oakvx.dev/","https://www.instagram.com/oakvx/"],"jobTitle":"Software engineer","worksFor":[{"@type":"Organization","name":"TecnoFerrari"},{"@type":"Organization","name":"JEMORE","description":"Junior enterprise","url":"https://jemore.it"}],"affiliation":{"@type":"CollegeOrUniversity","name":"Università degli Studi di Modena e Reggio Emilia","alternateName":"UNIMORE","url":"https://www.unimore.it/"},"knowsLanguage":["it","en","es","el","zh"]},{"@type":"WebSite","@id":"https://oakvx.github.io/#website","url":"https://oakvx.github.io/en/","name":"Gabriele Lucia / oakvx","alternateName":"oakvx","inLanguage":["it","en"],"publisher":{"@id":"https://oakvx.github.io/#person"}},{"@type":"WebPage","@id":"https://oakvx.github.io/en/projects/brat-animator#webpage","url":"https://oakvx.github.io/en/projects/brat-animator/","name":"Brat Animator: browser lyric video editor | Gabriele Lucia","description":"Brat Animator turns the lyrics of a song into a lyric video without leaving the browser: preview and export share the same renderer. JavaScript, Canvas, WebCodecs.","inLanguage":"en","isPartOf":{"@id":"https://oakvx.github.io/#website"},"author":{"@id":"https://oakvx.github.io/#person"},"primaryImageOfPage":{"@id":"https://oakvx.github.io/en/projects/brat-animator#primaryimage"},"breadcrumb":{"@id":"https://oakvx.github.io/en/projects/brat-animator#breadcrumb"},"mainEntity":{"@id":"https://oakvx.github.io/en/projects/brat-animator#project"},"about":{"@id":"https://oakvx.github.io/en/projects/brat-animator#project"}},{"@type":"ImageObject","@id":"https://oakvx.github.io/en/projects/brat-animator#primaryimage","url":"https://oakvx.github.io/assets/social-brat-animator-en.png","contentUrl":"https://oakvx.github.io/assets/social-brat-animator-en.png","width":1200,"height":630,"caption":"Brat Animator: browser lyric video editor | Gabriele Lucia","inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://oakvx.github.io/en/projects/brat-animator#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oakvx.github.io/en/"},{"@type":"ListItem","position":2,"name":"Lavori","item":"https://oakvx.github.io/en/lavori/"},{"@type":"ListItem","position":3,"name":"Brat Animator","item":"https://oakvx.github.io/en/projects/brat-animator/"}]},{"@type":"CreativeWork","@id":"https://oakvx.github.io/en/projects/brat-animator#project","name":"Brat Animator","description":"Brat Animator turns the lyrics of a song into a lyric video without leaving the browser: preview and export share the same renderer. JavaScript, Canvas, WebCodecs.","creator":{"@id":"https://oakvx.github.io/#person"},"url":"https://oakvx.github.io/en/projects/brat-animator/","mainEntityOfPage":{"@id":"https://oakvx.github.io/en/projects/brat-animator#webpage"},"hasPart":{"@id":"https://oakvx.github.io/en/projects/brat-animator#source"}},{"@type":"SoftwareSourceCode","@id":"https://oakvx.github.io/en/projects/brat-animator#source","name":"Brat Animator, codice sorgente","url":"https://github.com/oakvx/bratAnimator","codeRepository":"https://github.com/oakvx/bratAnimator","programmingLanguage":["JavaScript","HTML","CSS"],"creator":{"@id":"https://oakvx.github.io/#person"},"isPartOf":{"@id":"https://oakvx.github.io/en/projects/brat-animator#project"}}]}</script>
+<script type="application/json" id="seo-translations">{"it":{"title":"Brat Animator: lyric video nel browser | Gabriele Lucia","description":"Brat Animator trasforma il testo di una canzone in un lyric video, senza uscire dal browser: anteprima ed export usano lo stesso disegno. JavaScript, Canvas, WebCodecs.","canonical":"https://oakvx.github.io/projects/brat-animator/","image":"https://oakvx.github.io/assets/social-brat-animator-it.png","image_alt":"Brat Animator: lyric video nel browser | Gabriele Lucia"},"en":{"title":"Brat Animator: browser lyric video editor | Gabriele Lucia","description":"Brat Animator turns the lyrics of a song into a lyric video without leaving the browser: preview and export share the same renderer. JavaScript, Canvas, WebCodecs.","canonical":"https://oakvx.github.io/en/projects/brat-animator/","image":"https://oakvx.github.io/assets/social-brat-animator-en.png","image_alt":"Brat Animator: browser lyric video editor | Gabriele Lucia"}}</script>
 </head>
 <body data-pagina="brat">
-<div class="lago-avviso" data-lago-avviso role="status" hidden><p data-i18n="lago.wait">Get ready, the pond is on its way</p></div>
-<script>(()=>{const a=document.querySelector('[data-lago-avviso]');let v=null;try{v=localStorage.getItem('oakvx-lago-visto')}catch{}const casa=document.body.dataset.pagina==='index',torna=v&&!/[?&]prima\b/.test(location.search);if(/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)||(torna&&!casa)||document.documentElement.style.getPropertyValue('--lago-attesa')){a.remove();return}a.classList.toggle('torna',!!torna);a.hidden=false;const via=()=>{a.classList.add('via');setTimeout(()=>a.remove(),1200)};const t0=performance.now();a.addEventListener('oakvx:via',()=>setTimeout(via,Math.max(0,(torna?600:1600)-performance.now()+t0)),{once:true});for(const t of ['pointerdown','wheel','touchmove','keydown'])addEventListener(t,via,{once:true,passive:true});setTimeout(()=>{if(!document.querySelector('.lago--pronto'))document.documentElement.classList.add('lago-fermo');via()},10000)})();</script>
-<a class="salta" href="#main" data-i18n="ui.skip">Skip to content</a>
-<header class="testata" data-testata>
-    <a class="testata__marchio" href="/en/" data-matita aria-label="oakvx, back to the entrance" data-i18n-aria="ui.homeAria">
-        <span class="testata__nome">oak<b>v</b>x</span>
-        <span class="testata__ruolo t-meta" data-i18n="ui.role">Gabriele Lucia — development and design</span>
-    </a>
-    <div class="testata__azioni">
-        <p class="testata__ora t-meta"><span data-i18n="ui.place">Sassuolo</span> <time data-ora>--:--</time> <span data-meteo></span></p>
-        <a class="testata__magazzino" href="/en/magazzino/" data-matita data-velo-n="M"><span data-velo-nome data-i18n="nav.warehouse">Warehouse</span></a>
-        <nav class="lingue t-meta" data-matita aria-label="Language" data-i18n-aria="ui.langAria">
-            <a href="https://oakvx.github.io/projects/brat-animator/" data-lang-switch="it" hreflang="it" lang="it" data-no-velo>IT</a><span aria-hidden="true">/</span><a href="/en/projects/brat-animator/" data-lang-switch="en" hreflang="en" lang="en" data-no-velo>EN</a>
-        </nav>
-        <button class="testata__indice" type="button" data-matita aria-expanded="false" aria-controls="indice" data-apri-indice><span data-burger-label>Index</span><span class="testata__indice-segno" aria-hidden="true"></span></button>
-    </div>
+<a class="salta" href="#main" data-i18n="s.salta">Skip to content</a>
+<div class="acqua" data-acqua-strato aria-hidden="true" style="--attesa: url(/assets/sito/foto/brat.webp)"><canvas class="acqua__tela"></canvas><div class="acqua__velo"></div></div>
+<canvas class="acqua-ferma" aria-hidden="true" hidden></canvas>
+<div class="pagina caso caso--brat" id="pagina" data-modulo="brat">
+<header class="testa" data-esce>
+    <a class="sotto testa__torna" href="/en/#brat" data-torna data-i18n="s.torna">Back to the work</a>
+    <nav aria-label="Pages" data-i18n-aria="s.menu">
+        <a class="sotto" href="/en/#lavori" data-i18n="s.lavori">Work</a>
+        <a class="sotto" href="/en/chi-sono/" data-i18n="s.chi">About</a>
+        <a class="sotto" href="/en/fuori-orario/" data-i18n="s.fuori">After hours</a>
+        <a class="sotto" href="/en/#contatti" data-i18n="s.contatti">Contact</a>
+        <a class="sotto" href="/assets/cv/gabriele-lucia-cv-en.pdf">CV</a>
+        <a class="sotto" href="/projects/brat-animator/" hreflang="it" lang="it" data-lingua="it" aria-label="Italiano">IT</a><a class="sotto" href="/en/projects/brat-animator/" hreflang="en" lang="en" data-lingua="en" aria-label="English">EN</a>
+    </nav>
 </header>
-<div class="indice" id="indice" role="dialog" aria-modal="true" aria-label="Site index" data-i18n-aria="nav.dialog" data-indice hidden>
-    <div class="indice__griglia">
-        <nav class="indice__voci" aria-label="Pages" data-i18n-aria="nav.aria">
-            <ol>
-                <li><a href="/en/" data-velo-n="01"><span class="indice__n t-meta">01</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.home">Entrance</span></a></li>
-                <li><a href="/en/#lavori" data-velo-n="02"><span class="indice__n t-meta">02</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.work">Work</span></a></li>
-                <li><a href="/en/chi-sono/" data-velo-n="03"><span class="indice__n t-meta">03</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.about">About</span></a></li>
-                <li><a href="/en/fuori-orario/" data-velo-n="04"><span class="indice__n t-meta">04</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.after">After hours</span></a></li>
-                <li><a href="/en/metodo/" data-velo-n="05"><span class="indice__n t-meta">05</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.method">Method</span></a></li>
-                <li><a href="/en/servizi/" data-velo-n="06"><span class="indice__n t-meta">06</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.services">Services</span></a></li>
-                <li><a href="/en/sicurezza/" data-velo-n="07"><span class="indice__n t-meta">07</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.security">Security</span></a></li>
-                <li><a href="/en/stile/" data-velo-n="08"><span class="indice__n t-meta">08</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.style">Style</span></a></li>
-                <li><a href="/en/contatti/" data-velo-n="09"><span class="indice__n t-meta">09</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.contact">Contact</span></a></li>
-            </ol>
-        </nav>
-        <div class="indice__lato">
-            <div>
-                <p class="t-meta" data-i18n="nav.cases">Case studies</p>
-                <ul>
-                    <li><a class="filo" href="/en/projects/yag/" data-velo-n="02.6"><span data-velo-nome>YAG</span></a></li>
-                    <li><a class="filo" href="/en/projects/piko/" data-velo-n="02.5"><span data-velo-nome>Piko</span></a></li>
-                    <li><a class="filo" href="/en/projects/synk/" data-velo-n="02.2"><span data-velo-nome>synk</span></a></li>
-                    <li><a class="filo" href="/en/projects/middleman/" data-velo-n="02.7"><span data-velo-nome>middleManPS4</span></a></li>
-                    <li><a class="filo" href="/en/projects/brat-animator/" data-velo-n="02.1"><span data-velo-nome>Brat Animator</span></a></li>
-                    <li><a class="filo" href="/en/lavori/" data-velo-n="02"><span data-velo-nome data-i18n="nav.archive">All work</span></a></li>
-                </ul>
-            </div>
-            <div>
-                <p class="t-meta" data-i18n="nav.elsewhere">Elsewhere</p>
-                <ul>
-                    <li><a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-                    <li><a class="filo" href="mailto:gabrielelucia07@gmail.com">Email</a></li>
-                </ul>
-            </div>
-            <button class="indice__animazioni t-meta" type="button" data-motion-toggle aria-pressed="false"><span data-motion-label>Pause animations</span></button>
-            <button class="indice__animazioni t-meta" type="button" data-cursori-toggle aria-pressed="false" hidden><span data-cursori-label data-i18n="cur.nascondi">Hide cursors</span></button>
-        </div>
+<main id="main">
+<div class="caso__testa">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/brat.webp); --velo: .5; --tinta: 3 24 17; --punto: 50% 0"></div>
+    <h1 class="nome" tabindex="-1">Brat Animator</h1>
+    <div class="caso__sotto">
+        <p class="caso__frase" data-i18n="brat.frase">From lyrics to video, without leaving the browser. Or the chair.</p>
+        <div><dl class="caso-scheda"><dt data-i18n="caso.ruolo">Role</dt><dd data-i18n="brat.ruolo">Application development</dd><dt data-i18n="caso.stack">Stack</dt><dd data-i18n="brat.stack">JavaScript, Canvas, WebCodecs, IndexedDB</dd><dt data-i18n="caso.stato">Status</dt><dd data-i18n="brat.stato">Online, v5</dd></dl><p class="caso__link"><a class="tasto tasto--loto" href="https://oakvx.github.io/bratAnimator/" target="_blank" rel="noopener noreferrer" data-i18n="caso.apri">Open the app</a><a class="tasto" href="https://github.com/oakvx/bratAnimator" target="_blank" rel="noopener noreferrer" data-i18n="caso.codice">Code on GitHub</a></p></div>
     </div>
 </div>
-
-<main id="main" class="pagina pagina--caso" data-progetto="brat">
-
-<section class="caso-apertura" aria-labelledby="caso-titolo">
-    <p class="caso-apertura__meta t-meta"><span data-i18n="case.label1">Case 01 / 07</span><span data-i18n="brat.kind">Creative editor · browser</span><span>2026</span></p>
-    <h1 class="caso-apertura__titolo" id="caso-titolo" data-split><span>brat</span> <span>animator.</span></h1>
-    <div class="caso-apertura__piede">
-        <p class="caso-apertura__intro rivela" data-i18n="brat.intro">Synced lyrics, an editable timeline and Canvas rendering, in an editor that exports the video from the browser. Born as a game, now at version 5. The game got out of hand.</p>
-        <dl class="caso-scheda t-meta rivela" style="--ritardo:.15s">
-            <div><dt data-i18n="case.role">My role</dt><dd data-i18n="brat.role">Application development</dd></div>
-            <div><dt>Stack</dt><dd>JavaScript · Canvas · WebCodecs · IndexedDB</dd></div>
-            <div><dt>Focus</dt><dd data-i18n="brat.focus">Timing, motion, export</dd></div>
-            <div><dt data-i18n="case.project">Project</dt><dd data-i18n="brat.project">Browser tool · v5</dd></div>
-        </dl>
-        <p class="caso-link rivela" style="--ritardo:.25s"><a href="https://oakvx.github.io/bratAnimator/" target="_blank" rel="noopener noreferrer" data-i18n="case.openApp">Open the app</a><a href="https://github.com/oakvx/bratAnimator" target="_blank" rel="noopener noreferrer">GitHub</a></p>
-        <div class="caso-repo rivela" data-repo="oakvx/bratAnimator" hidden><p class="t-meta"><span data-i18n="case.languages">Languages, from GitHub</span><span data-repo-info></span></p><span class="caso-repo__barra" data-repo-barra aria-hidden="true"></span><p class="caso-repo__lingue t-meta" data-repo-lingue></p></div>
-    </div>
-</section>
-
-<figure class="caso-figura rivela-maschera">
-    <img src="/assets/work/brat-editor.webp" width="1440" height="1000" alt="The Brat Animator editor: the four steps and the timed words on the left, the green video preview on the right" data-i18n-alt="brat.alt">
-    <figcaption class="t-meta"><span data-i18n="brat.caption">Brat Animator — real screenshot with demo text, December 2026</span><span>fig. 01</span></figcaption>
-</figure>
-
-<section class="sezione caso-capo" aria-labelledby="brat-concept">
-    <p class="t-meta">Concept</p>
-    <h2 id="brat-concept" data-split data-i18n-html="brat.conceptTitle">From text to video, <em>without leaving the browser. Or the chair.</em></h2>
-    <div class="caso-capo__testo rivela">
-        <p data-i18n="brat.concept1">I brought lyric import, LRCLIB search, timing editing, styling and export together in a single static editor.</p>
-        <p data-i18n="brat.concept2">Text and media stay in the browser: there's no server to send them to, so there's none to pay for either.</p>
-    </div>
-    <p class="caso-capo__lato rivela" data-i18n="brat.problem">The starting point: animating text in time with music, line by line, without opening a video editor and without losing the afternoon.</p>
-</section>
-
-<section class="sezione" aria-labelledby="brat-processo">
-    <div class="caso-capo">
-        <p class="t-meta"><span data-i18n="case.process">Process</span></p>
-        <h2 id="brat-processo" data-split data-i18n-html="brat.processTitle">Three steps, <em>from timestamp to frame.</em></h2>
-    </div>
-    <ol class="passi">
-        <li class="passo rivela"><span class="passo__n" aria-hidden="true">i.</span><h3 data-i18n="brat.s1">It starts from the text</h3><p data-i18n="brat.s1text">The editor imports timed lyrics (LRC, TTML, SRT, WebVTT, YAML) or searches them on LRCLIB. Lines and timings stay editable.</p></li>
-        <li class="passo rivela"><span class="passo__n" aria-hidden="true">ii.</span><h3 data-i18n="brat.s2">From timing to frames</h3><p data-i18n="brat.s2text">The timeline links words and characters to time. Canvas 2D draws the text with the style and animations chosen in the editor.</p></li>
-        <li class="passo rivela"><span class="passo__n" aria-hidden="true">iii.</span><h3 data-i18n="brat.s3">Exporting the video</h3><p data-i18n="brat.s3text">In compatible browsers, WebCodecs and an MP4 muxer export video and audio fast. In the others, MediaRecorder records in real time.</p></li>
-    </ol>
-    <div class="lyric rivela" data-lyric role="group" aria-label="Demo: three LRC lines turning into animated text, word by word" data-i18n-aria="brat.lyricAria">
-        <ol class="lyric__lrc">
-            <li data-t="0" data-parole="gabriele lucia"><span aria-hidden="true">[00:00.00]</span>gabriele lucia</li>
-            <li data-t="2" data-parole="codice e grafica"><span aria-hidden="true">[00:02.00]</span>codice e grafica</li>
-            <li data-t="4" data-parole="demo portfolio"><span aria-hidden="true">[00:04.00]</span>demo portfolio</li>
-        </ol>
-        <div class="lyric__palco" aria-hidden="true"><p class="lyric__riga"></p></div>
-        <div class="lyric__tempo t-meta"><span data-lyric-tempo aria-hidden="true">00:00.00</span><span class="lyric__traccia"><input class="lyric__range" type="range" min="0" max="6" step="0.01" value="0" data-lyric-range aria-label="Timeline: drag to move through time" data-i18n-aria="brat.lyricRange"></span><span aria-hidden="true">00:06.00</span></div>
-    </div>
-    <p class="t-meta caso-nota" data-i18n="brat.lyricNote">The same three demo lines from the screenshot, re-animated here with CSS and JavaScript.</p>
-</section>
-
-<section class="sezione" aria-labelledby="brat-architettura">
-    <div class="caso-capo">
-        <p class="t-meta"><span data-i18n="case.architecture">Architecture</span></p>
-        <h2 id="brat-architettura" data-split data-i18n-html="brat.archTitle">Five modules, <em>each with one job.</em></h2>
-        <p class="caso-capo__testo rivela" data-i18n="brat.archText">No framework and no build step. These five files keep parsing, timing, tracks, media and export out of the editor code.</p>
-    </div>
-    <ul class="moduli">
-        <li class="modulo rivela"><h3 data-i18n="brat.m1">LRC parsing</h3><p data-i18n="brat.m1text">LRC parsing, Enhanced LRC timestamps, editable lines and project format migration.</p><a class="t-meta filo" href="https://github.com/oakvx/bratAnimator/blob/main/assets/js/core.js" target="_blank" rel="noopener noreferrer">core.js</a></li>
-        <li class="modulo rivela"><h3 data-i18n="brat.m2">Timeline and timing</h3><p data-i18n="brat.m2text">A shared timeline for words and characters; Unicode segmentation and audio energy analysis to guide the estimates.</p><a class="t-meta filo" href="https://github.com/oakvx/bratAnimator/blob/main/assets/js/timing.js" target="_blank" rel="noopener noreferrer">timing.js</a></li>
-        <li class="modulo rivela"><h3 data-i18n="brat.m5">Multitrack</h3><p data-i18n="brat.m5text">Video, images, text and audio on separate tracks: trim, split, move and duplicate clips.</p><a class="t-meta filo" href="https://github.com/oakvx/bratAnimator/blob/main/assets/js/multitrack.js" target="_blank" rel="noopener noreferrer">multitrack.js</a></li>
-        <li class="modulo rivela"><h3 data-i18n="brat.m3">Media detection</h3><p data-i18n="brat.m3text">Detection of media types and of YouTube references used as previews.</p><a class="t-meta filo" href="https://github.com/oakvx/bratAnimator/blob/main/assets/js/media.js" target="_blank" rel="noopener noreferrer">media.js</a></li>
-        <li class="modulo rivela"><h3 data-i18n="brat.m4">Browser capabilities</h3><p data-i18n="brat.m4text">WebCodecs checks for fast MP4 export: the available capabilities decide the export path.</p><a class="t-meta filo" href="https://github.com/oakvx/bratAnimator/blob/main/assets/js/export.js" target="_blank" rel="noopener noreferrer">export.js</a></li>
+<section data-acqua="-.8 .4 .5 60 .45" aria-labelledby="t-problema">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/brat.webp); --velo: .5; --tinta: 3 24 17; --punto: 20% 40%"></div>
+    <h2 class="b-sopra" id="t-problema" data-i18n="caso.problema">Problem</h2>
+    <ul class="b-testo" data-testo>
+        <li><span>14:00</span><strong data-i18n="brat.t1">animating lyrics</strong></li>
+        <li><span>14:20</span><strong data-i18n="brat.t2">in time with the music</strong></li>
+        <li><span>15:10</span><strong data-i18n="brat.t3">line by line</strong></li>
+        <li><span>16:40</span><strong data-i18n="brat.t4">without losing</strong></li>
+        <li><span>19:30</span><strong data-i18n="brat.t5">the afternoon</strong></li>
     </ul>
-    <div class="tecnologie">
-        <article class="tecnologia"><p class="t-meta" data-i18n="brat.t1k">Editor logic</p><h3>JavaScript</h3><p data-i18n="brat.t1">Coordinates parsing, timestamps, timeline and style controls.</p><a class="t-meta filo" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer" data-i18n="case.docs">Documentation</a></article>
-        <article class="tecnologia"><p class="t-meta" data-i18n="brat.t2k">Drawing the frames</p><h3>Canvas 2D</h3><p data-i18n="brat.t2">Turns the word timeline into animated images, with style, position and effects.</p><a class="t-meta filo" href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API" target="_blank" rel="noopener noreferrer" data-i18n="case.docs">Documentation</a></article>
-        <article class="tecnologia"><p class="t-meta" data-i18n="brat.t3k">Video encoding</p><h3>WebCodecs</h3><p data-i18n="brat.t3">The fast MP4 export: H.264 video and, where the browser allows it, AAC audio. The app checks support before offering it.</p><a class="t-meta filo" href="https://developer.mozilla.org/en-US/docs/Web/API/WebCodecs_API" target="_blank" rel="noopener noreferrer" data-i18n="case.docs">Documentation</a></article>
-        <article class="tecnologia"><p class="t-meta" data-i18n="brat.t4k">Real time</p><h3>MediaRecorder</h3><p data-i18n="brat.t4">The fallback: it records in real time, audio included, where WebCodecs isn’t enough.</p><a class="t-meta filo" href="https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder" target="_blank" rel="noopener noreferrer" data-i18n="case.docs">Documentation</a></article>
-        <article class="tecnologia"><p class="t-meta" data-i18n="brat.t5k">Storage</p><h3>IndexedDB</h3><p data-i18n="brat.t5">Keeps projects and uploaded media. Only preferences stay in localStorage.</p><a class="t-meta filo" href="https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API" target="_blank" rel="noopener noreferrer" data-i18n="case.docs">Documentation</a></article>
+    <p class="testo testo--destra" data-i18n="brat.problema">You can do it with video editing software. You can also do it by hand, frame by frame, if you hate weekends.</p>
+</section>
+
+<section data-acqua=".6 -.4 .6 150 .5" aria-labelledby="t-scelta">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/brat.webp); --velo: .5; --tinta: 3 24 17; --punto: 80% 20%"></div>
+    <h2 class="titolo titolo--medio" id="t-scelta" data-i18n="brat.scelta">Choice: taking away.</h2>
+    <ul class="b-via" data-togli>
+        <li data-i18n-html="brat.v1">No <button type="button" data-cade="-9">framework</button></li>
+        <li data-i18n-html="brat.v2">No <button type="button" data-cade="7">build</button></li>
+        <li data-i18n-html="brat.v3">No <button type="button" data-cade="-5">uploads</button></li>
+    </ul>
+    <p class="testo b-resta" data-i18n="brat.resta">What’s left is the browser. Songs and videos never leave your computer, so I pay for no server to edit them. And neither do you.</p>
+</section>
+
+<section data-acqua="-.5 -.7 .46 240 .5" aria-labelledby="t-prova">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/brat.webp); --velo: .5; --tinta: 3 24 17; --punto: 0% 80%"></div>
+    <div class="riga b-prova">
+        <h2 class="titolo" id="t-prova" style="grid-column: 1 / span 8" data-titolo data-i18n="brat.prova">Proof: what you see is what comes out.</h2>
+        <p class="testo testo--piccolo" style="grid-column: 9 / -1" data-i18n="brat.prova2">Preview and export use the same drawing, computed from time and not from the computer’s patience. These frames come from there.</p>
+    </div>
+    <div class="b-film" data-film>
+        <img src="/assets/sito/schermi/film-laghetto.webp" width="1600" height="900" loading="lazy" decoding="async" alt="The letters of a song fall into a pond with water lilies, koi and rubber ducks." data-i18n-alt="brat.f1.alt">
+        <img src="/assets/sito/schermi/film-falo.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Two friends, a guitar and a campfire at night in the woods, with the lyrics carved into the wood." data-i18n-alt="brat.f2.alt">
+        <img src="/assets/sito/schermi/film-cromo.webp" width="1600" height="900" loading="lazy" decoding="async" alt="The Italian word città in chrome metal on an acid green background." data-i18n-alt="brat.f3.alt">
+        <img src="/assets/sito/schermi/film-spiaggia.webp" width="1600" height="900" loading="lazy" decoding="async" alt="A sentence written in wet sand next to the wave." data-i18n-alt="brat.f4.alt">
+        <img src="/assets/sito/schermi/film-classico.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Black text, slightly blurred, on acid green." data-i18n-alt="brat.f5.alt">
+    </div>
+    <div class="b-tipi solo-js" role="group" aria-label="Choose the kind of video" data-i18n-aria="brat.scegli" data-tipi>
+        <button type="button" aria-pressed="true" data-i18n="brat.f1">Pond</button>
+        <button type="button" aria-pressed="false" data-i18n="brat.f2">Campfire</button>
+        <button type="button" aria-pressed="false" data-i18n="brat.f3">Liquid chrome</button>
+        <button type="button" aria-pressed="false" data-i18n="brat.f4">Beach</button>
+        <button type="button" aria-pressed="false" data-i18n="brat.f5">Classic brat</button>
+        <span data-i18n="brat.altri">and 26 more</span>
+    </div>
+    <figure class="foglio schermo b-editor" data-lente style="--taglio: 74% 0"><img src="/assets/sito/schermi/brat.webp" width="2000" height="1250" loading="lazy" decoding="async" alt="The Brat Animator editor, in Windows 7 style: the kinds of video on the left, the preview on the right with letters falling into a pond." data-i18n-alt="brat.editor.alt"></figure>
+</section>
+
+<section data-acqua=".3 .8 .5 330 .5" aria-labelledby="t-manca">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/brat.webp); --velo: .5; --tinta: 3 24 17; --punto: 60% 100%"></div>
+    <h2 class="titolo" id="t-manca" data-titolo data-i18n="caso.manca">What’s missing</h2>
+    <div class="b-errori" data-errori>
+        <div class="b-finestra" style="left: 0; top: 0"><div class="b-finestra__barra"><i aria-hidden="true"></i>Brat Animator<span aria-hidden="true">x</span></div><p data-i18n="brat.e1">This browser cannot make videos. Try an up to date Chrome, Edge or Safari.</p><div class="b-finestra__piede"><button class="solo-js" type="button">OK</button></div></div>
+        <div class="b-finestra" style="left: 29%; top: 206px"><div class="b-finestra__barra"><i aria-hidden="true"></i>Brat Animator<span aria-hidden="true">x</span></div><p data-i18n="brat.e2">Projects stay in this browser, even if you have an account. If you clear the site’s data, you clear them too.</p><div class="b-finestra__piede"><button class="solo-js" type="button">OK</button></div></div>
+        <div class="b-finestra" style="left: 57%; top: 446px"><div class="b-finestra__barra"><i aria-hidden="true"></i>Brat Animator<span aria-hidden="true">x</span></div><p data-i18n="brat.e3">A large export can fail on a phone. The phone, after all, only wanted to make calls.</p><div class="b-finestra__piede"><button class="solo-js" type="button">OK</button></div></div>
+        <div class="b-errori__piede"><p class="nota" role="status" data-dice-errori data-i18n="brat.errori">The first message is the app’s real one, translated. It ought to have the other two.</p><button class="tasto tasto--basso" type="button" data-riapri hidden data-i18n="brat.riapri">Open them again</button></div>
     </div>
 </section>
-
-<section class="sezione risultato" aria-labelledby="brat-risultato">
-    <p class="t-meta"><span data-i18n="case.result">Result</span></p>
-    <h2 class="risultato__frase" id="brat-risultato" data-split data-i18n-html="brat.result">A complete editor inside <em>a static page.</em> It still surprises me.</h2>
-    <p class="risultato__note rivela" data-i18n="brat.resultText">Today the work takes four steps: type, words and music, style, export. It edits video, images and audio on several tracks and exports MP4 and WebM with no server.</p>
+<section class="caso__dopo">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/brat.webp); --velo: .5; --tinta: 3 24 17; --punto: 20% 100%"></div>
+    <p data-i18n="caso.dopo">Next case</p>
+    <a class="porta porta--grande" data-porta="yag" href="/en/projects/yag/"><span class="porta-o" aria-hidden="true"><i style="background-image: url(/assets/sito/foto/yag-porta.webp)"></i><svg aria-hidden="true" viewbox="-385 -290 770 580"><path d="M 0 276 Q -109 276 -192 246 Q -275 215 -322 154 Q -369 93 -369 0 Q -369 -93 -322 -154 Q -275 -216 -192 -246 Q -109 -276 0 -276 Q 109 -276 192 -246 Q 275 -216 322 -154 Q 369 -93 369 0 Q 369 93 322 154 Q 275 215 192 246 Q 109 276 0 276 Z M 0 135 Q 49 135 79 118 Q 110 101 124 72 Q 138 44 138 10 L 138 -10 Q 138 -44 124 -72 Q 110 -101 79 -118 Q 49 -135 0 -135 Q -49 -135 -79 -118 Q -110 -101 -124 -72 Q -138 -44 -138 -10 L -138 10 Q -138 44 -124 72 Q -110 101 -79 118 Q -49 135 0 135 Z"></path></svg></span><span class="prossimo">YAG</span></a>
 </section>
-
-<a class="prossimo" href="/en/projects/synk/" data-velo-n="02.2" data-cursore="Avanti">
-    <span class="t-meta"><span data-i18n="case.next">Next case</span><span>02 / 07</span></span>
-    <span class="prossimo__nome" data-velo-nome>Synk</span>
-</a>
-
 </main>
-
-<footer class="colophon" id="contatti">
-    <div class="colophon__testa">
-        <p class="t-meta"><span data-i18n="foot.label">Contact</span></p>
-        <h2 class="colophon__titolo" data-split data-i18n-html="foot.title">Write to <em>me.</em></h2>
-    </div>
-    <div class="colophon__corpo">
-        <p class="colophon__sotto" data-i18n="foot.sub">For a job, a project, or to tell me you don't like the site. I reply. Not right away, but I reply.</p>
-        <div class="colophon__contatto">
-            <a class="colophon__email filo" href="mailto:gabrielelucia07@gmail.com" data-cursore="Email">gabrielelucia07<span>@</span>gmail.com</a>
-            <div class="colophon__azioni t-meta">
-                <button type="button" data-copia-email data-i18n="foot.copy">Copy the address (it's quicker)</button>
-                <a href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub / oakvx <span class="freccia" aria-hidden="true"></span></a>
-            </div>
-        </div>
-    </div>
-    <div class="colophon__griglia">
-        <div>
-            <h3 class="t-meta" data-i18n="foot.index">Index</h3>
-            <ul>
-                <li><a class="filo" href="/en/" data-velo-n="01"><span data-velo-nome data-i18n="nav.home">Entrance</span></a></li>
-                <li><a class="filo" href="/en/#lavori" data-velo-n="02"><span data-velo-nome data-i18n="nav.work">Work</span></a></li>
-                <li><a class="filo" href="/en/chi-sono/" data-velo-n="03"><span data-velo-nome data-i18n="nav.about">About</span></a></li>
-                <li><a class="filo" href="/en/fuori-orario/" data-velo-n="04"><span data-velo-nome data-i18n="nav.after">After hours</span></a></li>
-                <li><a class="filo" href="/en/metodo/" data-velo-n="05"><span data-velo-nome data-i18n="nav.method">Method</span></a></li>
-                <li><a class="filo" href="/en/lavori/" data-velo-n="02"><span data-velo-nome data-i18n="nav.archive">All work</span></a></li>
-                <li><a class="filo" href="/en/servizi/" data-velo-n="06"><span data-velo-nome data-i18n="nav.services">Services</span></a></li>
-                <li><a class="filo" href="/en/sicurezza/" data-velo-n="07"><span data-velo-nome data-i18n="nav.security">Security</span></a></li>
-                <li><a class="filo" href="/en/stile/" data-velo-n="08"><span data-velo-nome data-i18n="nav.style">Style</span></a></li>
-                <li><a class="filo" href="/en/contatti/" data-velo-n="09"><span data-velo-nome data-i18n="nav.contact">Contact</span></a></li>
-            </ul>
-        </div>
-        <div>
-            <h3 class="t-meta" data-i18n="nav.elsewhere">Elsewhere</h3>
-            <ul>
-                <li><a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">github.com/oakvx</a></li>
-                <li><a class="filo" href="https://github.com/oakvxish" target="_blank" rel="noopener noreferrer">github.com/oakvxish</a></li>
-            </ul>
-        </div>
-        <div>
-            <h3 class="t-meta" data-i18n="foot.where">Where</h3>
-            <p data-i18n="foot.whereText">Sassuolo. Yes, the tiles one.</p>
-            <p class="t-meta">44.53° N — 10.78° E · <time data-ora>--:--</time></p>
-        </div>
-        <div>
-            <h3 class="t-meta" data-i18n="foot.notes">Notes</h3>
-            <ul>
-                <li><a class="filo" href="/en/crediti/" data-velo-n="N.2"><span data-velo-nome data-i18n="foot.credits">Material credits</span></a></li>
-                <li><a class="filo" href="/en/privacy/" data-velo-n="N.1"><span data-velo-nome data-i18n="foot.privacy">Privacy, i.e. almost nothing</span></a></li>
-                <li><a class="filo" href="/en/com-era/" data-velo-n="N.3"><span data-velo-nome data-i18n="foot.before">How it looked before the black</span></a></li>
-                <li><button class="filo" type="button" data-motion-toggle aria-pressed="false"><span data-motion-label>Pause animations</span></button></li>
-                <li><a class="filo" href="#main" data-i18n="foot.top">Back to top</a></li>
-            </ul>
-        </div>
-    </div>
-    <p class="colophon__firma" aria-hidden="true">oak<b>v</b>x</p>
-    <p class="colophon__fondo t-meta"><span>© 2026 Gabriele Lucia</span><span data-i18n="foot.made">Written by hand. No templates were harmed.</span></p>
+<footer class="piede">
+    <p>© 2026 Gabriele Lucia</p>
+    <ul>
+        <li><a class="sotto" href="/en/sicurezza/" data-i18n="s.sicurezza">Security</a></li>
+        <li><a class="sotto" href="/en/stile/" data-i18n="s.stile">Style</a></li>
+        <li><a class="sotto" href="/en/privacy/" data-i18n="s.privacy">Privacy</a></li>
+        <li><a class="sotto" href="/en/crediti/" data-i18n="s.crediti">Credits</a></li>
+        <li><a class="sotto" href="/en/com-era/" data-i18n="s.comera">How it was</a></li>
+        <li><button class="sotto solo-js" type="button" data-ferma aria-pressed="false" data-i18n="s.ferma">Stop the animations</button></li>
+        <li><button class="sotto" type="button" data-cursori-toggle aria-pressed="false" hidden><span data-cursori-label data-i18n="s.cursori">Hide cursors</span></button></li>
+    </ul>
 </footer>
-
+</div>
+<svg class="anello" aria-hidden="true"><path d="M 0 276 Q -109 276 -192 246 Q -275 215 -322 154 Q -369 93 -369 0 Q -369 -93 -322 -154 Q -275 -216 -192 -246 Q -109 -276 0 -276 Q 109 -276 192 -246 Q 275 -216 322 -154 Q 369 -93 369 0 Q 369 93 322 154 Q 275 215 192 246 Q 109 276 0 276 Z M 0 135 Q 49 135 79 118 Q 110 101 124 72 Q 138 44 138 10 L 138 -10 Q 138 -44 124 -72 Q 110 -101 79 -118 Q 49 -135 0 -135 Q -49 -135 -79 -118 Q -110 -101 -124 -72 Q -138 -44 -138 -10 L -138 10 Q -138 44 -124 72 Q -110 101 -79 118 Q -49 135 0 135 Z"></path></svg>
+<p class="orologio" aria-hidden="true"></p>
 </body>
 </html>

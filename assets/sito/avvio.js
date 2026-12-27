@@ -3,7 +3,10 @@
 import { creaAcqua } from './acqua.js';
 import { creaDice } from './parole.js';
 
-const MODULI = { casa: () => import('./pagine/casa.js') };
+const MODULI = {
+    casa: () => import('./pagine/casa.js'), yag: () => import('./pagine/yag.js'), synk: () => import('./pagine/synk.js'),
+    piko: () => import('./pagine/piko.js'), brat: () => import('./pagine/brat.js')
+};
 
 const root = document.documentElement, lingua = root.lang === 'en' ? 'en' : 'it', dice = creaDice(lingua);
 const ridotto = matchMedia('(prefers-reduced-motion: reduce)'), piccolo = matchMedia('(max-width: 820px), (pointer: coarse)');
@@ -57,7 +60,7 @@ document.addEventListener('click', e => {
         setTimeout(() => { s.textContent = prima; }, 2600);
     }).catch(() => {});
 });
-for (const ev of ['scroll', 'resize', 'click', 'input']) addEventListener(ev, sveglia, { passive: true });
+for (const ev of ['scroll', 'resize', 'click', 'input', 'sito:sveglia']) addEventListener(ev, sveglia, { passive: true });
 
 /* alla prima visita, se l'acqua tarda, si dice cosa sta succedendo */
 function avvisa() {

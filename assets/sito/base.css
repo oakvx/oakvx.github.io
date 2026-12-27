@@ -64,7 +64,8 @@ button { cursor: pointer; }
     display: block;
     background: linear-gradient(rgb(var(--tinta) / var(--velo)), rgb(var(--tinta) / var(--velo))), var(--foto, var(--adesso)) var(--punto, center) / cover;
 }
-:is(.foto, html:not(.js)) .pagina { background: linear-gradient(rgb(var(--tinta, 4 16 20) / .62), rgb(var(--tinta, 4 16 20) / .62)), #2B4A4C; }
+/* sotto le foto: il loro colore medio, così dove sfumano una nell'altra non si vede una fascia */
+:is(.foto, html:not(.js)) .pagina { background: linear-gradient(rgb(var(--tinta, 4 16 20) / var(--velo-base, .62)), rgb(var(--tinta, 4 16 20) / var(--velo-base, .62))), var(--media, #2B4A4C); }
 html:not(.js) .acqua { display: none; }
 html:not(.js) .solo-js { visibility: hidden; }
 

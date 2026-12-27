@@ -1,4 +1,9 @@
 /* I casi studio. Ogni progetto ha i suoi pezzi: y- YAG, s- Synk, p- Piko, b- Brat Animator. */
+.caso { --velo-base: .5; }
+.caso--yag { --tinta: 38 12 4; --media: rgb(157 91 59); }
+.caso--synk { --tinta: 4 8 24; --media: rgb(41 43 47); }
+.caso--piko { --tinta: 40 16 24; --media: rgb(130 103 94); }
+.caso--brat { --tinta: 3 24 17; --media: rgb(89 119 94); }
 .caso [data-foto] {
     top: -130px; bottom: -130px;
     -webkit-mask-image: linear-gradient(transparent, #000 260px, #000 calc(100% - 260px), transparent); mask-image: linear-gradient(transparent, #000 260px, #000 calc(100% - 260px), transparent);
@@ -95,6 +100,7 @@ html:not(.js) .s-passi { grid-template-columns: repeat(auto-fit, minmax(min(420p
 .s-carta small { display: block; margin-top: .45em; font-weight: 600; font-stretch: 100%; font-size: max(14px, .64em); line-height: 1.25; }
 .js:not(.calm) .pin { height: calc(var(--s) * 4); }
 .js:not(.calm) .pin__dentro { position: sticky; top: 0; height: var(--s); padding-block: 0; align-items: center; overflow: clip; }
+.js:not(.calm) .pin__dentro > [data-foto] { top: 0; bottom: 0; -webkit-mask-image: linear-gradient(transparent, #000 160px, #000 calc(100% - 160px), transparent); mask-image: linear-gradient(transparent, #000 160px, #000 calc(100% - 160px), transparent); }
 .js:not(.calm) .s-passi li { grid-area: 1 / 1; }
 .js:not(.calm) .s-passi h3 { font-size: clamp(30px, 4.2vw, 64px); }
 .s-errore { margin-top: clamp(26px, 3vw, 44px); font-size: clamp(23px, 4.05vw, 60px); line-height: 1.16; font-weight: 600; overflow-wrap: anywhere; }
@@ -203,7 +209,7 @@ html:not(.js) .s-passi { grid-template-columns: repeat(auto-fit, minmax(min(420p
     .js:not(.calm) .s-palco { height: auto; min-height: 0; }
     .calm .s-palco { height: 380px; }
     .s-busta { width: 66%; height: 62%; }
-    .s-boa { font-size: 17px; padding: 12px; }
+    .s-boa { font-size: 16px; font-stretch: 104%; padding: 12px; }
     .p-via { height: auto; }
     .p-via li, .p-via .su, .p-via .giu { position: relative; left: auto !important; top: auto; width: auto; height: auto; padding: 0 0 38px 64px; display: block; }
     .p-via i, .p-via .su i, .p-via .giu i { left: 22px; top: 2px; bottom: auto; }

@@ -11,7 +11,6 @@
     --pad: clamp(18px, 3.2vw, 48px);
     --s: max(100svh, 560px);
     --ombra: 14px 26px 44px rgb(2 10 12 / .42);
-    --testo-ombra: 0 0 3px rgb(4 14 18 / .5), 0 0 24px rgb(4 14 18 / .7);
 }
 html[data-momento="notte"] { --adesso: url(/assets/sito/foto/adesso-notte.webp); }
 html[data-momento="alba"] { --adesso: url(/assets/sito/foto/adesso-alba.webp); }
@@ -41,6 +40,8 @@ button { cursor: pointer; }
 .viva .acqua__tela { opacity: 1; }
 .acqua__velo { position: absolute; inset: 0; pointer-events: none; }
 .acqua-ferma { z-index: 1; background: var(--attesa, var(--adesso)) center / cover; pointer-events: none; }
+/* l'ombra delle lettere ha il colore dell'acqua della pagina: è lei che regge i testi quando sotto passa un petalo chiaro */
+.pagina, .avviso-lago { --testo-ombra: 0 0 2px rgb(var(--tinta, 4 16 20) / .85), 0 0 7px rgb(var(--tinta, 4 16 20) / .8), 0 0 24px rgb(var(--tinta, 4 16 20) / .7); }
 .pagina { position: relative; z-index: 2; min-height: 100svh; overflow-x: clip; text-shadow: var(--testo-ombra); }
 .pagina--arriva, .pagina--parte { position: fixed; inset: 0; z-index: 4; overflow: hidden; }
 .pagina--arriva { pointer-events: none; }

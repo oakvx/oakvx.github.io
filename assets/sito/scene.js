@@ -11,13 +11,13 @@ const GIORNO = 1440;
 /* senza «m» la scena è adesso; con meteo null è il tempo vero */
 export const SCENE = {
     ora: { v: [0, 0, 1], velo: 0, tinta: [4, 16, 20], meteo: null },
-    lavori: { m: 1070, v: [-0.3, -0.3, 0.84], velo: 0.2, tinta: [24, 12, 10], meteo: 'sereno' },
+    lavori: { m: 1070, v: [-0.3, -0.3, 0.84], velo: 0.3, tinta: [24, 12, 10], meteo: 'sereno' },
     yag: { m: 1115, v: [-0.7, -0.6, 0.55], velo: 0.42, tinta: [38, 12, 4], meteo: 'sereno' },
     synk: { m: 1380, v: [0.8, -0.5, 0.55], velo: 0.18, tinta: [4, 8, 24], meteo: 'pioggia' },
     piko: { m: 420, v: [0, 0.6, 0.5], velo: 0.42, tinta: [40, 16, 24], meteo: 'nebbia' },
-    brat: { m: 750, v: [-0.8, 0.7, 0.55], velo: 0.43, tinta: [3, 24, 17], meteo: 'sereno' },
-    percorso: { m: 1182, v: [0.6, 0.6, 0.6], velo: 0.4, tinta: [26, 8, 18], meteo: 'sereno' },
-    contatti: { v: [0, 0, 1], velo: 0.26, tinta: [4, 16, 20], meteo: null }
+    brat: { m: 750, v: [-0.8, 0.7, 0.55], velo: 0.47, tinta: [3, 24, 17], meteo: 'sereno' },
+    percorso: { m: 1182, v: [0.6, 0.6, 0.6], velo: 0.46, tinta: [26, 8, 18], meteo: 'sereno' },
+    contatti: { v: [0, 0, 1], velo: 0.45, tinta: [4, 16, 20], meteo: null }
 };
 const FILA = ['ora', 'lavori', 'yag', 'synk', 'piko', 'brat', 'percorso', 'contatti'];
 

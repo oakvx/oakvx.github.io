@@ -7,7 +7,7 @@
 .apertura > [data-foto] { top: 0; bottom: calc(var(--s) * -.3); -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
 .palco { position: sticky; top: 0; z-index: 3; height: var(--s); overflow: hidden; }
 .js:not(.calm) .casa .testa { position: fixed; }
-.palco__ombra { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgb(4 14 18 / .5) 0%, rgb(4 14 18 / 0) 20%, rgb(4 14 18 / 0) 50%, rgb(4 14 18 / .68) 82%, rgb(4 14 18 / 0) 100%); }
+.palco__ombra { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgb(4 14 18 / .6) 0%, rgb(4 14 18 / 0) 22%, rgb(4 14 18 / 0) 46%, rgb(4 14 18 / .74) 78%, rgb(4 14 18 / 0) 100%); }
 .palco__basso { position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(74px, 9vh, 96px); display: flex; flex-direction: column; gap: clamp(20px, 2.6vw, 38px); }
 .parola { pointer-events: none; user-select: none; }
 .parola svg { display: block; width: 100%; height: auto; overflow: visible; fill: var(--carta); }
@@ -55,7 +55,7 @@
 .casella { height: clamp(104px, 9.6vw, 136px); min-width: 0; padding: 8px clamp(2px, .6vw, 8px); display: flex; align-items: flex-end; border: 0; border-right: 1px solid rgb(33 16 138 / .35); background: none; color: var(--blu); font-weight: 700; font-size: clamp(13px, 1.2vw, 17px); letter-spacing: -.02em; transition: background-color .18s; }
 .casella:last-child { border-right: 0; }
 .casella:hover { background: rgb(33 16 138 / .12); }
-.blocco { position: absolute; width: 25%; bottom: 36px; height: clamp(54px, 5.6vw, 80px); padding: 0 5px; pointer-events: none; }
+.blocco { position: absolute; width: 25%; bottom: 42px; height: clamp(54px, 5.6vw, 80px); padding: 0 5px; pointer-events: none; }
 .blocco span { display: flex; align-items: center; height: 100%; padding: 0 clamp(8px, 1vw, 16px); overflow: hidden; background: var(--viola); color: #fff; font-weight: 800; font-stretch: 108%; font-size: clamp(14px, 1.5vw, 21px); }
 .blocco--prova { left: 0; z-index: 2; opacity: 0; }
 .blocco--prova span { background: var(--loto); color: var(--inchiostro); }

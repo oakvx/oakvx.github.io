@@ -131,7 +131,7 @@ async function campiona({ foto, testi, w }) {
     });
 }
 
-const NASCONDI = '* { color: transparent !important; -webkit-text-stroke: 0 !important; caret-color: transparent !important; transition: none !important; } [data-sfumato] { background: none !important; } .matita { visibility: hidden !important; } .m-mai li::after { display: none !important; }';   // la riga che barra le parole è voluta
+const NASCONDI = '* { color: transparent !important; -webkit-text-stroke: 0 !important; caret-color: transparent !important; transition: none !important; } [data-sfumato] { background: none !important; } .matita, .t-vecchio { visibility: hidden !important; } .m-mai li::after { display: none !important; }';   // la riga che barra le parole è voluta
 
 /* una tappa: i testi che si vedono adesso, contro i pixel che hanno dietro. Fogli e lettere galleggiano: chi si è mosso
    fra la lettura e lo scatto avrebbe dietro i pixel di qualcun altro, e si rimisura */

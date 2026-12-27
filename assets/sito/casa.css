@@ -21,7 +21,7 @@
 .lavori { position: relative; z-index: 1; margin-top: calc(var(--s) * (1 - var(--corsa)) * .77); min-height: calc(var(--s) * (.5 + (var(--corsa) - 1) * .38)); padding: clamp(56px, 7vw, 104px) var(--pad); display: flex; flex-direction: column; justify-content: center; }
 .lavori > [data-foto] { top: calc(var(--s) * -.3); bottom: calc(var(--s) * -.3); }
 .lavori h2 { max-width: 17ch; font-size: clamp(38px, 6.4vw, 92px); }
-.lavori p { margin-top: 26px; max-width: 46ch; font-size: clamp(18px, 1.5vw, 21px); font-weight: 600; }
+.lavori p { margin-top: 26px; max-width: 46ch; font-size: clamp(18px, 1.5vw, 21px); font-weight: 700; }
 
 /* una riva: un progetto, con mezzo schermo d'acqua prima */
 .riva { position: relative; margin-top: calc(var(--s) * .5); min-height: var(--s); padding: clamp(40px, 4vw, 60px) var(--pad); scroll-margin-top: 0; }

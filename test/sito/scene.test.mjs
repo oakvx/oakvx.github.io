@@ -21,13 +21,13 @@ test('le scene sono quelle del progetto', () => {
         assert.equal(SCENE[n].meteo, meteo, n); assert.deepEqual(SCENE[n].v, v, n); assert.equal(SCENE[n].velo, velo, n);
     };
     riga('ora', null, null, [0, 0, 1], 0);
-    riga('lavori', '17:50', 'sereno', [-0.3, -0.3, 0.84], 0.3);
+    riga('lavori', '17:50', 'sereno', [-0.3, -0.3, 0.84], 0.35);
     riga('yag', '18:35', 'sereno', [-0.7, -0.6, 0.55], 0.42);
     riga('synk', '23:00', 'pioggia', [0.8, -0.5, 0.55], 0.18);
     riga('piko', '07:00', 'nebbia', [0, 0.6, 0.5], 0.42);
     riga('brat', '12:30', 'sereno', [-0.8, 0.7, 0.55], 0.47);
     riga('percorso', '19:42', 'sereno', [0.6, 0.6, 0.6], 0.46);
-    riga('contatti', null, null, [0, 0, 1], 0.45);
+    riga('contatti', null, null, [0, 0, 1], 0.54);
 });
 test('le ore vanno solo avanti, a qualunque ora si apra il sito', () => {
     for (let a = 0; a < 1440; a++) {

@@ -294,7 +294,7 @@ html:not(.js) .s-passi { grid-template-columns: repeat(auto-fit, minmax(min(420p
 .n-finti li { position: relative; width: fit-content; max-width: 100%; padding: .04em 0; font-weight: 900; font-stretch: 118%; font-size: clamp(27px, 5.5vw, 84px); line-height: 1.1; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
 .n-finti li + li { margin-top: .34em; }
 .n-finti li:nth-child(even) { margin-left: auto; }
-.n-finti b { position: absolute; right: -2%; bottom: -.72em; z-index: 1; padding: .16em .42em .2em; border: .13em solid currentColor; border-radius: .22em; color: #FF7E8E; background: rgb(5 26 18 / .88); font-stretch: 108%; font-size: .38em; line-height: 1; letter-spacing: 0; text-transform: uppercase; text-shadow: none; rotate: -7deg; white-space: nowrap; }
+.n-finti b { position: absolute; right: -2%; bottom: -.72em; z-index: 1; padding: .16em .42em .2em; border: .13em solid currentColor; border-radius: .22em; color: #FF7E8E; background: rgb(5 26 18 / .92); font-stretch: 108%; font-size: .38em; line-height: 1; letter-spacing: 0; text-transform: uppercase; text-shadow: none; rotate: -7deg; white-space: nowrap; }
 .n-finti li:nth-child(even) b { right: auto; left: -1%; rotate: 5deg; }
 .n-finti li:nth-child(3) b { rotate: -3deg; right: 8%; }
 .n-giro { align-items: start; }

@@ -9,7 +9,7 @@ export function monta(radice, sito) {
     quattro.addEventListener('pointerdown', e => { const i = e.target.closest('i'); if (cifre.includes(i)) acqua.sotto(i, 0.6, 0.08); });
     return {
         // poco velo: qui da leggere c'è poco, e almeno si guarda il laghetto
-        scena: () => ({ ...inizio, v: [0, 0, 0.8], velo: 0.34 }),
+        scena: () => ({ ...inizio, v: [0, 0, 0.8], velo: 0.42 }),
         fotogramma(t, dt, H, calmo) {
             fotogramma(t, dt, H, calmo);
             cifre.forEach((el, i) => {

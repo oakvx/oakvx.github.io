@@ -1,11 +1,15 @@
-/* Quello che i quattro casi studio hanno in comune: la scena presa da data-acqua, i titoli che emergono,
-   le schermate che si aprono come una lente. */
+/* Quello che hanno in comune le pagine a sezioni (i casi studio, Chi sono, Fuori orario): la scena presa da
+   data-acqua, i titoli che emergono, le schermate che si aprono come una lente. */
 import { molle, tra } from '../conti.js';
 import { apertura, leggiAcqua, metaCaso } from '../scene.js';
 
-export function comune(radice, sito) {
+/** velo: quanto scurire in più ogni sezione */
+export function comune(radice, sito, { velo = 0 } = {}) {
     const { acqua } = sito, id = radice.dataset.modulo;
-    const sezioni = [...radice.querySelectorAll('[data-acqua]')].map(el => ({ el, ...leggiAcqua(el.dataset.acqua) }));
+    const sezioni = [...radice.querySelectorAll('[data-acqua]')].map(el => {
+        const s = leggiAcqua(el.dataset.acqua);
+        return { el, ...s, velo: s.velo + velo };
+    });
     const titoli = [...radice.querySelectorAll('[data-titolo]')], lenti = [...radice.querySelectorAll('[data-lente]')];
     const inizio = apertura(id, { adesso: acqua.adesso, meteoVero: acqua.meteoVero, telefono: sito.telefono() });
     let rive = null, riveFino = 0;

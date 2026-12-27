@@ -327,14 +327,7 @@ def get_seo(root: Element, route: str) -> dict[str, str]:
         except (json.JSONDecodeError, TypeError):
             translations = {}
     seo = dict(translations.get("en", {}))
-    if route == "/fuori-orario/":
-        seo.update({
-            "title": "After hours | Gabriele Lucia — Developer & Graphic Designer",
-            "description": "After hours: the channel for what stays open after I log off. Personal projects, consoles, games, languages and curiosities by Gabriele Lucia (oakvx).",
-            "image": ORIGIN + "/assets/social-fuori-orario-en.png",
-            "image_alt": "Gabriele Lucia / oakvx — After Hours.",
-        })
-    elif route == "/fuori-orario/classic/":
+    if route == "/fuori-orario/classic/":
         seo.update({
             "title": "After Hours | Gabriele Lucia — Developer & Graphic Designer",
             "description": "The classic AFTER HOURS page: projects, consoles, games, languages and curiosities by Gabriele Lucia (oakvx).",

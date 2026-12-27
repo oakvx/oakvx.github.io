@@ -2,19 +2,28 @@
 /* Le foto ferme del laghetto, una per scena: servono dove l'acqua viva non c'è (assets/sito/acqua.js).
    Si scattano dal laghetto vero, con lo stesso seme di acqua.js: ninfee e fiori sono negli stessi posti,
    così quando l'acqua si accende prende il posto della foto senza che niente salti.
-   Uso: node scripts/foto_scene.cjs [nome…]   → assets/sito/foto/<nome>.webp e, per i casi studio, <nome>-porta.webp */
+   Le scene di Chi sono e Fuori orario si leggono dalle pagine: la foto @@foto:nome:…@@ di una sezione è la sua data-acqua.
+   Uso: node scripts/foto_scene.cjs [nome…]   → assets/sito/foto/<nome>.webp e, per le pagine con una porta, <nome>-porta.webp */
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path');
 const { chromium } = require('playwright');
 
 const radice = path.resolve(__dirname, '..'), dove = path.join(radice, 'assets/sito/foto');
 const TIPI = { '.js': 'text/javascript', '.html': 'text/html', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.gltf': 'model/gltf+json' };
-const PORTE = ['yag', 'synk', 'piko', 'brat'];
+const PORTE = ['yag', 'synk', 'piko', 'brat', 'fuori'];
 
 (async () => {
-    const { SCENE } = await import(path.join(radice, 'assets/sito/scene.js'));
+    const { SCENE, APERTURE, leggiAcqua } = await import(path.join(radice, 'assets/sito/scene.js'));
+    const sezioni = pagina => {
+        const html = fs.readFileSync(path.join(radice, `scripts/pagine/sito/corpi/${pagina}.html`), 'utf8'), da = APERTURE[pagina];
+        return [[pagina, da.m, da], ...[...html.matchAll(/data-acqua="([^"]+)"[^>]*>\s*@@foto:([\w-]+):/g)].map(([, acqua, nome]) => {
+            const s = leggiAcqua(acqua);
+            return [nome, (da.m + s.m) % 1440, s];
+        })];
+    };
     const scatti = [
         ['adesso-notte', 1380, SCENE.ora], ['adesso-alba', 420, SCENE.ora], ['adesso-giorno', 750, SCENE.ora], ['adesso-tramonto', 1110, SCENE.ora],
-        ...['yag', 'synk', 'piko', 'brat', 'percorso'].map(n => [n, SCENE[n].m, SCENE[n]])
+        ...['yag', 'synk', 'piko', 'brat', 'percorso'].map(n => [n, SCENE[n].m, SCENE[n]]),
+        ...sezioni('chi'), ...sezioni('fuori')
     ].filter(([n]) => process.argv.length < 3 || process.argv.slice(2).includes(n));
     const srv = http.createServer((q, r) => {
         const u = q.url.split('?')[0];

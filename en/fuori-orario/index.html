@@ -1,38 +1,27 @@
 <!doctype html>
-<html lang="en" class="con-lago" data-lang-en-url="/en/fuori-orario/" data-static-lang="en" data-lang-it-url="/fuori-orario/">
+<html lang="en" data-sito data-lang-en-url="/en/fuori-orario/" data-static-lang="en" data-lang-it-url="/fuori-orario/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script type="importmap">{"imports":{"three":"/gioco/vendor/three/three.module.min.js"}}</script>
 <script>/(^|[#&])(access_token|error_description)=/.test(location.hash.slice(1))&&!/^[/](en[/])?magazzino[/]/.test(location.pathname)&&location.replace('/magazzino/'+location.hash)</script>
-<script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,paused=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);try{lang=localStorage.getItem('lang');paused=localStorage.getItem('motion')==='paused'}catch{}const q=new URLSearchParams(location.search).get('lang');if(q==='it'||q==='en'){lang=q;try{localStorage.setItem('lang',q)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.dataset.staticLang!=='en'&&r.dataset.langEnUrl&&!bot){location.replace(r.dataset.langEnUrl+location.hash);return}const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||paused)r.classList.add('calm');if(paused)r.classList.add('paused');try{const e=Date.now()-Number(sessionStorage.getItem('nero-sparo'));if(!reduce&&!paused&&e>=0&&e<3000)r.classList.add('sparo-arrivo')}catch{}})();</script>
-<script>(()=>{const r=document.documentElement;try{const q=/^(\d{1,2})[:.]?(\d{2})?$/.exec(new URLSearchParams(location.search).get('ora')||'');let o;if(q)o=+q[1]+(+q[2]||0)/60;else{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),n=t=>+p.find(x=>x.type===t).value;o=n('hour')+n('minute')/60}r.dataset.momento=o<6.25||o>=19.5?'notte':o<8?'alba':o<17.5?'giorno':'tramonto';const s=JSON.parse(sessionStorage.getItem('oakvx-lago')||'null');if(s&&s.foto&&Date.now()-s.t<45000&&!r.classList.contains('calm'))r.style.setProperty('--lago-attesa','url("'+s.foto+'")')}catch{}})();</script>
+<script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,ferma=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent),q=new URLSearchParams(location.search);try{lang=localStorage.getItem('lang');ferma=localStorage.getItem('motion')==='paused'}catch{}const l=q.get('lang');if(l==='it'||l==='en'){lang=l;try{localStorage.setItem('lang',l)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.lang!=='en'&&!bot){location.replace(r.dataset.langEnUrl+location.search.replace(/([?&])lang=en&?/,'$1').replace(/[?&]$/,'')+location.hash);return}if(ferma)r.classList.add('paused');if(ferma||matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('calm','foto');if(bot)r.classList.add('foto');try{const m=/^(\d{1,2})[:.]?(\d{2})?$/.exec(q.get('ora')||'');let o;if(m)o=+m[1]+(+m[2]||0)/60;else{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),n=t=>+p.find(x=>x.type===t).value;o=n('hour')+n('minute')/60}r.dataset.momento=o<6.25||o>=19.5?'notte':o<8?'alba':o<17.5?'giorno':'tramonto'}catch{}})();</script>
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#0B2226">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/nero/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/nero/nero.css">
-<link rel="stylesheet" href="/assets/nero/carta.css">
-<script src="/assets/nero/calcoli.js" defer></script>
+<link rel="stylesheet" href="/assets/sito/base.css">
+<link rel="stylesheet" href="/assets/sito/casa.css">
+<link rel="stylesheet" href="/assets/sito/casi.css">
+<link rel="stylesheet" href="/assets/sito/io.css">
 <script src="/assets/nero/cursori-calcoli.js" defer></script>
-<script src="/assets/nero/matita.js" defer></script>
-<script src="/assets/nero/carta.js" defer></script>
-<script src="/assets/nero/scia.js" defer></script>
-<script src="/assets/nero/menu-destro.js" defer></script>
-<script src="/assets/nero/proiettile.js" defer></script>
-<script src="/assets/nero/gelatina.js" defer></script>
-<script src="/assets/nero/nero.js" defer></script>
-<script src="/assets/github-stats.js" defer></script>
-<script src="/assets/nero/ventaglio.js" defer></script>
-<script src="/assets/nero/torcia.js" defer></script>
-<script type="module" src="/assets/nero/ventaglio3d.js"></script>
+<script type="module" src="/assets/sito/avvio.js"></script>
 <script type="module" src="/assets/nero/cursori.js"></script>
-<script type="module" src="/assets/lago/sfondo.js"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>After hours | Gabriele Lucia — Developer &amp; Graphic Designer</title>
-<meta name="description" content="After hours: the channel for what stays open after I log off. Personal projects, consoles, games, languages and curiosities by Gabriele Lucia (oakvx).">
+<title>After hours | Gabriele Lucia</title>
+<meta name="description" content="What stays open when I log off: late commits, modded consoles, five games, music, languages and the social profiles of Gabriele Lucia (oakvx).">
 <meta name="author" content="Gabriele Lucia">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://oakvx.github.io/en/fuori-orario/">
@@ -41,8 +30,8 @@
 <link rel="alternate" hreflang="x-default" href="https://oakvx.github.io/fuori-orario/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gabriele Lucia / oakvx">
-<meta property="og:title" content="After hours | Gabriele Lucia — Developer &amp; Graphic Designer">
-<meta property="og:description" content="After hours: the channel for what stays open after I log off. Personal projects, consoles, games, languages and curiosities by Gabriele Lucia (oakvx).">
+<meta property="og:title" content="After hours | Gabriele Lucia">
+<meta property="og:description" content="What stays open when I log off: late commits, modded consoles, five games, music, languages and the social profiles of Gabriele Lucia (oakvx).">
 <meta property="og:url" content="https://oakvx.github.io/en/fuori-orario/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="it_IT">
@@ -51,177 +40,137 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Gabriele Lucia / oakvx — After Hours.">
+<meta property="og:image:alt" content="After hours | Gabriele Lucia">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="After hours | Gabriele Lucia — Developer &amp; Graphic Designer">
-<meta name="twitter:description" content="After hours: the channel for what stays open after I log off. Personal projects, consoles, games, languages and curiosities by Gabriele Lucia (oakvx).">
+<meta name="twitter:title" content="After hours | Gabriele Lucia">
+<meta name="twitter:description" content="What stays open when I log off: late commits, modded consoles, five games, music, languages and the social profiles of Gabriele Lucia (oakvx).">
 <meta name="twitter:image" content="https://oakvx.github.io/assets/social-fuori-orario-en.png">
-<meta name="twitter:image:alt" content="Gabriele Lucia / oakvx — After Hours.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://oakvx.github.io/#person","name":"Gabriele Lucia","alternateName":"oakvx","url":"https://oakvx.github.io/en/chi-sono/","image":"https://oakvx.github.io/assets/avatars/showingoff-still.webp","sameAs":["https://github.com/oakvx","https://github.com/oakvxish","https://www.tiktok.com/@oakvx.sh","https://www.tiktok.com/@uvst.oakvx","https://www.instagram.com/oakvx.dev/","https://www.instagram.com/oakvx/"],"jobTitle":"Software engineer","worksFor":[{"@type":"Organization","name":"TecnoFerrari"},{"@type":"Organization","name":"JEMORE","description":"Junior enterprise","url":"https://jemore.it"}],"affiliation":{"@type":"CollegeOrUniversity","name":"Università degli Studi di Modena e Reggio Emilia","alternateName":"UNIMORE","url":"https://www.unimore.it/"},"knowsLanguage":["it","en","es","el","zh"]},{"@type":"WebSite","@id":"https://oakvx.github.io/#website","url":"https://oakvx.github.io/en/","name":"Gabriele Lucia / oakvx","alternateName":"oakvx","inLanguage":["it","en"],"publisher":{"@id":"https://oakvx.github.io/#person"}},{"@type":"WebPage","@id":"https://oakvx.github.io/en/fuori-orario#webpage","url":"https://oakvx.github.io/en/fuori-orario/","name":"After hours | Gabriele Lucia — Developer & Graphic Designer","description":"After hours: the channel for what stays open after I log off. Personal projects, consoles, games, languages and curiosities by Gabriele Lucia (oakvx).","inLanguage":"en","isPartOf":{"@id":"https://oakvx.github.io/#website"},"author":{"@id":"https://oakvx.github.io/#person"},"primaryImageOfPage":{"@id":"https://oakvx.github.io/en/fuori-orario#primaryimage"},"breadcrumb":{"@id":"https://oakvx.github.io/en/fuori-orario#breadcrumb"}},{"@type":"ImageObject","@id":"https://oakvx.github.io/en/fuori-orario#primaryimage","url":"https://oakvx.github.io/assets/social-fuori-orario-en.png","contentUrl":"https://oakvx.github.io/assets/social-fuori-orario-en.png","width":1200,"height":630,"caption":"Gabriele Lucia / oakvx — After Hours.","inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://oakvx.github.io/en/fuori-orario#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oakvx.github.io/en/"},{"@type":"ListItem","position":2,"name":"After hours","item":"https://oakvx.github.io/en/fuori-orario/"}]}]}</script>
+<meta name="twitter:image:alt" content="After hours | Gabriele Lucia">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://oakvx.github.io/#person","name":"Gabriele Lucia","alternateName":"oakvx","url":"https://oakvx.github.io/en/chi-sono/","image":"https://oakvx.github.io/assets/avatars/showingoff-still.webp","sameAs":["https://github.com/oakvx","https://github.com/oakvxish","https://www.tiktok.com/@oakvx.sh","https://www.tiktok.com/@uvst.oakvx","https://www.instagram.com/oakvx.dev/","https://www.instagram.com/oakvx/"],"jobTitle":"Software engineer","worksFor":[{"@type":"Organization","name":"TecnoFerrari"},{"@type":"Organization","name":"JEMORE","description":"Junior enterprise","url":"https://jemore.it"}],"affiliation":{"@type":"CollegeOrUniversity","name":"Università degli Studi di Modena e Reggio Emilia","alternateName":"UNIMORE","url":"https://www.unimore.it/"},"knowsLanguage":["it","en","es","el","zh"]},{"@type":"WebSite","@id":"https://oakvx.github.io/#website","url":"https://oakvx.github.io/en/","name":"Gabriele Lucia / oakvx","alternateName":"oakvx","inLanguage":["it","en"],"publisher":{"@id":"https://oakvx.github.io/#person"}},{"@type":"WebPage","@id":"https://oakvx.github.io/en/fuori-orario#webpage","url":"https://oakvx.github.io/en/fuori-orario/","name":"After hours | Gabriele Lucia","description":"What stays open when I log off: late commits, modded consoles, five games, music, languages and the social profiles of Gabriele Lucia (oakvx).","inLanguage":"en","isPartOf":{"@id":"https://oakvx.github.io/#website"},"author":{"@id":"https://oakvx.github.io/#person"},"primaryImageOfPage":{"@id":"https://oakvx.github.io/en/fuori-orario#primaryimage"},"breadcrumb":{"@id":"https://oakvx.github.io/en/fuori-orario#breadcrumb"}},{"@type":"ImageObject","@id":"https://oakvx.github.io/en/fuori-orario#primaryimage","url":"https://oakvx.github.io/assets/social-fuori-orario-en.png","contentUrl":"https://oakvx.github.io/assets/social-fuori-orario-en.png","width":1200,"height":630,"caption":"After hours | Gabriele Lucia","inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://oakvx.github.io/en/fuori-orario#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oakvx.github.io/en/"},{"@type":"ListItem","position":2,"name":"After hours","item":"https://oakvx.github.io/en/fuori-orario/"}]}]}</script>
+<script type="application/json" id="seo-translations">{"it":{"title":"Fuori orario | Gabriele Lucia","description":"Quello che resta aperto quando stacco: i commit notturni, le console modificate, cinque giochi, la musica, le lingue e i profili social di Gabriele Lucia (oakvx).","canonical":"https://oakvx.github.io/fuori-orario/","image":"https://oakvx.github.io/assets/social-fuori-orario-it.png","image_alt":"Fuori orario | Gabriele Lucia"},"en":{"title":"After hours | Gabriele Lucia","description":"What stays open when I log off: late commits, modded consoles, five games, music, languages and the social profiles of Gabriele Lucia (oakvx).","canonical":"https://oakvx.github.io/en/fuori-orario/","image":"https://oakvx.github.io/assets/social-fuori-orario-en.png","image_alt":"After hours | Gabriele Lucia"}}</script>
 </head>
-<body data-pagina="fuori-orario">
-<div class="lago-avviso" data-lago-avviso role="status" hidden><p data-i18n="lago.wait">Get ready, the pond is on its way</p></div>
-<script>(()=>{const a=document.querySelector('[data-lago-avviso]');let v=null;try{v=localStorage.getItem('oakvx-lago-visto')}catch{}const casa=document.body.dataset.pagina==='index',torna=v&&!/[?&]prima\b/.test(location.search);if(/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)||(torna&&!casa)||document.documentElement.style.getPropertyValue('--lago-attesa')){a.remove();return}a.classList.toggle('torna',!!torna);a.hidden=false;const via=()=>{a.classList.add('via');setTimeout(()=>a.remove(),1200)};const t0=performance.now();a.addEventListener('oakvx:via',()=>setTimeout(via,Math.max(0,(torna?600:1600)-performance.now()+t0)),{once:true});for(const t of ['pointerdown','wheel','touchmove','keydown'])addEventListener(t,via,{once:true,passive:true});setTimeout(()=>{if(!document.querySelector('.lago--pronto'))document.documentElement.classList.add('lago-fermo');via()},10000)})();</script>
-<a class="salta" href="#main" data-i18n="ui.skip">Skip to content</a>
-<header class="testata" data-testata>
-    <a class="testata__marchio" href="/en/" data-matita aria-label="oakvx, back to the entrance" data-i18n-aria="ui.homeAria">
-        <span class="testata__nome">oak<b>v</b>x</span>
-        <span class="testata__ruolo t-meta" data-i18n="ui.role">Gabriele Lucia — development and design</span>
-    </a>
-    <div class="testata__azioni">
-        <p class="testata__ora t-meta"><span data-i18n="ui.place">Sassuolo</span> <time data-ora>--:--</time> <span data-meteo></span></p>
-        <a class="testata__magazzino" href="/en/magazzino/" data-matita data-velo-n="M"><span data-velo-nome data-i18n="nav.warehouse">Warehouse</span></a>
-        <nav class="lingue t-meta" data-matita aria-label="Language" data-i18n-aria="ui.langAria">
-            <a href="https://oakvx.github.io/fuori-orario/" data-lang-switch="it" hreflang="it" lang="it" data-no-velo>IT</a><span aria-hidden="true">/</span><a href="/en/fuori-orario/" data-lang-switch="en" hreflang="en" lang="en" data-no-velo>EN</a>
-        </nav>
-        <button class="testata__indice" type="button" data-matita aria-expanded="false" aria-controls="indice" data-apri-indice><span data-burger-label>Index</span><span class="testata__indice-segno" aria-hidden="true"></span></button>
-    </div>
+<body data-pagina="fuori">
+<a class="salta" href="#main" data-i18n="s.salta">Skip to content</a>
+<div class="acqua" data-acqua-strato aria-hidden="true" style="--attesa: url(/assets/sito/foto/fuori.webp)"><canvas class="acqua__tela"></canvas><div class="acqua__velo"></div></div>
+<canvas class="acqua-ferma" aria-hidden="true" hidden></canvas>
+<div class="pagina io io--fuori" id="pagina" data-modulo="fuori">
+<header class="testa" data-esce>
+    <a class="testa__nome" href="/en/">Gabriele Lucia</a>
+    <nav aria-label="Pages" data-i18n-aria="s.menu">
+        <a class="sotto" href="/en/#lavori" data-i18n="s.lavori">Work</a>
+        <a class="sotto" href="/en/chi-sono/" data-i18n="s.chi">About</a>
+        <a class="sotto" href="/en/fuori-orario/" aria-current="page" data-i18n="s.fuori">After hours</a>
+        <a class="sotto" href="/en/#contatti" data-i18n="s.contatti">Contact</a>
+        <a class="sotto" href="/assets/cv/gabriele-lucia-cv-en.pdf">CV</a>
+        <a class="sotto" href="/fuori-orario/" hreflang="it" lang="it" data-lingua="it" aria-label="Italiano">IT</a><a class="sotto" href="/en/fuori-orario/" hreflang="en" lang="en" data-lingua="en" aria-label="English">EN</a>
+    </nav>
 </header>
-<div class="indice" id="indice" role="dialog" aria-modal="true" aria-label="Site index" data-i18n-aria="nav.dialog" data-indice hidden>
-    <div class="indice__griglia">
-        <nav class="indice__voci" aria-label="Pages" data-i18n-aria="nav.aria">
-            <ol>
-                <li><a href="/en/" data-velo-n="01"><span class="indice__n t-meta">01</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.home">Entrance</span></a></li>
-                <li><a href="/en/#lavori" data-velo-n="02"><span class="indice__n t-meta">02</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.work">Work</span></a></li>
-                <li><a href="/en/chi-sono/" data-velo-n="03"><span class="indice__n t-meta">03</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.about">About</span></a></li>
-                <li><a href="/en/fuori-orario/" data-velo-n="04"><span class="indice__n t-meta">04</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.after">After hours</span></a></li>
-                <li><a href="/en/metodo/" data-velo-n="05"><span class="indice__n t-meta">05</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.method">Method</span></a></li>
-                <li><a href="/en/servizi/" data-velo-n="06"><span class="indice__n t-meta">06</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.services">Services</span></a></li>
-                <li><a href="/en/sicurezza/" data-velo-n="07"><span class="indice__n t-meta">07</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.security">Security</span></a></li>
-                <li><a href="/en/stile/" data-velo-n="08"><span class="indice__n t-meta">08</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.style">Style</span></a></li>
-                <li><a href="/en/contatti/" data-velo-n="09"><span class="indice__n t-meta">09</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.contact">Contact</span></a></li>
-            </ol>
-        </nav>
-        <div class="indice__lato">
-            <div>
-                <p class="t-meta" data-i18n="nav.cases">Case studies</p>
-                <ul>
-                    <li><a class="filo" href="/en/projects/yag/" data-velo-n="02.6"><span data-velo-nome>YAG</span></a></li>
-                    <li><a class="filo" href="/en/projects/piko/" data-velo-n="02.5"><span data-velo-nome>Piko</span></a></li>
-                    <li><a class="filo" href="/en/projects/synk/" data-velo-n="02.2"><span data-velo-nome>synk</span></a></li>
-                    <li><a class="filo" href="/en/projects/middleman/" data-velo-n="02.7"><span data-velo-nome>middleManPS4</span></a></li>
-                    <li><a class="filo" href="/en/projects/brat-animator/" data-velo-n="02.1"><span data-velo-nome>Brat Animator</span></a></li>
-                    <li><a class="filo" href="/en/lavori/" data-velo-n="02"><span data-velo-nome data-i18n="nav.archive">All work</span></a></li>
-                </ul>
-            </div>
-            <div>
-                <p class="t-meta" data-i18n="nav.elsewhere">Elsewhere</p>
-                <ul>
-                    <li><a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-                    <li><a class="filo" href="mailto:gabrielelucia07@gmail.com">Email</a></li>
-                </ul>
-            </div>
-            <button class="indice__animazioni t-meta" type="button" data-motion-toggle aria-pressed="false"><span data-motion-label>Pause animations</span></button>
-            <button class="indice__animazioni t-meta" type="button" data-cursori-toggle aria-pressed="false" hidden><span data-cursori-label data-i18n="cur.nascondi">Hide cursors</span></button>
-        </div>
+<main id="main">
+<div class="io__testa f-testa">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/fuori.webp); --velo: .08; --tinta: 4 8 22"></div>
+    <canvas class="f-lucciole" data-lucciole aria-hidden="true"></canvas>
+    <div class="f-note" data-lume aria-hidden="true">
+        <p style="left: 8%; top: 96px" data-i18n="fuori.n1">terminal open, never closed</p>
+        <p style="left: 41%; top: 148px" data-i18n="fuori.n2">yes, that is the real time</p>
+        <p style="left: 57%; top: 88px" data-i18n="fuori.n3">draft no. 14</p>
+        <p style="left: 24%; top: 156px" data-i18n="fuori.n4">to redo. Again.</p>
+        <p style="left: 71%; top: 140px" data-i18n="fuori.n5">free time is a matter of opinion</p>
+        <p style="left: 5%; top: 168px" data-i18n="fuori.n6">oakvx was here</p>
     </div>
+    <h1 class="f-h1" tabindex="-1" data-h1 data-i18n-html="fuori.titolo"><span>After</span> <span>hours</span></h1>
+    <div class="f-sotto">
+        <div>
+            <p class="c-frase" data-i18n="fuori.sotto">What I do when nobody’s looking. More or less always.</p>
+            <p class="f-ora solo-js"><span data-i18n="fuori.ora1">Where you are it’s</span> <time data-ora-qui>23:48</time>. <span data-i18n="fuori.ora2">Here it’s always night.</span></p>
+        </div>
+        <p class="testo" data-i18n="fuori.intro">I write code with no particular purpose, because I like understanding how things work. Every now and then I rebuild something that already worked. Yes, I know. I was born in Sicily and lived in the Motor Valley: I changed places, not the habit of starting over.</p>
+    </div>
+    <h2 class="piccolo f-aperte-titolo" data-i18n="fuori.aperte">Four things that stay open when I log off. If I log off.</h2>
+    <div class="f-aperte">
+        <article class="f-aperta"><h3 data-i18n="fuori.o1">Free time</h3><p data-i18n="fuori.o1.testo">Personal projects. They almost always start from a small idea and end up becoming a real tool, with a few more features than needed.</p></article>
+        <article class="f-aperta"><h3 data-i18n="fuori.o2">Details</h3><p data-i18n="fuori.o2.testo">Interfaces. Colours, spacing and small movements, until they stop bothering me.</p></article>
+        <article class="f-aperta"><h3 data-i18n="fuori.o3">Languages</h3><p data-i18n="fuori.o3.testo">One native language and four more, trained at different times for different reasons.</p></article>
+        <article class="f-aperta"><h3 data-i18n="fuori.o4">Curiosity</h3><p data-i18n="fuori.o4.testo">One question leads to another. I start from how something works and end up reading far more than I really needed to.</p></article>
+    </div>
+    <p class="f-stato" data-i18n="fuori.stato">Status: one more small polish, active</p>
 </div>
 
-<main id="main" class="pagina pagina--fo">
-
-<section class="fo-apertura" aria-labelledby="fo-titolo">
-    <p class="fo-apertura__orologio" aria-hidden="true"><time data-ora>--:--</time></p>
-    <p class="t-meta" style="grid-column:1/-1"><span data-i18n="fo.label">After hours — the computer stays on a little longer than it should</span></p>
-    <div class="lume" data-lume aria-hidden="true">
-        <p class="lume__nota" style="left:6%;top:0" data-i18n="fo.t1">terminal open, never closed</p>
-        <p class="lume__nota" data-matita-nota data-matita-freccia="150,22,232,6" style="left:34%;top:3.4rem" data-i18n="fo.t2">yes, that is the real time</p>
-        <p class="lume__nota" style="left:50%;top:0.4rem" data-i18n="fo.t3">draft no. 14</p>
-        <p class="lume__nota" style="left:18%;top:5rem" data-i18n="fo.t4">to redo. Again.</p>
-        <p class="lume__nota" style="left:42%;top:6.2rem" data-i18n="fo.t5">free time is a matter of opinion</p>
-        <p class="lume__nota" style="left:5%;top:3.2rem" data-i18n="fo.t6">oakvx was here</p>
+<!-- I commit: quelli di questo sito ora per ora (il giallo è fuori orario), e sotto il totale in diretta -->
+<section data-acqua="1 0 .36 46 .1 sereno" aria-labelledby="t-ore">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/fuori-fondo.webp); --velo: .1; --tinta: 4 8 22"></div>
+    <div class="f-ore">
+        <div class="f-quadrante" data-quadrante>
+            <svg viewbox="-500 -500 1000 1000" role="img" aria-label="The commits of this site hour by hour: midnight at the top, the after-hours ones in yellow. The busiest hour is 16, with 72." data-i18n-aria="fuori.quadrante"><g data-ora="0" data-n="3" transform="rotate(0)"><rect x="-32" y="-500" width="64" height="300" fill="transparent"></rect><g data-raggio><rect x="-22" y="-216.9" width="44" height="0.0" fill="#DCE6EA"></rect><rect x="-22" y="-216.9" width="44" height="10.9" fill="#FFC531"></rect></g></g><g data-ora="1" data-n="0" transform="rotate(15)"><rect x="-32" y="-500" width="64" height="300" fill="transparent"></rect><g data-raggio><rect x="-22" y="-206.0" width="44" height="0.0" fill="#DCE6EA"></rect><rect x="-22" y="-206.0" width="44" height="0.0" fill="#FFC531"></rect></g></g><g data-ora="2" data-n="0" transform="rotate(30)"><rect x="-32" y="-500" width="64" height="300" fill="transparent"></rect><g data-raggio><rect x="-22" y="-206.0" width="44" height="0.0" fill="#DCE6EA"></rect><rect x="-22" y="-206.0" width="44" height="0.0" fill="#FFC531"></rect></g></g><g data-ora="3" data-n="0" transform="rotate(45)"><rect x="-32" y="-500" width="64" height="300" fill="transparent"></rect><g data-raggio><rect x="-22" y="-206.0" width="44" height="0.0" fill="#DCE6EA"></rect><rect x="-22" y="-206.0" width="44" height="0.0" fill="#FFC531"></rect></g></g><g data-ora="4" data-n="0" transform="rotate(60)"><rect x="-32" y="-500" width="64" height="300" fill="transparent"></rect><g data-raggio><rect x="-22" y="-206.0" width="44" height="0.0" fill="#DCE6EA"></rect><rect x="-22" y="-206.0" width="44" height="0.0" fill="#FFC531"></rect></g></g><g data-ora="5" data-n="0" transform="rotate(75)"><rect x="-32" y="-500" width="64" height="300" fill="transparent"></rect><g data-raggio><rect x="-22" y="-206.0" width="44" height="0.0" fill="#DCE6EA"></rect><rect x="-22" y="-206.0" width="44" height="0.0" fill="#FFC531"></rect></g></g><g data-ora="6" data-n="3" transform="rotate(90)"><rect x="-32" y="-500" width="64" height="300" fill="transparent"></rect><g data-raggio><rect x="-22" y="-216.9" width="44" height="0.0" fill="#DCE6EA"></rect><rect x="-22" y="-216.9" width="44" height="10.9" fill="#FFC531"></rect></g></g><g data-ora="7" data-n="4" transform="rotate(105)"><rect x="-32" y="-500" width="64" height="300" fill="transparent"></rect><g data-raggio><rect x="-22" y="-220.6" width="44" height="0.0" fill="#DCE6EA"></rect><rect x="-22" y="-220.6" width="44" height="14.6" fill="#FFC531"></rect></g></g><g data-ora="8" data-n="9" transform="rotate(120)"><rect x="-32" y="-500" width="64" height="300" fill="transparent"></rect><g data-raggio><rect x="-22" y="-238.8" width="44" height="0.0" fill="#DCE6EA"></rect><rect x="-22" y="-238.8" width="44" height="32.8" fill="#FFC531"></rect></g></g><g data-ora="9" data-n="8" transform="rotate(135)"><rect x="-32" y="-500" width="64" height="300" fill="transparent"></rect><g data-raggio><rect x="-22" y="-235.1" width="44" height="21.8" fill="#DCE6EA"></rect><rect x="-22" y="-213.3" width="44" height="7.3" fill="#FFC531"></rect></g></g><g data-ora="10" data-n="18" transform="rotate(150)"><rect x="-32" y="-500" width="64" height="300" fill="transparent"></rect><g data-raggio><rect x="-22" y="-271.5" width="44" height="54.6" fill="#DCE6EA"></rect><rect x="-22" y="-216.9" width="44" height="10.9" fill="#FFC531"></rect></g></g><g data-ora="11" data-n="1" transform="rotate(165)"><rect x="-32" y="-500" width="64" height="300" fill="transparent"></rect><g data-raggio><rect x="-22" y="-209.6" width="44" height="3.6" fill="#DCE6EA"></rect><rect x="-22" y="-206.0" width="44" height="0.0" fill="#FFC531"></rect></g></g><g data-ora="12" data-n="58" transform="rotate(180)"><rect x="-32" y="-500" width="64" height="300" fill="transparent"></rect><g data-raggio><rect x="-22" y="-417.1" width="44" height="211.1" fill="#DCE6EA"></rect><rect x="-22" y="-206.0" width="44" height="0.0" fill="#FFC531"></rect></g></g><g data-ora="13" data-n="45" transform="rotate(195)"><rect x="-32" y="-500" width="64" height="300" fill="transparent"></rect><g data-raggio><rect x="-22" y="-369.8" width="44" height="149.2" fill="#DCE6EA"></rect><rect x="-22" y="-220.6" width="44" height="14.6" fill="#FFC531"></rect></g></g><g data-ora="14" data-n="52" transform="rotate(210)"><rect x="-32" y="-500" width="64" height="300" fill="transparent"></rect><g data-raggio><rect x="-22" y="-395.2" width="44" height="83.7" fill="#DCE6EA"></rect><rect x="-22" y="-311.5" width="44" height="105.5" fill="#FFC531"></rect></g></g><g data-ora="15" data-n="55" transform="rotate(225)"><rect x="-32" y="-500" width="64" height="300" fill="transparent"></rect><g data-raggio><rect x="-22" y="-406.1" width="44" height="156.5" fill="#DCE6EA"></rect><rect x="-22" y="-249.7" width="44" height="43.7" fill="#FFC531"></rect></g></g><g data-ora="16" data-n="72" transform="rotate(240)"><rect x="-32" y="-500" width="64" height="300" fill="transparent"></rect><g data-raggio><rect x="-22" y="-468.0" width="44" height="229.2" fill="#DCE6EA"></rect><rect x="-22" y="-238.8" width="44" height="32.8" fill="#FFC531"></rect></g></g><g data-ora="17" data-n="52" transform="rotate(255)"><rect x="-32" y="-500" width="64" height="300" fill="transparent"></rect><g data-raggio><rect x="-22" y="-395.2" width="44" height="167.4" fill="#DCE6EA"></rect><rect x="-22" y="-227.8" width="44" height="21.8" fill="#FFC531"></rect></g></g><g data-ora="18" data-n="15" transform="rotate(270)"><rect x="-32" y="-500" width="64" height="300" fill="transparent"></rect><g data-raggio><rect x="-22" y="-260.6" width="44" height="0.0" fill="#DCE6EA"></rect><rect x="-22" y="-260.6" width="44" height="54.6" fill="#FFC531"></rect></g></g><g data-ora="19" data-n="32" transform="rotate(285)"><rect x="-32" y="-500" width="64" height="300" fill="transparent"></rect><g data-raggio><rect x="-22" y="-322.4" width="44" height="0.0" fill="#DCE6EA"></rect><rect x="-22" y="-322.4" width="44" height="116.4" fill="#FFC531"></rect></g></g><g data-ora="20" data-n="30" transform="rotate(300)"><rect x="-32" y="-500" width="64" height="300" fill="transparent"></rect><g data-raggio><rect x="-22" y="-315.2" width="44" height="0.0" fill="#DCE6EA"></rect><rect x="-22" y="-315.2" width="44" height="109.2" fill="#FFC531"></rect></g></g><g data-ora="21" data-n="27" transform="rotate(315)"><rect x="-32" y="-500" width="64" height="300" fill="transparent"></rect><g data-raggio><rect x="-22" y="-304.2" width="44" height="0.0" fill="#DCE6EA"></rect><rect x="-22" y="-304.2" width="44" height="98.2" fill="#FFC531"></rect></g></g><g data-ora="22" data-n="34" transform="rotate(330)"><rect x="-32" y="-500" width="64" height="300" fill="transparent"></rect><g data-raggio><rect x="-22" y="-329.7" width="44" height="0.0" fill="#DCE6EA"></rect><rect x="-22" y="-329.7" width="44" height="123.7" fill="#FFC531"></rect></g></g><g data-ora="23" data-n="27" transform="rotate(345)"><rect x="-32" y="-500" width="64" height="300" fill="transparent"></rect><g data-raggio><rect x="-22" y="-304.2" width="44" height="0.0" fill="#DCE6EA"></rect><rect x="-22" y="-304.2" width="44" height="98.2" fill="#FFC531"></rect></g></g><g fill="#F3F0E8" font-size="27" font-weight="800" text-anchor="middle"><text x="0" y="-166">00</text><text x="172" y="10">06</text><text x="0" y="186">12</text><text x="-172" y="10">18</text></g></svg>
+            <p><b data-ora-grande>46%</b><span data-ora-sotto data-i18n="fuori.centro">after hours</span></p>
+        </div>
+        <div>
+            <h2 class="titolo titolo--medio" id="t-ore" data-titolo>545 <span data-i18n="fuori.ore">commits for this site. Almost half of them after hours.</span></h2>
+            <p class="testo" data-i18n="fuori.ore2">After hours means evenings, nights, early mornings and weekends. The real rush hour is four in the afternoon, but that ruins the story.</p>
+            <ul class="f-commit">
+                <li><time datetime="2026-12-22T22:39" data-i18n="fuori.c1.quando">22 December, 22:39</time><span data-i18n="fuori.c1">Lighter pond, Warehouse redone and a smooth home page on slow computers</span></li>
+                <li><time datetime="2026-12-20T00:35" data-i18n="fuori.c2.quando">20 December, 00:35</time><span data-i18n="fuori.c2">Ribbon pages: the fix for split tabs only kicks in when a tab really does split</span></li>
+                <li><time datetime="2026-12-19T23:53" data-i18n="fuori.c3.quando">19 December, 23:53</time><span data-i18n="fuori.c3">Pond: the brake on the ripples looks at the slope too, not only at the height</span></li>
+            </ul>
+        </div>
     </div>
-    <h1 class="fo-apertura__titolo" id="fo-titolo" data-split data-i18n-html="fo.title">After <em>hours.</em></h1>
-    <div class="fo-apertura__piede">
-        <p class="fo-apertura__sotto rivela" data-i18n="fo.sub">What I do when nobody's looking. More or less always.</p>
-        <p class="fo-apertura__testo rivela" style="--ritardo:.12s" data-i18n="fo.intro">I write code with no particular purpose, because I like understanding how things work. Every now and then I rebuild something that already worked. Yes, I know. I was born in Sicily and lived in the Motor Valley: I changed places, not the habit of starting over.</p>
-    </div>
-</section>
-
-<section class="sezione" aria-labelledby="aperte-titolo">
-    <header class="sezione-testa">
-        <p class="t-meta"><span data-i18n="fo.openLabel">Still open</span></p>
-        <h2 class="sezione-titolo" id="aperte-titolo" data-split data-i18n-html="fo.openTitle">Four things that stay open <em>when I log off. If I log off.</em></h2>
-    </header>
-    <div class="aperte">
-        <article class="aperta rivela"><h3 data-i18n="fo.o1">Free time</h3><p data-i18n="fo.o1text">Personal projects. They almost always start from a small idea and end up becoming a real tool, with a few more features than needed.</p></article>
-        <article class="aperta rivela" style="--ritardo:.08s"><h3 data-i18n="fo.o2">Details</h3><p data-i18n="fo.o2text">Interfaces. Colours, spacing and small movements, until they stop bothering me.</p></article>
-        <article class="aperta rivela" style="--ritardo:.16s"><h3 data-i18n="fo.o3">Languages</h3><p data-i18n="fo.o3text">One native language and four more, trained at different times for different reasons.</p></article>
-        <article class="aperta rivela" style="--ritardo:.24s"><h3 data-i18n="fo.o4">Curiosity</h3><p data-i18n="fo.o4text">One question leads to another. I start from how something works and end up reading far more than I really needed to.</p></article>
-    </div>
-    <p class="stato t-meta" data-i18n="fo.status">Status: one more small polish · active</p>
-</section>
-
-<section class="sezione" aria-labelledby="console-titolo">
-    <header class="sezione-testa">
-        <p class="t-meta"><span data-i18n="fo.consolesLabel">Consoles</span></p>
-        <h2 class="sezione-titolo" id="console-titolo" data-split data-i18n-html="fo.consolesTitle">The consoles I modded. <em>None were mistreated.</em></h2>
-        <p class="sezione-nota rivela" data-i18n="fo.consolesNote">Hover over an object to turn on the light. Warranties long expired.</p>
-    </header>
-    <div class="vetrina">
-        <figure class="oggetto rivela">
-            <div class="oggetto__luce"><img src="/assets/fuori-orario/3ds-cutout.png" width="469" height="426" alt="Three Nintendo 3DS consoles" data-i18n-alt="fo.c1alt" loading="lazy" decoding="async"></div>
-            <figcaption class="t-meta"><b>Nintendo 3DS</b><span data-i18n="fo.c1">× 3 units</span></figcaption>
-        </figure>
-        <figure class="oggetto rivela" style="--ritardo:.1s">
-            <div class="oggetto__luce"><img src="/assets/fuori-orario/wii-u.png" width="900" height="434" alt="Wii U console with GamePad" data-i18n-alt="fo.c2alt" loading="lazy" decoding="async"></div>
-            <figcaption class="t-meta"><b>Wii U</b><span data-i18n="fo.c2">with GamePad</span></figcaption>
-        </figure>
-        <figure class="oggetto rivela">
-            <div class="oggetto__luce"><img src="/assets/fuori-orario/wii.png" width="900" height="900" alt="Wii console" data-i18n-alt="fo.c3alt" loading="lazy" decoding="async"></div>
-            <figcaption class="t-meta"><b>Wii</b><span>Nintendo</span></figcaption>
-        </figure>
-        <figure class="oggetto rivela" style="--ritardo:.1s">
-            <div class="oggetto__luce"><img src="/assets/fuori-orario/ps4-cutout.png" width="900" height="885" alt="PlayStation 4 console with DualShock 4 controller" data-i18n-alt="fo.c4alt" loading="lazy" decoding="async"></div>
-            <figcaption class="t-meta"><b>PlayStation 4</b><span>Sony</span></figcaption>
-        </figure>
+    <div class="f-github">
+        <div>
+            <h2 class="piccolo" data-titolo data-i18n="fuori.git">Commits, since day one.</h2>
+            <p class="testo testo--piccolo" data-i18n-html="fuori.git2">The total of public commits attributed to <a class="sotto" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">@oakvx</a> and <a class="sotto" href="https://github.com/oakvxish" target="_blank" rel="noopener noreferrer">@oakvxish</a>, read live from GitHub.</p>
+            <p class="f-github__stato" data-matrice-stato aria-live="polite"></p>
+        </div>
+        <div class="f-matrice solo-js" data-matrice role="img" aria-label="Public commits on GitHub" data-i18n-aria="fuori.git.aria"></div>
     </div>
 </section>
 
-<section class="sezione adesso" aria-labelledby="adesso-titolo">
-    <header class="sezione-testa">
-        <p class="t-meta"><span data-i18n="fo.nowLabel">Now</span></p>
-        <h2 class="sezione-titolo" id="adesso-titolo" data-split data-i18n-html="fo.nowTitle">What I'm listening to. <em>I don't type it by hand.</em></h2>
-    </header>
-    <p class="adesso__testo rivela" data-i18n="fo.nowText">The record spinning at the bottom left of the Warehouse shows my latest listen, without me having to remember to update it.</p>
-    <a class="filo adesso__link" href="/en/magazzino/" data-i18n="fo.nowLink">Go to the Warehouse</a>
+<!-- Console: spente, galleggiano nella nebbia; il cursore le spinge e accende la luce -->
+<section data-acqua="1 .02 .32 72 .2 nebbia" aria-labelledby="t-console">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/fuori-nebbia.webp); --velo: .2; --tinta: 4 8 22"></div>
+    <h2 class="titolo" id="t-console" data-titolo data-i18n="fuori.console">The consoles I modded. None were mistreated.</h2>
+    <p class="testo" data-i18n="fuori.console2">Hover over an object to turn on the light. Warranties long expired.</p>
+    <div class="f-mare">
+        <figure data-relitto="-5"><img src="/assets/fuori-orario/3ds-cutout.png" width="469" height="426" alt="Three Nintendo 3DS consoles" data-i18n-alt="fuori.k1.alt" loading="lazy" decoding="async" draggable="false"><figcaption>Nintendo 3DS<small data-i18n="fuori.k1">× 3 units</small></figcaption></figure>
+        <figure data-relitto="4"><img src="/assets/fuori-orario/wii-u.png" width="900" height="434" alt="Wii U console with GamePad" data-i18n-alt="fuori.k2.alt" loading="lazy" decoding="async" draggable="false"><figcaption>Wii U<small data-i18n="fuori.k2">with GamePad</small></figcaption></figure>
+        <figure data-relitto="-3"><img src="/assets/fuori-orario/wii.png" width="900" height="900" alt="Wii console" data-i18n-alt="fuori.k3.alt" loading="lazy" decoding="async" draggable="false"><figcaption>Wii<small>Nintendo</small></figcaption></figure>
+        <figure data-relitto="6"><img src="/assets/fuori-orario/ps4-cutout.png" width="900" height="885" alt="PlayStation 4 console with DualShock 4 controller" data-i18n-alt="fuori.k4.alt" loading="lazy" decoding="async" draggable="false"><figcaption>PlayStation 4<small>Sony</small></figcaption></figure>
+    </div>
 </section>
 
-<section class="sezione" aria-labelledby="giochi-titolo">
-    <header class="sezione-testa">
-        <p class="t-meta"><span data-i18n="fo.gamesLabel">Favourite games</span></p>
-        <h2 class="sezione-titolo" id="giochi-titolo" data-split data-i18n-html="fo.gamesTitle">Five games. <em>I cut the rest to look selective.</em></h2>
-    </header>
-    <div class="giochi ventaglio" data-ventaglio>
+<!-- Giochi: cinque carte a ventaglio -->
+<section data-acqua="-.2 1 .5 132 .16 sereno" aria-labelledby="t-giochi">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/fuori-foglie.webp); --velo: .16; --tinta: 4 8 22"></div>
+    <h2 class="titolo titolo--stretto" id="t-giochi" data-titolo data-i18n="fuori.giochi">Five games. I cut the rest to look selective.</h2>
+    <div class="ventaglio" data-ventaglio>
         <div class="ventaglio__mazzo">
-            <button class="gioco" type="button" aria-pressed="false" data-gioco data-titolo="Rayman Legends" data-copertina="../assets/fuori-orario/rayman-legends.jpg">
-                <span class="t-meta">01</span>
-                <span class="gioco__copertina"><img src="/assets/fuori-orario/rayman-legends.jpg" width="276" height="361" alt="Rayman Legends cover" data-i18n-alt="fo.g1alt" loading="lazy" decoding="async"></span>
+            <button class="gioco" type="button" aria-pressed="false" data-gioco data-titolo="Rayman Legends" data-copertina="/assets/fuori-orario/rayman-legends.jpg">
+                <span class="gioco__numero">01</span>
+                <span class="gioco__copertina"><img src="/assets/fuori-orario/rayman-legends.jpg" width="276" height="361" alt="Rayman Legends cover" data-i18n-alt="fuori.g1.alt" loading="lazy" decoding="async"></span>
                 <span class="gioco__titolo">Rayman Legends</span>
-                <template data-gioco-nota><span data-i18n="fo.g1">One of my favourite games.</span></template>
+                <template data-gioco-nota><span data-i18n="fuori.g1">One of my favourite games.</span></template>
             </button>
-            <button class="gioco" type="button" aria-pressed="false" data-gioco data-titolo="Yo-kai Watch 2" data-copertina="../assets/fuori-orario/yokai-watch-2.png">
-                <span class="t-meta">02</span>
-                <span class="gioco__copertina"><img src="/assets/fuori-orario/yokai-watch-2.png" width="335" height="297" alt="Yo-kai Watch 2: Bony Spirits artwork" data-i18n-alt="fo.g2alt" loading="lazy" decoding="async"></span>
+            <button class="gioco" type="button" aria-pressed="false" data-gioco data-titolo="Yo-kai Watch 2" data-copertina="/assets/fuori-orario/yokai-watch-2.png">
+                <span class="gioco__numero">02</span>
+                <span class="gioco__copertina"><img src="/assets/fuori-orario/yokai-watch-2.png" width="335" height="297" alt="Yo-kai Watch 2: Bony Spirits artwork" data-i18n-alt="fuori.g2.alt" loading="lazy" decoding="async"></span>
                 <span class="gioco__titolo">Yo-kai Watch 2</span>
-                <template data-gioco-nota><span data-i18n="fo.g2">I like the whole series, but my favourite is the second one: Bony Spirits.</span></template>
+                <template data-gioco-nota><span data-i18n="fuori.g2">I like the whole series, but my favourite is the second one: Bony Spirits.</span></template>
             </button>
-            <button class="gioco" type="button" aria-pressed="true" data-gioco data-titolo="Just Dance 2017" data-copertina="../assets/fuori-orario/just-dance-2017.jpg">
-                <span class="t-meta">03</span>
-                <span class="gioco__copertina"><img src="/assets/fuori-orario/just-dance-2017.jpg" width="351" height="500" alt="Just Dance 2017 cover" data-i18n-alt="fo.g3alt" loading="lazy" decoding="async"></span>
+            <button class="gioco" type="button" aria-pressed="true" data-gioco data-titolo="Just Dance 2017" data-copertina="/assets/fuori-orario/just-dance-2017.jpg">
+                <span class="gioco__numero">03</span>
+                <span class="gioco__copertina"><img src="/assets/fuori-orario/just-dance-2017.jpg" width="351" height="500" alt="Just Dance 2017 cover" data-i18n-alt="fuori.g3.alt" loading="lazy" decoding="async"></span>
                 <span class="gioco__titolo">Just Dance 2017</span>
-                <template data-gioco-nota><span data-i18n="fo.g3">I like them all, but this is the one I’m most attached to.</span></template>
+                <template data-gioco-nota><span data-i18n="fuori.g3">I like them all, but this is the one I’m most attached to.</span></template>
             </button>
-            <button class="gioco" type="button" aria-pressed="false" data-gioco data-titolo="Fran Bow" data-copertina="../assets/fuori-orario/fran-bow.jpg">
-                <span class="t-meta">04</span>
-                <span class="gioco__copertina"><img src="/assets/fuori-orario/fran-bow.jpg" width="350" height="426" alt="Fran Bow cover" data-i18n-alt="fo.g4alt" loading="lazy" decoding="async"></span>
+            <button class="gioco" type="button" aria-pressed="false" data-gioco data-titolo="Fran Bow" data-copertina="/assets/fuori-orario/fran-bow.jpg">
+                <span class="gioco__numero">04</span>
+                <span class="gioco__copertina"><img src="/assets/fuori-orario/fran-bow.jpg" width="350" height="426" alt="Fran Bow cover" data-i18n-alt="fuori.g4.alt" loading="lazy" decoding="async"></span>
                 <span class="gioco__titolo">Fran Bow</span>
-                <template data-gioco-nota><span data-i18n="fo.g4">A point-and-click that looks like a twisted fairy tale and then takes you apart piece by piece. Take the pills, the world changes, and you stop knowing who to trust. Fran included.</span> <details class="spoiler"><summary data-i18n="fo.spoiler">Spoiler</summary><span data-i18n="fo.g4spoiler">The whole game you blame something monstrous for her parents’ death. In the end you find out she killed them.</span></details></template>
+                <template data-gioco-nota><span data-i18n="fuori.g4">A point-and-click that looks like a twisted fairy tale and then takes you apart piece by piece. Take the pills, the world changes, and you stop knowing who to trust. Fran included.</span> <details class="f-spoiler"><summary data-i18n="fuori.spoiler">Spoiler</summary><span data-i18n="fuori.g4.spoiler">The whole game you blame something monstrous for her parents’ death. In the end you find out she killed them.</span></details></template>
             </button>
-            <button class="gioco" type="button" aria-pressed="false" data-gioco data-titolo="Sally Face" data-copertina="../assets/fuori-orario/sally-face.jpg">
-                <span class="t-meta">05</span>
-                <span class="gioco__copertina"><img src="/assets/fuori-orario/sally-face.jpg" width="356" height="286" alt="Sally Face cover" data-i18n-alt="fo.g5alt" loading="lazy" decoding="async"></span>
+            <button class="gioco" type="button" aria-pressed="false" data-gioco data-titolo="Sally Face" data-copertina="/assets/fuori-orario/sally-face.jpg">
+                <span class="gioco__numero">05</span>
+                <span class="gioco__copertina"><img src="/assets/fuori-orario/sally-face.jpg" width="356" height="286" alt="Sally Face cover" data-i18n-alt="fuori.g5.alt" loading="lazy" decoding="async"></span>
                 <span class="gioco__titolo">Sally Face</span>
-                <template data-gioco-nota><span data-i18n="fo.g5">Five episodes, a kid with a prosthetic mask and an apartment block full of secrets. Every episode adds a piece and changes the meaning of the ones before. I still haven’t got over the ending.</span> <details class="spoiler"><summary data-i18n="fo.spoiler">Spoiler</summary><span data-i18n="fo.g5spoiler">Sal, Larry and the others uncover the cult hiding in the Addison Apartments and stop it. But the murders get pinned on Sal: he’s convicted and ends up in the electric chair.</span></details></template>
+                <template data-gioco-nota><span data-i18n="fuori.g5">Five episodes, a kid with a prosthetic mask and an apartment block full of secrets. Every episode adds a piece and changes the meaning of the ones before. I still haven’t got over the ending.</span> <details class="f-spoiler"><summary data-i18n="fuori.spoiler">Spoiler</summary><span data-i18n="fuori.g5.spoiler">Sal, Larry and the others uncover the cult hiding in the Addison Apartments and stop it. But the murders get pinned on Sal: he’s convicted and ends up in the electric chair.</span></details></template>
             </button>
             <div class="ventaglio__tela" data-ventaglio-tela></div>
         </div>
@@ -229,156 +178,103 @@
     </div>
 </section>
 
-<section class="sezione commit" aria-labelledby="commit-titolo">
-    <div class="commit__testa">
-        <p class="t-meta">GitHub</p>
-        <h2 id="commit-titolo" data-i18n-html="fo.gitTitle">Commits, <em>since day one.</em></h2>
-        <p data-i18n-html="fo.gitText">The total of public commits attributed to <a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">@oakvx</a> and <a class="filo" href="https://github.com/oakvxish" target="_blank" rel="noopener noreferrer">@oakvxish</a>, read live from GitHub.</p>
-    </div>
-    <div class="commit__matrice-box">
-        <div class="fo-git__matrix" data-git-matrix role="img" aria-label="Public commits on GitHub" data-i18n-aria="fo.gitAria"></div>
-        <p class="fo-git__status t-meta" data-git-status aria-live="polite"></p>
-    </div>
+<!-- Cosa ascolto: i cerchi dell'acqua fanno il disco -->
+<section class="f-ascolto" data-acqua="1 -.1 .36 182 .1 temporale" aria-labelledby="t-ascolto" data-ascolto data-listenbrainz-user="oakvx">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/fuori-temporale.webp); --velo: .1; --tinta: 4 8 22"></div>
+    <div class="f-disco" data-piatto aria-hidden="true"><div class="f-solchi"></div><div class="f-luce" data-gira></div><div class="f-etichetta" data-gira>oakvx</div></div>
+    <h2 class="c-frase" id="t-ascolto" data-i18n="fuori.ascolto">What I’m listening to. I don’t type it by hand.</h2>
+    <p class="f-brano" data-brano data-i18n="fuori.niente">Nothing.</p>
+    <p class="testo" data-dice-brano data-i18n="fuori.dignita">The record spins anyway, for dignity.</p>
+    <p class="nota" data-i18n="fuori.ascolto2">The site reads it from ListenBrainz while you watch. The same record spins at the bottom left of the Warehouse and shows my latest listen, without me having to remember to update it.</p>
+    <p><a class="sotto f-link" href="/en/magazzino/" data-i18n="fuori.vai">Go to the Warehouse</a></p>
 </section>
 
-<section class="sezione social" id="social" aria-labelledby="social-titolo" data-social>
-    <header class="sezione-testa">
-        <p class="t-meta"><span data-i18n="fo.socialLabel">Elsewhere, live</span></p>
-        <h2 class="sezione-titolo" id="social-titolo" data-split data-i18n-html="fo.socialTitle">Where I post, <em>counted every hour by a patient robot.</em></h2>
-        <p class="sezione-nota rivela" data-i18n="fo.socialNote">Only public counts and content I picked. No follower lists. A GitHub Action checks the profiles every hour.</p>
-    </header>
-    <div class="social__griglia">
-        <article class="profilo rivela" data-profilo="instagram" data-account="instagram:oakvx.dev">
-            <div class="profilo__rotaia">
-                <p class="profilo__piattaforma t-meta">Instagram</p>
-                <div class="profilo__account" role="group" aria-label="Accounts" data-i18n-aria="fo.socialAccounts">
-                    <button type="button" class="profilo__scelta" data-scegli="instagram:oakvx.dev" aria-pressed="true"><span class="profilo__avatar" aria-hidden="true">d</span><span class="sr-only">@oakvx.dev</span></button>
-                    <button type="button" class="profilo__scelta" data-scegli="instagram:oakvx" aria-pressed="false"><span class="profilo__avatar" aria-hidden="true">o</span><span class="sr-only">@oakvx</span></button>
-                </div>
-            </div>
-            <div class="profilo__corpo">
-                <svg class="profilo__storia" viewbox="0 0 100 40" preserveaspectratio="none" aria-hidden="true"><path d=""></path></svg>
-                <p class="profilo__handle"><span data-campo-profilo="nome">oakvx.dev</span> <span class="t-meta" data-campo-profilo="handle">@oakvx.dev</span></p>
-                <p class="profilo__numero" data-campo-profilo="follower">—</p>
-                <p class="t-meta profilo__etichetta" data-i18n="fo.followers">followers</p>
-                <p class="profilo__dati t-meta" data-campo-profilo="dati"></p>
-                <a class="profilo__apri t-meta" href="https://www.instagram.com/oakvx.dev/" target="_blank" rel="noopener noreferrer" data-campo-profilo="link"><span data-i18n="fo.openInstagram">Open on Instagram</span> <span class="freccia" aria-hidden="true"></span></a>
-                <div class="profilo__scelte" data-campo-profilo="scelte" hidden></div>
-                <p class="profilo__piede t-meta"><span data-i18n="fo.socialAuto">Automatic check every hour</span><span data-campo-profilo="stato" aria-live="polite" data-i18n="fo.socialWaiting">waiting for the first check</span></p>
-            </div>
-        </article>
-        <article class="profilo rivela" style="--ritardo:.1s" data-profilo="tiktok" data-account="tiktok:oakvx.sh">
-            <div class="profilo__rotaia">
-                <p class="profilo__piattaforma t-meta">TikTok</p>
-                <div class="profilo__account" role="group" aria-label="Accounts" data-i18n-aria="fo.socialAccounts">
-                    <button type="button" class="profilo__scelta" data-scegli="tiktok:oakvx.sh" aria-pressed="true"><span class="profilo__avatar" aria-hidden="true">o</span><span class="sr-only">@oakvx.sh</span></button>
-                    <button type="button" class="profilo__scelta" data-scegli="tiktok:uvst.oakvx" aria-pressed="false"><span class="profilo__avatar" aria-hidden="true">u</span><span class="sr-only">@uvst.oakvx</span></button>
-                </div>
-            </div>
-            <div class="profilo__corpo">
-                <svg class="profilo__storia" viewbox="0 0 100 40" preserveaspectratio="none" aria-hidden="true"><path d=""></path></svg>
-                <p class="profilo__handle"><span data-campo-profilo="nome">oakvx.sh</span> <span class="t-meta" data-campo-profilo="handle">@oakvx.sh</span></p>
-                <p class="profilo__numero" data-campo-profilo="follower">—</p>
-                <p class="t-meta profilo__etichetta" data-i18n="fo.followers">followers</p>
-                <p class="profilo__dati t-meta" data-campo-profilo="dati"></p>
-                <a class="profilo__apri t-meta" href="https://www.tiktok.com/@oakvx.sh" target="_blank" rel="noopener noreferrer" data-campo-profilo="link"><span data-i18n="fo.openTiktok">Open on TikTok</span> <span class="freccia" aria-hidden="true"></span></a>
-                <div class="profilo__scelte" data-campo-profilo="scelte" hidden></div>
-                <p class="profilo__piede t-meta"><span data-i18n="fo.socialAuto">Automatic check every hour</span><span data-campo-profilo="stato" aria-live="polite" data-i18n="fo.socialWaiting">waiting for the first check</span></p>
-            </div>
-        </article>
-    </div>
-</section>
-
-<section class="sezione scrivimi" aria-labelledby="scrivimi-titolo">
-    <header class="sezione-testa">
-        <p class="t-meta"><span data-i18n="fo.langLabel">Languages</span></p>
-        <h2 class="sezione-titolo" id="scrivimi-titolo" data-split data-i18n-html="fo.langTitle">Write to me in your language. <em>Mistakes included.</em></h2>
-        <p class="sezione-nota rivela" data-i18n="fo.langNote">A ready-made email opens in the language you choose: I reply in the same one. Italian native, English C1, Spanish B1, Greek B1, Chinese A2.</p>
-    </header>
-    <ul class="scrivimi__elenco">
-        <li><a href="mailto:gabrielelucia07@gmail.com?subject=Ciao%20dal%20tuo%20portfolio&amp;body=Ciao%20Gabriele%2C%0A%0A" data-cursore="Email"><b lang="it">Italiano</b><span class="t-meta" data-i18n="fo.native">native</span></a></li>
-        <li><a href="mailto:gabrielelucia07@gmail.com?subject=Hello%20from%20your%20portfolio&amp;body=Hi%20Gabriele%2C%0A%0A" data-cursore="Email"><b lang="en">English</b><span class="t-meta">C1</span></a></li>
-        <li><a href="mailto:gabrielelucia07@gmail.com?subject=Hola%20desde%20tu%20portfolio&amp;body=Hola%20Gabriele%2C%0A%0A" data-cursore="Email"><b lang="es">Español</b><span class="t-meta">B1</span></a></li>
-        <li><a href="mailto:gabrielelucia07@gmail.com?subject=%CE%93%CE%B5%CE%B9%CE%B1%20%CE%B1%CF%80%CF%8C%20%CF%84%CE%BF%20portfolio%20%CF%83%CE%BF%CF%85&amp;body=%CE%93%CE%B5%CE%B9%CE%B1%20%CF%83%CE%BF%CF%85%20Gabriele%2C%0A%0A" data-cursore="Email"><b lang="el">Ελληνικά</b><span class="t-meta">B1</span></a></li>
+<!-- Lingue: cinque saluti, ognuno apre una mail nella sua lingua -->
+<section data-acqua="1 .1 .36 212 .16 neve" aria-labelledby="t-lingue">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/fuori-neve.webp); --velo: .16; --tinta: 4 8 22"></div>
+    <div class="riga f-testa-lingue"><h2 class="piccolo" id="t-lingue" data-titolo data-i18n="fuori.lingue">Write to me in your language. Mistakes included.</h2><p class="testo" data-i18n="fuori.lingue2">Pick a greeting: an email opens, already started in that language. I reply in the same one, with mistakes of my own.</p></div>
+    <ul class="f-saluti">
+        <li><a data-saluto href="mailto:gabrielelucia07@gmail.com?subject=Ciao%20dal%20tuo%20portfolio&amp;body=Ciao%20Gabriele%2C%0A%0A" lang="it">Ciao <small>Italiano, <span data-i18n="chi.madre">native</span></small></a></li>
+        <li><a data-saluto href="mailto:gabrielelucia07@gmail.com?subject=Hello%20from%20your%20portfolio&amp;body=Hi%20Gabriele%2C%0A%0A" lang="en">Hello <small>English, C1</small></a></li>
+        <li><a data-saluto href="mailto:gabrielelucia07@gmail.com?subject=Hola%20desde%20tu%20portfolio&amp;body=Hola%20Gabriele%2C%0A%0A" lang="es">Hola <small>Español, B1</small></a></li>
+        <li><a data-saluto href="mailto:gabrielelucia07@gmail.com?subject=%CE%93%CE%B5%CE%B9%CE%B1%20%CE%B1%CF%80%CF%8C%20%CF%84%CE%BF%20portfolio%20%CF%83%CE%BF%CF%85&amp;body=%CE%93%CE%B5%CE%B9%CE%B1%20%CF%83%CE%BF%CF%85%20Gabriele%2C%0A%0A" lang="el">Γεια σου <small>Ελληνικά, B1</small></a></li>
+        <li><a data-saluto href="mailto:gabrielelucia07@gmail.com?subject=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%9D%A5%E8%87%AA%E4%BD%A0%E7%9A%84%E4%BD%9C%E5%93%81%E9%9B%86&amp;body=%E4%BD%A0%E5%A5%BD%20Gabriele%EF%BC%8C%0A%0A" lang="zh">你好 <small>中文, A2</small></a></li>
     </ul>
-    <div class="poliglotta">
-        <p lang="en" class="rivela">Outside work hours I write code with no real purpose, mostly because I like understanding how things work. I use English every day, I put my Spanish to the test living in Seville for a while, and I picked up Greek out of curiosity.</p>
-        <p lang="es" class="rivela" style="--ritardo:.1s">Fuera de horario escribo código que no tiene un propósito concreto, sobre todo porque me gusta entender cómo funcionan las cosas. Uso inglés todos los días, puse a prueba mi español viviendo una temporada en Sevilla, y aprendí griego por curiosidad.</p>
-        <p lang="el" class="rivela" style="--ritardo:.2s">Εκτός ωραρίου γράφω κώδικα χωρίς συγκεκριμένο σκοπό, κυρίως επειδή μου αρέσει να καταλαβαίνω πώς λειτουργούν τα πράγματα. Χρησιμοποιώ αγγλικά κάθε μέρα, δοκίμασα τα ισπανικά μου ζώντας για ένα διάστημα στη Σεβίλλη, και έμαθα ελληνικά από περιέργεια.</p>
+    <div class="f-lettere">
+        <p lang="en">Outside work hours I write code with no real purpose, mostly because I like understanding how things work. I use English every day, I put my Spanish to the test living in Seville for a while, and I picked up Greek out of curiosity.</p>
+        <p lang="es">Fuera de horario escribo código que no tiene un propósito concreto, sobre todo porque me gusta entender cómo funcionan las cosas. Uso inglés todos los días, puse a prueba mi español viviendo una temporada en Sevilla, y aprendí griego por curiosidad.</p>
+        <p lang="el">Εκτός ωραρίου γράφω κώδικα χωρίς συγκεκριμένο σκοπό, κυρίως επειδή μου αρέσει να καταλαβαίνω πώς λειτουργούν τα πράγματα. Χρησιμοποιώ αγγλικά κάθε μέρα, δοκίμασα τα ισπανικά μου ζώντας για ένα διάστημα στη Σεβίλλη, και έμαθα ελληνικά από περιέργεια.</p>
+    </div>
+    <div class="f-parola">
+        <h2 class="testo" data-i18n="fuori.parola">Word of the day</h2>
+        <p class="f-parola__grande" lang="el">ταξίδι</p>
+        <p class="testo"><i lang="el-Latn">taxídi</i>, <span data-i18n="fuori.viaggio">journey</span>. <span data-i18n="fuori.parola2">I start from a simple question about how something works and end up reading far more than necessary. Today it was Greek’s turn.</span></p>
     </div>
 </section>
 
-<section class="sezione parola-giorno" aria-labelledby="parola-titolo">
-    <p class="t-meta" id="parola-titolo"><span data-i18n="fo.wordLabel">Word of the day</span></p>
-    <p class="parola-giorno__parola" lang="el" data-split>ταξίδι</p>
-    <p class="t-meta" data-i18n="fo.wordMeaning">taxídi — journey</p>
-    <p class="parola-giorno__nota rivela" data-i18n="fo.wordNote">I start from a simple question about how something works and end up reading far more than necessary. Today it was Greek's turn.</p>
-</section>
-
-<a class="prossimo" href="/en/metodo/" data-velo-n="05" data-cursore="Avanti">
-    <span class="t-meta"><span data-i18n="fo.next">The serious side, in five rules</span><span>05</span></span>
-    <span class="prossimo__nome" data-velo-nome data-i18n="nav.method">Method</span>
-</a>
-
-</main>
-
-<footer class="colophon" id="contatti">
-    <div class="colophon__testa">
-        <p class="t-meta"><span data-i18n="foot.label">Contact</span></p>
-        <h2 class="colophon__titolo" data-split data-i18n-html="foot.title">Write to <em>me.</em></h2>
-    </div>
-    <div class="colophon__corpo">
-        <p class="colophon__sotto" data-i18n="foot.sub">For a job, a project, or to tell me you don't like the site. I reply. Not right away, but I reply.</p>
-        <div class="colophon__contatto">
-            <a class="colophon__email filo" href="mailto:gabrielelucia07@gmail.com" data-cursore="Email">gabrielelucia07<span>@</span>gmail.com</a>
-            <div class="colophon__azioni t-meta">
-                <button type="button" data-copia-email data-i18n="foot.copy">Copy the address (it's quicker)</button>
-                <a href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub / oakvx <span class="freccia" aria-hidden="true"></span></a>
+<!-- Dove pubblico: il contatore dei follower -->
+<section id="social" data-social data-acqua="1 -1 .4 232 .16 sereno" aria-labelledby="t-social">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/fuori-robot.webp); --velo: .16; --tinta: 4 8 22"></div>
+    <h2 class="titolo titolo--medio" id="t-social" data-titolo data-i18n="fuori.social">Where I post, counted every hour by a patient robot.</h2>
+    <p class="testo" data-i18n="fuori.social2">Only public counts and content I picked. No follower lists. A GitHub Action checks the profiles every hour.</p>
+    <noscript><a class="f-link" href="https://www.tiktok.com/@oakvx.sh" target="_blank" rel="noopener noreferrer">TikTok, @oakvx.sh</a></noscript>
+    <div class="f-social">
+        <article class="profilo" data-account="instagram:oakvx.dev">
+            <div class="profilo__rotaia">
+                <p class="profilo__piattaforma">Instagram</p>
+                <div class="profilo__account" role="group" aria-label="Accounts" data-i18n-aria="fuori.social.account"><button type="button" class="profilo__scelta" data-scegli="instagram:oakvx.dev" aria-pressed="true"><span class="profilo__avatar" aria-hidden="true">d</span><span class="solo-voce">@oakvx.dev</span></button><button type="button" class="profilo__scelta" data-scegli="instagram:oakvx" aria-pressed="false"><span class="profilo__avatar" aria-hidden="true">o</span><span class="solo-voce">@oakvx</span></button></div>
             </div>
-        </div>
+            <div class="profilo__corpo">
+                <svg class="profilo__storia" viewbox="0 0 100 40" preserveaspectratio="none" aria-hidden="true"><path d=""></path></svg>
+                <h3 class="profilo__handle"><span data-campo="nome">oakvx.dev</span> <small data-campo="handle">@oakvx.dev</small></h3>
+                <p class="profilo__numero" data-campo="follower">…</p>
+                <p class="profilo__etichetta" data-i18n="fuori.social.follower">followers</p>
+                <p class="profilo__dati" data-campo="dati"></p>
+                <a class="profilo__apri" href="https://www.instagram.com/oakvx.dev/" target="_blank" rel="noopener noreferrer" data-campo="link" data-i18n="fuori.social.instagram">Open on Instagram</a>
+                <div class="profilo__scelte" data-campo="scelte" hidden></div>
+                <p class="profilo__piede"><span data-i18n="fuori.social.auto">Automatic check every hour</span> <span class="profilo__stato" data-campo="stato" aria-live="polite" data-i18n="fuori.social.attesa">waiting for the first check</span></p>
+            </div>
+        </article>
+        <article class="profilo" data-account="tiktok:oakvx.sh">
+            <div class="profilo__rotaia">
+                <p class="profilo__piattaforma">TikTok</p>
+                <div class="profilo__account" role="group" aria-label="Accounts" data-i18n-aria="fuori.social.account"><button type="button" class="profilo__scelta" data-scegli="tiktok:oakvx.sh" aria-pressed="true"><span class="profilo__avatar" aria-hidden="true">o</span><span class="solo-voce">@oakvx.sh</span></button><button type="button" class="profilo__scelta" data-scegli="tiktok:uvst.oakvx" aria-pressed="false"><span class="profilo__avatar" aria-hidden="true">u</span><span class="solo-voce">@uvst.oakvx</span></button></div>
+            </div>
+            <div class="profilo__corpo">
+                <svg class="profilo__storia" viewbox="0 0 100 40" preserveaspectratio="none" aria-hidden="true"><path d=""></path></svg>
+                <h3 class="profilo__handle"><span data-campo="nome">oakvx.sh</span> <small data-campo="handle">@oakvx.sh</small></h3>
+                <p class="profilo__numero" data-campo="follower">…</p>
+                <p class="profilo__etichetta" data-i18n="fuori.social.follower">followers</p>
+                <p class="profilo__dati" data-campo="dati"></p>
+                <a class="profilo__apri" href="https://www.tiktok.com/@oakvx.sh" target="_blank" rel="noopener noreferrer" data-campo="link" data-i18n="fuori.social.tiktok">Open on TikTok</a>
+                <div class="profilo__scelte" data-campo="scelte" hidden></div>
+                <p class="profilo__piede"><span data-i18n="fuori.social.auto">Automatic check every hour</span> <span class="profilo__stato" data-campo="stato" aria-live="polite" data-i18n="fuori.social.attesa">waiting for the first check</span></p>
+            </div>
+        </article>
     </div>
-    <div class="colophon__griglia">
-        <div>
-            <h3 class="t-meta" data-i18n="foot.index">Index</h3>
-            <ul>
-                <li><a class="filo" href="/en/" data-velo-n="01"><span data-velo-nome data-i18n="nav.home">Entrance</span></a></li>
-                <li><a class="filo" href="/en/#lavori" data-velo-n="02"><span data-velo-nome data-i18n="nav.work">Work</span></a></li>
-                <li><a class="filo" href="/en/chi-sono/" data-velo-n="03"><span data-velo-nome data-i18n="nav.about">About</span></a></li>
-                <li><a class="filo" href="/en/fuori-orario/" data-velo-n="04"><span data-velo-nome data-i18n="nav.after">After hours</span></a></li>
-                <li><a class="filo" href="/en/metodo/" data-velo-n="05"><span data-velo-nome data-i18n="nav.method">Method</span></a></li>
-                <li><a class="filo" href="/en/lavori/" data-velo-n="02"><span data-velo-nome data-i18n="nav.archive">All work</span></a></li>
-                <li><a class="filo" href="/en/servizi/" data-velo-n="06"><span data-velo-nome data-i18n="nav.services">Services</span></a></li>
-                <li><a class="filo" href="/en/sicurezza/" data-velo-n="07"><span data-velo-nome data-i18n="nav.security">Security</span></a></li>
-                <li><a class="filo" href="/en/stile/" data-velo-n="08"><span data-velo-nome data-i18n="nav.style">Style</span></a></li>
-                <li><a class="filo" href="/en/contatti/" data-velo-n="09"><span data-velo-nome data-i18n="nav.contact">Contact</span></a></li>
-            </ul>
-        </div>
-        <div>
-            <h3 class="t-meta" data-i18n="nav.elsewhere">Elsewhere</h3>
-            <ul>
-                <li><a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">github.com/oakvx</a></li>
-                <li><a class="filo" href="https://github.com/oakvxish" target="_blank" rel="noopener noreferrer">github.com/oakvxish</a></li>
-            </ul>
-        </div>
-        <div>
-            <h3 class="t-meta" data-i18n="foot.where">Where</h3>
-            <p data-i18n="foot.whereText">Sassuolo. Yes, the tiles one.</p>
-            <p class="t-meta">44.53° N — 10.78° E · <time data-ora>--:--</time></p>
-        </div>
-        <div>
-            <h3 class="t-meta" data-i18n="foot.notes">Notes</h3>
-            <ul>
-                <li><a class="filo" href="/en/crediti/" data-velo-n="N.2"><span data-velo-nome data-i18n="foot.credits">Material credits</span></a></li>
-                <li><a class="filo" href="/en/privacy/" data-velo-n="N.1"><span data-velo-nome data-i18n="foot.privacy">Privacy, i.e. almost nothing</span></a></li>
-                <li><a class="filo" href="/en/com-era/" data-velo-n="N.3"><span data-velo-nome data-i18n="foot.before">How it looked before the black</span></a></li>
-                <li><button class="filo" type="button" data-motion-toggle aria-pressed="false"><span data-motion-label>Pause animations</span></button></li>
-                <li><a class="filo" href="#main" data-i18n="foot.top">Back to top</a></li>
-            </ul>
-        </div>
-    </div>
-    <p class="colophon__firma" aria-hidden="true">oak<b>v</b>x</p>
-    <p class="colophon__fondo t-meta"><span>© 2026 Gabriele Lucia</span><span data-i18n="foot.made">Written by hand. No templates were harmed.</span></p>
-</footer>
+    <p class="testo f-mese" data-mese hidden></p>
+</section>
 
+<section class="io__fine" data-acqua="1 .7 .3 272 .06 sereno">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/fuori-carta.webp); --velo: .06; --tinta: 4 8 22"></div>
+    <p class="io__poi" data-i18n="fuori.poi">Ten games, chips that are worth nothing. The house still wins.</p>
+    <a class="porta porta--grande" data-porta="magazzino" href="/en/magazzino/"><span class="porta-o" aria-hidden="true"><i style="background-image: url(/assets/magazzino/copertine/scopa.webp)"></i><svg aria-hidden="true" viewbox="-385 -290 770 580"><path d="M 0 276 Q -109 276 -192 246 Q -275 215 -322 154 Q -369 93 -369 0 Q -369 -93 -322 -154 Q -275 -216 -192 -246 Q -109 -276 0 -276 Q 109 -276 192 -246 Q 275 -216 322 -154 Q 369 -93 369 0 Q 369 93 322 154 Q 275 215 192 246 Q 109 276 0 276 Z M 0 135 Q 49 135 79 118 Q 110 101 124 72 Q 138 44 138 10 L 138 -10 Q 138 -44 124 -72 Q 110 -101 79 -118 Q 49 -135 0 -135 Q -49 -135 -79 -118 Q -110 -101 -124 -72 Q -138 -44 -138 -10 L -138 10 Q -138 44 -124 72 Q -110 101 -79 118 Q -49 135 0 135 Z"></path></svg></span><span class="prossimo" data-i18n="s.magazzino">Warehouse</span></a>
+</section>
+</main>
+<footer class="piede">
+    <p>© 2026 Gabriele Lucia</p>
+    <ul>
+        <li><a class="sotto" href="/en/sicurezza/" data-i18n="s.sicurezza">Security</a></li>
+        <li><a class="sotto" href="/en/stile/" data-i18n="s.stile">Style</a></li>
+        <li><a class="sotto" href="/en/privacy/" data-i18n="s.privacy">Privacy</a></li>
+        <li><a class="sotto" href="/en/crediti/" data-i18n="s.crediti">Credits</a></li>
+        <li><a class="sotto" href="/en/com-era/" data-i18n="s.comera">How it was</a></li>
+        <li><button class="sotto solo-js" type="button" data-ferma aria-pressed="false" data-i18n="s.ferma">Stop the animations</button></li>
+        <li><button class="sotto" type="button" data-cursori-toggle aria-pressed="false" hidden><span data-cursori-label data-i18n="s.cursori">Hide cursors</span></button></li>
+    </ul>
+</footer>
+</div>
+<svg class="anello" aria-hidden="true"><path d="M 0 276 Q -109 276 -192 246 Q -275 215 -322 154 Q -369 93 -369 0 Q -369 -93 -322 -154 Q -275 -216 -192 -246 Q -109 -276 0 -276 Q 109 -276 192 -246 Q 275 -216 322 -154 Q 369 -93 369 0 Q 369 93 322 154 Q 275 215 192 246 Q 109 276 0 276 Z M 0 135 Q 49 135 79 118 Q 110 101 124 72 Q 138 44 138 10 L 138 -10 Q 138 -44 124 -72 Q 110 -101 79 -118 Q 49 -135 0 -135 Q -49 -135 -79 -118 Q -110 -101 -124 -72 Q -138 -44 -138 -10 L -138 10 Q -138 44 -124 72 Q -110 101 -79 118 Q -49 135 0 135 Z"></path></svg>
+<p class="orologio" aria-hidden="true"></p>
 </body>
 </html>

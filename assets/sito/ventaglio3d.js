@@ -1,10 +1,14 @@
 /* Giochi del cuore in three.js: cinque carte a ventaglio, spesse un filo, con il contorno a
    inchiostro, l'ombra a macchia sulla carta di sotto e un riflesso che segue il puntatore.
-   Le pose vengono da OAKVX.ventaglio (ventaglio.js), che tiene anche la scelta e la nota:
+   Le pose vengono da ventaglio.js, che tiene anche la scelta e la nota:
    qui si leggono i <button> e si chiama .click(). Renderer, ciclo, pause, calma e pulizia
    stanno in creaScena (scena.js). In calma il ventaglio si disegna aperto, una volta sola.
    Senza WebGL non parte e resta il ventaglio piatto in CSS. */
-import { creaScena, inchiostro, webgl, calmo, avvioPigro } from './scena.js';
+import { creaScena, inchiostro, calmo } from '../nero/scena.js';
+import '../nero/calcoli.js';
+import { passoDi, posaCarta } from './ventaglio.js';
+
+const { inclinazione } = window.OAKVX.calcoli;
 
 const W = 512, H = 720;                  // tela di ogni carta, in px
 const LARGO = 1, ALTO = H / W;           // carta, in unità di scena
@@ -20,8 +24,8 @@ const SFONDI = [
     { sfondo: '#292929', testo: '#E8E6E1', segno: CREMISI, pannello: '#0c0c0c' },
     { sfondo: '#0c0c0c', testo: '#E8E6E1', segno: CREMISI, pannello: '#A3325F' },
 ];
-const SANS = '"Nero Sans", "Helvetica Neue", Arial, sans-serif';
-const MONO = '"Nero Mono", ui-monospace, Menlo, monospace';
+const SANS = '"Archivo", "Helvetica Neue", Arial, sans-serif';
+const MONO = '"Cascadia Code", ui-monospace, Menlo, monospace';
 
 const easeOutExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
 
@@ -195,11 +199,11 @@ const carica = (src) => new Promise((ok) => {
     im.src = src;
 });
 
-async function avviaVentaglio(radice) {
-    const V = window.OAKVX && window.OAKVX.ventaglio;
+/** monta la scena e la restituisce con distruggi(), o niente se WebGL non c'è */
+export async function avviaVentaglio(radice) {
     const tela = radice.querySelector('[data-ventaglio-tela]');
     const bottoni = Array.from(radice.querySelectorAll('[data-gioco]'));
-    if (!V || !tela || !bottoni.length) return;
+    if (!tela || !bottoni.length) return;
     const n = bottoni.length;
 
     // caratteri e copertine prima di disegnare le facce
@@ -211,7 +215,8 @@ async function avviaVentaglio(radice) {
         ]).catch(() => {}) : null,
     ]);
 
-    const s = creaScena(tela, { fov: 32, alpha: true });
+    // mentre si caricavano le copertine la pagina può essere cambiata
+    const s = radice.isConnected && creaScena(tela, { fov: 32, alpha: true });
     if (!s) return;
     const { THREE, renderer, scena, camera } = s;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -270,7 +275,7 @@ async function avviaVentaglio(radice) {
     let focus = -1, sopra = -1, puntatore = null;
     let apertura = calmo() ? 1 : 0, inizio = -1;
     let ru = 0.3, rv = 0.78, rLuce = 0;
-    const passo = () => (window.innerWidth < 820 ? 9 : 14);
+    const passo = () => passoDi(window.innerWidth);
 
     const rifletti = () => { carte[scelta].mesh.add(riflesso); };
     rifletti();
@@ -292,7 +297,7 @@ async function avviaVentaglio(radice) {
     const applica = (k) => {
         const p = passo();
         carte.forEach((c, i) => {
-            const posa = V.posaCarta(i, n, scelta, apertura, { passo: p, alzata: ALZATA });
+            const posa = posaCarta(i, n, scelta, apertura, { passo: p, alzata: ALZATA });
             const su = Math.max(posa.su, i === focus ? ALZATA * apertura : 0);
             c.ang += (posa.angolo - c.ang) * k;
             c.su += (su - c.su) * k;
@@ -300,7 +305,7 @@ async function avviaVentaglio(radice) {
             let tx = 0, ty = 0;
             if (i === scelta && sopra === scelta && puntatore && !calmo()) {
                 const r = rettangolo(c);
-                const t = V.inclinazione(puntatore.x, puntatore.y, r, INCLINA);
+                const t = inclinazione(puntatore.x, puntatore.y, r, INCLINA);
                 tx = t.rx; ty = t.ry;
             }
             c.rx += (tx - c.rx) * k;
@@ -454,16 +459,4 @@ async function avviaVentaglio(radice) {
             s.distruggi();
         },
     };
-}
-
-/* parte solo quando il ventaglio si avvicina: al caricamento la pagina ha già il laghetto da
-   preparare, e tre scene WebGL che partono insieme la tengono ferma per secondi */
-const radice = document.querySelector('[data-ventaglio]');
-if (radice && webgl()) {
-    avvioPigro(radice, () => {
-        avviaVentaglio(radice).then((v) => {
-            if (v) { window.OAKVX = window.OAKVX || {}; window.OAKVX.ventaglio3d = v; }
-        });
-        return true;
-    }, { rootMargin: '500px 900px' });
 }

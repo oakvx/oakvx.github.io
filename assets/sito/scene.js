@@ -19,6 +19,11 @@ export const SCENE = {
     percorso: { m: 1182, v: [0.6, 0.6, 0.6], velo: 0.46, tinta: [26, 8, 18], meteo: 'sereno' },
     contatti: { v: [0, 0, 1], velo: 0.45, tinta: [4, 16, 20], meteo: null }
 };
+/* le due pagine che parlano di me si aprono sulla loro acqua: poche parole, quindi poco velo */
+export const APERTURE = {
+    chi: { m: 432, v: [-1, 0.5, 0.28], velo: 0.06, tinta: [6, 18, 18], meteo: 'sereno' },
+    fuori: { m: 1428, v: [-0.4, 0.2, 0.8], velo: 0.08, tinta: [4, 8, 22], meteo: 'sereno' }
+};
 const FILA = ['ora', 'lavori', 'yag', 'synk', 'piko', 'brat', 'percorso', 'contatti'];
 
 const dopo = (m, base) => { while (m < base) m += GIORNO; return m; };
@@ -76,19 +81,24 @@ export function leggiAcqua(testo) {
     return { v: n.slice(0, 3), m: n[3], velo: n[4], meteo: meteo || null };
 }
 
-/** l'apertura di un caso studio: più vicina e più scura della sua sezione in Home */
+/** quanto velo in più serve sul telefono, dove i testi occupano tutta la larghezza */
+export const VELO_TELEFONO = 0.08;
+
+/** l'apertura di una pagina. Quella di un caso studio è più vicina e più scura della sua sezione in Home */
 export function apertura(nome, opz) {
+    const sua = APERTURE[nome];
+    if (sua) return { nome, ...sua, v: [...sua.v], m: dopo(sua.m, opz?.adesso ?? 0), velo: sua.velo + (opz?.telefono ? VELO_TELEFONO : 0), passa: false };
     const s = scenaCasa(nome, { ...opz, telefono: false });
     return { ...s, v: [s.v[0], s.v[1], 0.42], velo: Math.max(0.5, s.velo) + (opz?.telefono ? 0.06 : 0), passa: false };
 }
 
-/** la scena di un caso studio. rive: [{ su, giu, ...leggiAcqua() }] in pixel della pagina */
+/** la scena di una pagina a sezioni. rive: [{ su, giu, ...leggiAcqua() }] in pixel della pagina */
 export function metaCaso(y, H, inizio, rive) {
     const c = y + H * 0.5;
     let da = inizio, fine = H * 0.5;
     for (const q of rive) {
         // dentro una sezione l'inquadratura scivola piano: si entra dal punto dove comincia a scivolare
-        const a = t => [q.v[0] + t * 0.12, tra(q.v[1] + (t - 0.5) * 0.3, -1, 1), q.v[2]];
+        const a = t => [tra(q.v[0] + t * 0.12, -1, 1), tra(q.v[1] + (t - 0.5) * 0.3, -1, 1), q.v[2]];
         const qui = { ...inizio, v: a(0), m: inizio.m + q.m, velo: q.velo, meteo: q.meteo ?? inizio.meteo };
         const passo = tra((c - fine) / Math.max(1, q.su + H * 0.2 - fine), 0, 1);
         if (passo < 1) return { ...inizio, ...fonde({ ...da, tinta: inizio.tinta }, qui, liscia(passo)), meteo: liscia(passo) > 0.5 ? qui.meteo : da.meteo };

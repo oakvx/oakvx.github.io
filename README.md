@@ -56,7 +56,7 @@ assets/
   lago/                    il laghetto (three.js): scena, sfondo di tutte le pagine e asset Poly Haven
   avatars/                 primo fotogramma del Mii (anteprima social)
   work/, fuori-orario/     immagini dei progetti e di Fuori orario
-  github-stats.js          contatore di commit pubblici
+  sito/                    le pagine sul laghetto: un modulo per pagina in pagine/, scene, passaggi, contatori
   CREDITS.html             provenienza dei materiali
   favicon.svg, favicon.ico, apple-touch-icon.png
   social-<pagina>-<it|en>.png  immagini social 1200x630, generate da scripts/genera_social.mjs
@@ -140,7 +140,7 @@ Tutte le pagine (home, chi-sono, casi studio, fuori-orario, 404, crediti) usano 
 
 ## Contatore commit GitHub
 
-`assets/github-stats.js` mostra in "Fuori orario" il totale dei commit pubblici degli account `oakvx` e `oakvxish`, disegnato come matrice di punti 72×40 con numeri in pixel art.
+`assets/sito/commit.js` mostra in "Fuori orario" il totale dei commit pubblici degli account `oakvx` e `oakvxish`, disegnato come matrice di punti 72×40 con numeri in pixel art.
 
 - Interroga `GET https://api.github.com/search/commits?q=author:<account> is:public&per_page=1` per ciascun account e somma `total_count`; scarta i risultati con `incomplete_results`.
 - Chiamate **non autenticate**, quindi soggette ai limiti di frequenza della Search API. Per questo il totale è messo in cache in `localStorage` (chiave `oakvx-public-commit-total-v1`, TTL 1 ora) e, in caso di errore, il nuovo tentativo avviene dopo 5 minuti.

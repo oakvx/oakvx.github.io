@@ -6,7 +6,8 @@ import { avviaRotte } from './rotte.js';
 
 const MODULI = {
     casa: () => import('./pagine/casa.js'), yag: () => import('./pagine/yag.js'), synk: () => import('./pagine/synk.js'),
-    piko: () => import('./pagine/piko.js'), brat: () => import('./pagine/brat.js')
+    piko: () => import('./pagine/piko.js'), brat: () => import('./pagine/brat.js'),
+    chi: () => import('./pagine/chi.js'), fuori: () => import('./pagine/fuori.js')
 };
 
 const root = document.documentElement, lingua = root.lang === 'en' ? 'en' : 'it', dice = creaDice(lingua);

@@ -1,36 +1,27 @@
 <!doctype html>
-<html lang="en" class="con-lago" data-lang-en-url="/en/chi-sono/" data-static-lang="en" data-lang-it-url="/chi-sono/">
+<html lang="en" data-sito data-lang-en-url="/en/chi-sono/" data-static-lang="en" data-lang-it-url="/chi-sono/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script type="importmap">{"imports":{"three":"/gioco/vendor/three/three.module.min.js"}}</script>
 <script>/(^|[#&])(access_token|error_description)=/.test(location.hash.slice(1))&&!/^[/](en[/])?magazzino[/]/.test(location.pathname)&&location.replace('/magazzino/'+location.hash)</script>
-<script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,paused=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);try{lang=localStorage.getItem('lang');paused=localStorage.getItem('motion')==='paused'}catch{}const q=new URLSearchParams(location.search).get('lang');if(q==='it'||q==='en'){lang=q;try{localStorage.setItem('lang',q)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.dataset.staticLang!=='en'&&r.dataset.langEnUrl&&!bot){location.replace(r.dataset.langEnUrl+location.hash);return}const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||paused)r.classList.add('calm');if(paused)r.classList.add('paused');try{const e=Date.now()-Number(sessionStorage.getItem('nero-sparo'));if(!reduce&&!paused&&e>=0&&e<3000)r.classList.add('sparo-arrivo')}catch{}})();</script>
-<script>(()=>{const r=document.documentElement;try{const q=/^(\d{1,2})[:.]?(\d{2})?$/.exec(new URLSearchParams(location.search).get('ora')||'');let o;if(q)o=+q[1]+(+q[2]||0)/60;else{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),n=t=>+p.find(x=>x.type===t).value;o=n('hour')+n('minute')/60}r.dataset.momento=o<6.25||o>=19.5?'notte':o<8?'alba':o<17.5?'giorno':'tramonto';const s=JSON.parse(sessionStorage.getItem('oakvx-lago')||'null');if(s&&s.foto&&Date.now()-s.t<45000&&!r.classList.contains('calm'))r.style.setProperty('--lago-attesa','url("'+s.foto+'")')}catch{}})();</script>
+<script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,ferma=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent),q=new URLSearchParams(location.search);try{lang=localStorage.getItem('lang');ferma=localStorage.getItem('motion')==='paused'}catch{}const l=q.get('lang');if(l==='it'||l==='en'){lang=l;try{localStorage.setItem('lang',l)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.lang!=='en'&&!bot){location.replace(r.dataset.langEnUrl+location.search.replace(/([?&])lang=en&?/,'$1').replace(/[?&]$/,'')+location.hash);return}if(ferma)r.classList.add('paused');if(ferma||matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('calm','foto');if(bot)r.classList.add('foto');try{const m=/^(\d{1,2})[:.]?(\d{2})?$/.exec(q.get('ora')||'');let o;if(m)o=+m[1]+(+m[2]||0)/60;else{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),n=t=>+p.find(x=>x.type===t).value;o=n('hour')+n('minute')/60}r.dataset.momento=o<6.25||o>=19.5?'notte':o<8?'alba':o<17.5?'giorno':'tramonto'}catch{}})();</script>
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#0B2226">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/nero/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/nero/nero.css">
-<link rel="stylesheet" href="/assets/nero/carta.css">
-<script src="/assets/nero/calcoli.js" defer></script>
+<link rel="stylesheet" href="/assets/sito/base.css">
+<link rel="stylesheet" href="/assets/sito/casa.css">
+<link rel="stylesheet" href="/assets/sito/casi.css">
+<link rel="stylesheet" href="/assets/sito/io.css">
 <script src="/assets/nero/cursori-calcoli.js" defer></script>
-<script src="/assets/nero/matita.js" defer></script>
-<script src="/assets/nero/carta.js" defer></script>
-<script src="/assets/nero/scia.js" defer></script>
-<script src="/assets/nero/menu-destro.js" defer></script>
-<script src="/assets/nero/proiettile.js" defer></script>
-<script src="/assets/nero/gelatina.js" defer></script>
-<script src="/assets/nero/nero.js" defer></script>
-<script type="module" src="/assets/nero/fogli.js"></script>
-<script src="/assets/nero/rotta.js" defer></script>
+<script type="module" src="/assets/sito/avvio.js"></script>
 <script type="module" src="/assets/nero/cursori.js"></script>
-<script type="module" src="/assets/lago/sfondo.js"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>About me | Gabriele Lucia — Developer &amp; Graphic Designer</title>
-<meta name="description" content="Gabriele Lucia’s background: web development and design, Erasmus in Seville, automation software and Computer Engineering at UNIMORE.">
+<title>About | Gabriele Lucia</title>
+<meta name="description" content="Gabriele Lucia (oakvx), software engineer at TecnoFerrari and Computer Engineering student at UNIMORE: from Scratch in primary school to today, the method, the tools and the languages.">
 <meta name="author" content="Gabriele Lucia">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://oakvx.github.io/en/chi-sono/">
@@ -39,8 +30,8 @@
 <link rel="alternate" hreflang="x-default" href="https://oakvx.github.io/chi-sono/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gabriele Lucia / oakvx">
-<meta property="og:title" content="About me | Gabriele Lucia — Developer &amp; Graphic Designer">
-<meta property="og:description" content="Gabriele Lucia’s background: web development and design, Erasmus in Seville, automation software and Computer Engineering at UNIMORE.">
+<meta property="og:title" content="About | Gabriele Lucia">
+<meta property="og:description" content="Gabriele Lucia (oakvx), software engineer at TecnoFerrari and Computer Engineering student at UNIMORE: from Scratch in primary school to today, the method, the tools and the languages.">
 <meta property="og:url" content="https://oakvx.github.io/en/chi-sono/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="it_IT">
@@ -49,307 +40,284 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Gabriele Lucia / oakvx — my background in software development, graphic design and university.">
+<meta property="og:image:alt" content="About | Gabriele Lucia">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="About me | Gabriele Lucia — Developer &amp; Graphic Designer">
-<meta name="twitter:description" content="Gabriele Lucia’s background: web development and design, Erasmus in Seville, automation software and Computer Engineering at UNIMORE.">
+<meta name="twitter:title" content="About | Gabriele Lucia">
+<meta name="twitter:description" content="Gabriele Lucia (oakvx), software engineer at TecnoFerrari and Computer Engineering student at UNIMORE: from Scratch in primary school to today, the method, the tools and the languages.">
 <meta name="twitter:image" content="https://oakvx.github.io/assets/social-about-en.png">
-<meta name="twitter:image:alt" content="Gabriele Lucia / oakvx — my background in software development, graphic design and university.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://oakvx.github.io/#person","name":"Gabriele Lucia","alternateName":"oakvx","url":"https://oakvx.github.io/en/chi-sono/","image":"https://oakvx.github.io/assets/avatars/showingoff-still.webp","sameAs":["https://github.com/oakvx","https://github.com/oakvxish","https://www.tiktok.com/@oakvx.sh","https://www.tiktok.com/@uvst.oakvx","https://www.instagram.com/oakvx.dev/","https://www.instagram.com/oakvx/"],"jobTitle":"Software engineer","worksFor":[{"@type":"Organization","name":"TecnoFerrari"},{"@type":"Organization","name":"JEMORE","description":"Junior enterprise","url":"https://jemore.it"}],"affiliation":{"@type":"CollegeOrUniversity","name":"Università degli Studi di Modena e Reggio Emilia","alternateName":"UNIMORE","url":"https://www.unimore.it/"},"knowsLanguage":["it","en","es","el","zh"]},{"@type":"WebSite","@id":"https://oakvx.github.io/#website","url":"https://oakvx.github.io/en/","name":"Gabriele Lucia / oakvx","alternateName":"oakvx","inLanguage":["it","en"],"publisher":{"@id":"https://oakvx.github.io/#person"}},{"@type":"ProfilePage","@id":"https://oakvx.github.io/en/chi-sono#webpage","url":"https://oakvx.github.io/en/chi-sono/","name":"About me | Gabriele Lucia — Developer & Graphic Designer","description":"Gabriele Lucia’s background: web development and design, Erasmus in Seville, automation software and Computer Engineering at UNIMORE.","inLanguage":"en","isPartOf":{"@id":"https://oakvx.github.io/#website"},"author":{"@id":"https://oakvx.github.io/#person"},"primaryImageOfPage":{"@id":"https://oakvx.github.io/en/chi-sono#primaryimage"},"mainEntity":{"@id":"https://oakvx.github.io/#person"},"breadcrumb":{"@id":"https://oakvx.github.io/en/chi-sono#breadcrumb"}},{"@type":"ImageObject","@id":"https://oakvx.github.io/en/chi-sono#primaryimage","url":"https://oakvx.github.io/assets/social-about-en.png","contentUrl":"https://oakvx.github.io/assets/social-about-en.png","width":1200,"height":630,"caption":"Gabriele Lucia / oakvx — my background in software development, graphic design and university.","inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://oakvx.github.io/en/chi-sono#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oakvx.github.io/en/"},{"@type":"ListItem","position":2,"name":"About me","item":"https://oakvx.github.io/en/chi-sono/"}]}]}</script>
-<script type="application/json" id="seo-translations">{"it":{"title":"Chi sono | Gabriele Lucia — Developer e Graphic Designer","description":"Il percorso di Gabriele Lucia: sviluppo web e grafica, Erasmus a Siviglia, software per automazione e Ingegneria Informatica a UNIMORE.","canonical":"https://oakvx.github.io/chi-sono/","image":"https://oakvx.github.io/assets/social-about-it.png","image_alt":"Gabriele Lucia / oakvx — il mio percorso tra sviluppo software, grafica e università."},"en":{"title":"About me | Gabriele Lucia — Developer & Graphic Designer","description":"Gabriele Lucia’s background: web development and design, Erasmus in Seville, automation software and Computer Engineering at UNIMORE.","canonical":"https://oakvx.github.io/en/chi-sono/","image":"https://oakvx.github.io/assets/social-about-en.png","image_alt":"Gabriele Lucia / oakvx — my background in software development, graphic design and university."}}</script>
+<meta name="twitter:image:alt" content="About | Gabriele Lucia">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://oakvx.github.io/#person","name":"Gabriele Lucia","alternateName":"oakvx","url":"https://oakvx.github.io/en/chi-sono/","image":"https://oakvx.github.io/assets/avatars/showingoff-still.webp","sameAs":["https://github.com/oakvx","https://github.com/oakvxish","https://www.tiktok.com/@oakvx.sh","https://www.tiktok.com/@uvst.oakvx","https://www.instagram.com/oakvx.dev/","https://www.instagram.com/oakvx/"],"jobTitle":"Software engineer","worksFor":[{"@type":"Organization","name":"TecnoFerrari"},{"@type":"Organization","name":"JEMORE","description":"Junior enterprise","url":"https://jemore.it"}],"affiliation":{"@type":"CollegeOrUniversity","name":"Università degli Studi di Modena e Reggio Emilia","alternateName":"UNIMORE","url":"https://www.unimore.it/"},"knowsLanguage":["it","en","es","el","zh"]},{"@type":"WebSite","@id":"https://oakvx.github.io/#website","url":"https://oakvx.github.io/en/","name":"Gabriele Lucia / oakvx","alternateName":"oakvx","inLanguage":["it","en"],"publisher":{"@id":"https://oakvx.github.io/#person"}},{"@type":"ProfilePage","@id":"https://oakvx.github.io/en/chi-sono#webpage","url":"https://oakvx.github.io/en/chi-sono/","name":"About | Gabriele Lucia","description":"Gabriele Lucia (oakvx), software engineer at TecnoFerrari and Computer Engineering student at UNIMORE: from Scratch in primary school to today, the method, the tools and the languages.","inLanguage":"en","isPartOf":{"@id":"https://oakvx.github.io/#website"},"author":{"@id":"https://oakvx.github.io/#person"},"primaryImageOfPage":{"@id":"https://oakvx.github.io/en/chi-sono#primaryimage"},"mainEntity":{"@id":"https://oakvx.github.io/#person"},"breadcrumb":{"@id":"https://oakvx.github.io/en/chi-sono#breadcrumb"}},{"@type":"ImageObject","@id":"https://oakvx.github.io/en/chi-sono#primaryimage","url":"https://oakvx.github.io/assets/social-about-en.png","contentUrl":"https://oakvx.github.io/assets/social-about-en.png","width":1200,"height":630,"caption":"About | Gabriele Lucia","inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://oakvx.github.io/en/chi-sono#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oakvx.github.io/en/"},{"@type":"ListItem","position":2,"name":"About me","item":"https://oakvx.github.io/en/chi-sono/"}]}]}</script>
+<script type="application/json" id="seo-translations">{"it":{"title":"Chi sono | Gabriele Lucia","description":"Gabriele Lucia (oakvx), software engineer in TecnoFerrari e studente di Ingegneria Informatica a UNIMORE: da Scratch alle elementari a oggi, il metodo, gli strumenti e le lingue.","canonical":"https://oakvx.github.io/chi-sono/","image":"https://oakvx.github.io/assets/social-about-it.png","image_alt":"Chi sono | Gabriele Lucia"},"en":{"title":"About | Gabriele Lucia","description":"Gabriele Lucia (oakvx), software engineer at TecnoFerrari and Computer Engineering student at UNIMORE: from Scratch in primary school to today, the method, the tools and the languages.","canonical":"https://oakvx.github.io/en/chi-sono/","image":"https://oakvx.github.io/assets/social-about-en.png","image_alt":"About | Gabriele Lucia"}}</script>
 </head>
-<body data-pagina="chi-sono">
-<div class="lago-avviso" data-lago-avviso role="status" hidden><p data-i18n="lago.wait">Get ready, the pond is on its way</p></div>
-<script>(()=>{const a=document.querySelector('[data-lago-avviso]');let v=null;try{v=localStorage.getItem('oakvx-lago-visto')}catch{}const casa=document.body.dataset.pagina==='index',torna=v&&!/[?&]prima\b/.test(location.search);if(/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)||(torna&&!casa)||document.documentElement.style.getPropertyValue('--lago-attesa')){a.remove();return}a.classList.toggle('torna',!!torna);a.hidden=false;const via=()=>{a.classList.add('via');setTimeout(()=>a.remove(),1200)};const t0=performance.now();a.addEventListener('oakvx:via',()=>setTimeout(via,Math.max(0,(torna?600:1600)-performance.now()+t0)),{once:true});for(const t of ['pointerdown','wheel','touchmove','keydown'])addEventListener(t,via,{once:true,passive:true});setTimeout(()=>{if(!document.querySelector('.lago--pronto'))document.documentElement.classList.add('lago-fermo');via()},10000)})();</script>
-<a class="salta" href="#main" data-i18n="ui.skip">Skip to content</a>
-<header class="testata" data-testata>
-    <a class="testata__marchio" href="/en/" data-matita aria-label="oakvx, back to the entrance" data-i18n-aria="ui.homeAria">
-        <span class="testata__nome">oak<b>v</b>x</span>
-        <span class="testata__ruolo t-meta" data-i18n="ui.role">Gabriele Lucia — development and design</span>
-    </a>
-    <div class="testata__azioni">
-        <p class="testata__ora t-meta"><span data-i18n="ui.place">Sassuolo</span> <time data-ora>--:--</time> <span data-meteo></span></p>
-        <a class="testata__magazzino" href="/en/magazzino/" data-matita data-velo-n="M"><span data-velo-nome data-i18n="nav.warehouse">Warehouse</span></a>
-        <nav class="lingue t-meta" data-matita aria-label="Language" data-i18n-aria="ui.langAria">
-            <a href="https://oakvx.github.io/chi-sono/" data-lang-switch="it" hreflang="it" lang="it" data-no-velo>IT</a><span aria-hidden="true">/</span><a href="/en/chi-sono/" data-lang-switch="en" hreflang="en" lang="en" data-no-velo>EN</a>
-        </nav>
-        <button class="testata__indice" type="button" data-matita aria-expanded="false" aria-controls="indice" data-apri-indice><span data-burger-label>Index</span><span class="testata__indice-segno" aria-hidden="true"></span></button>
-    </div>
+<body data-pagina="chi">
+<a class="salta" href="#main" data-i18n="s.salta">Skip to content</a>
+<div class="acqua" data-acqua-strato aria-hidden="true" style="--attesa: url(/assets/sito/foto/chi.webp)"><canvas class="acqua__tela"></canvas><div class="acqua__velo"></div></div>
+<canvas class="acqua-ferma" aria-hidden="true" hidden></canvas>
+<div class="pagina io io--chi" id="pagina" data-modulo="chi">
+<header class="testa" data-esce>
+    <a class="testa__nome" href="/en/">Gabriele Lucia</a>
+    <nav aria-label="Pages" data-i18n-aria="s.menu">
+        <a class="sotto" href="/en/#lavori" data-i18n="s.lavori">Work</a>
+        <a class="sotto" href="/en/chi-sono/" aria-current="page" data-i18n="s.chi">About</a>
+        <a class="sotto" href="/en/fuori-orario/" data-i18n="s.fuori">After hours</a>
+        <a class="sotto" href="/en/#contatti" data-i18n="s.contatti">Contact</a>
+        <a class="sotto" href="/assets/cv/gabriele-lucia-cv-en.pdf">CV</a>
+        <a class="sotto" href="/chi-sono/" hreflang="it" lang="it" data-lingua="it" aria-label="Italiano">IT</a><a class="sotto" href="/en/chi-sono/" hreflang="en" lang="en" data-lingua="en" aria-label="English">EN</a>
+    </nav>
 </header>
-<div class="indice" id="indice" role="dialog" aria-modal="true" aria-label="Site index" data-i18n-aria="nav.dialog" data-indice hidden>
-    <div class="indice__griglia">
-        <nav class="indice__voci" aria-label="Pages" data-i18n-aria="nav.aria">
-            <ol>
-                <li><a href="/en/" data-velo-n="01"><span class="indice__n t-meta">01</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.home">Entrance</span></a></li>
-                <li><a href="/en/#lavori" data-velo-n="02"><span class="indice__n t-meta">02</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.work">Work</span></a></li>
-                <li><a href="/en/chi-sono/" data-velo-n="03"><span class="indice__n t-meta">03</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.about">About</span></a></li>
-                <li><a href="/en/fuori-orario/" data-velo-n="04"><span class="indice__n t-meta">04</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.after">After hours</span></a></li>
-                <li><a href="/en/metodo/" data-velo-n="05"><span class="indice__n t-meta">05</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.method">Method</span></a></li>
-                <li><a href="/en/servizi/" data-velo-n="06"><span class="indice__n t-meta">06</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.services">Services</span></a></li>
-                <li><a href="/en/sicurezza/" data-velo-n="07"><span class="indice__n t-meta">07</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.security">Security</span></a></li>
-                <li><a href="/en/stile/" data-velo-n="08"><span class="indice__n t-meta">08</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.style">Style</span></a></li>
-                <li><a href="/en/contatti/" data-velo-n="09"><span class="indice__n t-meta">09</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.contact">Contact</span></a></li>
-            </ol>
-        </nav>
-        <div class="indice__lato">
-            <div>
-                <p class="t-meta" data-i18n="nav.cases">Case studies</p>
-                <ul>
-                    <li><a class="filo" href="/en/projects/yag/" data-velo-n="02.6"><span data-velo-nome>YAG</span></a></li>
-                    <li><a class="filo" href="/en/projects/piko/" data-velo-n="02.5"><span data-velo-nome>Piko</span></a></li>
-                    <li><a class="filo" href="/en/projects/synk/" data-velo-n="02.2"><span data-velo-nome>synk</span></a></li>
-                    <li><a class="filo" href="/en/projects/middleman/" data-velo-n="02.7"><span data-velo-nome>middleManPS4</span></a></li>
-                    <li><a class="filo" href="/en/projects/brat-animator/" data-velo-n="02.1"><span data-velo-nome>Brat Animator</span></a></li>
-                    <li><a class="filo" href="/en/lavori/" data-velo-n="02"><span data-velo-nome data-i18n="nav.archive">All work</span></a></li>
-                </ul>
-            </div>
-            <div>
-                <p class="t-meta" data-i18n="nav.elsewhere">Elsewhere</p>
-                <ul>
-                    <li><a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-                    <li><a class="filo" href="mailto:gabrielelucia07@gmail.com">Email</a></li>
-                </ul>
-            </div>
-            <button class="indice__animazioni t-meta" type="button" data-motion-toggle aria-pressed="false"><span data-motion-label>Pause animations</span></button>
-            <button class="indice__animazioni t-meta" type="button" data-cursori-toggle aria-pressed="false" hidden><span data-cursori-label data-i18n="cur.nascondi">Hide cursors</span></button>
-        </div>
+<main id="main">
+<div class="io__testa">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/chi.webp); --velo: .06; --tinta: 6 18 18"></div>
+    <h1 class="c-h1" tabindex="-1" data-i18n="chi.titolo">I started with Scratch, in primary school.</h1>
+    <p class="c-poi" data-i18n="chi.poi">Coloured blocks. Then it got out of hand.</p>
+    <div class="riga c-sotto">
+        <p class="testo" data-i18n="chi.coda">I haven’t stopped since that day.</p>
+        <dl class="c-scheda">
+            <dt data-i18n="chi.k.lavoro">Work</dt><dd data-i18n="chi.v.lavoro">Software engineer at TecnoFerrari</dd>
+            <dt data-i18n="chi.k.uni">University</dt><dd data-i18n="chi.v.uni">Computer Engineering, UNIMORE</dd>
+            <dt data-i18n="chi.k.asso">Association</dt><dd data-i18n="chi.v.asso">JEMORE, the junior enterprise of Modena and Reggio Emilia</dd>
+        </dl>
     </div>
 </div>
 
-<main id="main" class="pagina pagina--chi">
-
-<section class="chi-apertura" aria-labelledby="chi-titolo">
-    <h1 class="chi-apertura__titolo" id="chi-titolo" data-split data-i18n-html="about.title">I started with Scratch, <em>in primary school.</em></h1>
-    <p class="chi-apertura__nota nota-matita" data-matita-nota data-matita-freccia="30,-4,58,-34" data-i18n="about.note">Coloured blocks. Then it got out of hand.</p>
-    <p class="chi-apertura__coda rivela" style="--ritardo:.5s" data-i18n="about.coda">I haven’t stopped since that day.</p>
-    <dl class="scheda t-meta rivela" style="--ritardo:.7s">
-            <div class="scheda__lavoro"><dt data-i18n="about.k4">Work</dt><dd data-i18n="about.v4">Full stack developer at TecnoFerrari</dd></div>
-            <div><dt data-i18n="about.k1">Base</dt><dd data-i18n="about.v1">Sassuolo, Italy</dd></div>
-            <div><dt data-i18n="about.k3">University</dt><dd data-i18n="about.v3">Computer Engineering · UNIMORE</dd></div>
-            <div><dt data-i18n="about.k5">Association</dt><dd data-i18n="about.v5">JEMORE, the junior enterprise of Modena and Reggio Emilia</dd></div>
-        </dl>
-</section>
-
-<section class="ritratto" aria-labelledby="ritratto-titolo">
-    <div class="ritratto__testo">
-        <h2 class="t-meta" id="ritratto-titolo" data-i18n="about.portraitLabel">How it started</h2>
-        <p class="rivela" data-i18n="about.portrait1">In primary school our teacher took us to the computer lab and let us play with Scratch. I moved coloured blocks around and something happened on screen: that’s when I knew what I wanted to do.</p>
-        <p class="rivela" data-i18n="about.portrait2">My favourite part is still the same: working out why something doesn’t work, fixing it and finally seeing it run.</p>
+<!-- Com'è iniziata: i blocchi arrivano sparsi e si incastrano in un programma che gira davvero -->
+<section data-acqua=".95 0 .42 18 .14 sereno" aria-labelledby="t-iniziata">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/chi-blocchi.webp); --velo: .14; --tinta: 6 18 18"></div>
+    <div class="riga c-iniziata">
+        <div>
+            <div class="c-prog" data-programma>
+                <div class="c-blocco" data-blocco="evento" style="left: 0; top: 0; width: 15.2em; height: 4.4em"><img src="/assets/sito/oggetti/blocco-evento.webp" width="780" height="290" alt="" draggable="false"><button type="button" aria-pressed="false" data-bandiera><span data-i18n="chi.b.evento">when clicked</span> <svg viewbox="0 0 27 30" aria-hidden="true"><path d="M3 2V29" stroke="#0B2226" stroke-width="4" stroke-linecap="round"></path><path d="M4 3C11 -1 15 7 25 3V17C15 21 11 13 4 17Z" fill="#1E8A4C"></path></svg></button></div>
+                <div class="c-blocco" data-blocco="impara" style="left: 0; top: 4.4em; width: 16.2em; height: 3.4em"><img src="/assets/sito/oggetti/blocco-impara.webp" width="830" height="240" alt="" draggable="false"><span data-i18n="chi.b.impara">learn something new</span></div>
+                <div class="c-blocco" data-blocco="sempre" style="left: 0; top: 7.8em; width: 17em; height: 15.8em"><img src="/assets/sito/oggetti/blocco-sempre.webp" width="870" height="860" alt="" draggable="false"><span data-i18n="chi.b.sempre">forever</span><small data-giro data-i18n="chi.b.ricomincia">and start again</small></div>
+                <div class="c-blocco" data-blocco="capisci" style="left: 1em; top: 11.2em; width: 15em; height: 3.4em"><img src="/assets/sito/oggetti/blocco-capisci.webp" width="770" height="240" alt="" draggable="false"><span data-i18n="chi.b.capisci">find why it fails</span></div>
+                <div class="c-blocco" data-blocco="sistema" style="left: 1em; top: 14.6em; width: 10.4em; height: 3.4em"><img src="/assets/sito/oggetti/blocco-sistema.webp" width="540" height="240" alt="" draggable="false"><span data-i18n="chi.b.sistema">fix it</span></div>
+                <div class="c-blocco" data-blocco="guarda" style="left: 1em; top: 18em; width: 14.6em; height: 3.4em"><img src="/assets/sito/oggetti/blocco-guarda.webp" width="750" height="240" alt="" draggable="false"><span data-i18n="chi.b.guarda">check that it runs</span></div>
+            </div>
+            <p class="c-dice" role="status" data-dice-bandiera data-i18n="chi.b.dice">You can click the green flag. At your own risk.</p>
+        </div>
+        <div>
+            <h2 class="titolo titolo--medio" id="t-iniziata" data-titolo data-i18n="chi.iniziata">How it started</h2>
+            <p class="testo" data-i18n="chi.iniziata1">In primary school our teacher took us to the computer lab and let us play with Scratch. I moved coloured blocks around and something happened on screen: that’s when I knew what I wanted to do.</p>
+            <p class="testo" data-i18n="chi.iniziata2">My favourite part is still the same: working out why something doesn’t work, fixing it and finally seeing it run.</p>
+        </div>
     </div>
 </section>
 
-<section class="sezione" aria-labelledby="capitoli-titolo">
-    <header class="sezione-testa">
-        <p class="t-meta"><span data-i18n="about.pathLabel">Path</span></p>
-        <h2 class="sezione-titolo" id="capitoli-titolo" data-split data-i18n-html="about.pathTitle">Six chapters, <em>first to last.</em></h2>
-        <div class="rotta" data-rotta aria-hidden="true">
-            <svg class="rotta__svg" viewbox="0 0 220 270" focusable="false">
-                <path class="rotta__italia" d="M24.9 88.0 L33.1 85.4 L49.2 73.6 L59.0 78.4 L64.7 80.8 L71.1 85.4 L73.0 93.5 L76.3 107.9 L80.6 110.9 L86.7 119.7 L88.4 119.3 L98.8 127.4 L105.7 135.3 L113.2 142.2 L120.4 146.9 L129.4 147.8 L135.1 150.4 L141.2 156.4 L142.6 162.4 L150.2 160.3 L153.3 166.6 L159.0 175.2 L165.0 174.3 L168.0 182.8 L172.1 190.7 L174.0 200.2 L168.5 207.9 L170.1 211.1 L166.4 216.5 L165.4 222.3 L172.5 223.9 L181.0 212.5 L181.0 206.3 L190.5 201.4 L191.0 197.2 L191.3 190.3 L187.0 186.3 L179.7 181.7 L185.3 171.2 L192.9 165.0 L201.7 168.9 L205.9 174.5 L212.3 180.5 L214.5 172.4 L206.0 162.0 L205.0 161.0 L192.2 153.8 L186.5 149.7 L174.9 143.4 L170.1 138.1 L174.6 132.3 L171.8 130.6 L164.5 131.3 L154.0 129.5 L147.2 124.8 L140.5 118.8 L134.8 107.4 L129.9 94.7 L128.5 91.9 L117.8 85.4 L112.1 81.7 L107.1 73.3 L111.4 61.0 L107.1 54.8 L108.0 49.7 L117.8 46.0 L128.2 42.5 L132.9 44.8 L129.9 34.4 L129.6 25.1 L114.4 21.6 L105.7 15.8 L93.6 13.5 L85.0 18.1 L76.3 17.0 L75.5 24.4 L69.4 27.4 L56.1 25.1 L50.4 36.7 L45.2 34.4 L40.0 26.2 L33.1 30.9 L30.8 38.3 L17.5 40.2 L13.5 40.6 L17.5 48.3 L14.1 55.2 L10.6 59.9 L15.8 66.8 L14.1 73.8 L25.3 79.6 Z"></path>
-                <path class="rotta__italia" d="M165.4 216.0 L158.3 217.2 L147.2 221.1 L137.2 221.4 L125.8 219.5 L119.6 220.0 L114.9 218.1 L111.1 221.8 L109.7 226.9 L112.5 230.4 L120.9 233.6 L129.6 239.0 L141.2 244.1 L151.5 251.7 L156.4 252.7 L159.2 243.9 L155.7 233.9 L159.2 225.8 L163.7 217.9 Z"></path>
-                <path class="rotta__italia" d="M53.0 147.1 L59.0 154.5 L64.7 163.6 L62.5 177.5 L60.7 189.8 L59.4 195.8 L52.3 194.2 L44.1 202.1 L40.0 198.4 L41.7 187.5 L41.7 178.2 L40.0 168.9 L35.8 162.9 L36.9 154.1 L45.4 154.8 Z"></path>
-                <path class="rotta__linea" data-rotta-linea d="M140.3 232.7 C172 204 156 160 130 132 S86 100 81.2 70.6"></path>
-                <circle class="rotta__punto" cx="140.3" cy="232.7" r="3.2"></circle>
-                <circle class="rotta__punto" cx="81.2" cy="70.6" r="3.2"></circle>
+<!-- Percorso: la papera di gomma attraversa la nebbia e passa dai sei capitoli -->
+<section data-acqua=".1 -.1 .8 68 .2 nebbia" aria-labelledby="t-percorso">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/chi-nebbia.webp); --velo: .24; --tinta: 6 18 18"></div>
+    <div class="riga c-testa-percorso">
+        <h2 class="titolo" id="t-percorso" data-titolo data-i18n="chi.percorso">Six chapters, first to last.</h2>
+        <figure class="c-rotta" data-rotta>
+            <svg viewbox="0 0 220 270" aria-hidden="true" focusable="false">
+                <path class="c-rotta__italia" d="M24.9 88.0 L33.1 85.4 L49.2 73.6 L59.0 78.4 L64.7 80.8 L71.1 85.4 L73.0 93.5 L76.3 107.9 L80.6 110.9 L86.7 119.7 L88.4 119.3 L98.8 127.4 L105.7 135.3 L113.2 142.2 L120.4 146.9 L129.4 147.8 L135.1 150.4 L141.2 156.4 L142.6 162.4 L150.2 160.3 L153.3 166.6 L159.0 175.2 L165.0 174.3 L168.0 182.8 L172.1 190.7 L174.0 200.2 L168.5 207.9 L170.1 211.1 L166.4 216.5 L165.4 222.3 L172.5 223.9 L181.0 212.5 L181.0 206.3 L190.5 201.4 L191.0 197.2 L191.3 190.3 L187.0 186.3 L179.7 181.7 L185.3 171.2 L192.9 165.0 L201.7 168.9 L205.9 174.5 L212.3 180.5 L214.5 172.4 L206.0 162.0 L205.0 161.0 L192.2 153.8 L186.5 149.7 L174.9 143.4 L170.1 138.1 L174.6 132.3 L171.8 130.6 L164.5 131.3 L154.0 129.5 L147.2 124.8 L140.5 118.8 L134.8 107.4 L129.9 94.7 L128.5 91.9 L117.8 85.4 L112.1 81.7 L107.1 73.3 L111.4 61.0 L107.1 54.8 L108.0 49.7 L117.8 46.0 L128.2 42.5 L132.9 44.8 L129.9 34.4 L129.6 25.1 L114.4 21.6 L105.7 15.8 L93.6 13.5 L85.0 18.1 L76.3 17.0 L75.5 24.4 L69.4 27.4 L56.1 25.1 L50.4 36.7 L45.2 34.4 L40.0 26.2 L33.1 30.9 L30.8 38.3 L17.5 40.2 L13.5 40.6 L17.5 48.3 L14.1 55.2 L10.6 59.9 L15.8 66.8 L14.1 73.8 L25.3 79.6 Z"></path><path class="c-rotta__italia" d="M165.4 216.0 L158.3 217.2 L147.2 221.1 L137.2 221.4 L125.8 219.5 L119.6 220.0 L114.9 218.1 L111.1 221.8 L109.7 226.9 L112.5 230.4 L120.9 233.6 L129.6 239.0 L141.2 244.1 L151.5 251.7 L156.4 252.7 L159.2 243.9 L155.7 233.9 L159.2 225.8 L163.7 217.9 Z"></path><path class="c-rotta__italia" d="M53.0 147.1 L59.0 154.5 L64.7 163.6 L62.5 177.5 L60.7 189.8 L59.4 195.8 L52.3 194.2 L44.1 202.1 L40.0 198.4 L41.7 187.5 L41.7 178.2 L40.0 168.9 L35.8 162.9 L36.9 154.1 L45.4 154.8 Z"></path>
+                <path class="c-rotta__linea" data-rotta-linea d="M140.3 232.7 C172 204 156 160 130 132 S86 100 81.2 70.6"></path>
+                <circle cx="140.3" cy="232.7" r="3.6"></circle><circle cx="81.2" cy="70.6" r="3.6"></circle>
             </svg>
-            <span class="rotta__luogo rotta__luogo--sud t-meta" data-i18n="about.routeFrom">Sicily</span>
-            <span class="rotta__luogo rotta__luogo--nord t-meta" data-i18n="about.routeTo">Sassuolo</span>
-        </div>
-    </header>
-    <div class="capitoli">
-        <article class="capitolo" id="inizio">
-            <div class="capitolo__testa"><p class="t-meta">2021 — 2026 · Sassuolo</p><h3 data-i18n="about.c1">School</h3></div>
-            <div class="capitolo__corpo rivela"><p data-i18n="about.c1text">I attended IIS A. Volta in Sassuolo, where I graduated in Computer Science and Telecommunications in 2026. For my diploma project I built Beautify, a web management system in PHP and MySQL.</p></div>
-            <blockquote class="capitolo__citazione rivela" data-i18n="about.c1quote">Several salons, one database, data that never mixes.</blockquote>
-        </article>
-        <article class="capitolo" id="siti-web">
-            <div class="capitolo__testa"><p class="t-meta" data-i18n="about.c2date">Sep 2023 — Jun 2026 · freelance</p><h3 data-i18n="about.c2">Websites for local businesses</h3></div>
-            <div class="capitolo__corpo rivela">
-                <p data-i18n="about.c2text">I worked as a freelance web developer and SEO consultant around Sassuolo and Scandiano. I built websites for garages, beauty salons and tool shops.</p>
-                <p data-i18n="about.c2text2">I took care of interfaces, publishing and search engine indexing. I also set up the businesses’ social media pages.</p>
-            </div>
-            <blockquote class="capitolo__citazione rivela" data-i18n="about.c2quote">Clients don’t want to know which framework you use. They want the site to show up on Google.</blockquote>
-        </article>
-        <article class="capitolo" id="grafica">
-            <div class="capitolo__testa"><p class="t-meta" data-i18n="about.c3date">alongside</p><h3 data-i18n="about.c3">Graphics</h3></div>
-            <div class="capitolo__corpo rivela"><p data-i18n="about.c3text">I also do graphics: social media content and interfaces. It's the visual side of the job, and I keep it close to the code.</p></div>
-            <blockquote class="capitolo__citazione rivela" data-i18n="about.c3quote">Code and graphics: two sides of the same job.</blockquote>
-        </article>
-        <article class="capitolo" id="siviglia">
-            <div class="capitolo__testa"><p class="t-meta" data-i18n="about.c4date">May — Jun 2025 · Seville</p><h3 data-i18n="about.c4">Erasmus+ in Seville</h3></div>
-            <div class="capitolo__corpo rivela">
-                <p data-i18n="about.c4text">During my Erasmus+ I worked at Starbotica in Seville: IT and teaching activities in an international environment, using English and Spanish every day.</p>
-                <p data-i18n="about.c4text2">IT support covered Windows environments, Active Directory accounts, local networks and peripherals. I handled hardware and software troubleshooting and technical documentation.</p>
-            </div>
-            <blockquote class="capitolo__citazione rivela" data-i18n="about.c4quote">I came back more independent, and with much more fluent Spanish.</blockquote>
-        </article>
-        <article class="capitolo" id="automazione">
-            <div class="capitolo__testa"><p class="t-meta" data-i18n="about.c5date">Aug — Sep 2026 · Sassuolo</p><h3>Format SRL</h3></div>
-            <div class="capitolo__corpo rivela">
-                <p data-i18n="about.c5text">Software and automation apprentice: I supported PLC programming and the development of software for industrial systems.</p>
-                <p data-i18n="about.c5text2">I wrote T-SQL scripts on Microsoft SQL Server for data backup, management and archiving, and studied how PLC logic, application software and databases connect.</p>
-            </div>
-            <blockquote class="capitolo__citazione rivela" data-i18n="about.c5quote">Code that moves real machines teaches you to take nothing for granted.</blockquote>
-        </article>
-        <article class="capitolo" id="oggi">
-                <div class="capitolo__testa"><p class="t-meta" data-i18n="about.c6date">Dec 2026 — today</p><h3 data-i18n="about.c6">Full stack developer</h3></div>
-                <div class="capitolo__corpo rivela">
-                    <p data-i18n="about.c6text">TecnoFerrari, Fiorano Modenese.</p>
-                    <p data-i18n="about.c6text2">Meanwhile I study Computer Engineering at UNIMORE and I’m part of JEMORE, the junior enterprise of Modena and Reggio Emilia. In whatever time is left I build my own things.</p>
-                    <div class="capitolo__lavori" id="progetti-personali">
-                    <a href="/en/projects/beautify/" data-velo-n="02.3"><span data-velo-nome>Beautify</span><span class="t-meta">PHP / MySQL</span></a>
-                    <a href="/en/projects/piko/" data-velo-n="02.5"><span data-velo-nome>Piko</span><span class="t-meta">Python / FastAPI / Ollama</span></a>
-                    <a href="/en/projects/brat-animator/" data-velo-n="02.1"><span data-velo-nome>Brat Animator</span><span class="t-meta">JavaScript / Canvas / WebCodecs</span></a>
+            <figcaption><span class="c-rotta__sud" data-i18n="chi.sicilia">Sicily</span> <span class="c-rotta__nord">Motor Valley</span></figcaption>
+        </figure>
+    </div>
+    <div class="c-fiume" data-fiume>
+        <svg aria-hidden="true"><path data-via fill="none" stroke="#FFD9E4" stroke-opacity=".8" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 38"></path><g data-scia fill="none" stroke="#F3F0E8" stroke-linecap="round" stroke-linejoin="round"></g></svg>
+        <ol>
+            <li id="inizio" data-capitolo><i></i>
+                <p class="c-anno">2021</p><p class="c-quando" data-i18n="chi.c1.quando">until 2026</p>
+                <h3 data-i18n="chi.c1.nome">School</h3>
+                <p data-i18n="chi.c1.testo">I attended IIS A. Volta, where I graduated in Computer Science and Telecommunications in 2026. For my diploma project I built Beautify, a web management system in PHP and MySQL.</p>
+                <blockquote class="c-cita" data-i18n="chi.c1.cita">Several salons, one database, data that never mixes.</blockquote>
+            </li>
+            <li id="siti-web" data-capitolo><i></i>
+                <p class="c-anno">2023</p><p class="c-quando" data-i18n="chi.c2.quando">from September to June 2026, freelance</p>
+                <h3 data-i18n="chi.c2.nome">Websites for local businesses</h3>
+                <p data-i18n="chi.c2.testo">I worked as a freelance web developer and SEO consultant. I built websites for garages, beauty salons and tool shops.</p>
+                <p data-i18n="chi.c2.testo2">I took care of interfaces, publishing and search engine indexing. I also set up the businesses’ social media pages.</p>
+                <blockquote class="c-cita" data-i18n="chi.c2.cita">Clients don’t want to know which framework you use. They want the site to show up on Google.</blockquote>
+            </li>
+            <li id="grafica" data-capitolo><i></i><i></i>
+                <p class="c-anno" data-i18n="chi.c3.anno">Meanwhile</p><p class="c-quando" data-i18n="chi.c3.quando">alongside the rest, and I still haven’t stopped</p>
+                <h3 data-i18n="chi.c3.nome">Graphics</h3>
+                <p data-i18n="chi.c3.testo">I also do graphics: social media content and interfaces. It’s the visual side of the job, and I keep it close to the code.</p>
+                <blockquote class="c-cita" data-i18n="chi.c3.cita">Code and graphics: two sides of the same job.</blockquote>
+            </li>
+            <li id="siviglia" data-capitolo><i></i>
+                <p class="c-anno">2025</p><p class="c-quando" data-i18n="chi.c4.quando">May and June</p>
+                <h3 data-i18n="chi.c4.nome">Erasmus+ in Seville</h3>
+                <p data-i18n="chi.c4.testo">During my Erasmus+ I worked at Starbotica in Seville: IT and teaching activities in an international environment, using English and Spanish every day.</p>
+                <p data-i18n="chi.c4.testo2">IT support covered Windows environments, Active Directory accounts, local networks and peripherals. I handled hardware and software troubleshooting and technical documentation.</p>
+                <blockquote class="c-cita" data-i18n="chi.c4.cita">I came back more independent, and with much more fluent Spanish.</blockquote>
+            </li>
+            <li id="automazione" data-capitolo><i></i>
+                <p class="c-anno">2026</p><p class="c-quando" data-i18n="chi.c5.quando">August and September</p>
+                <h3>Format SRL</h3>
+                <p data-i18n="chi.c5.testo">Software and automation apprentice: I supported PLC programming and the development of software for industrial systems.</p>
+                <p data-i18n="chi.c5.testo2">I wrote T-SQL scripts on Microsoft SQL Server for data backup, management and archiving, and studied how PLC logic, application software and databases connect.</p>
+                <blockquote class="c-cita" data-i18n="chi.c5.cita">Code that moves real machines teaches you to take nothing for granted.</blockquote>
+            </li>
+            <li id="oggi" data-capitolo><i></i>
+                <p class="c-anno" data-i18n="chi.c6.anno">Today</p>
+                <div class="c-oggi">
+                    <p class="c-quando" data-i18n="chi.c6.quando">since December 2026</p>
+                    <h3>Software engineer</h3>
+                    <p>TecnoFerrari.</p>
+                    <p data-i18n="chi.c6.testo">Meanwhile I study Computer Engineering at UNIMORE and I’m a web developer at JEMORE, the junior enterprise of Modena and Reggio Emilia. In whatever time is left I build my own things.</p>
+                    <ul class="c-mie" id="progetti-personali">
+                        <li><a class="sotto" href="/en/projects/beautify/">Beautify</a> PHP, MySQL</li>
+                        <li><a class="sotto" href="/en/projects/piko/">Piko</a> Python, FastAPI, Ollama</li>
+                        <li><a class="sotto" href="/en/projects/brat-animator/">Brat Animator</a> JavaScript, Canvas, WebCodecs</li>
+                    </ul>
+                    <blockquote class="c-cita" data-i18n="chi.c6.cita">Not everything went smoothly the first time. But it went.</blockquote>
                 </div>
-            </div>
-            <blockquote class="capitolo__citazione rivela" data-i18n="about.c6quote">Not everything went smoothly the first time. But it went.</blockquote>
-        </article>
+            </li>
+        </ol>
+        <img class="c-papera" data-papera src="/assets/sito/oggetti/papera.webp" width="250" height="360" alt="">
     </div>
 </section>
 
-<section class="sezione metodo" aria-labelledby="metodo-titolo">
-    <header class="sezione-testa">
-        <p class="t-meta"><span data-i18n="about.methodLabel">How I work</span></p>
-        <h2 class="sezione-titolo" id="metodo-titolo" data-split data-i18n-html="about.methodTitle">Three promises, <em>small print but true.</em></h2>
-    </header>
-    <div class="metodo__elenco">
-        <article class="principio rivela">
-            <h3 data-i18n-html="about.m1">High <em>standards.</em></h3>
-            <p data-i18n="about.m1text">I deliver something when I’d use it myself. Without being fussy: I won’t send an email back over a comma.</p>
-        </article>
-        <article class="principio rivela" style="--ritardo:.1s">
-            <h3 data-i18n-html="about.m2"><em>Loyal.</em></h3>
-            <p data-i18n="about.m2text">If something isn’t working I tell you right away, not the day before the deadline.</p>
-        </article>
-        <article class="principio rivela" style="--ritardo:.2s">
-            <h3 data-i18n-html="about.m3"><em>Approachable.</em></h3>
-            <p data-i18n="about.m3text">You can ask me anything, even the question that seems silly. I’ve probably asked it myself.</p>
-        </article>
+<!-- Metodo: piove. Ogni scusa occupa il posto della regola, poi l'acqua la porta via -->
+<section id="metodo" data-acqua="-.75 0 .32 128 .16 temporale" aria-labelledby="t-metodo">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/chi-pioggia.webp); --velo: .26; --tinta: 6 18 18"></div>
+    <h2 class="piccolo" id="t-metodo" data-titolo data-i18n="chi.metodo">Five rules. And the excuses I no longer use.</h2>
+    <p class="testo" data-i18n="chi.metodo2">I didn’t write them up front: I found them by looking back at what I’ve built. Each one with an example.</p>
+    <ol class="c-regole">
+        <li id="onesta" data-regola>
+            <p class="c-scusa"><span data-i18n="chi.scusa">The excuse:</span> <s data-i18n="chi.r1.scusa">“Everything works, obviously.”</s></p>
+            <h3 style="--it: 10.58; --en: 14.54" data-i18n="chi.r1.regola">I write down what works. And what doesn’t.</h3>
+            <div class="c-prova"><p data-i18n="chi.r1.testo">Every project lists what it can’t do yet. If I’m not sure about something, that’s written down too.</p><p><a class="sotto" href="/en/projects/piko/">Piko</a>: <span data-i18n="chi.r1.prova">the list of limits is longer than the list of features.</span></p></div>
+        </li>
+        <li id="permesso" data-regola>
+            <p class="c-scusa"><span data-i18n="chi.scusa">The excuse:</span> <s data-i18n="chi.r2.scusa">“The user will surely agree.”</s></p>
+            <h3 style="--it: 10.58; --en: 11.02" data-i18n="chi.r2.regola">Nothing happens without asking.</h3>
+            <div class="c-prova"><p data-i18n="chi.r2.testo">If a program does something for you, it asks every time it matters. Not just once, in the settings.</p><p><a class="sotto" href="/en/projects/piko/">Piko</a>: <span data-i18n="chi.r2.prova">it writes the plan and waits for your yes before touching anything.</span></p></div>
+        </li>
+        <li id="locale" data-regola>
+            <p class="c-scusa"><span data-i18n="chi.scusa">The excuse:</span> <s data-i18n="chi.r3.scusa">“Everything in the cloud, we’ll see later.”</s></p>
+            <h3 style="--it: 9.52; --en: 9.68" data-i18n="chi.r3.regola">Your data stays at your place.</h3>
+            <div class="c-prova"><p data-i18n="chi.r3.testo">If something can run on your computer, it runs there. Sending it to someone else’s server takes a good reason.</p><p><a class="sotto" href="/en/projects/brat-animator/">Brat Animator</a>: <span data-i18n="chi.r3.prova">audio and video never leave the browser tab.</span></p></div>
+        </li>
+        <li id="noioso" data-regola>
+            <p class="c-scusa"><span data-i18n="chi.scusa">The excuse:</span> <s data-i18n="chi.r4.scusa">“A new framework every Monday.”</s></p>
+            <h3 style="--it: 7.99; --en: 7.82" data-i18n="chi.r4.regola">Few parts, chosen well.</h3>
+            <div class="c-prova"><p data-i18n="chi.r4.testo">The fewer the parts, the fewer the breakages. I use proven tools and decide early what a project won’t do.</p><p><a class="sotto" href="/en/projects/middleman/">middleManPS4</a>: <span data-i18n="chi.r4.prova">zero dependencies, just the standard library.</span></p></div>
+        </li>
+        <li id="incertezza" data-regola>
+            <p class="c-scusa"><span data-i18n="chi.scusa">The excuse:</span> <s data-i18n="chi.r5.scusa">“It all went fine, trust me.”</s></p>
+            <h3 style="--it: 5.97; --en: 7.96" data-i18n="chi.r5.regola">If I don’t know, it shows.</h3>
+            <div class="c-prova"><p data-i18n="chi.r5.testo">If something stopped halfway I show you, instead of pretending it went smoothly.</p><p><a class="sotto" href="/en/projects/synk/">Synk</a>: <span data-i18n="chi.r5.prova">“Queued” doesn’t mean “confirmed”, and the dashboard says so.</span></p></div>
+        </li>
+    </ol>
+</section>
+
+<!-- I quattro passi: smette di piovere e un sasso rimbalza via, sempre più piccolo -->
+<section data-acqua="0 -.95 .55 248 .1 sereno" aria-labelledby="t-passi">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/chi-giorno.webp); --velo: .12; --tinta: 6 18 18"></div>
+    <div class="c-testa-passi">
+        <h2 class="titolo titolo--medio" id="t-passi" data-titolo data-i18n="chi.passi">From the problem to the handover, in four skips.</h2>
+        <button class="tasto tasto--giallo solo-js" type="button" data-lancia data-i18n="chi.lancia">Skip the stone again</button>
+    </div>
+    <div class="c-sasso" data-sasso>
+        <svg aria-hidden="true"><path data-arco fill="none" stroke="#F3F0E8" stroke-opacity=".75" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"></path><g data-anelli fill="none" stroke="#F3F0E8" stroke-width="3"></g></svg>
+        <ol>
+            <li data-passo><i></i><h3 data-i18n="chi.p1">First I understand the problem</h3><p data-i18n="chi.p1.testo">What needs to change, and for whom. A clear problem saves weeks of useless work.</p></li>
+            <li data-passo><i></i><h3 data-i18n="chi.p2">I put in writing what it will do</h3><p data-i18n="chi.p2.testo">And what it won’t do, and what could go wrong. That way nobody gets surprises at the end.</p></li>
+            <li data-passo><i></i><h3 data-i18n="chi.p3">I build it in small steps</h3><p data-i18n="chi.p3.testo">And I test it at every step, automatic checks included. If I haven’t verified something, I say so.</p></li>
+            <li data-passo><i></i><h3 data-i18n="chi.p4">I hand it over ready to use</h3><p data-i18n="chi.p4.testo">With instructions in your language and a list of what’s still left to do.</p></li>
+        </ol>
+        <img class="c-ciottolo" data-ciottolo src="/assets/sito/oggetti/sasso.webp" width="420" height="243" alt="">
+    </div>
+    <div class="c-promesse">
+        <h2 class="piccolo" data-titolo data-i18n="chi.promesse">Three promises, small print but true.</h2>
+        <div data-promessa><h3 data-i18n="chi.m1">High standards.</h3><p data-i18n="chi.m1.testo">I deliver something when I’d use it myself. Without being fussy: I won’t send an email back over a comma.</p></div>
+        <div data-promessa><h3 data-i18n="chi.m2">Loyal.</h3><p data-i18n="chi.m2.testo">If something isn’t working I tell you right away, not the day before the deadline.</p></div>
+        <div data-promessa><h3 data-i18n="chi.m3">Approachable.</h3><p data-i18n="chi.m3.testo">You can ask me anything, even the question that seems silly. I’ve probably asked it myself.</p></div>
     </div>
 </section>
 
-<section class="sezione" aria-labelledby="attrezzi-titolo">
-    <header class="sezione-testa">
-        <p class="t-meta"><span data-i18n="about.toolsLabel">What I work with</span></p>
-        <h2 class="sezione-titolo" id="attrezzi-titolo" data-split data-i18n-html="about.toolsTitle">The tools <em>I actually use.</em></h2>
-    </header>
-    <ul class="gelatine" data-gelatine>
-        <li><span class="gelatina" tabindex="0" role="img" aria-label="HTML5: the bones of every page, this one included" data-i18n-aria="tech.html5" style="--bg:#E34F26;--fg:#fff;--rot:-7deg;--dy:2px"><span class="gelatina__corpo"><svg viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"></path></svg></span></span><span class="gelatina__nota" aria-hidden="true"><b>HTML5</b><span data-i18n="tech.html5n">the bones of every page, this one included</span></span></li>
-        <li><span class="gelatina" tabindex="0" role="img" aria-label="CSS: colours, grid and everything that moves here" data-i18n-aria="tech.css" style="--bg:#663399;--fg:#fff;--rot:4deg;--dy:-3px"><span class="gelatina__corpo"><svg viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 0v20.16A3.84 3.84 0 0 0 3.84 24h16.32A3.84 3.84 0 0 0 24 20.16V3.84A3.84 3.84 0 0 0 20.16 0Zm14.256 13.08c1.56 0 2.28 1.08 2.304 2.64h-1.608c.024-.288-.048-.6-.144-.84-.096-.192-.288-.264-.552-.264-.456 0-.696.264-.696.84-.024.576.288.888.768 1.08.72.288 1.608.744 1.92 1.296q.432.648.432 1.656c0 1.608-.912 2.592-2.496 2.592-1.656 0-2.4-1.032-2.424-2.688h1.68c0 .792.264 1.176.792 1.176.264 0 .456-.072.552-.24.192-.312.24-1.176-.048-1.512-.312-.408-.912-.6-1.32-.816q-.828-.396-1.224-.936c-.24-.36-.36-.888-.36-1.536 0-1.44.936-2.472 2.424-2.448m5.4 0c1.584 0 2.304 1.08 2.328 2.64h-1.608c0-.288-.048-.6-.168-.84-.096-.192-.264-.264-.528-.264-.48 0-.72.264-.72.84s.288.888.792 1.08c.696.288 1.608.744 1.92 1.296.264.432.408.984.408 1.656.024 1.608-.888 2.592-2.472 2.592-1.68 0-2.424-1.056-2.448-2.688h1.68c0 .744.264 1.176.792 1.176.264 0 .456-.072.552-.24.216-.312.264-1.176-.048-1.512-.288-.408-.888-.6-1.32-.816-.552-.264-.96-.576-1.2-.936s-.36-.888-.36-1.536c-.024-1.44.912-2.472 2.4-2.448m-11.031.018c.711-.006 1.419.198 1.839.63.432.432.672 1.128.648 1.992H9.336c.024-.456-.096-.792-.432-.96-.312-.144-.768-.048-.888.24-.12.264-.192.576-.168.864v3.504c0 .744.264 1.128.768 1.128a.65.65 0 0 0 .552-.264c.168-.24.192-.552.168-.84h1.776c.096 1.632-.984 2.712-2.568 2.688-1.536 0-2.496-.864-2.472-2.472v-4.032c0-.816.24-1.44.696-1.848.432-.408 1.146-.624 1.857-.63"></path></svg></span></span><span class="gelatina__nota" aria-hidden="true"><b>CSS</b><span data-i18n="tech.cssn">colours, grid and everything that moves here</span></span></li>
-        <li><span class="gelatina" tabindex="0" role="img" aria-label="JavaScript: this site, the 3D game, Brat Animator" data-i18n-aria="tech.javascript" style="--bg:#F7DF1E;--fg:#050505;--rot:-3deg;--dy:1px"><span class="gelatina__corpo"><svg viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"></path></svg></span></span><span class="gelatina__nota" aria-hidden="true"><b>JavaScript</b><span data-i18n="tech.javascriptn">this site, the 3D game, Brat Animator</span></span></li>
-        <li><span class="gelatina" tabindex="0" role="img" aria-label="TypeScript: the interfaces of piko and yag" data-i18n-aria="tech.typescript" style="--bg:#3178C6;--fg:#fff;--rot:6deg;--dy:-2px"><span class="gelatina__corpo"><svg viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"></path></svg></span></span><span class="gelatina__nota" aria-hidden="true"><b>TypeScript</b><span data-i18n="tech.typescriptn">the interfaces of piko and yag</span></span></li>
-        <li><span class="gelatina" tabindex="0" role="img" aria-label="React: the screens of piko and yag" data-i18n-aria="tech.react" style="--bg:#61DAFB;--fg:#050505;--rot:-5deg;--dy:3px"><span class="gelatina__corpo"><svg viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"></path></svg></span></span><span class="gelatina__nota" aria-hidden="true"><b>React</b><span data-i18n="tech.reactn">the screens of piko and yag</span></span></li>
-        <li><span class="gelatina" tabindex="0" role="img" aria-label="C# · .NET: applications and backend" data-i18n-aria="tech.csharp" style="--bg:#68217A;--fg:#fff;--rot:4deg;--dy:-2px"><span class="gelatina__corpo"><svg viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M24 8.77h-2.468v7.565h-1.425V8.77h-2.462V7.53H24zm-6.852 7.565h-4.821V7.53h4.63v1.24h-3.205v2.494h2.953v1.234h-2.953v2.604h3.396zm-6.708 0H8.882L4.78 9.863a2.896 2.896 0 0 1-.258-.51h-.036c.032.189.048.592.048 1.21v5.772H3.157V7.53h1.659l3.965 6.32c.167.261.275.442.323.54h.024c-.04-.233-.06-.629-.06-1.185V7.529h1.372zm-8.703-.693a.868.829 0 0 1-.869.829.868.829 0 0 1-.868-.83.868.829 0 0 1 .868-.828.868.829 0 0 1 .869.829Z"></path></svg></span></span><span class="gelatina__nota" aria-hidden="true"><b>C# · .NET</b><span data-i18n="tech.csharpn">applications and backend</span></span></li>
-        <li><span class="gelatina" tabindex="0" role="img" aria-label="Blazor: web interfaces written in C#" data-i18n-aria="tech.blazor" style="--bg:#512BD4;--fg:#fff;--rot:-6deg;--dy:2px"><span class="gelatina__corpo"><svg viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.8337 8.1013a13.9123 13.9123 0 0 1-13.6424 11.72 10.1053 10.1053 0 0 1-1.994-.121 6.111 6.111 0 0 1-5.0824-5.7607 5.9344 5.9344 0 0 1 11.867-.0838c.025.9835-.4011 1.8464-1.277 1.8713-.9356 0-1.3742-.6677-1.3742-1.5674v-2.5001a1.5313 1.5313 0 0 0-1.5196-1.5328H8.7152a3.6481 3.6481 0 1 0 2.6948 6.0794l.0733-.1093.0734.1213a2.5807 2.5807 0 0 0 2.2007 1.0479 2.9088 2.9088 0 0 0 2.6947-3.0406 7.912 7.912 0 0 0-.217-1.9324 7.4043 7.4043 0 0 0-14.6395 1.6033 7.4971 7.4971 0 0 0 7.307 7.4043s.549.05 1.1677.0357a15.8029 15.8029 0 0 0 8.4747-2.5283c.036-.025.0719.025.048.0614a12.4392 12.4392 0 0 1-9.6901 3.9625A8.7442 8.7442 0 0 1 .003 13.8603a9.049 9.049 0 0 1 3.6349-7.2471 8.8634 8.8634 0 0 1 5.229-1.7262h2.813a7.9145 7.9145 0 0 0 5.8386-2.5777.1093.1093 0 0 1 .0594-.034.1115.1115 0 0 1 .1195.0522.113.113 0 0 1 .0155.0672 7.9345 7.9345 0 0 1-1.2274 3.5493.1075.1075 0 0 0-.0132.0609.1098.1098 0 0 0 .0724.0945.109.109 0 0 0 .0619.0033 8.5054 8.5054 0 0 0 5.9134-4.876.1554.1554 0 0 1 .0546-.0527.1497.1497 0 0 1 .147 0 .1535.1535 0 0 1 .0546.0527 10.779 10.779 0 0 1 1.0575 6.8746zm-14.9383 3.527a2.188 2.188 0 1 0 2.1877 2.1878v-2.0425a.1577.1577 0 0 0-.1497-.1497Z"></path></svg></span></span><span class="gelatina__nota" aria-hidden="true"><b>Blazor</b><span data-i18n="tech.blazorn">web interfaces written in C#</span></span></li>
-        <li><span class="gelatina" tabindex="0" role="img" aria-label="Python: piko&#x27;s engine and my scripts" data-i18n-aria="tech.python" style="--bg:#3776AB;--fg:#fff;--rot:2deg;--dy:-1px"><span class="gelatina__corpo"><svg viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"></path></svg></span></span><span class="gelatina__nota" aria-hidden="true"><b>Python</b><span data-i18n="tech.pythonn">piko's engine and my scripts</span></span></li>
-        <li><span class="gelatina" tabindex="0" role="img" aria-label="FastAPI: piko&#x27;s local API" data-i18n-aria="tech.fastapi" style="--bg:#009688;--fg:#fff;--rot:-8deg;--dy:2px"><span class="gelatina__corpo"><svg viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .0387C5.3729.0384.0003 5.3931 0 11.9988c-.001 6.6066 5.372 11.9628 12 11.9625 6.628.0003 12.001-5.3559 12-11.9625-.0003-6.6057-5.3729-11.9604-12-11.96m-.829 5.4153h7.55l-7.5805 5.3284h5.1828L5.279 18.5436q2.9466-6.5444 5.892-13.0896"></path></svg></span></span><span class="gelatina__nota" aria-hidden="true"><b>FastAPI</b><span data-i18n="tech.fastapin">piko's local API</span></span></li>
-        <li><span class="gelatina" tabindex="0" role="img" aria-label="Node.js: the core of synk" data-i18n-aria="tech.nodedotjs" style="--bg:#5FA04E;--fg:#fff;--rot:5deg;--dy:0px"><span class="gelatina__corpo"><svg viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11.998,24c-0.321,0-0.641-0.084-0.922-0.247l-2.936-1.737c-0.438-0.245-0.224-0.332-0.08-0.383 c0.585-0.203,0.703-0.25,1.328-0.604c0.065-0.037,0.151-0.023,0.218,0.017l2.256,1.339c0.082,0.045,0.197,0.045,0.272,0l8.795-5.076 c0.082-0.047,0.134-0.141,0.134-0.238V6.921c0-0.099-0.053-0.192-0.137-0.242l-8.791-5.072c-0.081-0.047-0.189-0.047-0.271,0 L3.075,6.68C2.99,6.729,2.936,6.825,2.936,6.921v10.15c0,0.097,0.054,0.189,0.139,0.235l2.409,1.392 c1.307,0.654,2.108-0.116,2.108-0.89V7.787c0-0.142,0.114-0.253,0.256-0.253h1.115c0.139,0,0.255,0.112,0.255,0.253v10.021 c0,1.745-0.95,2.745-2.604,2.745c-0.508,0-0.909,0-2.026-0.551L2.28,18.675c-0.57-0.329-0.922-0.945-0.922-1.604V6.921 c0-0.659,0.353-1.275,0.922-1.603l8.795-5.082c0.557-0.315,1.296-0.315,1.848,0l8.794,5.082c0.57,0.329,0.924,0.944,0.924,1.603 v10.15c0,0.659-0.354,1.273-0.924,1.604l-8.794,5.078C12.643,23.916,12.324,24,11.998,24z M19.099,13.993 c0-1.9-1.284-2.406-3.987-2.763c-2.731-0.361-3.009-0.548-3.009-1.187c0-0.528,0.235-1.233,2.258-1.233 c1.807,0,2.473,0.389,2.747,1.607c0.024,0.115,0.129,0.199,0.247,0.199h1.141c0.071,0,0.138-0.031,0.186-0.081 c0.048-0.054,0.074-0.123,0.067-0.196c-0.177-2.098-1.571-3.076-4.388-3.076c-2.508,0-4.004,1.058-4.004,2.833 c0,1.925,1.488,2.457,3.895,2.695c2.88,0.282,3.103,0.703,3.103,1.269c0,0.983-0.789,1.402-2.642,1.402 c-2.327,0-2.839-0.584-3.011-1.742c-0.02-0.124-0.126-0.215-0.253-0.215h-1.137c-0.141,0-0.254,0.112-0.254,0.253 c0,1.482,0.806,3.248,4.655,3.248C17.501,17.007,19.099,15.91,19.099,13.993z"></path></svg></span></span><span class="gelatina__nota" aria-hidden="true"><b>Node.js</b><span data-i18n="tech.nodedotjsn">the core of synk</span></span></li>
-        <li><span class="gelatina" tabindex="0" role="img" aria-label="PHP: Spinotto Felice and synk&#x27;s dashboard" data-i18n-aria="tech.php" style="--bg:#777BB4;--fg:#fff;--rot:-2deg;--dy:-3px"><span class="gelatina__corpo"><svg viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.01 10.207h-.944l-.515 2.648h.838c.556 0 .97-.105 1.242-.314.272-.21.455-.559.55-1.049.092-.47.05-.802-.124-.995-.175-.193-.523-.29-1.047-.29zM12 5.688C5.373 5.688 0 8.514 0 12s5.373 6.313 12 6.313S24 15.486 24 12c0-3.486-5.373-6.312-12-6.312zm-3.26 7.451c-.261.25-.575.438-.917.551-.336.108-.765.164-1.285.164H5.357l-.327 1.681H3.652l1.23-6.326h2.65c.797 0 1.378.209 1.744.628.366.418.476 1.002.33 1.752a2.836 2.836 0 0 1-.305.847c-.143.255-.33.49-.561.703zm4.024.715l.543-2.799c.063-.318.039-.536-.068-.651-.107-.116-.336-.174-.687-.174H11.46l-.704 3.625H9.388l1.23-6.327h1.367l-.327 1.682h1.218c.767 0 1.295.134 1.586.401s.378.7.263 1.299l-.572 2.944h-1.389zm7.597-2.265a2.782 2.782 0 0 1-.305.847c-.143.255-.33.49-.561.703a2.44 2.44 0 0 1-.917.551c-.336.108-.765.164-1.286.164h-1.18l-.327 1.682h-1.378l1.23-6.326h2.649c.797 0 1.378.209 1.744.628.366.417.477 1.001.331 1.751zM17.766 10.207h-.943l-.516 2.648h.838c.557 0 .971-.105 1.242-.314.272-.21.455-.559.551-1.049.092-.47.049-.802-.125-.995s-.524-.29-1.047-.29z"></path></svg></span></span><span class="gelatina__nota" aria-hidden="true"><b>PHP</b><span data-i18n="tech.phpn">Spinotto Felice and synk's dashboard</span></span></li>
-        <li><span class="gelatina" tabindex="0" role="img" aria-label="C: yag and the middleManPS4 payloads" data-i18n-aria="tech.c" style="--bg:#A8B9CC;--fg:#050505;--rot:7deg;--dy:1px"><span class="gelatina__corpo"><svg viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.5921 9.1962s-.354-3.298-3.627-3.39c-3.2741-.09-4.9552 2.474-4.9552 6.14 0 3.6651 1.858 6.5972 5.0451 6.5972 3.184 0 3.5381-3.665 3.5381-3.665l6.1041.365s.36 3.31-2.196 5.836c-2.552 2.5241-5.6901 2.9371-7.8762 2.9201-2.19-.017-5.2261.034-8.1602-2.97-2.938-3.0101-3.436-5.9302-3.436-8.8002 0-2.8701.556-6.6702 4.047-9.5502C7.444.72 9.849 0 12.254 0c10.0422 0 10.7172 9.2602 10.7172 9.2602z"></path></svg></span></span><span class="gelatina__nota" aria-hidden="true"><b>C</b><span data-i18n="tech.cn">yag and the middleManPS4 payloads</span></span></li>
-        <li><span class="gelatina" tabindex="0" role="img" aria-label="CMake: builds yag, the gateway in C" data-i18n-aria="tech.cmake" style="--bg:#064F8C;--fg:#fff;--rot:3deg;--dy:-2px"><span class="gelatina__corpo"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M11.769.066L.067 23.206l12.76-10.843zM23.207 23.934L7.471 17.587 0 23.934zM24 23.736L12.298.463l1.719 19.24zM12.893 12.959l-5.025 4.298 5.62 2.248z"></path></svg></span></span><span class="gelatina__nota" aria-hidden="true"><b>CMake</b><span data-i18n="tech.cmaken">builds yag, the gateway in C</span></span></li>
-        <li><span class="gelatina" tabindex="0" role="img" aria-label="PostgreSQL: synk&#x27;s data, at the salon and nowhere else" data-i18n-aria="tech.postgresql" style="--bg:#4169E1;--fg:#fff;--rot:-4deg;--dy:-2px"><span class="gelatina__corpo"><svg viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"></path></svg></span></span><span class="gelatina__nota" aria-hidden="true"><b>PostgreSQL</b><span data-i18n="tech.postgresqln">synk's data, at the salon and nowhere else</span></span></li>
-        <li><span class="gelatina" tabindex="0" role="img" aria-label="MySQL: the Spinotto Felice shop" data-i18n-aria="tech.mysql" style="--bg:#4479A1;--fg:#fff;--rot:3deg;--dy:3px"><span class="gelatina__corpo"><svg viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.405 5.501c-.115 0-.193.014-.274.033v.013h.014c.054.104.146.18.214.273.054.107.1.214.154.32l.014-.015c.094-.066.14-.172.14-.333-.04-.047-.046-.094-.08-.14-.04-.067-.126-.1-.18-.153zM5.77 18.695h-.927a50.854 50.854 0 00-.27-4.41h-.008l-1.41 4.41H2.45l-1.4-4.41h-.01a72.892 72.892 0 00-.195 4.41H0c.055-1.966.192-3.81.41-5.53h1.15l1.335 4.064h.008l1.347-4.064h1.095c.242 2.015.384 3.86.428 5.53zm4.017-4.08c-.378 2.045-.876 3.533-1.492 4.46-.482.716-1.01 1.073-1.583 1.073-.153 0-.34-.046-.566-.138v-.494c.11.017.24.026.386.026.268 0 .483-.075.647-.222.197-.18.295-.382.295-.605 0-.155-.077-.47-.23-.944L6.23 14.615h.91l.727 2.36c.164.536.233.91.205 1.123.4-1.064.678-2.227.835-3.483zm12.325 4.08h-2.63v-5.53h.885v4.85h1.745zm-3.32.135l-1.016-.5c.09-.076.177-.158.255-.25.433-.506.648-1.258.648-2.253 0-1.83-.718-2.746-2.155-2.746-.704 0-1.254.232-1.65.697-.43.508-.646 1.256-.646 2.245 0 .972.19 1.686.574 2.14.35.41.877.615 1.583.615.264 0 .506-.033.725-.098l1.325.772.36-.622zM15.5 17.588c-.225-.36-.337-.94-.337-1.736 0-1.393.424-2.09 1.27-2.09.443 0 .77.167.977.5.224.362.336.936.336 1.723 0 1.404-.424 2.108-1.27 2.108-.445 0-.77-.167-.978-.5zm-1.658-.425c0 .47-.172.856-.516 1.156-.344.3-.803.45-1.384.45-.543 0-1.064-.172-1.573-.515l.237-.476c.438.22.833.328 1.19.328.332 0 .593-.073.783-.22a.754.754 0 00.3-.615c0-.33-.23-.61-.648-.845-.388-.213-1.163-.657-1.163-.657-.422-.307-.632-.636-.632-1.177 0-.45.157-.81.47-1.085.315-.278.72-.415 1.22-.415.512 0 .98.136 1.4.41l-.213.476a2.726 2.726 0 00-1.064-.23c-.283 0-.502.068-.654.206a.685.685 0 00-.248.524c0 .328.234.61.666.85.393.215 1.187.67 1.187.67.433.305.648.63.648 1.168zm9.382-5.852c-.535-.014-.95.04-1.297.188-.1.04-.26.04-.274.167.055.053.063.14.11.214.08.134.218.313.346.407.14.11.28.216.427.31.26.16.555.255.81.416.145.094.293.213.44.313.073.05.12.14.214.172v-.02c-.046-.06-.06-.147-.105-.214-.067-.067-.134-.127-.2-.193a3.223 3.223 0 00-.695-.675c-.214-.146-.682-.35-.77-.595l-.013-.014c.146-.013.32-.066.46-.106.227-.06.435-.047.67-.106.106-.027.213-.06.32-.094v-.06c-.12-.12-.21-.283-.334-.395a8.867 8.867 0 00-1.104-.823c-.21-.134-.476-.22-.697-.334-.08-.04-.214-.06-.26-.127-.12-.146-.19-.34-.275-.514a17.69 17.69 0 01-.547-1.163c-.12-.262-.193-.523-.34-.763-.69-1.137-1.437-1.826-2.586-2.5-.247-.14-.543-.2-.856-.274-.167-.008-.334-.02-.5-.027-.11-.047-.216-.174-.31-.235-.38-.24-1.364-.76-1.644-.072-.18.434.267.862.422 1.082.115.153.26.328.34.5.047.116.06.235.107.356.106.294.207.622.347.897.073.14.153.287.247.413.054.073.146.107.167.227-.094.136-.1.334-.154.5-.24.757-.146 1.693.194 2.25.107.166.362.534.703.393.3-.12.234-.5.32-.835.02-.08.007-.133.048-.187v.015c.094.188.188.367.274.555.206.328.566.668.867.895.16.12.287.328.487.402v-.02h-.015c-.043-.058-.1-.086-.154-.133a3.445 3.445 0 01-.35-.4 8.76 8.76 0 01-.747-1.218c-.11-.21-.202-.436-.29-.643-.04-.08-.04-.2-.107-.24-.1.146-.247.273-.32.453-.127.288-.14.642-.188 1.01-.027.007-.014 0-.027.014-.214-.052-.287-.274-.367-.46-.2-.475-.233-1.238-.06-1.785.047-.14.247-.582.167-.716-.042-.127-.174-.2-.247-.303a2.478 2.478 0 01-.24-.427c-.16-.374-.24-.788-.414-1.162-.08-.173-.22-.354-.334-.513-.127-.18-.267-.307-.368-.52-.033-.073-.08-.194-.027-.274.014-.054.042-.075.094-.09.088-.072.335.022.422.062.247.1.455.194.662.334.094.066.195.193.315.226h.14c.214.047.455.014.655.073.355.114.675.28.962.46a5.953 5.953 0 012.085 2.286c.08.154.115.295.188.455.14.33.313.663.455.982.14.315.275.636.476.897.1.14.502.213.682.286.133.06.34.115.46.188.23.14.454.3.67.454.11.076.443.243.463.378z"></path></svg></span></span><span class="gelatina__nota" aria-hidden="true"><b>MySQL</b><span data-i18n="tech.mysqln">the Spinotto Felice shop</span></span></li>
-        <li><span class="gelatina" tabindex="0" role="img" aria-label="SQLite: piko&#x27;s memory" data-i18n-aria="tech.sqlite" style="--bg:#003B57;--fg:#fff;--rot:-6deg;--dy:-1px"><span class="gelatina__corpo"><svg viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.678.521c-1.032-.92-2.28-.55-3.513.544a8.71 8.71 0 0 0-.547.535c-2.109 2.237-4.066 6.38-4.674 9.544.237.48.422 1.093.544 1.561a13.044 13.044 0 0 1 .164.703s-.019-.071-.096-.296l-.05-.146a1.689 1.689 0 0 0-.033-.08c-.138-.32-.518-.995-.686-1.289-.143.423-.27.818-.376 1.176.484.884.778 2.4.778 2.4s-.025-.099-.147-.442c-.107-.303-.644-1.244-.772-1.464-.217.804-.304 1.346-.226 1.478.152.256.296.698.422 1.186.286 1.1.485 2.44.485 2.44l.017.224a22.41 22.41 0 0 0 .056 2.748c.095 1.146.273 2.13.5 2.657l.155-.084c-.334-1.038-.47-2.399-.41-3.967.09-2.398.642-5.29 1.661-8.304 1.723-4.55 4.113-8.201 6.3-9.945-1.993 1.8-4.692 7.63-5.5 9.788-.904 2.416-1.545 4.684-1.931 6.857.666-2.037 2.821-2.912 2.821-2.912s1.057-1.304 2.292-3.166c-.74.169-1.955.458-2.362.629-.6.251-.762.337-.762.337s1.945-1.184 3.613-1.72C21.695 7.9 24.195 2.767 21.678.521m-18.573.543A1.842 1.842 0 0 0 1.27 2.9v16.608a1.84 1.84 0 0 0 1.835 1.834h9.418a22.953 22.953 0 0 1-.052-2.707c-.006-.062-.011-.141-.016-.2a27.01 27.01 0 0 0-.473-2.378c-.121-.47-.275-.898-.369-1.057-.116-.197-.098-.31-.097-.432 0-.12.015-.245.037-.386a9.98 9.98 0 0 1 .234-1.045l.217-.028c-.017-.035-.014-.065-.031-.097l-.041-.381a32.8 32.8 0 0 1 .382-1.194l.2-.019c-.008-.016-.01-.038-.018-.053l-.043-.316c.63-3.28 2.587-7.443 4.8-9.791.066-.069.133-.128.198-.194Z"></path></svg></span></span><span class="gelatina__nota" aria-hidden="true"><b>SQLite</b><span data-i18n="tech.sqliten">piko's memory</span></span></li>
-        <li><span class="gelatina" tabindex="0" role="img" aria-label="Docker: how synk gets installed" data-i18n-aria="tech.docker" style="--bg:#2496ED;--fg:#fff;--rot:1deg;--dy:2px"><span class="gelatina__corpo"><svg viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"></path></svg></span></span><span class="gelatina__nota" aria-hidden="true"><b>Docker</b><span data-i18n="tech.dockern">how synk gets installed</span></span></li>
-        <li><span class="gelatina" tabindex="0" role="img" aria-label="Tauri: piko&#x27;s desktop app" data-i18n-aria="tech.tauri" style="--bg:#24C8D8;--fg:#050505;--rot:-3deg;--dy:-3px"><span class="gelatina__corpo"><svg viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.912 0a8.72 8.72 0 0 0-8.308 6.139c1.05-.515 2.18-.845 3.342-.976 2.415-3.363 7.4-3.412 9.88-.097 2.48 3.315 1.025 8.084-2.883 9.45a6.131 6.131 0 0 1-.3 2.762 8.72 8.72 0 0 0 3.01-1.225A8.72 8.72 0 0 0 13.913 0zm.082 6.451a2.284 2.284 0 1 0-.15 4.566 2.284 2.284 0 0 0 .15-4.566zm-5.629.27a8.72 8.72 0 0 0-3.031 1.235 8.72 8.72 0 1 0 13.06 9.9131 10.173 10.174 0 0 1-3.343.965 6.125 6.125 0 1 1-7.028-9.343 6.114 6.115 0 0 1 .342-2.772zm1.713 6.27a2.284 2.284 0 0 0-2.284 2.283 2.284 2.284 0 0 0 2.284 2.284 2.284 2.284 0 0 0 2.284-2.284 2.284 2.284 0 0 0-2.284-2.284z"></path></svg></span></span><span class="gelatina__nota" aria-hidden="true"><b>Tauri</b><span data-i18n="tech.taurin">piko's desktop app</span></span></li>
-        <li><span class="gelatina" tabindex="0" role="img" aria-label="Ollama: runs piko’s models on your own PC" data-i18n-aria="tech.ollama" style="--bg:#f2f2f2;--fg:#050505;--rot:-4deg;--dy:2px"><span class="gelatina__corpo"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M16.361 10.26a.894.894 0 0 0-.558.47l-.072.148.001.207c0 .193.004.217.059.353.076.193.152.312.291.448.24.238.51.3.872.205a.86.86 0 0 0 .517-.436.752.752 0 0 0 .08-.498c-.064-.453-.33-.782-.724-.897a1.06 1.06 0 0 0-.466 0zm-9.203.005c-.305.096-.533.32-.65.639a1.187 1.187 0 0 0-.06.52c.057.309.31.59.598.667.362.095.632.033.872-.205.14-.136.215-.255.291-.448.055-.136.059-.16.059-.353l.001-.207-.072-.148a.894.894 0 0 0-.565-.472 1.02 1.02 0 0 0-.474.007Zm4.184 2c-.131.071-.223.25-.195.383.031.143.157.288.353.407.105.063.112.072.117.136.004.038-.01.146-.029.243-.02.094-.036.194-.036.222.002.074.07.195.143.253.064.052.076.054.255.059.164.005.198.001.264-.03.169-.082.212-.234.15-.525-.052-.243-.042-.28.087-.355.137-.08.281-.219.324-.314a.365.365 0 0 0-.175-.48.394.394 0 0 0-.181-.033c-.126 0-.207.03-.355.124l-.085.053-.053-.032c-.219-.13-.259-.145-.391-.143a.396.396 0 0 0-.193.032zm.39-2.195c-.373.036-.475.05-.654.086-.291.06-.68.195-.951.328-.94.46-1.589 1.226-1.787 2.114-.04.176-.045.234-.045.53 0 .294.005.357.043.524.264 1.16 1.332 2.017 2.714 2.173.3.033 1.596.033 1.896 0 1.11-.125 2.064-.727 2.493-1.571.114-.226.169-.372.22-.602.039-.167.044-.23.044-.523 0-.297-.005-.355-.045-.531-.288-1.29-1.539-2.304-3.072-2.497a6.873 6.873 0 0 0-.855-.031zm.645.937a3.283 3.283 0 0 1 1.44.514c.223.148.537.458.671.662.166.251.26.508.303.82.02.143.01.251-.043.482-.08.345-.332.705-.672.957a3.115 3.115 0 0 1-.689.348c-.382.122-.632.144-1.525.138-.582-.006-.686-.01-.853-.042-.57-.107-1.022-.334-1.35-.68-.264-.28-.385-.535-.45-.946-.03-.192.025-.509.137-.776.136-.326.488-.73.836-.963.403-.269.934-.46 1.422-.512.187-.02.586-.02.773-.002zm-5.503-11a1.653 1.653 0 0 0-.683.298C5.617.74 5.173 1.666 4.985 2.819c-.07.436-.119 1.04-.119 1.503 0 .544.064 1.24.155 1.721.02.107.031.202.023.208a8.12 8.12 0 0 1-.187.152 5.324 5.324 0 0 0-.949 1.02 5.49 5.49 0 0 0-.94 2.339 6.625 6.625 0 0 0-.023 1.357c.091.78.325 1.438.727 2.04l.13.195-.037.064c-.269.452-.498 1.105-.605 1.732-.084.496-.095.629-.095 1.294 0 .67.009.803.088 1.266.095.555.288 1.143.503 1.534.071.128.243.393.264.407.007.003-.014.067-.046.141a7.405 7.405 0 0 0-.548 1.873c-.062.417-.071.552-.071.991 0 .56.031.832.148 1.279L3.42 24h1.478l-.05-.091c-.297-.552-.325-1.575-.068-2.597.117-.472.25-.819.498-1.296l.148-.29v-.177c0-.165-.003-.184-.057-.293a.915.915 0 0 0-.194-.25 1.74 1.74 0 0 1-.385-.543c-.424-.92-.506-2.286-.208-3.451.124-.486.329-.918.544-1.154a.787.787 0 0 0 .223-.531c0-.195-.07-.355-.224-.522a3.136 3.136 0 0 1-.817-1.729c-.14-.96.114-2.005.69-2.834.563-.814 1.353-1.336 2.237-1.475.199-.033.57-.028.776.01.226.04.367.028.512-.041.179-.085.268-.19.374-.431.093-.215.165-.333.36-.576.234-.29.46-.489.822-.729.413-.27.884-.467 1.352-.561.17-.035.25-.04.569-.04.319 0 .398.005.569.04a4.07 4.07 0 0 1 1.914.997c.117.109.398.457.488.602.034.057.095.177.132.267.105.241.195.346.374.43.14.068.286.082.503.045.343-.058.607-.053.943.016 1.144.23 2.14 1.173 2.581 2.437.385 1.108.276 2.267-.296 3.153-.097.15-.193.27-.333.419-.301.322-.301.722-.001 1.053.493.539.801 1.866.708 3.036-.062.772-.26 1.463-.533 1.854a2.096 2.096 0 0 1-.224.258.916.916 0 0 0-.194.25c-.054.109-.057.128-.057.293v.178l.148.29c.248.476.38.823.498 1.295.253 1.008.231 2.01-.059 2.581a.845.845 0 0 0-.044.098c0 .006.329.009.732.009h.73l.02-.074.036-.134c.019-.076.057-.3.088-.516.029-.217.029-1.016 0-1.258-.11-.875-.295-1.57-.597-2.226-.032-.074-.053-.138-.046-.141.008-.005.057-.074.108-.152.376-.569.607-1.284.724-2.228.031-.26.031-1.378 0-1.628-.083-.645-.182-1.082-.348-1.525a6.083 6.083 0 0 0-.329-.7l-.038-.064.131-.194c.402-.604.636-1.262.727-2.04a6.625 6.625 0 0 0-.024-1.358 5.512 5.512 0 0 0-.939-2.339 5.325 5.325 0 0 0-.95-1.02 8.097 8.097 0 0 1-.186-.152.692.692 0 0 1 .023-.208c.208-1.087.201-2.443-.017-3.503-.19-.924-.535-1.658-.98-2.082-.354-.338-.716-.482-1.15-.455-.996.059-1.8 1.205-2.116 3.01a6.805 6.805 0 0 0-.097.726c0 .036-.007.066-.015.066a.96.96 0 0 1-.149-.078A4.857 4.857 0 0 0 12 3.03c-.832 0-1.687.243-2.456.698a.958.958 0 0 1-.148.078c-.008 0-.015-.03-.015-.066a6.71 6.71 0 0 0-.097-.725C8.997 1.392 8.337.319 7.46.048a2.096 2.096 0 0 0-.585-.041Zm.293 1.402c.248.197.523.759.682 1.388.03.113.06.244.069.292.007.047.026.152.041.233.067.365.098.76.102 1.24l.002.475-.12.175-.118.178h-.278c-.324 0-.646.041-.954.124l-.238.06c-.033.007-.038-.003-.057-.144a8.438 8.438 0 0 1 .016-2.323c.124-.788.413-1.501.696-1.711.067-.05.079-.049.157.013zm9.825-.012c.17.126.358.46.498.888.28.854.36 2.028.212 3.145-.019.14-.024.151-.057.144l-.238-.06a3.693 3.693 0 0 0-.954-.124h-.278l-.119-.178-.119-.175.002-.474c.004-.669.066-1.19.214-1.772.157-.623.434-1.185.68-1.382.078-.062.09-.063.159-.012z"></path></svg></span></span><span class="gelatina__nota" aria-hidden="true"><b>Ollama</b><span data-i18n="tech.ollaman">runs piko’s models on your own PC</span></span></li>
-        <li><span class="gelatina" tabindex="0" role="img" aria-label="three.js: the pistol and the 3D game" data-i18n-aria="tech.threedotjs" style="--bg:#E8E6E1;--fg:#050505;--rot:8deg;--dy:0px"><span class="gelatina__corpo"><svg viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M.38 0a.268.268 0 0 0-.256.332l2.894 11.716a.268.268 0 0 0 .01.04l2.89 11.708a.268.268 0 0 0 .447.128L23.802 7.15a.268.268 0 0 0-.112-.45l-5.784-1.667a.268.268 0 0 0-.123-.035L6.38 1.715a.268.268 0 0 0-.144-.04L.456.01A.268.268 0 0 0 .38 0zm.374.654L5.71 2.08 1.99 5.664zM6.61 2.34l4.864 1.4-3.65 3.515zm-.522.12l1.217 4.926-4.877-1.4zm6.28 1.538l4.878 1.404-3.662 3.53zm-.52.13l1.208 4.9-4.853-1.392zm6.3 1.534l4.947 1.424-3.715 3.574zm-.524.12l1.215 4.926-4.876-1.398zm-15.432.696l4.964 1.424-3.726 3.586zM8.047 8.15l4.877 1.4-3.66 3.527zm-.518.137l1.236 5.017-4.963-1.432zm6.274 1.535l4.965 1.425-3.73 3.586zm-.52.127l1.235 5.012-4.958-1.43zm-9.63 2.438l4.873 1.406-3.656 3.523zm5.854 1.687l4.863 1.403-3.648 3.51zm-.54.04l1.214 4.927-4.875-1.4zm-3.896 4.02l5.037 1.442-3.782 3.638z"></path></svg></span></span><span class="gelatina__nota" aria-hidden="true"><b>three.js</b><span data-i18n="tech.threedotjsn">the pistol and the 3D game</span></span></li>
-        <li><span class="gelatina" tabindex="0" role="img" aria-label="Git: every change, the worst ones included" data-i18n-aria="tech.git" style="--bg:#F03C2E;--fg:#fff;--rot:-5deg;--dy:1px"><span class="gelatina__corpo"><svg viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z"></path></svg></span></span><span class="gelatina__nota" aria-hidden="true"><b>Git</b><span data-i18n="tech.gitn">every change, the worst ones included</span></span></li>
-        <li><span class="gelatina" tabindex="0" role="img" aria-label="GitHub Actions: tests on every push, social counts every hour" data-i18n-aria="tech.githubactions" style="--bg:#2088FF;--fg:#fff;--rot:4deg;--dy:-2px"><span class="gelatina__corpo"><svg viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z"></path></svg></span></span><span class="gelatina__nota" aria-hidden="true"><b>GitHub Actions</b><span data-i18n="tech.githubactionsn">tests on every push, social counts every hour</span></span></li>
+<!-- Strumenti: i loghi veri galleggiano nel pomeriggio; scegliendo un progetto si radunano quelli che usa -->
+<section class="c-strumenti" data-acqua="1 .02 .32 628 .04 sereno" aria-labelledby="t-strumenti">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/chi-oro.webp); --velo: .05; --tinta: 6 18 18"></div>
+    <h2 class="titolo titolo--medio" id="t-strumenti" data-titolo data-i18n="chi.strumenti">The tools I actually use.</h2>
+    <p class="c-voce solo-js" role="status" data-voce data-i18n="chi.voce">Pick a logo and I’ll tell you what I use it for.</p>
+    <div class="c-scelte solo-js" role="group" aria-label="Show the tools of one project" data-i18n-aria="chi.scelte">
+        <button type="button" aria-pressed="true" data-progetto="" data-i18n="chi.tutti">All</button>
+        <button type="button" aria-pressed="false" data-progetto="nodejs php postgresql docker">Synk</button>
+        <button type="button" aria-pressed="false" data-progetto="python fastapi react typescript tauri sqlite ollama">Piko</button>
+        <button type="button" aria-pressed="false" data-progetto="c cmake react typescript">YAG</button>
+        <button type="button" aria-pressed="false" data-progetto="javascript">Brat Animator</button>
+        <button type="button" aria-pressed="false" data-progetto="c python">middleManPS4</button>
+        <button type="button" aria-pressed="false" data-progetto="php mysql">Beautify</button>
+        <button type="button" aria-pressed="false" data-progetto="html5 css javascript threejs git githubactions" data-i18n="chi.questo">This site</button>
+    </div>
+    <ul class="c-zattera" data-loghi>
+        <li data-attrezzo="html5" data-quanti="2"><button type="button"><img src="/assets/sito/loghi/html5.webp" width="345" height="400" alt="" loading="lazy" decoding="async" draggable="false"><b>HTML5</b> <span data-i18n="chi.a.html5">the bones of every page, this one included</span></button></li>
+        <li data-attrezzo="css" data-quanti="2"><button type="button"><img src="/assets/sito/loghi/css.webp" width="391" height="400" alt="" loading="lazy" decoding="async" draggable="false"><b>CSS</b> <span data-i18n="chi.a.css">colours, grid and everything that moves here</span></button></li>
+        <li data-attrezzo="javascript" data-quanti="3"><button type="button"><img src="/assets/sito/loghi/javascript.webp" width="390" height="400" alt="" loading="lazy" decoding="async" draggable="false"><b>JavaScript</b> <span data-i18n="chi.a.javascript">this site, the 3D game, Brat Animator</span></button></li>
+        <li data-attrezzo="typescript" data-quanti="2"><button type="button"><img src="/assets/sito/loghi/typescript.webp" width="391" height="400" alt="" loading="lazy" decoding="async" draggable="false"><b>TypeScript</b> <span data-i18n="chi.a.typescript">the interfaces of Piko and YAG</span></button></li>
+        <li data-attrezzo="react" data-quanti="2"><button type="button"><img src="/assets/sito/loghi/react.webp" width="400" height="367" alt="" loading="lazy" decoding="async" draggable="false"><b>React</b> <span data-i18n="chi.a.react">the screens of Piko and YAG</span></button></li>
+        <li data-attrezzo="csharp" data-quanti="1"><button type="button"><img src="/assets/sito/loghi/csharp.webp" width="341" height="400" alt="" loading="lazy" decoding="async" draggable="false"><b>C# · .NET</b> <span data-i18n="chi.a.csharp">applications and backend</span></button></li>
+        <li data-attrezzo="blazor" data-quanti="1"><button type="button"><img src="/assets/sito/loghi/blazor.webp" width="400" height="372" alt="" loading="lazy" decoding="async" draggable="false"><b>Blazor</b> <span data-i18n="chi.a.blazor">web interfaces written in C#</span></button></li>
+        <li data-attrezzo="python" data-quanti="2"><button type="button"><img src="/assets/sito/loghi/python.webp" width="384" height="400" alt="" loading="lazy" decoding="async" draggable="false"><b>Python</b> <span data-i18n="chi.a.python">Piko’s engine and my scripts</span></button></li>
+        <li data-attrezzo="fastapi" data-quanti="1"><button type="button"><img src="/assets/sito/loghi/fastapi.webp" width="391" height="400" alt="" loading="lazy" decoding="async" draggable="false"><b>FastAPI</b> <span data-i18n="chi.a.fastapi">Piko’s local API</span></button></li>
+        <li data-attrezzo="nodejs" data-quanti="1"><button type="button"><img src="/assets/sito/loghi/nodejs.webp" width="341" height="400" alt="" loading="lazy" decoding="async" draggable="false"><b>Node.js</b> <span data-i18n="chi.a.nodejs">the core of Synk</span></button></li>
+        <li data-attrezzo="php" data-quanti="2"><button type="button"><img src="/assets/sito/loghi/php.webp" width="400" height="220" alt="" loading="lazy" decoding="async" draggable="false"><b>PHP</b> <span data-i18n="chi.a.php">Beautify, and Synk’s dashboard</span></button></li>
+        <li data-attrezzo="c" data-quanti="2"><button type="button"><img src="/assets/sito/loghi/c.webp" width="373" height="400" alt="" loading="lazy" decoding="async" draggable="false"><b>C</b> <span data-i18n="chi.a.c">YAG and the middleManPS4 payloads</span></button></li>
+        <li data-attrezzo="cmake" data-quanti="1"><button type="button"><img src="/assets/sito/loghi/cmake.webp" width="393" height="400" alt="" loading="lazy" decoding="async" draggable="false"><b>CMake</b> <span data-i18n="chi.a.cmake">builds YAG, the gateway in C</span></button></li>
+        <li data-attrezzo="postgresql" data-quanti="1"><button type="button"><img src="/assets/sito/loghi/postgresql.webp" width="378" height="400" alt="" loading="lazy" decoding="async" draggable="false"><b>PostgreSQL</b> <span data-i18n="chi.a.postgresql">Synk’s data, at the salon and nowhere else</span></button></li>
+        <li data-attrezzo="mysql" data-quanti="1"><button type="button"><img src="/assets/sito/loghi/mysql.webp" width="398" height="400" alt="" loading="lazy" decoding="async" draggable="false"><b>MySQL</b> <span data-i18n="chi.a.mysql">Beautify’s database</span></button></li>
+        <li data-attrezzo="sqlite" data-quanti="1"><button type="button"><img src="/assets/sito/loghi/sqlite.webp" width="349" height="400" alt="" loading="lazy" decoding="async" draggable="false"><b>SQLite</b> <span data-i18n="chi.a.sqlite">Piko’s memory</span></button></li>
+        <li data-attrezzo="docker" data-quanti="1"><button type="button"><img src="/assets/sito/loghi/docker.webp" width="400" height="244" alt="" loading="lazy" decoding="async" draggable="false"><b>Docker</b> <span data-i18n="chi.a.docker">how Synk gets installed</span></button></li>
+        <li data-attrezzo="tauri" data-quanti="1"><button type="button"><img src="/assets/sito/loghi/tauri.webp" width="347" height="400" alt="" loading="lazy" decoding="async" draggable="false"><b>Tauri</b> <span data-i18n="chi.a.tauri">Piko’s desktop app</span></button></li>
+        <li data-attrezzo="ollama" data-quanti="1"><button type="button"><img src="/assets/sito/loghi/ollama.webp" width="300" height="400" alt="" loading="lazy" decoding="async" draggable="false"><b>Ollama</b> <span data-i18n="chi.a.ollama">runs Piko’s models on your own PC</span></button></li>
+        <li data-attrezzo="threejs" data-quanti="1"><button type="button"><img src="/assets/sito/loghi/threejs.webp" width="386" height="400" alt="" loading="lazy" decoding="async" draggable="false"><b>three.js</b> <span data-i18n="chi.a.threejs">the pond behind this page and the 3D game</span></button></li>
+        <li data-attrezzo="git" data-quanti="3"><button type="button"><img src="/assets/sito/loghi/git.webp" width="391" height="400" alt="" loading="lazy" decoding="async" draggable="false"><b>Git</b> <span data-i18n="chi.a.git">every change, the worst ones included</span></button></li>
+        <li data-attrezzo="githubactions" data-quanti="1"><button type="button"><img src="/assets/sito/loghi/githubactions.webp" width="391" height="400" alt="" loading="lazy" decoding="async" draggable="false"><b>GitHub Actions</b> <span data-i18n="chi.a.githubactions">tests on every push, social counts every hour</span></button></li>
     </ul>
-
 </section>
 
-<section class="sezione" aria-labelledby="passioni-titolo">
-    <header class="sezione-testa">
-        <p class="t-meta"><span data-i18n="about.loveLabel">What I love</span></p>
-        <h2 class="sezione-titolo" id="passioni-titolo" data-split data-i18n-html="about.loveTitle">When the laptop is closed. <em>Rarely.</em></h2>
-    </header>
-    <div class="aperte aperte--tre">
-        <article class="aperta rivela"><h3 data-i18n="about.l1">Consoles</h3><p data-i18n="about.l1text">3DS, Wii, Wii U, PS4: opened, modded, closed again. All still working.</p></article>
-        <article class="aperta rivela" style="--ritardo:.08s"><h3 data-i18n="about.l2">Games</h3><p data-i18n="about.l2text">Rayman Legends, Yo-kai Watch 2, Just Dance 2017. Judge freely.</p></article>
-        <article class="aperta rivela" style="--ritardo:.16s"><h3 data-i18n="about.l3">Languages</h3><p data-i18n="about.l3text">English, Spanish, Greek and Chinese. Each has its story: they're in Off hours.</p></article>
+<!-- Quando il portatile è chiuso: le passioni, e le lingue grandi quanto le so -->
+<section id="interessi" data-acqua=".3 .5 .5 655 .12 sereno" aria-labelledby="t-interessi">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/chi-sera.webp); --velo: .14; --tinta: 6 18 18"></div>
+    <h2 class="titolo titolo--stretto" id="t-interessi" data-titolo data-i18n="chi.passioni">When the laptop is closed. Rarely.</h2>
+    <div class="c-passioni">
+        <article class="c-passione"><h3 data-i18n="chi.l1">Consoles</h3><p data-i18n="chi.l1.testo">3DS, Wii, Wii U, PS4: opened, modded, closed again. All still working.</p></article>
+        <article class="c-passione"><h3 data-i18n="chi.l2">Games</h3><p data-i18n="chi.l2.testo">Rayman Legends, Yo-kai Watch 2, Just Dance 2017. Judge freely.</p></article>
+        <article class="c-passione"><h3 data-i18n="chi.l3">Languages</h3><p data-i18n="chi.l3.testo">English, Spanish, Greek and Chinese. Each has its story, you’ll find them in After hours.</p></article>
     </div>
-    <p class="t-meta" style="margin-top:2rem"><a class="filo" href="/en/fuori-orario/" data-velo-n="04"><span data-velo-nome data-i18n="about.loveMore">The full story is in Off hours</span></a></p>
+    <div class="c-lingue">
+        <h2 class="testo" data-i18n="chi.lingue">Write to me in one of these. I’ll answer in the same one.</h2>
+        <ul>
+            <li style="--k: 1"><b lang="it">Italiano</b> <span data-i18n="chi.madre">native</span></li>
+            <li style="--k: .84"><b lang="en">English</b> <span>C1</span></li>
+            <li style="--k: .62"><b lang="es">Español</b> <span>B1</span></li>
+            <li style="--k: .62"><b lang="el">Ελληνικά</b> <span>B1</span></li>
+            <li style="--k: .46"><b lang="zh">中文</b> <span>A2</span></li>
+        </ul>
+    </div>
 </section>
 
-<section class="sezione" aria-labelledby="lingue-titolo">
-    <header class="sezione-testa">
-        <p class="t-meta"><span data-i18n="about.langLabel">Languages</span></p>
-        <h2 class="sezione-titolo" id="lingue-titolo" data-split data-i18n-html="about.langTitle">Write to me in one of these. <em>I'll answer in the same one.</em></h2>
-    </header>
-    <ul class="idiomi" id="interessi">
-        <li class="idioma"><span class="idioma__nome" lang="it">Italiano</span><span class="idioma__livello t-meta" data-i18n="about.native">native</span></li>
-        <li class="idioma"><span class="idioma__nome" lang="en">English</span><span class="idioma__livello t-meta">C1</span></li>
-        <li class="idioma"><span class="idioma__nome" lang="es">Español</span><span class="idioma__livello t-meta">B1</span></li>
-        <li class="idioma"><span class="idioma__nome" lang="el">Ελληνικά</span><span class="idioma__livello t-meta">B1</span></li>
-        <li class="idioma"><span class="idioma__nome" lang="zh">中文</span><span class="idioma__livello t-meta">A2</span></li>
-    </ul>
+<section class="io__fine" data-acqua="1 .95 .36 678 .08 sereno">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/chi-tramonto.webp); --velo: .08; --tinta: 6 18 18"></div>
+    <div class="c-fine">
+        <p class="c-frase" data-i18n="chi.cv">If you’ve read this far, the CV will feel very short.</p>
+        <div class="tasti"><a class="tasto tasto--loto" href="/assets/cv/gabriele-lucia-cv-en.pdf" data-i18n="chi.scarica">Download the CV</a><a class="tasto" href="mailto:gabrielelucia07@gmail.com" data-copia="gabrielelucia07@gmail.com"><span data-copia-testo data-i18n="casa.email">Write an email</span></a></div>
+    </div>
+    <p class="io__poi" data-i18n="chi.poi2">When I’m not working</p>
+    <a class="porta porta--grande" data-porta="fuori" href="/en/fuori-orario/"><span class="porta-o" aria-hidden="true"><i style="background-image: url(/assets/sito/foto/fuori-porta.webp)"></i><svg aria-hidden="true" viewbox="-385 -290 770 580"><path d="M 0 276 Q -109 276 -192 246 Q -275 215 -322 154 Q -369 93 -369 0 Q -369 -93 -322 -154 Q -275 -216 -192 -246 Q -109 -276 0 -276 Q 109 -276 192 -246 Q 275 -216 322 -154 Q 369 -93 369 0 Q 369 93 322 154 Q 275 215 192 246 Q 109 276 0 276 Z M 0 135 Q 49 135 79 118 Q 110 101 124 72 Q 138 44 138 10 L 138 -10 Q 138 -44 124 -72 Q 110 -101 79 -118 Q 49 -135 0 -135 Q -49 -135 -79 -118 Q -110 -101 -124 -72 Q -138 -44 -138 -10 L -138 10 Q -138 44 -124 72 Q -110 101 -79 118 Q -49 135 0 135 Z"></path></svg></span><span class="prossimo" data-i18n="s.fuori">After hours</span></a>
 </section>
-
-<a class="prossimo" href="/en/fuori-orario/" data-velo-n="04" data-cursore="Avanti">
-    <span class="t-meta"><span data-i18n="about.next">When I'm not working</span><span>04</span></span>
-    <span class="prossimo__nome" data-velo-nome data-i18n="nav.after">After hours</span>
-</a>
-
 </main>
-
-<footer class="colophon" id="contatti">
-    <div class="colophon__testa">
-        <p class="t-meta"><span data-i18n="foot.label">Contact</span></p>
-        <h2 class="colophon__titolo" data-split data-i18n-html="foot.title">Write to <em>me.</em></h2>
-    </div>
-    <div class="colophon__corpo">
-        <p class="colophon__sotto" data-i18n="foot.sub">For a job, a project, or to tell me you don't like the site. I reply. Not right away, but I reply.</p>
-        <div class="colophon__contatto">
-            <a class="colophon__email filo" href="mailto:gabrielelucia07@gmail.com" data-cursore="Email">gabrielelucia07<span>@</span>gmail.com</a>
-            <div class="colophon__azioni t-meta">
-                <button type="button" data-copia-email data-i18n="foot.copy">Copy the address (it's quicker)</button>
-                <a href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub / oakvx <span class="freccia" aria-hidden="true"></span></a>
-            </div>
-        </div>
-    </div>
-    <div class="colophon__griglia">
-        <div>
-            <h3 class="t-meta" data-i18n="foot.index">Index</h3>
-            <ul>
-                <li><a class="filo" href="/en/" data-velo-n="01"><span data-velo-nome data-i18n="nav.home">Entrance</span></a></li>
-                <li><a class="filo" href="/en/#lavori" data-velo-n="02"><span data-velo-nome data-i18n="nav.work">Work</span></a></li>
-                <li><a class="filo" href="/en/chi-sono/" data-velo-n="03"><span data-velo-nome data-i18n="nav.about">About</span></a></li>
-                <li><a class="filo" href="/en/fuori-orario/" data-velo-n="04"><span data-velo-nome data-i18n="nav.after">After hours</span></a></li>
-                <li><a class="filo" href="/en/metodo/" data-velo-n="05"><span data-velo-nome data-i18n="nav.method">Method</span></a></li>
-                <li><a class="filo" href="/en/lavori/" data-velo-n="02"><span data-velo-nome data-i18n="nav.archive">All work</span></a></li>
-                <li><a class="filo" href="/en/servizi/" data-velo-n="06"><span data-velo-nome data-i18n="nav.services">Services</span></a></li>
-                <li><a class="filo" href="/en/sicurezza/" data-velo-n="07"><span data-velo-nome data-i18n="nav.security">Security</span></a></li>
-                <li><a class="filo" href="/en/stile/" data-velo-n="08"><span data-velo-nome data-i18n="nav.style">Style</span></a></li>
-                <li><a class="filo" href="/en/contatti/" data-velo-n="09"><span data-velo-nome data-i18n="nav.contact">Contact</span></a></li>
-            </ul>
-        </div>
-        <div>
-            <h3 class="t-meta" data-i18n="nav.elsewhere">Elsewhere</h3>
-            <ul>
-                <li><a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">github.com/oakvx</a></li>
-                <li><a class="filo" href="https://github.com/oakvxish" target="_blank" rel="noopener noreferrer">github.com/oakvxish</a></li>
-            </ul>
-        </div>
-        <div>
-            <h3 class="t-meta" data-i18n="foot.where">Where</h3>
-            <p data-i18n="foot.whereText">Sassuolo. Yes, the tiles one.</p>
-            <p class="t-meta">44.53° N — 10.78° E · <time data-ora>--:--</time></p>
-        </div>
-        <div>
-            <h3 class="t-meta" data-i18n="foot.notes">Notes</h3>
-            <ul>
-                <li><a class="filo" href="/en/crediti/" data-velo-n="N.2"><span data-velo-nome data-i18n="foot.credits">Material credits</span></a></li>
-                <li><a class="filo" href="/en/privacy/" data-velo-n="N.1"><span data-velo-nome data-i18n="foot.privacy">Privacy, i.e. almost nothing</span></a></li>
-                <li><a class="filo" href="/en/com-era/" data-velo-n="N.3"><span data-velo-nome data-i18n="foot.before">How it looked before the black</span></a></li>
-                <li><button class="filo" type="button" data-motion-toggle aria-pressed="false"><span data-motion-label>Pause animations</span></button></li>
-                <li><a class="filo" href="#main" data-i18n="foot.top">Back to top</a></li>
-            </ul>
-        </div>
-    </div>
-    <p class="colophon__firma" aria-hidden="true">oak<b>v</b>x</p>
-    <p class="colophon__fondo t-meta"><span>© 2026 Gabriele Lucia</span><span data-i18n="foot.made">Written by hand. No templates were harmed.</span></p>
+<footer class="piede">
+    <p>© 2026 Gabriele Lucia</p>
+    <ul>
+        <li><a class="sotto" href="/en/sicurezza/" data-i18n="s.sicurezza">Security</a></li>
+        <li><a class="sotto" href="/en/stile/" data-i18n="s.stile">Style</a></li>
+        <li><a class="sotto" href="/en/privacy/" data-i18n="s.privacy">Privacy</a></li>
+        <li><a class="sotto" href="/en/crediti/" data-i18n="s.crediti">Credits</a></li>
+        <li><a class="sotto" href="/en/com-era/" data-i18n="s.comera">How it was</a></li>
+        <li><button class="sotto solo-js" type="button" data-ferma aria-pressed="false" data-i18n="s.ferma">Stop the animations</button></li>
+        <li><button class="sotto" type="button" data-cursori-toggle aria-pressed="false" hidden><span data-cursori-label data-i18n="s.cursori">Hide cursors</span></button></li>
+    </ul>
 </footer>
-
+</div>
+<svg class="anello" aria-hidden="true"><path d="M 0 276 Q -109 276 -192 246 Q -275 215 -322 154 Q -369 93 -369 0 Q -369 -93 -322 -154 Q -275 -216 -192 -246 Q -109 -276 0 -276 Q 109 -276 192 -246 Q 275 -216 322 -154 Q 369 -93 369 0 Q 369 93 322 154 Q 275 215 192 246 Q 109 276 0 276 Z M 0 135 Q 49 135 79 118 Q 110 101 124 72 Q 138 44 138 10 L 138 -10 Q 138 -44 124 -72 Q 110 -101 79 -118 Q 49 -135 0 -135 Q -49 -135 -79 -118 Q -110 -101 -124 -72 Q -138 -44 -138 -10 L -138 10 Q -138 44 -124 72 Q -110 101 -79 118 Q -49 135 0 135 Z"></path></svg>
+<p class="orologio" aria-hidden="true"></p>
 </body>
 </html>

@@ -2,7 +2,7 @@
 import { molle, tra } from './conti.js';
 
 /** avvolge ogni lettera in un <i>; chi legge a voce sente la parola intera */
-function sciogli(titolo) {
+export function sciogli(titolo) {
     if (titolo._lettere) return titolo._lettere;
     titolo.setAttribute('aria-label', titolo.textContent.trim());
     const nodi = [], giro = document.createTreeWalker(titolo, NodeFilter.SHOW_TEXT);

@@ -3,7 +3,7 @@
  * Contrasto dei testi sopra il laghetto (Playwright, solo in locale: serve WebGL, non gira in CI).
  *
  *   node scripts/controlla_contrasto.cjs [--solo /percorso/,/altro/] [--vista desktop|telefono] [--foto]
- *                                        [--ore 12:00,18:30,22:30,07:00] [--meteo nebbia]
+ *                                        [--ore 12:00,18:30,22:30,07:00] [--meteo nebbia] [--parte 1/3]
  *
  * Il fondo cambia con l'ora e, nelle pagine che vivono sul laghetto (data-acqua-strato), con lo scorrimento:
  * quelle si misurano tappa per tappa, dall'inizio alla fine. Le ore dopo la prima servono solo dove la scena è
@@ -15,6 +15,7 @@
  * 3. per ogni testo prende i pixel del suo riquadro e calcola il contrasto WCAG contro il
  *    5% di pixel peggiori (un testo deve leggersi anche sopra la papera più chiara).
  * Soglie: 4,5:1 per il testo normale, 3:1 per il testo grande (≥ 24px, o ≥ 18,66px in grassetto).
+ * Con --parte 1/3 ne misura una tappa ogni tre: tre comandi insieme (1/3, 2/3, 3/3) fanno la pagina intera.
  * Stampa i testi sotto soglia in JSON ed esce con 1 se ce n'è almeno uno.
  */
 const fs = require('node:fs');
@@ -30,6 +31,7 @@ const arg = (nome, base) => { const i = process.argv.indexOf(nome); return i > 0
 const PAGINE = arg('--solo', '/,/projects/yag/,/projects/synk/,/projects/piko/,/projects/brat-animator/,/chi-sono/,/lavori/,/servizi/,/metodo/,/contatti/,/fuori-orario/').split(',');
 const ORE = arg('--ore', '12:00,18:30,22:30,07:00').split(',');
 const METEO = arg('--meteo', 'sereno');   // fissato: il tempo vero di oggi cambierebbe le misure
+const [PARTE, PARTI] = arg('--parte', '1/1').split('/').map(Number);
 const FOTO = process.argv.includes('--foto');
 const VISTE = [
     { nome: 'desktop', viewport: { width: 1440, height: 900 } },
@@ -53,7 +55,8 @@ async function avviaServer() {
 function raccogli() {
     const out = [];
     const W = innerWidth, H = innerHeight;
-    const nascosto = e => e.closest('[aria-hidden="true"], svg, canvas, .indice, [hidden], .salta, .sr-only, .lago, .sparo, [role="img"]');
+    // le carte dei giochi hanno un fondo pieno loro, e storte come sono il riquadro prende anche la carta accanto
+    const nascosto = e => e.closest('[aria-hidden="true"], svg, canvas, .indice, [hidden], .salta, .sr-only, .lago, .sparo, [role="img"], [data-gioco]');
     for (const e of document.querySelectorAll('body *')) {
         if (nascosto(e)) continue;
         const proprio = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
@@ -61,7 +64,8 @@ function raccogli() {
         const cs = getComputedStyle(e);
         // si conta anche l'opacità di chi lo contiene: quello che sta comparendo o svanendo non si legge ancora
         let opaco = 1;
-        for (let q = e; q && q !== document.body; q = q.parentElement) opaco *= +getComputedStyle(q).opacity;
+        // e chi è ritagliato via (i testi che servono solo a chi ascolta) non si vede proprio
+        for (let q = e; q && q !== document.body; q = q.parentElement) { const s = getComputedStyle(q); opaco *= s.clipPath === 'inset(50%)' ? 0 : +s.opacity; }
         if (cs.visibility === 'hidden' || opaco < 0.5) continue;
         // un testo con un fondo pieno suo (un'etichetta, una parola coperta per scherzo) non sta sull'acqua
         const fondoProprio = (cs.backgroundColor.match(/[\d.]+/g) || []).map(Number);
@@ -73,6 +77,9 @@ function raccogli() {
             const rg = document.createRange(); rg.selectNodeContents(n);
             for (const q of rg.getClientRects()) {
                 if (q.width < 4 || q.height < 4 || q.bottom < 0 || q.top > H || q.right < 0 || q.left > W) continue;
+                // una riga coperta da qualcos'altro (la carta sotto a un'altra carta) non si legge per posizione, non per colore
+                const coperta = x => { const sopra = document.elementFromPoint(x, (q.top + q.bottom) / 2); return sopra && !sopra.contains(e) && !e.contains(sopra); };
+                if ([q.left + 2, (q.left + q.right) / 2, q.right - 2].some(coperta)) continue;
                 righe.push([Math.max(0, q.left), Math.max(0, q.top), Math.min(W, q.right), Math.min(H, q.bottom)]);
             }
         }
@@ -175,6 +182,7 @@ async function main() {
         for (const vista of VISTE) {
             const pagina = await paginaNuova(browser, vista), alto = vista.viewport.height;
             for (const rotta of PAGINE) for (const [quale, ora] of ORE.entries()) {
+                if (quale && quale % PARTI !== PARTE % PARTI) continue;
                 const visti = new Set();
                 const aggiungi = y => p => { const k = p.dove + p.testo; if (!visti.has(k)) { visti.add(k); problemi.push({ vista: vista.nome, pagina: rotta, ora, y, ...p }); } };
                 await pagina.goto(`${BASE}${rotta}?ora=${ora}&meteo=${METEO}`, { waitUntil: 'load' });
@@ -188,7 +196,8 @@ async function main() {
                 const fondo = await pagina.evaluate(() => document.documentElement.scrollHeight - innerHeight);
                 const tappe = quale ? [0, fondo] : [0];
                 if (!quale) while (tappe.at(-1) < fondo) tappe.push(Math.min(fondo, tappe.at(-1) + alto * 0.7));
-                for (const y of tappe) {
+                for (const [i, y] of tappe.entries()) {
+                    if (!quale && i % PARTI !== PARTE - 1) continue;
                     await pagina.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), y);
                     await pagina.waitForTimeout(FOTO ? 250 : 900);
                     await misura(pagina, vista, aggiungi(Math.round(y)));

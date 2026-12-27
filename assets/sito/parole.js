@@ -29,7 +29,21 @@ export const PAROLE = {
         },
         brat: { pausa: 'Pausa', riproduci: 'Riproduci',
             errori: 'Il primo messaggio è quello vero dell’app. Gli altri due dovrebbe averli.', nessuno: 'Nessun altro errore. Per ora.'
-        }
+        },
+        chi: {
+            bandiera: 'La bandierina si può cliccare. A tuo rischio.', gira: 'Il blocco «ferma tutto» non l’ho mai messo.', pausa: 'Pausa. Cinque minuti, non di più.',
+            ricomincia: 'e ricomincia', giro: 'giro {n}', voce: 'Scegli un logo e ti dico a cosa mi serve.'
+        },
+        fuori: {
+            fra: 'commit fra le {da} e le {a}', suona: 'Di {artista}. Sta suonando adesso: il disco gira a tempo e l’acqua gli va dietro.',
+            ultimo: 'Di {artista}, l’ultima cosa che ho ascoltato: {quando}.', ultimoe: 'Di {artista}. È l’ultima cosa che ho ascoltato.'
+        },
+        social: {
+            seguiti: 'seguiti', post: 'post', piace: 'mi piace', video: 'video', privato: 'profilo privato', attesa: 'in attesa del primo controllo',
+            cambiato: 'ultimo cambiamento {quando}', mese: 'Un mese fa erano {n}. Il robot conta, non consola.'
+        },
+        fa: { adesso: 'adesso', minuto: '{n} minuto fa', minuti: '{n} minuti fa', ora: '{n} ora fa', ore: '{n} ore fa', giorno: '{n} giorno fa', giorni: '{n} giorni fa' },
+        commit: { leggo: 'Leggo i commit pubblici da GitHub…', fatto: 'Totale pubblico aggiornato', errore: 'GitHub non risponde: il totale arriva appena torna.', aria: '{n} commit pubblici tra @oakvx e @oakvxish' }
     },
     en: {
         ferma: 'Stop the animations', riavvia: 'Restart the animations',
@@ -60,7 +74,21 @@ export const PAROLE = {
         },
         brat: { pausa: 'Pause', riproduci: 'Play',
             errori: 'The first message is the app’s real one, translated. It ought to have the other two.', nessuno: 'No more errors. For now.'
-        }
+        },
+        chi: {
+            bandiera: 'You can click the green flag. At your own risk.', gira: 'I never added a “stop everything” block.', pausa: 'Break. Five minutes, no more.',
+            ricomincia: 'and start again', giro: 'lap {n}', voce: 'Pick a logo and I’ll tell you what I use it for.'
+        },
+        fuori: {
+            fra: 'commits between {da} and {a}', suona: 'By {artista}. Playing right now: the record keeps time and the water follows it.',
+            ultimo: 'By {artista}, the last thing I listened to: {quando}.', ultimoe: 'By {artista}. It’s the last thing I listened to.'
+        },
+        social: {
+            seguiti: 'following', post: 'posts', piace: 'likes', video: 'videos', privato: 'private profile', attesa: 'waiting for the first check',
+            cambiato: 'last change {quando}', mese: 'A month ago there were {n}. The robot counts, it doesn’t console.'
+        },
+        fa: { adesso: 'just now', minuto: '{n} minute ago', minuti: '{n} minutes ago', ora: '{n} hour ago', ore: '{n} hours ago', giorno: '{n} day ago', giorni: '{n} days ago' },
+        commit: { leggo: 'Reading public commits from GitHub…', fatto: 'Public total updated', errore: 'GitHub isn’t answering: the total will show up when it’s back.', aria: '{n} public commits across @oakvx and @oakvxish' }
     }
 };
 

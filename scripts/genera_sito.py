@@ -10,7 +10,10 @@ Nei corpi si usano poche scorciatoie:
   @@ore@@                       le caselle dell'agenda di Synk
   @@prove@@ @@boe@@             le prove di YAG e i rilievi di Synk
   @@porta:yag:YAG@@             la porta di un caso studio, con dentro la sua luce
-  @@porta-grande:yag@@          la stessa, in fondo al caso studio precedente
+  @@porta-grande:yag@@          la stessa, in fondo alla pagina precedente (anche fuori, magazzino)
+  @@italia@@                    la sagoma dell'Italia della rotta
+  @@attrezzi@@                  i loghi degli strumenti, ognuno con a cosa serve
+  @@quadrante@@ @@commit:tutti@@   i commit del sito ora per ora, e quanti sono
   @@foto:yag:.42:38 12 4@@      la foto ferma di una sezione: scena, velo, tinta (e, volendo, punto e misura)
   @@immagine:nome:LxH:chiave:testo@@   una schermata, con il testo alternativo e la sua traduzione
 Gli indirizzi sono sempre assoluti: fra una pagina e l'altra il contenuto si scambia e resta sotto un altro percorso."""
@@ -45,6 +48,28 @@ CASI = {
 BOE = [(3, 14, 1), (17, 52, 1), (9, 74, 1), (31, 6, 1), (37, 70, 1), (52, 82, 1), (58, 2, 1), (69, 60, 1), (80, 12, 1), (88, 44, 1), (80, 78, 1),
        (21, 26, 0), (27, 84, 0), (45, 20, 0), (64, 34, 0), (72, 88, 0), (93, 76, 0), (2, 46, 0), (94, 22, 0)]
 
+# gli strumenti di Chi sono: logo (assets/sito/loghi/), nome, a cosa serve, in quanti progetti (più sono, più è grande)
+ATTREZZI = [
+    ('html5', 'HTML5', 'le ossa di ogni pagina, questa compresa', 2), ('css', 'CSS', 'colori, griglia e tutto quello che si muove qui', 2),
+    ('javascript', 'JavaScript', 'il sito, il gioco 3D, Brat Animator', 3), ('typescript', 'TypeScript', 'le interfacce di Piko e YAG', 2),
+    ('react', 'React', 'le schermate di Piko e YAG', 2), ('csharp', 'C# · .NET', 'applicazioni e backend', 1),
+    ('blazor', 'Blazor', 'interfacce web scritte in C#', 1), ('python', 'Python', 'il motore di Piko e i miei script', 2),
+    ('fastapi', 'FastAPI', 'l’API locale di Piko', 1), ('nodejs', 'Node.js', 'il cuore di Synk', 1),
+    ('php', 'PHP', 'Beautify, e la dashboard di Synk', 2), ('c', 'C', 'YAG e i payload di middleManPS4', 2),
+    ('cmake', 'CMake', 'compila YAG, il gateway in C', 1), ('postgresql', 'PostgreSQL', 'i dati di Synk, al salone e non altrove', 1),
+    ('mysql', 'MySQL', 'il database di Beautify', 1), ('sqlite', 'SQLite', 'la memoria di Piko', 1),
+    ('docker', 'Docker', 'Synk si installa così', 1), ('tauri', 'Tauri', 'l’app desktop di Piko', 1),
+    ('ollama', 'Ollama', 'fa girare sul PC i modelli di Piko', 1), ('threejs', 'three.js', 'il laghetto qui dietro e il gioco 3D', 1),
+    ('git', 'Git', 'ogni modifica, anche le peggiori', 3), ('githubactions', 'GitHub Actions', 'i test a ogni push, i conteggi social ogni ora', 1),
+]
+# le porte che non sono casi studio: nome, chiave della traduzione, dove portano, cosa si vede dentro la «o»
+ALTRE_PORTE = {
+    'fuori': ('Fuori orario', 's.fuori', '/fuori-orario/', '/assets/sito/foto/fuori-porta.webp'),
+    'magazzino': ('Magazzino', 's.magazzino', '/magazzino/', '/assets/magazzino/copertine/scopa.webp'),
+}
+# le pagine a sezioni con la loro acqua (APERTURE in assets/sito/scene.js): classi e foto d'attesa
+IO = ('chi', 'fuori')
+
 # file, percorso, corpo, immagine social, (titolo, descrizione) in italiano e in inglese, tipo per i dati strutturati
 PAGINE = [
     dict(file='index.html', route='/', corpo='casa', social='home', tipo='ProfilePage',
@@ -72,6 +97,16 @@ PAGINE = [
              'Brat Animator trasforma il testo di una canzone in un lyric video, senza uscire dal browser: anteprima ed export usano lo stesso disegno. JavaScript, Canvas, WebCodecs.'),
          en=('Brat Animator: browser lyric video editor | Gabriele Lucia',
              'Brat Animator turns the lyrics of a song into a lyric video without leaving the browser: preview and export share the same renderer. JavaScript, Canvas, WebCodecs.')),
+    dict(file='chi-sono/index.html', route='/chi-sono/', corpo='chi', social='about', tipo='ProfilePage', briciole=[('Chi sono', '/chi-sono/')],
+         it=('Chi sono | Gabriele Lucia',
+             'Gabriele Lucia (oakvx), software engineer in TecnoFerrari e studente di Ingegneria Informatica a UNIMORE: da Scratch alle elementari a oggi, il metodo, gli strumenti e le lingue.'),
+         en=('About | Gabriele Lucia',
+             'Gabriele Lucia (oakvx), software engineer at TecnoFerrari and Computer Engineering student at UNIMORE: from Scratch in primary school to today, the method, the tools and the languages.')),
+    dict(file='fuori-orario/index.html', route='/fuori-orario/', corpo='fuori', social='fuori-orario', tipo='WebPage', briciole=[('Fuori orario', '/fuori-orario/')],
+         it=('Fuori orario | Gabriele Lucia',
+             'Quello che resta aperto quando stacco: i commit notturni, le console modificate, cinque giochi, la musica, le lingue e i profili social di Gabriele Lucia (oakvx).'),
+         en=('After hours | Gabriele Lucia',
+             'What stays open when I log off: late commits, modded consoles, five games, music, languages and the social profiles of Gabriele Lucia (oakvx).')),
 ]
 for p in PAGINE:
     if p['corpo'] in CASI:
@@ -97,10 +132,16 @@ PAROLA = ('<svg data-parolona aria-hidden="true" viewBox="30 -735 4095 750"><g d
           + ''.join(lettera(g) for g in json.loads((QUI / 'oakvx.json').read_text(encoding='utf-8'))) + '</g></svg>')
 
 
-def porta(caso: str, nome: str, grande: bool = False) -> str:
-    dentro = f'<span class="porta-o" aria-hidden="true"><i style="background-image: url(/assets/sito/foto/{caso}-porta.webp)"></i>{O}</span>'
+def porta(caso: str, nome: str = '', grande: bool = False) -> str:
+    chiave = ''
+    if caso in ALTRE_PORTE:
+        nome, chiave, dove, luce = ALTRE_PORTE[caso]
+        chiave = f' data-i18n="{chiave}"'
+    else:
+        nome, dove, luce = nome or CASI[caso]['nome'], CASI[caso]['route'], f'/assets/sito/foto/{caso}-porta.webp'
+    dentro = f'<span class="porta-o" aria-hidden="true"><i style="background-image: url({luce})"></i>{O}</span>'
     if grande:
-        return f'<a class="porta porta--grande" data-porta="{caso}" href="{CASI[caso]['route']}">{dentro}<span class="prossimo">{nome}</span></a>'
+        return f'<a class="porta porta--grande" data-porta="{caso}" href="{dove}">{dentro}<span class="prossimo"{chiave}>{nome}</span></a>'
     return (f'<a class="porta" data-porta="{caso}" href="{CASI[caso]['route']}">{dentro}'
             f'<span><span data-i18n="s.apri">Apri il caso</span><br>{nome}</span></a>')
 
@@ -132,6 +173,46 @@ def boe() -> str:
                    for x, y, grave in BOE)
 
 
+def attrezzi() -> str:
+    return '\n        '.join(
+        f'<li data-attrezzo="{slug}" data-quanti="{quanti}"><button type="button"><img src="/assets/sito/loghi/{slug}.webp" width="{larga}" height="{alta}" alt="" loading="lazy" decoding="async" draggable="false">'
+        f'<b>{nome}</b> <span data-i18n="chi.a.{slug}">{testo}</span></button></li>'
+        for slug, nome, testo, quanti in ATTREZZI for larga, alta in [misure_webp(SITE / f'assets/sito/loghi/{slug}.webp')])
+
+
+def misure_webp(f: Path) -> tuple[int, int]:
+    d = f.read_bytes()
+    if d[12:16] == b'VP8X':
+        return int.from_bytes(d[24:27], 'little') + 1, int.from_bytes(d[27:30], 'little') + 1
+    if d[12:16] == b'VP8L':
+        n = int.from_bytes(d[21:25], 'little')
+        return (n & 0x3FFF) + 1, (n >> 14 & 0x3FFF) + 1
+    return int.from_bytes(d[26:28], 'little') & 0x3FFF, int.from_bytes(d[28:30], 'little') & 0x3FFF
+
+
+ORE_COMMIT = json.loads((QUI / 'ore-commit.json').read_text(encoding='utf-8'))['ore']
+
+
+def quadrante() -> str:
+    """I commit del sito su un quadrante di 24 ore: in giallo quelli fuori orario, sopra gli altri."""
+    tutti, fuori = (sum(o[i] for o in ORE_COMMIT) for i in (0, 1))
+    piu = max(range(24), key=lambda h: ORE_COMMIT[h][0])
+    k, raggi = 262 / ORE_COMMIT[piu][0], []
+    for h, (n, f) in enumerate(ORE_COMMIT):
+        raggi.append(f'<g data-ora="{h}" data-n="{n}" transform="rotate({h * 15})"><rect x="-32" y="-500" width="64" height="300" fill="transparent"></rect>'
+                     f'<g data-raggio><rect x="-22" y="{-206 - n * k:.1f}" width="44" height="{(n - f) * k:.1f}" fill="#DCE6EA"></rect>'
+                     f'<rect x="-22" y="{-206 - f * k:.1f}" width="44" height="{f * k:.1f}" fill="#FFC531"></rect></g></g>')
+    voce = f'I commit di questo sito ora per ora: in alto la mezzanotte, in giallo quelli fuori orario. L’ora con più commit sono le {piu}, con {ORE_COMMIT[piu][0]}.'
+    return (f'<svg viewBox="-500 -500 1000 1000" role="img" aria-label="{voce}" data-i18n-aria="fuori.quadrante">{"".join(raggi)}'
+            '<g fill="#F3F0E8" font-size="27" font-weight="800" text-anchor="middle"><text x="0" y="-166">00</text><text x="172" y="10">06</text>'
+            '<text x="0" y="186">12</text><text x="-172" y="10">18</text></g></svg>\n            '
+            f'<p><b data-ora-grande>{round(fuori / tutti * 100)}%</b><span data-ora-sotto data-i18n="fuori.centro">fuori orario</span></p>')
+
+
+def italia() -> str:
+    return ''.join(f'<path class="c-rotta__italia" d="{d}"></path>' for d in json.loads((QUI / 'italia.json').read_text(encoding='utf-8')))
+
+
 def testa_caso(id_: str) -> str:
     c = CASI[id_]
     righe = ''.join(f'<dt data-i18n="caso.{k}">{nome}</dt><dd data-i18n="{id_}.{k}">{c[k]}</dd>' for k, nome in (('ruolo', 'Ruolo'), ('stack', 'Stack'), ('stato', 'Stato')))
@@ -153,7 +234,7 @@ def dopo_caso(id_: str) -> str:
     return f"""<section class="caso__dopo">
     {foto(id_, '.5', c['tinta'], '20% 100%')}
     <p data-i18n="caso.dopo">Prossimo caso</p>
-    {porta(c['dopo'], CASI[c['dopo']]['nome'], True)}
+    {porta(c['dopo'], grande=True)}
 </section>
 """
 
@@ -162,7 +243,9 @@ def espandi(testo: str) -> str:
     testo = testo.replace('@@parola@@', PAROLA).replace('@@o@@', O)
     testo = testo.replace('@@ore@@', ''.join(f'<button class="casella" type="button" data-ora="{i}">{o}</button>' for i, o in enumerate(ORE)))
     testo = testo.replace('@@prove@@', prove()).replace('@@boe@@', boe())
-    testo = re.sub(r'@@porta-grande:(\w+)@@', lambda m: porta(m[1], CASI[m[1]]['nome'], True), testo)
+    testo = testo.replace('@@italia@@', italia()).replace('@@attrezzi@@', attrezzi()).replace('@@quadrante@@', quadrante())
+    testo = testo.replace('@@commit:tutti@@', str(sum(n for n, _ in ORE_COMMIT)))
+    testo = re.sub(r'@@porta-grande:(\w+)@@', lambda m: porta(m[1], grande=True), testo)
     testo = re.sub(r'@@porta:(\w+):([^@]+)@@', lambda m: porta(m[1], m[2]), testo)
     testo = re.sub(r'@@foto:([\w-]+):([.\d]+):([\d ]+)(?::([^@]+))?@@', lambda m: foto(m[1], m[2], m[3], m[4] or ''), testo)
     testo = re.sub(r'@@immagine:([\w-]+):(\d+x\d+):([\w.]+):([^@]+)@@', lambda m: immagine(m[1], m[2], m[3], m[4]), testo)
@@ -236,7 +319,8 @@ def pagina(p: dict) -> str:
     interno = leggi(f'corpi/{corpo}.html')
     if corpo in CASI:
         interno = testa_caso(corpo) + interno + dopo_caso(corpo)
-    attesa = f' style="--attesa: url(/assets/sito/foto/{corpo}.webp)"' if corpo in CASI else ''
+    attesa = f' style="--attesa: url(/assets/sito/foto/{corpo}.webp)"' if corpo in (*CASI, *IO) else ''
+    classe = f'caso caso--{corpo}' if corpo in CASI else f'io io--{corpo}' if corpo in IO else corpo
     return espandi(f"""<!doctype html>
 <html lang="it" data-sito data-lang-en-url="/en{route}">
 <head>
@@ -254,6 +338,7 @@ def pagina(p: dict) -> str:
 <link rel="stylesheet" href="/assets/sito/base.css">
 <link rel="stylesheet" href="/assets/sito/casa.css">
 <link rel="stylesheet" href="/assets/sito/casi.css">
+<link rel="stylesheet" href="/assets/sito/io.css">
 <script src="/assets/nero/cursori-calcoli.js" defer></script>
 <script type="module" src="/assets/sito/avvio.js"></script>
 <script type="module" src="/assets/nero/cursori.js"></script>
@@ -263,7 +348,7 @@ def pagina(p: dict) -> str:
 <a class="salta" href="#main" data-i18n="s.salta">Vai al contenuto</a>
 <div class="acqua" data-acqua-strato aria-hidden="true"{attesa}><canvas class="acqua__tela"></canvas><div class="acqua__velo"></div></div>
 <canvas class="acqua-ferma" aria-hidden="true" hidden></canvas>
-<div class="pagina {f'caso caso--{corpo}' if corpo in CASI else corpo}" id="pagina" data-modulo="{corpo}">
+<div class="pagina {classe}" id="pagina" data-modulo="{corpo}">
 {testata}<main id="main">
 {interno}</main>
 {leggi('piede.html')}</div>

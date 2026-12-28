@@ -1,5 +1,40 @@
 [
  {
+  "titolo": "Milk & Kisses",
+  "artista": "Cocteau Twins",
+  "copertina": "f6b923e9-e32c-4e60-a6dc-b5e09bad860b.jpg"
+ },
+ {
+  "titolo": "Heaven or Las Vegas",
+  "artista": "Cocteau Twins",
+  "copertina": "8d8bd2c6-f879-48a2-b632-fcce973df5f6.jpg"
+ },
+ {
+  "titolo": "French Exit",
+  "artista": "TV Girl",
+  "copertina": "e461c1b4-4eb5-46c2-8eb1-1b29e1befdf4.jpg"
+ },
+ {
+  "titolo": "The Moon and the Melodies",
+  "artista": "Cocteau Twins, Harold Budd",
+  "copertina": "8a5f5b70-2775-42d7-b479-06572a8a7cf2.jpg"
+ },
+ {
+  "titolo": "Confesiones",
+  "artista": "Monchy & Alexandra",
+  "copertina": "97a5e004-c3ef-411b-a2bc-3cc82d475a79.jpg"
+ },
+ {
+  "titolo": "Ahora Más Que Nunca",
+  "artista": "Adolescent's Orquesta",
+  "copertina": "55fda86f-424b-4337-992d-c304725647e3.jpg"
+ },
+ {
+  "titolo": "The Boy Who Played the Harp",
+  "artista": "Dave",
+  "copertina": null
+ },
+ {
   "titolo": "Currents",
   "artista": "Tame Impala",
   "copertina": "8e7746ca-7832-41b2-a731-de5b0010f37d.jpg"
@@ -83,40 +118,5 @@
   "titolo": "MI AMI MI ODI",
   "artista": "Elodie",
   "copertina": "d07f4761-f6e5-45e0-8182-17dc3ae883e4.jpg"
- },
- {
-  "titolo": "Fancy That",
-  "artista": "PinkPantheress",
-  "copertina": "71bc1cc0-0a54-4426-a30f-8cbc548eda3b.jpg"
- },
- {
-  "titolo": "Downtown",
-  "artista": "Anitta, J Balvin",
-  "copertina": "efc69eeb-4f22-4e68-ae6f-f6e9f7447ceb.jpg"
- },
- {
-  "titolo": "RELAX",
-  "artista": "Calcutta",
-  "copertina": "935e496b-debd-4825-bde1-f86893de319c.jpg"
- },
- {
-  "titolo": "Un Verano Sin Ti",
-  "artista": "Bad Bunny",
-  "copertina": "aded3f90-b758-451a-aad7-711d5985b05f.jpg"
- },
- {
-  "titolo": "Wounded Rhymes (Bonus Version)",
-  "artista": "Lykke Li",
-  "copertina": "2e66c8f3-401e-4318-9d34-88fe4222a071.jpg"
- },
- {
-  "titolo": "The Madman's Return",
-  "artista": "SNAP!",
-  "copertina": "827b4f9c-0198-41e0-aca0-ed590bb468af.jpg"
- },
- {
-  "titolo": "Jane!",
-  "artista": "The Long Faces",
-  "copertina": "1610973c-e6b3-4e0b-808f-586e7aaa0d83.jpg"
  }
 ]

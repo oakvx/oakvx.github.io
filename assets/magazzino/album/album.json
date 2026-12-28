@@ -1,5 +1,10 @@
 [
  {
+  "titolo": "Treasure",
+  "artista": "Cocteau Twins",
+  "copertina": "bc6dee20-448c-387d-8eb4-a7cb737ae1b7.jpg"
+ },
+ {
   "titolo": "Milk & Kisses",
   "artista": "Cocteau Twins",
   "copertina": "f6b923e9-e32c-4e60-a6dc-b5e09bad860b.jpg"
@@ -113,10 +118,5 @@
   "titolo": "Teleiosame",
   "artista": "Marseaux, Solmeister, Brando",
   "copertina": null
- },
- {
-  "titolo": "MI AMI MI ODI",
-  "artista": "Elodie",
-  "copertina": "d07f4761-f6e5-45e0-8182-17dc3ae883e4.jpg"
  }
 ]

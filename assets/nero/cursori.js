@@ -22,9 +22,10 @@ const ETICHETTA = en ? { nascondi: 'Hide cursors', mostra: 'Show cursors' } : { 
 
 /* i giochi (Magazzino escluso l'ingresso, gioco 3D) non li vogliono */
 const e404 = doc.body && doc.body.dataset.pagina === '404';
-const percorso = window.OAKVX && window.OAKVX.cursoriCalcoli
+const calcolaPercorso = () => window.OAKVX && window.OAKVX.cursoriCalcoli
     ? window.OAKVX.cursoriCalcoli.percorsoPagina(location.pathname, e404)
     : location.pathname;
+let percorso = calcolaPercorso();
 const gioco = /^\/(magazzino\/[^/]+|gioco)\//.test(percorso);
 
 function avvia() {
@@ -47,16 +48,18 @@ function avvia() {
     const attivo = () => !nascosti && !calmo() && !doc.hidden;
 
     /* ---- comando nel menu ---- */
-    const bottoni = [...doc.querySelectorAll('[data-cursori-toggle]')];
     function etichette() {
-        for (const b of bottoni) {
+        for (const b of doc.querySelectorAll('[data-cursori-toggle]')) {
             b.hidden = false;
             b.setAttribute('aria-pressed', String(nascosti));
             const l = b.querySelector('[data-cursori-label]') || b;
             l.textContent = nascosti ? ETICHETTA.mostra : ETICHETTA.nascondi;
         }
     }
-    for (const b of bottoni) b.addEventListener('click', () => { nascosti = !nascosti; memoria.scrivi(nascosti); etichette(); aggiorna(); });
+    doc.addEventListener('click', e => {
+        if (!e.target.closest?.('[data-cursori-toggle]')) return;
+        nascosti = !nascosti; memoria.scrivi(nascosti); etichette(); aggiorna();
+    });
     etichette();
 
     /* ---- disegno ---- */
@@ -193,6 +196,8 @@ function avvia() {
     addEventListener('pagehide', chiudi);
     addEventListener('pageshow', e => { if (e.persisted) aggiorna(); });
     addEventListener('nero:movimento', aggiorna);
+    // le pagine sul laghetto si scambiano senza ricaricare (assets/sito/rotte.js): si saluta di là e si riapre di qua
+    addEventListener('sito:pagina', () => { chiudi(); percorso = calcolaPercorso(); etichette(); aggiorna(); });
     addEventListener('resize', () => { if (strato) pianifica(); }, { passive: true });
 }
 

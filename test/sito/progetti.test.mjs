@@ -13,15 +13,16 @@ for (const [pagina, repo] of Object.entries(REPO)) {
     test(`${pagina}: il codice è raggiungibile, in italiano e in inglese`, () => {
         for (const f of [`projects/${pagina}/index.html`, `en/projects/${pagina}/index.html`]) {
             assert.ok(leggi(f).includes(`href="https://github.com/${repo}"`), `${f}: manca il link a ${repo}`);
-            assert.ok(leggi(f).includes(`data-repo="${repo}"`), `${f}: mancano i linguaggi di ${repo}`);
+            // i linguaggi presi da GitHub stanno dove c'erano: nei tre casi minori
+            if (['beautify', 'autoofficina', 'middleman'].includes(pagina)) assert.ok(leggi(f).includes(`data-repo="${repo}"`), `${f}: mancano i linguaggi di ${repo}`);
         }
     });
 }
 
 test('una chiave di traduzione non copre due testi italiani diversi nella stessa pagina', () => {
-    for (const f of fs.readdirSync(new URL('../../scripts/pagine/corpi/', import.meta.url))) {
+    for (const f of fs.readdirSync(new URL('../../scripts/pagine/sito/corpi/', import.meta.url))) {
         const visti = new Map();
-        for (const [, , chiave, testo] of leggi('scripts/pagine/corpi/' + f).matchAll(/<(\w+)[^>]*?data-i18n(?:-html)?="([\w.]+)"[^>]*>([^]*?)<\/\1>/g)) {
+        for (const [, , chiave, testo] of leggi('scripts/pagine/sito/corpi/' + f).matchAll(/<(\w+)[^>]*?data-i18n(?:-html)?="([\w.]+)"[^>]*>([^]*?)<\/\1>/g)) {
             const t = testo.replace(/\s+/g, ' ').trim();
             if (visti.has(chiave)) assert.equal(t, visti.get(chiave), `${f}: ${chiave}`);
             visti.set(chiave, t);
@@ -36,6 +37,6 @@ test('le stelle di GitHub non sono scritte a mano: le mette la pagina dal vivo',
     }
 });
 
-test('il riquadro dei linguaggi resta nascosto finché GitHub non risponde', () => {
-    assert.match(leggi('assets/nero/nero.css'), /\.caso-repo\[hidden\]\s*\{\s*display:\s*none/);
+test('i linguaggi restano nascosti finché GitHub non risponde', () => {
+    for (const p of ['beautify', 'autoofficina', 'middleman']) assert.match(leggi(`projects/${p}/index.html`), /<[^>]*data-repo="[^"]+"[^>]*\shidden/, p);
 });

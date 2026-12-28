@@ -1,35 +1,28 @@
 <!doctype html>
-<html lang="en" class="con-lago" data-lang-en-url="/en/com-era/" data-static-lang="en" data-lang-it-url="/com-era/">
+<html lang="en" data-sito data-lang-en-url="/en/com-era/" data-static-lang="en" data-lang-it-url="/com-era/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script type="importmap">{"imports":{"three":"/gioco/vendor/three/three.module.min.js"}}</script>
 <script>/(^|[#&])(access_token|error_description)=/.test(location.hash.slice(1))&&!/^[/](en[/])?magazzino[/]/.test(location.pathname)&&location.replace('/magazzino/'+location.hash)</script>
-<script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,paused=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);try{lang=localStorage.getItem('lang');paused=localStorage.getItem('motion')==='paused'}catch{}const q=new URLSearchParams(location.search).get('lang');if(q==='it'||q==='en'){lang=q;try{localStorage.setItem('lang',q)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.dataset.staticLang!=='en'&&r.dataset.langEnUrl&&!bot){location.replace(r.dataset.langEnUrl+location.hash);return}const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||paused)r.classList.add('calm');if(paused)r.classList.add('paused');try{const e=Date.now()-Number(sessionStorage.getItem('nero-sparo'));if(!reduce&&!paused&&e>=0&&e<3000)r.classList.add('sparo-arrivo')}catch{}})();</script>
-<script>(()=>{const r=document.documentElement;try{const q=/^(\d{1,2})[:.]?(\d{2})?$/.exec(new URLSearchParams(location.search).get('ora')||'');let o;if(q)o=+q[1]+(+q[2]||0)/60;else{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),n=t=>+p.find(x=>x.type===t).value;o=n('hour')+n('minute')/60}r.dataset.momento=o<6.25||o>=19.5?'notte':o<8?'alba':o<17.5?'giorno':'tramonto';const s=JSON.parse(sessionStorage.getItem('oakvx-lago')||'null');if(s&&s.foto&&Date.now()-s.t<45000&&!r.classList.contains('calm'))r.style.setProperty('--lago-attesa','url("'+s.foto+'")')}catch{}})();</script>
+<script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,ferma=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent),q=new URLSearchParams(location.search);try{lang=localStorage.getItem('lang');ferma=localStorage.getItem('motion')==='paused'}catch{}const l=q.get('lang');if(l==='it'||l==='en'){lang=l;try{localStorage.setItem('lang',l)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.lang!=='en'&&!bot){location.replace(r.dataset.langEnUrl+location.search.replace(/([?&])lang=en&?/,'$1').replace(/[?&]$/,'')+location.hash);return}if(ferma)r.classList.add('paused');if(ferma||matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('calm','foto');if(bot)r.classList.add('foto');try{const m=/^(\d{1,2})[:.]?(\d{2})?$/.exec(q.get('ora')||'');let o;if(m)o=+m[1]+(+m[2]||0)/60;else{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),n=t=>+p.find(x=>x.type===t).value;o=n('hour')+n('minute')/60}r.dataset.momento=o<6.25||o>=19.5?'notte':o<8?'alba':o<17.5?'giorno':'tramonto'}catch{}})();</script>
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#0B2226">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/nero/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/nero/nero.css">
-<link rel="stylesheet" href="/assets/nero/carta.css">
-<script src="/assets/nero/calcoli.js" defer></script>
+<link rel="stylesheet" href="/assets/sito/base.css">
+<link rel="stylesheet" href="/assets/sito/casa.css">
+<link rel="stylesheet" href="/assets/sito/casi.css">
+<link rel="stylesheet" href="/assets/sito/io.css">
+<link rel="stylesheet" href="/assets/sito/altre.css">
 <script src="/assets/nero/cursori-calcoli.js" defer></script>
-<script src="/assets/nero/matita.js" defer></script>
-<script src="/assets/nero/carta.js" defer></script>
-<script src="/assets/nero/scia.js" defer></script>
-<script src="/assets/nero/menu-destro.js" defer></script>
-<script src="/assets/nero/proiettile.js" defer></script>
-<script src="/assets/nero/gelatina.js" defer></script>
-<script src="/assets/nero/nero.js" defer></script>
-<script src="/assets/nero/maschera.js" defer></script>
+<script type="module" src="/assets/sito/avvio.js"></script>
 <script type="module" src="/assets/nero/cursori.js"></script>
-<script type="module" src="/assets/lago/sfondo.js"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>As it was: the site before the black | Gabriele Lucia (oakvx)</title>
-<meta name="description" content="Gabriele Lucia’s site until 26 November 2026, rebuilt from that day’s code and photographed, on a drawing sheet you can zoom.">
+<title>As it was: the site before this one | Gabriele Lucia</title>
+<meta name="description" content="Gabriele Lucia’s site as it was in November and December 2026, photographed and laid on a drawing sheet you can zoom.">
 <meta name="author" content="Gabriele Lucia">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://oakvx.github.io/en/com-era/">
@@ -38,211 +31,116 @@
 <link rel="alternate" hreflang="x-default" href="https://oakvx.github.io/com-era/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gabriele Lucia / oakvx">
-<meta property="og:title" content="As it was: the site before the black | Gabriele Lucia (oakvx)">
-<meta property="og:description" content="Gabriele Lucia’s site until 26 November 2026, rebuilt from that day’s code and photographed, on a drawing sheet you can zoom.">
+<meta property="og:title" content="As it was: the site before this one | Gabriele Lucia">
+<meta property="og:description" content="Gabriele Lucia’s site as it was in November and December 2026, photographed and laid on a drawing sheet you can zoom.">
 <meta property="og:url" content="https://oakvx.github.io/en/com-era/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="it_IT">
-<meta property="og:image" content="https://oakvx.github.io/assets/social-com-era-en.png">
-<meta property="og:image:secure_url" content="https://oakvx.github.io/assets/social-com-era-en.png">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content="https://oakvx.github.io/assets/social-com-era-en.jpg">
+<meta property="og:image:secure_url" content="https://oakvx.github.io/assets/social-com-era-en.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="As it was: the site before the black — Gabriele Lucia / oakvx">
+<meta property="og:image:alt" content="As it was: the site before this one | Gabriele Lucia">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="As it was: the site before the black | Gabriele Lucia (oakvx)">
-<meta name="twitter:description" content="Gabriele Lucia’s site until 26 November 2026, rebuilt from that day’s code and photographed, on a drawing sheet you can zoom.">
-<meta name="twitter:image" content="https://oakvx.github.io/assets/social-com-era-en.png">
-<meta name="twitter:image:alt" content="As it was: the site before the black — Gabriele Lucia / oakvx">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://oakvx.github.io/#person","name":"Gabriele Lucia","alternateName":"oakvx","url":"https://oakvx.github.io/en/chi-sono/","image":"https://oakvx.github.io/assets/avatars/showingoff-still.webp","sameAs":["https://github.com/oakvx","https://github.com/oakvxish","https://www.tiktok.com/@oakvx.sh","https://www.tiktok.com/@uvst.oakvx","https://www.instagram.com/oakvx.dev/","https://www.instagram.com/oakvx/"],"jobTitle":"Developer and graphic designer","worksFor":[{"@type":"Organization","name":"TecnoFerrari","address":{"@type":"PostalAddress","addressLocality":"Fiorano Modenese","addressRegion":"MO","addressCountry":"IT"}},{"@type":"Organization","name":"JEMORE","description":"Junior enterprise","url":"https://jemore.it"}],"homeLocation":{"@type":"Place","name":"Sassuolo","address":{"@type":"PostalAddress","addressLocality":"Sassuolo","addressRegion":"MO","addressCountry":"IT"}},"affiliation":{"@type":"CollegeOrUniversity","name":"Università degli Studi di Modena e Reggio Emilia","alternateName":"UNIMORE","url":"https://www.unimore.it/"},"knowsLanguage":["it","en","es","el","zh"]},{"@type":"WebSite","@id":"https://oakvx.github.io/#website","url":"https://oakvx.github.io/en/","name":"Gabriele Lucia / oakvx","alternateName":"oakvx","inLanguage":["it","en"],"publisher":{"@id":"https://oakvx.github.io/#person"}},{"@type":"WebPage","@id":"https://oakvx.github.io/en/com-era#webpage","url":"https://oakvx.github.io/en/com-era/","name":"As it was: the site before the black | Gabriele Lucia (oakvx)","description":"Gabriele Lucia’s site until 26 November 2026, rebuilt from that day’s code and photographed, on a drawing sheet you can zoom.","inLanguage":"en","isPartOf":{"@id":"https://oakvx.github.io/#website"},"author":{"@id":"https://oakvx.github.io/#person"},"primaryImageOfPage":{"@id":"https://oakvx.github.io/en/com-era#primaryimage"},"breadcrumb":{"@id":"https://oakvx.github.io/en/com-era#breadcrumb"}},{"@type":"ImageObject","@id":"https://oakvx.github.io/en/com-era#primaryimage","url":"https://oakvx.github.io/assets/social-com-era-en.png","contentUrl":"https://oakvx.github.io/assets/social-com-era-en.png","width":1200,"height":630,"caption":"As it was: the site before the black — Gabriele Lucia / oakvx","inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://oakvx.github.io/en/com-era#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oakvx.github.io/en/"},{"@type":"ListItem","position":2,"name":"As it was","item":"https://oakvx.github.io/en/com-era/"}]}]}</script>
-<script type="application/json" id="seo-translations">{"it":{"title":"Com’era: il sito prima del nero | Gabriele Lucia (oakvx)","description":"Il sito di Gabriele Lucia fino al 26 novembre 2026, ricostruito dal codice di quel giorno e fotografato, su una tavola da disegno da ingrandire.","canonical":"https://oakvx.github.io/com-era/","image":"https://oakvx.github.io/assets/social-com-era-it.png","image_alt":"Com’era: il sito prima del nero — Gabriele Lucia / oakvx"},"en":{"title":"As it was: the site before the black | Gabriele Lucia (oakvx)","description":"Gabriele Lucia’s site until 26 November 2026, rebuilt from that day’s code and photographed, on a drawing sheet you can zoom.","canonical":"https://oakvx.github.io/en/com-era/","image":"https://oakvx.github.io/assets/social-com-era-en.png","image_alt":"As it was: the site before the black — Gabriele Lucia / oakvx"}}</script>
+<meta name="twitter:title" content="As it was: the site before this one | Gabriele Lucia">
+<meta name="twitter:description" content="Gabriele Lucia’s site as it was in November and December 2026, photographed and laid on a drawing sheet you can zoom.">
+<meta name="twitter:image" content="https://oakvx.github.io/assets/social-com-era-en.jpg">
+<meta name="twitter:image:alt" content="As it was: the site before this one | Gabriele Lucia">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://oakvx.github.io/#person","name":"Gabriele Lucia","alternateName":"oakvx","url":"https://oakvx.github.io/en/chi-sono/","image":"https://oakvx.github.io/assets/avatars/showingoff-still.webp","sameAs":["https://github.com/oakvx","https://github.com/oakvxish","https://www.tiktok.com/@oakvx.sh","https://www.tiktok.com/@uvst.oakvx","https://www.instagram.com/oakvx.dev/","https://www.instagram.com/oakvx/"],"jobTitle":"Software engineer","worksFor":[{"@type":"Organization","name":"TecnoFerrari"},{"@type":"Organization","name":"JEMORE","description":"Junior enterprise","url":"https://jemore.it"}],"affiliation":{"@type":"CollegeOrUniversity","name":"Università degli Studi di Modena e Reggio Emilia","alternateName":"UNIMORE","url":"https://www.unimore.it/"},"knowsLanguage":["it","en","es","el","zh"]},{"@type":"WebSite","@id":"https://oakvx.github.io/#website","url":"https://oakvx.github.io/en/","name":"Gabriele Lucia / oakvx","alternateName":"oakvx","inLanguage":["it","en"],"publisher":{"@id":"https://oakvx.github.io/#person"}},{"@type":"WebPage","@id":"https://oakvx.github.io/en/com-era#webpage","url":"https://oakvx.github.io/en/com-era/","name":"As it was: the site before this one | Gabriele Lucia","description":"Gabriele Lucia’s site as it was in November and December 2026, photographed and laid on a drawing sheet you can zoom.","inLanguage":"en","isPartOf":{"@id":"https://oakvx.github.io/#website"},"author":{"@id":"https://oakvx.github.io/#person"},"primaryImageOfPage":{"@id":"https://oakvx.github.io/en/com-era#primaryimage"},"breadcrumb":{"@id":"https://oakvx.github.io/en/com-era#breadcrumb"}},{"@type":"ImageObject","@id":"https://oakvx.github.io/en/com-era#primaryimage","url":"https://oakvx.github.io/assets/social-com-era-en.jpg","contentUrl":"https://oakvx.github.io/assets/social-com-era-en.jpg","width":1200,"height":630,"caption":"As it was: the site before this one | Gabriele Lucia","inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://oakvx.github.io/en/com-era#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oakvx.github.io/en/"},{"@type":"ListItem","position":2,"name":"As it was","item":"https://oakvx.github.io/en/com-era/"}]}]}</script>
+<script type="application/json" id="seo-translations">{"it":{"title":"Com’era: il sito prima di questo | Gabriele Lucia","description":"Il sito di Gabriele Lucia com’era a novembre e a dicembre 2026, fotografato e messo su una tavola da disegno da ingrandire.","canonical":"https://oakvx.github.io/com-era/","image":"https://oakvx.github.io/assets/social-com-era-it.jpg","image_alt":"Com’era: il sito prima di questo | Gabriele Lucia"},"en":{"title":"As it was: the site before this one | Gabriele Lucia","description":"Gabriele Lucia’s site as it was in November and December 2026, photographed and laid on a drawing sheet you can zoom.","canonical":"https://oakvx.github.io/en/com-era/","image":"https://oakvx.github.io/assets/social-com-era-en.jpg","image_alt":"As it was: the site before this one | Gabriele Lucia"}}</script>
 </head>
-<body data-pagina="com-era">
-<div class="lago-avviso" data-lago-avviso role="status" hidden><p data-i18n="lago.wait">Get ready, the pond is on its way</p></div>
-<script>(()=>{const a=document.querySelector('[data-lago-avviso]');let v=null;try{v=localStorage.getItem('oakvx-lago-visto')}catch{}const casa=document.body.dataset.pagina==='index',torna=v&&!/[?&]prima\b/.test(location.search);if(/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)||(torna&&!casa)||document.documentElement.style.getPropertyValue('--lago-attesa')){a.remove();return}a.classList.toggle('torna',!!torna);a.hidden=false;const via=()=>{a.classList.add('via');setTimeout(()=>a.remove(),1200)};const t0=performance.now();a.addEventListener('oakvx:via',()=>setTimeout(via,Math.max(0,(torna?600:1600)-performance.now()+t0)),{once:true});for(const t of ['pointerdown','wheel','touchmove','keydown'])addEventListener(t,via,{once:true,passive:true});setTimeout(()=>{if(!document.querySelector('.lago--pronto'))document.documentElement.classList.add('lago-fermo');via()},10000)})();</script>
-<a class="salta" href="#main" data-i18n="ui.skip">Skip to content</a>
-<header class="testata" data-testata>
-    <a class="testata__marchio" href="/en/" data-matita aria-label="oakvx, back to the entrance" data-i18n-aria="ui.homeAria">
-        <span class="testata__nome">oak<b>v</b>x</span>
-        <span class="testata__ruolo t-meta" data-i18n="ui.role">Gabriele Lucia — development and design</span>
-    </a>
-    <div class="testata__azioni">
-        <p class="testata__ora t-meta"><span data-i18n="ui.place">Sassuolo</span> <time data-ora>--:--</time> <span data-meteo></span></p>
-        <a class="testata__magazzino" href="/en/magazzino/" data-matita data-velo-n="M"><span data-velo-nome data-i18n="nav.warehouse">Warehouse</span></a>
-        <nav class="lingue t-meta" data-matita aria-label="Language" data-i18n-aria="ui.langAria">
-            <a href="https://oakvx.github.io/com-era/" data-lang-switch="it" hreflang="it" lang="it" data-no-velo>IT</a><span aria-hidden="true">/</span><a href="/en/com-era/" data-lang-switch="en" hreflang="en" lang="en" data-no-velo>EN</a>
-        </nav>
-        <button class="testata__indice" type="button" data-matita aria-expanded="false" aria-controls="indice" data-apri-indice><span data-burger-label>Index</span><span class="testata__indice-segno" aria-hidden="true"></span></button>
-    </div>
+<body data-pagina="comera">
+<a class="salta" href="#main" data-i18n="s.salta">Skip to content</a>
+<div class="acqua" data-acqua-strato aria-hidden="true"><canvas class="acqua__tela"></canvas><div class="acqua__velo"></div></div>
+<canvas class="acqua-ferma" aria-hidden="true" hidden></canvas>
+<div class="pagina piccola piccola--comera" id="pagina" data-modulo="comera">
+<header class="testa" data-esce>
+    <a class="testa__nome" href="/en/">Gabriele Lucia</a>
+    <nav aria-label="Pages" data-i18n-aria="s.menu">
+        <a class="sotto" href="/en/#lavori" data-i18n="s.lavori">Work</a>
+        <a class="sotto" href="/en/chi-sono/" data-i18n="s.chi">About</a>
+        <a class="sotto" href="/en/fuori-orario/" data-i18n="s.fuori">After hours</a>
+        <a class="sotto" href="/en/#contatti" data-i18n="s.contatti">Contact</a>
+        <a class="sotto" href="/assets/cv/gabriele-lucia-cv-en.pdf">CV</a>
+        <a class="sotto" href="/com-era/" hreflang="it" lang="it" data-lingua="it" aria-label="Italiano">IT</a><a class="sotto" href="/en/com-era/" hreflang="en" lang="en" data-lingua="en" aria-label="English">EN</a>
+    </nav>
 </header>
-<div class="indice" id="indice" role="dialog" aria-modal="true" aria-label="Site index" data-i18n-aria="nav.dialog" data-indice hidden>
-    <div class="indice__griglia">
-        <nav class="indice__voci" aria-label="Pages" data-i18n-aria="nav.aria">
-            <ol>
-                <li><a href="/en/" data-velo-n="01"><span class="indice__n t-meta">01</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.home">Entrance</span></a></li>
-                <li><a href="/en/#lavori" data-velo-n="02"><span class="indice__n t-meta">02</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.work">Work</span></a></li>
-                <li><a href="/en/chi-sono/" data-velo-n="03"><span class="indice__n t-meta">03</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.about">About</span></a></li>
-                <li><a href="/en/fuori-orario/" data-velo-n="04"><span class="indice__n t-meta">04</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.after">After hours</span></a></li>
-                <li><a href="/en/metodo/" data-velo-n="05"><span class="indice__n t-meta">05</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.method">Method</span></a></li>
-                <li><a href="/en/servizi/" data-velo-n="06"><span class="indice__n t-meta">06</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.services">Services</span></a></li>
-                <li><a href="/en/sicurezza/" data-velo-n="07"><span class="indice__n t-meta">07</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.security">Security</span></a></li>
-                <li><a href="/en/stile/" data-velo-n="08"><span class="indice__n t-meta">08</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.style">Style</span></a></li>
-                <li><a href="/en/contatti/" data-velo-n="09"><span class="indice__n t-meta">09</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.contact">Contact</span></a></li>
-            </ol>
-        </nav>
-        <div class="indice__lato">
-            <div>
-                <p class="t-meta" data-i18n="nav.cases">Case studies</p>
-                <ul>
-                    <li><a class="filo" href="/en/projects/yag/" data-velo-n="02.6"><span data-velo-nome>YAG</span></a></li>
-                    <li><a class="filo" href="/en/projects/piko/" data-velo-n="02.5"><span data-velo-nome>Piko</span></a></li>
-                    <li><a class="filo" href="/en/projects/synk/" data-velo-n="02.2"><span data-velo-nome>synk</span></a></li>
-                    <li><a class="filo" href="/en/projects/middleman/" data-velo-n="02.7"><span data-velo-nome>middleManPS4</span></a></li>
-                    <li><a class="filo" href="/en/projects/brat-animator/" data-velo-n="02.1"><span data-velo-nome>Brat Animator</span></a></li>
-                    <li><a class="filo" href="/en/lavori/" data-velo-n="02"><span data-velo-nome data-i18n="nav.archive">All work</span></a></li>
-                </ul>
-            </div>
-            <div>
-                <p class="t-meta" data-i18n="nav.elsewhere">Elsewhere</p>
-                <ul>
-                    <li><a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-                    <li><a class="filo" href="mailto:gabrielelucia07@gmail.com">Email</a></li>
-                </ul>
-            </div>
-            <button class="indice__animazioni t-meta" type="button" data-motion-toggle aria-pressed="false"><span data-motion-label>Pause animations</span></button>
-            <button class="indice__animazioni t-meta" type="button" data-cursori-toggle aria-pressed="false" hidden><span data-cursori-label data-i18n="cur.nascondi">Hide cursors</span></button>
-        </div>
-    </div>
-</div>
-
-<main id="main" class="pagina">
-<section class="crediti-apertura" aria-labelledby="comera-titolo">
-    <p class="t-meta">(N.3) <span data-i18n="ce.label">Notes — as it was</span></p>
-    <h1 id="comera-titolo" data-split data-i18n-html="ce.title">Before the black, <em>there was blue.</em></h1>
-    <p class="rivela" data-i18n="ce.intro">The site until 26 November 2026, rebuilt from that day’s code and photographed. Zoom in and move around as on a drawing table.</p>
+<main id="main">
+<section class="v-testa" aria-labelledby="t-comera">
+    <h1 class="grande" id="t-comera" tabindex="-1" data-i18n-html="com.titolo">Before this one <em>there were two more.</em></h1>
+    <p class="testo" data-i18n="com.coda">The site in November and in December 2026, rebuilt from the code of those days and photographed. Zoom in and move around as you would on a drawing board.</p>
 </section>
 
-<section class="tavola" data-tavola aria-labelledby="comera-titolo">
-    <div class="tavola__barra t-meta">
-        <div class="tavola__scelte" role="group" aria-label="Sheets" data-i18n-aria="ce.platesAria">
-            <button type="button" data-tavola-n="0" aria-pressed="true">01 <span data-i18n="ce.plate1">the opening</span></button>
-            <button type="button" data-tavola-n="1" aria-pressed="false">02 <span data-i18n="ce.plate2">the whole home page</span></button>
+<section class="t-tavola" data-tavola aria-label="The plates" data-i18n-aria="com.tavola">
+    <div class="t-barra">
+        <div role="group" aria-label="Plates" data-i18n-aria="com.tavole">
+            <button type="button" data-tavola-n="0" aria-pressed="true"><span data-i18n="com.t1">The blue one</span></button>
+            <button type="button" data-tavola-n="1" aria-pressed="false"><span data-i18n="com.t2">The blue one, all of it</span></button>
+            <button type="button" data-tavola-n="2" aria-pressed="false"><span data-i18n="com.t3">Paper and ink</span></button>
         </div>
-        <div class="tavola__comandi" role="group" aria-label="Zoom" data-i18n-aria="ce.zoomAria">
-            <output class="tavola__scala" data-tavola-scala>100%</output>
-            <button type="button" data-zoom="out" aria-label="Zoom out" data-i18n-aria="ce.zoomOut">−</button>
-            <button type="button" data-zoom="in" aria-label="Zoom in" data-i18n-aria="ce.zoomIn">+</button>
-            <button type="button" data-zoom="fit" data-i18n="ce.fit">fit</button>
+        <div role="group" aria-label="Zoom" data-i18n-aria="com.zoom">
+            <output data-tavola-scala>100%</output>
+            <button type="button" data-zoom="out" aria-label="Zoom out" data-i18n-aria="com.meno">−</button>
+            <button type="button" data-zoom="in" aria-label="Zoom in" data-i18n-aria="com.piu">+</button>
+            <button type="button" data-zoom="fit" data-i18n="com.adatta">Fit</button>
             <button type="button" data-zoom="1">1:1</button>
         </div>
     </div>
-    <div class="tavola__vista" tabindex="0" data-tavola-vista aria-label="Drawing sheet: drag to move around" data-i18n-aria="ce.viewAria">
-        <div class="tavola__foglio" data-tavola-foglio>
-            <img src="/assets/com-era/apertura-2026-11.webp" width="1440" height="900" alt="The oakvx home page as it was in November 2026: light blue background, the name in black and blue Nunito, the Mii avatar on the right." data-i18n-alt="ce.alt1" draggable="false" decoding="async" data-titolo="01 — l’apertura" data-titolo-en="01 — the opening">
-            <img src="/assets/com-era/home-2026-11.webp" width="1440" height="7179" alt="The whole home page as it was: about, the path, the projects, the repository plaza with the Miis, the tools and the contacts." data-i18n-alt="ce.alt2" draggable="false" decoding="async" loading="lazy" data-titolo="02 — la home intera" data-titolo-en="02 — the whole home page" hidden>
+    <div class="t-vista" tabindex="0" role="group" data-tavola-vista aria-label="Drawing board: drag to move around" data-i18n-aria="com.vista">
+        <div class="t-foglio" data-tavola-foglio>
+            <img src="/assets/com-era/apertura-2026-11.webp" width="1440" height="900" alt="The oakvx home page as it was in November 2026: light blue background, the name in black and blue Nunito, the Mii avatar on the right." data-i18n-alt="com.alt1" draggable="false" decoding="async" data-codice="57b8364, 26.11.2026" data-caratteri="Nunito">
+            <img src="/assets/com-era/home-2026-11.webp" width="1440" height="7179" alt="The whole blue home page: about me, the journey, the projects, the repository square with the Miis, the tools and the contacts." data-i18n-alt="com.alt2" draggable="false" decoding="async" loading="lazy" data-codice="57b8364, 26.11.2026" data-caratteri="Nunito" hidden>
+            <img src="/assets/com-era/apertura-2026-12.webp" width="1440" height="844" alt="The home page of December 2026: the pond from above, “oakvx” in white across the full width and the notes on strips of ink." data-i18n-alt="com.alt3" draggable="false" decoding="async" loading="lazy" data-codice="2a7e2dd, 27.12.2026" data-caratteri="Archivo, Cascadia Code, Permanent Marker" hidden>
         </div>
     </div>
-    <p class="tavola__aiuto t-meta" data-i18n="ce.help">drag or scroll to move · ctrl + scroll to zoom · 1 2 sheets · f fit · 0 scale 1:1</p>
-    <dl class="cartiglio t-meta">
-        <div><dt data-i18n="ce.k1">object</dt><dd data-i18n="ce.v1">oakvx.github.io, as it was</dd></div>
-        <div><dt data-i18n="ce.k2">sheet</dt><dd data-tavola-titolo>01 — l’apertura</dd></div>
-        <div><dt data-i18n="ce.k3">size</dt><dd data-tavola-misure>1440 × 900 px</dd></div>
-        <div><dt data-i18n="ce.k4">code</dt><dd>commit 57b8364 · 26.11.2026</dd></div>
-        <div><dt data-i18n="ce.k5">type</dt><dd data-i18n="ce.v5">Nunito · a rounded sans at weight 900</dd></div>
-        <div><dt data-i18n="ce.k6">drawn by</dt><dd>Gabriele Lucia</dd></div>
-        <div><dt>rev. a</dt><dd data-i18n="ce.v7">26.11.2026 · the site turns Nero, this sheet stays as it was</dd></div>
+    <p class="nota" data-i18n="com.aiuto">Drag or use the wheel to move, Ctrl and wheel to zoom. From the keyboard: 1, 2 and 3 change plate, F fits, 0 goes back to one to one.</p>
+    <dl class="t-cartiglio">
+        <div><dt data-i18n="com.k1">Subject</dt><dd data-i18n="com.v1">oakvx.github.io, how it was</dd></div>
+        <div><dt data-i18n="com.k2">Plate</dt><dd data-tavola-titolo data-i18n="com.t1">The blue one</dd></div>
+        <div><dt data-i18n="com.k3">Sheet</dt><dd data-tavola-misure>1440 × 900 px</dd></div>
+        <div><dt data-i18n="com.k4">Code</dt><dd data-tavola-codice>57b8364, 26.11.2026</dd></div>
+        <div><dt data-i18n="com.k5">Typeface</dt><dd data-tavola-caratteri>Nunito</dd></div>
+        <div><dt data-i18n="com.k6">Drawn by</dt><dd>Gabriele Lucia</dd></div>
     </dl>
 </section>
 
-<section class="maschera-sez" aria-labelledby="maschera-titolo">
-    <h2 id="maschera-titolo" data-i18n="ce.maskTitle">The torch</h2>
-    <p class="t-meta" data-i18n="ce.maskHelp">move the cursor or drag a finger: the circle uncovers the light blue</p>
-    <div class="maschera" data-maschera>
-        <div class="maschera__vecchio" aria-hidden="true">
-            <p class="maschera__riga" data-i18n="ce.maskLabel">Hi, I’m</p>
-            <p class="maschera__titolo" data-i18n="ce.maskName">oakvx</p>
-            <p class="maschera__sotto" data-i18n="ce.maskLine">Web development. Graphics and interfaces.</p>
-        </div>
-        <div class="maschera__nuovo">
-            <p class="maschera__riga" data-i18n="ce.maskLabel">Hi, I’m</p>
-            <p class="maschera__titolo" data-i18n="ce.maskName">oakvx</p>
-            <p class="maschera__sotto" data-i18n="ce.maskLine">Web development. Graphics and interfaces.</p>
-        </div>
+<section class="t-torcia" aria-labelledby="t-torcia">
+    <h2 class="titolo titolo--medio" id="t-torcia" data-titolo data-i18n="com.torcia">Under the water the blue is still there.</h2>
+    <p class="testo" data-i18n="com.torcia2">Move the cursor, or drag a finger: the circle uncovers it.</p>
+    <div class="t-maschera" data-maschera>
+        <div class="t-nuovo"><p data-i18n="com.ciao">Hi, I’m</p><p class="t-nome">oakvx</p><p data-i18n="com.riga">Web development. Graphics and interfaces.</p></div>
+        <div class="t-vecchio" aria-hidden="true"><p data-i18n="com.ciao">Hi, I’m</p><p class="t-nome">oakvx</p><p data-i18n="com.riga">Web development. Graphics and interfaces.</p></div>
     </div>
 </section>
 
-<div class="contenitore" style="padding-bottom:clamp(5rem,10vw,9rem)">
-    <section class="voce-crediti" id="cambiato">
-        <h2 data-i18n="ce.diffTitle">What changed</h2>
-        <div class="voce-crediti__corpo">
-            <ul>
-                <li data-i18n="ce.diff1">The light background turned black: #050505, not #000.</li>
-                <li data-i18n="ce.diff2">Nunito gave way to three typefaces: Fraunces for headings, Archivo for text, Cascadia Code for dates and numbers.</li>
-                <li data-i18n="ce.diff3">The blue is gone: a single accent colour is left, first crimson and now water-lily pink.</li>
-                <li data-i18n="ce.diff4">The still Mii in the opening became a WebGL point sculpture that breaks and puts itself back together.</li>
-            </ul>
-        </div>
+<div class="v-voci">
+    <section id="cambiato">
+        <h2 data-i18n="com.cambiato">What changed</h2>
+        <div><ul>
+            <li data-i18n="com.d1">November: light blue background, everything in Nunito, a Mii standing there looking at you.</li>
+            <li data-i18n="com.d2">Late November: black. #050505, not #000, as if it made any difference. The blue disappears and a single accent colour is left, first crimson and then the pink of the water lilies.</li>
+            <li data-i18n="com.d3">The Mii becomes a sculpture of dots that breaks and comes back together. Between one page and the next a 3D pistol fires; today it only works in the Warehouse.</li>
+            <li data-i18n="com.d4">December: the pond arrives, but only at the back of the stage, with torn paper and strips of ink on top.</li>
+            <li data-i18n="com.d5">Now: away with the paper. The pond holds up the whole site and the words sit on the water.</li>
+        </ul></div>
     </section>
 </div>
 </main>
-
-<footer class="colophon" id="contatti">
-    <div class="colophon__testa">
-        <p class="t-meta"><span data-i18n="foot.label">Contact</span></p>
-        <h2 class="colophon__titolo" data-split data-i18n-html="foot.title">Write to <em>me.</em></h2>
-    </div>
-    <div class="colophon__corpo">
-        <p class="colophon__sotto" data-i18n="foot.sub">For a job, a project, or to tell me you don't like the site. I reply. Not right away, but I reply.</p>
-        <div class="colophon__contatto">
-            <a class="colophon__email filo" href="mailto:gabrielelucia07@gmail.com" data-cursore="Email">gabrielelucia07<span>@</span>gmail.com</a>
-            <div class="colophon__azioni t-meta">
-                <button type="button" data-copia-email data-i18n="foot.copy">Copy the address (it's quicker)</button>
-                <a href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub / oakvx <span class="freccia" aria-hidden="true"></span></a>
-            </div>
-        </div>
-    </div>
-    <div class="colophon__griglia">
-        <div>
-            <h3 class="t-meta" data-i18n="foot.index">Index</h3>
-            <ul>
-                <li><a class="filo" href="/en/" data-velo-n="01"><span data-velo-nome data-i18n="nav.home">Entrance</span></a></li>
-                <li><a class="filo" href="/en/#lavori" data-velo-n="02"><span data-velo-nome data-i18n="nav.work">Work</span></a></li>
-                <li><a class="filo" href="/en/chi-sono/" data-velo-n="03"><span data-velo-nome data-i18n="nav.about">About</span></a></li>
-                <li><a class="filo" href="/en/fuori-orario/" data-velo-n="04"><span data-velo-nome data-i18n="nav.after">After hours</span></a></li>
-                <li><a class="filo" href="/en/metodo/" data-velo-n="05"><span data-velo-nome data-i18n="nav.method">Method</span></a></li>
-                <li><a class="filo" href="/en/lavori/" data-velo-n="02"><span data-velo-nome data-i18n="nav.archive">All work</span></a></li>
-                <li><a class="filo" href="/en/servizi/" data-velo-n="06"><span data-velo-nome data-i18n="nav.services">Services</span></a></li>
-                <li><a class="filo" href="/en/sicurezza/" data-velo-n="07"><span data-velo-nome data-i18n="nav.security">Security</span></a></li>
-                <li><a class="filo" href="/en/stile/" data-velo-n="08"><span data-velo-nome data-i18n="nav.style">Style</span></a></li>
-                <li><a class="filo" href="/en/contatti/" data-velo-n="09"><span data-velo-nome data-i18n="nav.contact">Contact</span></a></li>
-            </ul>
-        </div>
-        <div>
-            <h3 class="t-meta" data-i18n="nav.elsewhere">Elsewhere</h3>
-            <ul>
-                <li><a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">github.com/oakvx</a></li>
-                <li><a class="filo" href="https://github.com/oakvxish" target="_blank" rel="noopener noreferrer">github.com/oakvxish</a></li>
-            </ul>
-        </div>
-        <div>
-            <h3 class="t-meta" data-i18n="foot.where">Where</h3>
-            <p data-i18n="foot.whereText">Sassuolo. Yes, the tiles one.</p>
-            <p class="t-meta">44.53° N — 10.78° E · <time data-ora>--:--</time></p>
-        </div>
-        <div>
-            <h3 class="t-meta" data-i18n="foot.notes">Notes</h3>
-            <ul>
-                <li><a class="filo" href="/en/crediti/" data-velo-n="N.2"><span data-velo-nome data-i18n="foot.credits">Material credits</span></a></li>
-                <li><a class="filo" href="/en/privacy/" data-velo-n="N.1"><span data-velo-nome data-i18n="foot.privacy">Privacy, i.e. almost nothing</span></a></li>
-                <li><a class="filo" href="/en/com-era/" data-velo-n="N.3"><span data-velo-nome data-i18n="foot.before">How it looked before the black</span></a></li>
-                <li><button class="filo" type="button" data-motion-toggle aria-pressed="false"><span data-motion-label>Pause animations</span></button></li>
-                <li><a class="filo" href="#main" data-i18n="foot.top">Back to top</a></li>
-            </ul>
-        </div>
-    </div>
-    <p class="colophon__firma" aria-hidden="true">oak<b>v</b>x</p>
-    <p class="colophon__fondo t-meta"><span>© 2026 Gabriele Lucia</span><span data-i18n="foot.made">Written by hand. No templates were harmed.</span></p>
+<footer class="piede">
+    <p>© 2026 Gabriele Lucia</p>
+    <ul>
+        <li><a class="sotto" href="/en/sicurezza/" data-i18n="s.sicurezza">Security</a></li>
+        <li><a class="sotto" href="/en/stile/" data-i18n="s.stile">Style</a></li>
+        <li><a class="sotto" href="/en/privacy/" data-i18n="s.privacy">Privacy</a></li>
+        <li><a class="sotto" href="/en/crediti/" data-i18n="s.crediti">Credits</a></li>
+        <li><a class="sotto" href="/en/com-era/" data-i18n="s.comera">How it was</a></li>
+        <li><button class="sotto solo-js" type="button" data-ferma aria-pressed="false" data-i18n="s.ferma">Stop the animations</button></li>
+        <li><button class="sotto" type="button" data-cursori-toggle aria-pressed="false" hidden><span data-cursori-label data-i18n="s.cursori">Hide cursors</span></button></li>
+    </ul>
 </footer>
-
+</div>
+<svg class="anello" aria-hidden="true"><path d="M 0 276 Q -109 276 -192 246 Q -275 215 -322 154 Q -369 93 -369 0 Q -369 -93 -322 -154 Q -275 -216 -192 -246 Q -109 -276 0 -276 Q 109 -276 192 -246 Q 275 -216 322 -154 Q 369 -93 369 0 Q 369 93 322 154 Q 275 215 192 246 Q 109 276 0 276 Z M 0 135 Q 49 135 79 118 Q 110 101 124 72 Q 138 44 138 10 L 138 -10 Q 138 -44 124 -72 Q 110 -101 79 -118 Q 49 -135 0 -135 Q -49 -135 -79 -118 Q -110 -101 -124 -72 Q -138 -44 -138 -10 L -138 10 Q -138 44 -124 72 Q -110 101 -79 118 Q -49 135 0 135 Z"></path></svg>
+<p class="orologio" aria-hidden="true"></p>
 </body>
 </html>

@@ -1,34 +1,28 @@
 <!doctype html>
-<html lang="en" class="con-lago" data-lang-en-url="/en/crediti/" data-static-lang="en" data-lang-it-url="/crediti/">
+<html lang="en" data-sito data-lang-en-url="/en/crediti/" data-static-lang="en" data-lang-it-url="/crediti/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script type="importmap">{"imports":{"three":"/gioco/vendor/three/three.module.min.js"}}</script>
 <script>/(^|[#&])(access_token|error_description)=/.test(location.hash.slice(1))&&!/^[/](en[/])?magazzino[/]/.test(location.pathname)&&location.replace('/magazzino/'+location.hash)</script>
-<script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,paused=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);try{lang=localStorage.getItem('lang');paused=localStorage.getItem('motion')==='paused'}catch{}const q=new URLSearchParams(location.search).get('lang');if(q==='it'||q==='en'){lang=q;try{localStorage.setItem('lang',q)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.dataset.staticLang!=='en'&&r.dataset.langEnUrl&&!bot){location.replace(r.dataset.langEnUrl+location.hash);return}const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||paused)r.classList.add('calm');if(paused)r.classList.add('paused');try{const e=Date.now()-Number(sessionStorage.getItem('nero-sparo'));if(!reduce&&!paused&&e>=0&&e<3000)r.classList.add('sparo-arrivo')}catch{}})();</script>
-<script>(()=>{const r=document.documentElement;try{const q=/^(\d{1,2})[:.]?(\d{2})?$/.exec(new URLSearchParams(location.search).get('ora')||'');let o;if(q)o=+q[1]+(+q[2]||0)/60;else{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),n=t=>+p.find(x=>x.type===t).value;o=n('hour')+n('minute')/60}r.dataset.momento=o<6.25||o>=19.5?'notte':o<8?'alba':o<17.5?'giorno':'tramonto';const s=JSON.parse(sessionStorage.getItem('oakvx-lago')||'null');if(s&&s.foto&&Date.now()-s.t<45000&&!r.classList.contains('calm'))r.style.setProperty('--lago-attesa','url("'+s.foto+'")')}catch{}})();</script>
+<script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,ferma=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent),q=new URLSearchParams(location.search);try{lang=localStorage.getItem('lang');ferma=localStorage.getItem('motion')==='paused'}catch{}const l=q.get('lang');if(l==='it'||l==='en'){lang=l;try{localStorage.setItem('lang',l)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.lang!=='en'&&!bot){location.replace(r.dataset.langEnUrl+location.search.replace(/([?&])lang=en&?/,'$1').replace(/[?&]$/,'')+location.hash);return}if(ferma)r.classList.add('paused');if(ferma||matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('calm','foto');if(bot)r.classList.add('foto');try{const m=/^(\d{1,2})[:.]?(\d{2})?$/.exec(q.get('ora')||'');let o;if(m)o=+m[1]+(+m[2]||0)/60;else{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),n=t=>+p.find(x=>x.type===t).value;o=n('hour')+n('minute')/60}r.dataset.momento=o<6.25||o>=19.5?'notte':o<8?'alba':o<17.5?'giorno':'tramonto'}catch{}})();</script>
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#0B2226">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/nero/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/nero/nero.css">
-<link rel="stylesheet" href="/assets/nero/carta.css">
-<script src="/assets/nero/calcoli.js" defer></script>
+<link rel="stylesheet" href="/assets/sito/base.css">
+<link rel="stylesheet" href="/assets/sito/casa.css">
+<link rel="stylesheet" href="/assets/sito/casi.css">
+<link rel="stylesheet" href="/assets/sito/io.css">
+<link rel="stylesheet" href="/assets/sito/altre.css">
 <script src="/assets/nero/cursori-calcoli.js" defer></script>
-<script src="/assets/nero/matita.js" defer></script>
-<script src="/assets/nero/carta.js" defer></script>
-<script src="/assets/nero/scia.js" defer></script>
-<script src="/assets/nero/menu-destro.js" defer></script>
-<script src="/assets/nero/proiettile.js" defer></script>
-<script src="/assets/nero/gelatina.js" defer></script>
-<script src="/assets/nero/nero.js" defer></script>
+<script type="module" src="/assets/sito/avvio.js"></script>
 <script type="module" src="/assets/nero/cursori.js"></script>
-<script type="module" src="/assets/lago/sfondo.js"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Materials credits | Gabriele Lucia (oakvx)</title>
-<meta name="description" content="Fonts, images, 3D models and project materials: licences and origin of everything on Gabriele Lucia’s site.">
+<title>Materials credits | Gabriele Lucia</title>
+<meta name="description" content="Licences and origins of the typefaces, 3D models, logos and screenshots used on Gabriele Lucia’s site.">
 <meta name="author" content="Gabriele Lucia">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://oakvx.github.io/en/crediti/">
@@ -37,223 +31,138 @@
 <link rel="alternate" hreflang="x-default" href="https://oakvx.github.io/crediti/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gabriele Lucia / oakvx">
-<meta property="og:title" content="Materials credits | Gabriele Lucia (oakvx)">
-<meta property="og:description" content="Fonts, images, 3D models and project materials: licences and origin of everything on Gabriele Lucia’s site.">
+<meta property="og:title" content="Materials credits | Gabriele Lucia">
+<meta property="og:description" content="Licences and origins of the typefaces, 3D models, logos and screenshots used on Gabriele Lucia’s site.">
 <meta property="og:url" content="https://oakvx.github.io/en/crediti/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="it_IT">
-<meta property="og:image" content="https://oakvx.github.io/assets/social-crediti-en.png">
-<meta property="og:image:secure_url" content="https://oakvx.github.io/assets/social-crediti-en.png">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content="https://oakvx.github.io/assets/social-crediti-en.jpg">
+<meta property="og:image:secure_url" content="https://oakvx.github.io/assets/social-crediti-en.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Materials credits — Gabriele Lucia / oakvx">
+<meta property="og:image:alt" content="Materials credits | Gabriele Lucia">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Materials credits | Gabriele Lucia (oakvx)">
-<meta name="twitter:description" content="Fonts, images, 3D models and project materials: licences and origin of everything on Gabriele Lucia’s site.">
-<meta name="twitter:image" content="https://oakvx.github.io/assets/social-crediti-en.png">
-<meta name="twitter:image:alt" content="Materials credits — Gabriele Lucia / oakvx">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://oakvx.github.io/#person","name":"Gabriele Lucia","alternateName":"oakvx","url":"https://oakvx.github.io/en/chi-sono/","image":"https://oakvx.github.io/assets/avatars/showingoff-still.webp","sameAs":["https://github.com/oakvx","https://github.com/oakvxish","https://www.tiktok.com/@oakvx.sh","https://www.tiktok.com/@uvst.oakvx","https://www.instagram.com/oakvx.dev/","https://www.instagram.com/oakvx/"],"jobTitle":"Developer and graphic designer","worksFor":[{"@type":"Organization","name":"TecnoFerrari","address":{"@type":"PostalAddress","addressLocality":"Fiorano Modenese","addressRegion":"MO","addressCountry":"IT"}},{"@type":"Organization","name":"JEMORE","description":"Junior enterprise","url":"https://jemore.it"}],"homeLocation":{"@type":"Place","name":"Sassuolo","address":{"@type":"PostalAddress","addressLocality":"Sassuolo","addressRegion":"MO","addressCountry":"IT"}},"affiliation":{"@type":"CollegeOrUniversity","name":"Università degli Studi di Modena e Reggio Emilia","alternateName":"UNIMORE","url":"https://www.unimore.it/"},"knowsLanguage":["it","en","es","el","zh"]},{"@type":"WebSite","@id":"https://oakvx.github.io/#website","url":"https://oakvx.github.io/en/","name":"Gabriele Lucia / oakvx","alternateName":"oakvx","inLanguage":["it","en"],"publisher":{"@id":"https://oakvx.github.io/#person"}},{"@type":"WebPage","@id":"https://oakvx.github.io/en/crediti#webpage","url":"https://oakvx.github.io/en/crediti/","name":"Materials credits | Gabriele Lucia (oakvx)","description":"Fonts, images, 3D models and project materials: licences and origin of everything on Gabriele Lucia’s site.","inLanguage":"en","isPartOf":{"@id":"https://oakvx.github.io/#website"},"author":{"@id":"https://oakvx.github.io/#person"},"primaryImageOfPage":{"@id":"https://oakvx.github.io/en/crediti#primaryimage"},"breadcrumb":{"@id":"https://oakvx.github.io/en/crediti#breadcrumb"}},{"@type":"ImageObject","@id":"https://oakvx.github.io/en/crediti#primaryimage","url":"https://oakvx.github.io/assets/social-crediti-en.png","contentUrl":"https://oakvx.github.io/assets/social-crediti-en.png","width":1200,"height":630,"caption":"Materials credits — Gabriele Lucia / oakvx","inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://oakvx.github.io/en/crediti#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oakvx.github.io/en/"},{"@type":"ListItem","position":2,"name":"Materials credits","item":"https://oakvx.github.io/en/crediti/"}]}]}</script>
-<script type="application/json" id="seo-translations">{"it":{"title":"Crediti dei materiali | Gabriele Lucia (oakvx)","description":"Font, immagini, modelli 3D e materiali dei progetti: licenze e provenienza di tutto quello che si vede nel sito di Gabriele Lucia.","canonical":"https://oakvx.github.io/crediti/","image":"https://oakvx.github.io/assets/social-crediti-it.png","image_alt":"Crediti dei materiali — Gabriele Lucia / oakvx"},"en":{"title":"Materials credits | Gabriele Lucia (oakvx)","description":"Fonts, images, 3D models and project materials: licences and origin of everything on Gabriele Lucia’s site.","canonical":"https://oakvx.github.io/en/crediti/","image":"https://oakvx.github.io/assets/social-crediti-en.png","image_alt":"Materials credits — Gabriele Lucia / oakvx"}}</script>
+<meta name="twitter:title" content="Materials credits | Gabriele Lucia">
+<meta name="twitter:description" content="Licences and origins of the typefaces, 3D models, logos and screenshots used on Gabriele Lucia’s site.">
+<meta name="twitter:image" content="https://oakvx.github.io/assets/social-crediti-en.jpg">
+<meta name="twitter:image:alt" content="Materials credits | Gabriele Lucia">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://oakvx.github.io/#person","name":"Gabriele Lucia","alternateName":"oakvx","url":"https://oakvx.github.io/en/chi-sono/","image":"https://oakvx.github.io/assets/avatars/showingoff-still.webp","sameAs":["https://github.com/oakvx","https://github.com/oakvxish","https://www.tiktok.com/@oakvx.sh","https://www.tiktok.com/@uvst.oakvx","https://www.instagram.com/oakvx.dev/","https://www.instagram.com/oakvx/"],"jobTitle":"Software engineer","worksFor":[{"@type":"Organization","name":"TecnoFerrari"},{"@type":"Organization","name":"JEMORE","description":"Junior enterprise","url":"https://jemore.it"}],"affiliation":{"@type":"CollegeOrUniversity","name":"Università degli Studi di Modena e Reggio Emilia","alternateName":"UNIMORE","url":"https://www.unimore.it/"},"knowsLanguage":["it","en","es","el","zh"]},{"@type":"WebSite","@id":"https://oakvx.github.io/#website","url":"https://oakvx.github.io/en/","name":"Gabriele Lucia / oakvx","alternateName":"oakvx","inLanguage":["it","en"],"publisher":{"@id":"https://oakvx.github.io/#person"}},{"@type":"WebPage","@id":"https://oakvx.github.io/en/crediti#webpage","url":"https://oakvx.github.io/en/crediti/","name":"Materials credits | Gabriele Lucia","description":"Licences and origins of the typefaces, 3D models, logos and screenshots used on Gabriele Lucia’s site.","inLanguage":"en","isPartOf":{"@id":"https://oakvx.github.io/#website"},"author":{"@id":"https://oakvx.github.io/#person"},"primaryImageOfPage":{"@id":"https://oakvx.github.io/en/crediti#primaryimage"},"breadcrumb":{"@id":"https://oakvx.github.io/en/crediti#breadcrumb"}},{"@type":"ImageObject","@id":"https://oakvx.github.io/en/crediti#primaryimage","url":"https://oakvx.github.io/assets/social-crediti-en.jpg","contentUrl":"https://oakvx.github.io/assets/social-crediti-en.jpg","width":1200,"height":630,"caption":"Materials credits | Gabriele Lucia","inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://oakvx.github.io/en/crediti#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oakvx.github.io/en/"},{"@type":"ListItem","position":2,"name":"Materials credits","item":"https://oakvx.github.io/en/crediti/"}]}]}</script>
+<script type="application/json" id="seo-translations">{"it":{"title":"Crediti dei materiali | Gabriele Lucia","description":"Licenze e provenienza di caratteri, modelli 3D, loghi e schermate usati nel sito di Gabriele Lucia.","canonical":"https://oakvx.github.io/crediti/","image":"https://oakvx.github.io/assets/social-crediti-it.jpg","image_alt":"Crediti dei materiali | Gabriele Lucia"},"en":{"title":"Materials credits | Gabriele Lucia","description":"Licences and origins of the typefaces, 3D models, logos and screenshots used on Gabriele Lucia’s site.","canonical":"https://oakvx.github.io/en/crediti/","image":"https://oakvx.github.io/assets/social-crediti-en.jpg","image_alt":"Materials credits | Gabriele Lucia"}}</script>
 </head>
 <body data-pagina="crediti">
-<div class="lago-avviso" data-lago-avviso role="status" hidden><p data-i18n="lago.wait">Get ready, the pond is on its way</p></div>
-<script>(()=>{const a=document.querySelector('[data-lago-avviso]');let v=null;try{v=localStorage.getItem('oakvx-lago-visto')}catch{}const casa=document.body.dataset.pagina==='index',torna=v&&!/[?&]prima\b/.test(location.search);if(/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)||(torna&&!casa)||document.documentElement.style.getPropertyValue('--lago-attesa')){a.remove();return}a.classList.toggle('torna',!!torna);a.hidden=false;const via=()=>{a.classList.add('via');setTimeout(()=>a.remove(),1200)};const t0=performance.now();a.addEventListener('oakvx:via',()=>setTimeout(via,Math.max(0,(torna?600:1600)-performance.now()+t0)),{once:true});for(const t of ['pointerdown','wheel','touchmove','keydown'])addEventListener(t,via,{once:true,passive:true});setTimeout(()=>{if(!document.querySelector('.lago--pronto'))document.documentElement.classList.add('lago-fermo');via()},10000)})();</script>
-<a class="salta" href="#main" data-i18n="ui.skip">Skip to content</a>
-<header class="testata" data-testata>
-    <a class="testata__marchio" href="/en/" data-matita aria-label="oakvx, back to the entrance" data-i18n-aria="ui.homeAria">
-        <span class="testata__nome">oak<b>v</b>x</span>
-        <span class="testata__ruolo t-meta" data-i18n="ui.role">Gabriele Lucia — development and design</span>
-    </a>
-    <div class="testata__azioni">
-        <p class="testata__ora t-meta"><span data-i18n="ui.place">Sassuolo</span> <time data-ora>--:--</time> <span data-meteo></span></p>
-        <a class="testata__magazzino" href="/en/magazzino/" data-matita data-velo-n="M"><span data-velo-nome data-i18n="nav.warehouse">Warehouse</span></a>
-        <nav class="lingue t-meta" data-matita aria-label="Language" data-i18n-aria="ui.langAria">
-            <a href="https://oakvx.github.io/crediti/" data-lang-switch="it" hreflang="it" lang="it" data-no-velo>IT</a><span aria-hidden="true">/</span><a href="/en/crediti/" data-lang-switch="en" hreflang="en" lang="en" data-no-velo>EN</a>
-        </nav>
-        <button class="testata__indice" type="button" data-matita aria-expanded="false" aria-controls="indice" data-apri-indice><span data-burger-label>Index</span><span class="testata__indice-segno" aria-hidden="true"></span></button>
-    </div>
+<a class="salta" href="#main" data-i18n="s.salta">Skip to content</a>
+<div class="acqua" data-acqua-strato aria-hidden="true"><canvas class="acqua__tela"></canvas><div class="acqua__velo"></div></div>
+<canvas class="acqua-ferma" aria-hidden="true" hidden></canvas>
+<div class="pagina piccola piccola--crediti" id="pagina" data-modulo="crediti">
+<header class="testa" data-esce>
+    <a class="testa__nome" href="/en/">Gabriele Lucia</a>
+    <nav aria-label="Pages" data-i18n-aria="s.menu">
+        <a class="sotto" href="/en/#lavori" data-i18n="s.lavori">Work</a>
+        <a class="sotto" href="/en/chi-sono/" data-i18n="s.chi">About</a>
+        <a class="sotto" href="/en/fuori-orario/" data-i18n="s.fuori">After hours</a>
+        <a class="sotto" href="/en/#contatti" data-i18n="s.contatti">Contact</a>
+        <a class="sotto" href="/assets/cv/gabriele-lucia-cv-en.pdf">CV</a>
+        <a class="sotto" href="/crediti/" hreflang="it" lang="it" data-lingua="it" aria-label="Italiano">IT</a><a class="sotto" href="/en/crediti/" hreflang="en" lang="en" data-lingua="en" aria-label="English">EN</a>
+    </nav>
 </header>
-<div class="indice" id="indice" role="dialog" aria-modal="true" aria-label="Site index" data-i18n-aria="nav.dialog" data-indice hidden>
-    <div class="indice__griglia">
-        <nav class="indice__voci" aria-label="Pages" data-i18n-aria="nav.aria">
-            <ol>
-                <li><a href="/en/" data-velo-n="01"><span class="indice__n t-meta">01</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.home">Entrance</span></a></li>
-                <li><a href="/en/#lavori" data-velo-n="02"><span class="indice__n t-meta">02</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.work">Work</span></a></li>
-                <li><a href="/en/chi-sono/" data-velo-n="03"><span class="indice__n t-meta">03</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.about">About</span></a></li>
-                <li><a href="/en/fuori-orario/" data-velo-n="04"><span class="indice__n t-meta">04</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.after">After hours</span></a></li>
-                <li><a href="/en/metodo/" data-velo-n="05"><span class="indice__n t-meta">05</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.method">Method</span></a></li>
-                <li><a href="/en/servizi/" data-velo-n="06"><span class="indice__n t-meta">06</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.services">Services</span></a></li>
-                <li><a href="/en/sicurezza/" data-velo-n="07"><span class="indice__n t-meta">07</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.security">Security</span></a></li>
-                <li><a href="/en/stile/" data-velo-n="08"><span class="indice__n t-meta">08</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.style">Style</span></a></li>
-                <li><a href="/en/contatti/" data-velo-n="09"><span class="indice__n t-meta">09</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.contact">Contact</span></a></li>
-            </ol>
-        </nav>
-        <div class="indice__lato">
-            <div>
-                <p class="t-meta" data-i18n="nav.cases">Case studies</p>
-                <ul>
-                    <li><a class="filo" href="/en/projects/yag/" data-velo-n="02.6"><span data-velo-nome>YAG</span></a></li>
-                    <li><a class="filo" href="/en/projects/piko/" data-velo-n="02.5"><span data-velo-nome>Piko</span></a></li>
-                    <li><a class="filo" href="/en/projects/synk/" data-velo-n="02.2"><span data-velo-nome>synk</span></a></li>
-                    <li><a class="filo" href="/en/projects/middleman/" data-velo-n="02.7"><span data-velo-nome>middleManPS4</span></a></li>
-                    <li><a class="filo" href="/en/projects/brat-animator/" data-velo-n="02.1"><span data-velo-nome>Brat Animator</span></a></li>
-                    <li><a class="filo" href="/en/lavori/" data-velo-n="02"><span data-velo-nome data-i18n="nav.archive">All work</span></a></li>
-                </ul>
-            </div>
-            <div>
-                <p class="t-meta" data-i18n="nav.elsewhere">Elsewhere</p>
-                <ul>
-                    <li><a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-                    <li><a class="filo" href="mailto:gabrielelucia07@gmail.com">Email</a></li>
-                </ul>
-            </div>
-            <button class="indice__animazioni t-meta" type="button" data-motion-toggle aria-pressed="false"><span data-motion-label>Pause animations</span></button>
-            <button class="indice__animazioni t-meta" type="button" data-cursori-toggle aria-pressed="false" hidden><span data-cursori-label data-i18n="cur.nascondi">Hide cursors</span></button>
+<main id="main">
+<section class="v-testa v-testa--crediti" aria-labelledby="t-crediti">
+    <h1 class="grande" id="t-crediti" tabindex="-1" data-i18n-html="cre.titolo">Who made <em>what.</em></h1>
+    <p class="testo" data-i18n="cre.coda">Licences, origin and details of the materials used on this site. The fish asked not to be named.</p>
+    <div class="k-coda" data-coda aria-hidden="true">
+        <div>
+            <p data-i18n="cre.r1">Typefaces</p><b>Archivo</b><b>Cascadia Code</b><b>Reenie Beanie</b>
+            <p data-i18n="cre.r2">3D models</p><b>Poly Haven</b><b>Kenney</b>
+            <p data-i18n="cre.r3">Logos</p><b>Devicon</b><b>Simple Icons</b>
+            <p data-i18n="cre.r4">Rain, fog and snow</p><b>Open-Meteo</b>
+            <p data-i18n="cre.r5">Duck stunt doubles</p><b data-i18n="cre.r5b">none</b>
+            <p data-i18n="cre.r6">Everything else</p><b>oakvx</b>
         </div>
     </div>
-</div>
-
-<main id="main" class="pagina">
-<section class="crediti-apertura" aria-labelledby="crediti-titolo">
-    <div class="crediti__coda" aria-hidden="true">
-        <div class="crediti__scorre">
-            <p class="crediti__ruolo" data-i18n="cr.codaRuolo">Typography</p>
-            <p class="crediti__nome" data-i18n="cr.codaNome">Archivo, Cascadia Code, Reenie Beanie</p>
-            <p class="crediti__ruolo" data-i18n="cr.codaRuolo2">3D models</p>
-            <p class="crediti__nome" data-i18n="cr.codaNome2">Poly Haven, Kenney</p>
-            <p class="crediti__ruolo" data-i18n="cr.codaRuolo3">Everything else</p>
-            <p class="crediti__nome" data-i18n="cr.codaNome3">oakvx</p>
-        </div>
-    </div>
-    <p class="t-meta">(N.2) <span data-i18n="cr.label">Notes — material credits</span></p>
-    <h1 id="crediti-titolo" data-split data-i18n-html="cr.title">Who made <em>what.</em></h1>
-    <p class="rivela" data-i18n="cr.intro">Licences, origin and details of the materials used on this site.</p>
 </section>
 
-<div class="contenitore" style="padding-bottom:clamp(5rem,10vw,9rem)">
-    <section class="voce-crediti" id="tipografia">
-        <h2 data-i18n="cr.typeTitle">Typography</h2>
-        <div class="voce-crediti__corpo">
+<div class="v-voci">
+    <section id="laghetto">
+        <h2 data-i18n="cre.lago">The pond</h2>
+        <div>
+            <p data-i18n-html="cre.lago1">Models and textures are by Poly Haven (CC0): the duck is <a href="https://polyhaven.com/a/rubber_duck_toy">Rubber Duck Toy</a> by Plat251, the flowering shrubs on the edges are <a href="https://polyhaven.com/a/shrub_01">Shrub 01</a> by Rico Cilliers and the bottom is <a href="https://polyhaven.com/a/river_small_rocks">River Small Rocks</a> by Rob Tuytel, all trimmed for the web. Water, waves, koi, lily pads, petals and the floating things are made in code with <a href="https://threejs.org/">three.js</a> (MIT licence).</p>
+            <p data-i18n-html="cre.lago2">The portal gun and the crowbar are a nod to Portal and Half-Life, which belong to Valve: I modelled them from scratch, no file comes from the games. The blocks recall the ones in <a href="https://scratch.mit.edu/">Scratch</a>.</p>
+            <p data-i18n-html="cre.lago3">The weather comes from <a href="https://open-meteo.com/">Open-Meteo</a> (data under CC BY 4.0).</p>
+        </div>
+    </section>
+    <section id="tipografia">
+        <h2 data-i18n="cre.car">Typefaces</h2>
+        <div>
             <ul>
-                <li data-i18n-html="cr.type1"><strong>Fraunces</strong>, The Fraunces Project Authors (Undercase Type), SIL Open Font License 1.1. It was the heading typeface in the first versions of the site; it is no longer on the site and only remains in the CV. The local variable files keep the weight (100–900), optical size (9–144), softness and “wonk” axes. Licence: <a href="/assets/nero/fonts/Fraunces-OFL.txt">Fraunces-OFL.txt</a>. Source: <a href="https://github.com/undercasetype/Fraunces">github.com/undercasetype/Fraunces</a>.</li>
-                <li data-i18n-html="cr.type2"><strong>Archivo</strong>, The Archivo Project Authors (Omnibus-Type), SIL Open Font License 1.1. Body text; the variable file keeps the weight (100–900) and width (62–125) axes, used for the condensed and expanded compositions. Licence: <a href="/assets/nero/fonts/Archivo-OFL.txt">Archivo-OFL.txt</a>.</li>
-                <li data-i18n-html="cr.type3"><strong>Cascadia Code</strong>, Microsoft, SIL Open Font License 1.1. Metadata, captions and terminal. The local subset keeps ASCII, Italian accents and punctuation, without changing shapes or metrics; the derivative’s internal name is <em>Oakvx Portfolio Mono</em>. Licence: <a href="/assets/CascadiaCode-OFL.txt">CascadiaCode-OFL.txt</a>.</li>
-                <li data-i18n-html="cr.type4"><strong>Permanent Marker</strong>, Font Diner, Apache License 2.0. The old tags on the home wall and the sample in Style. Licence: <a href="/assets/muro/PermanentMarker-Apache.txt">PermanentMarker-Apache.txt</a>.</li>
-                <li data-i18n-html="cr.type5"><strong>Reenie Beanie</strong>, James Grieshaber, SIL Open Font License 1.1. The handwritten notes beside the headings. Licence: <a href="/assets/nero/fonts/ReenieBeanie-OFL.txt">ReenieBeanie-OFL.txt</a>.</li>
+                <li data-i18n-html="cre.car1"><strong>Archivo</strong>, The Archivo Project Authors (Omnibus-Type), SIL Open Font License 1.1. Everything you’re reading here; the variable file keeps the weight (100–900) and width (62–125) axes. Licence: <a href="/assets/nero/fonts/Archivo-OFL.txt">Archivo-OFL.txt</a>.</li>
+                <li data-i18n-html="cre.car2"><strong>Cascadia Code</strong>, Microsoft, SIL Open Font License 1.1. Code and logs. The local subset keeps ASCII, Italian accents and punctuation, without changing shapes or metrics; the derivative’s internal name is <em>Oakvx Portfolio Mono</em>. Licence: <a href="/assets/CascadiaCode-OFL.txt">CascadiaCode-OFL.txt</a>.</li>
+                <li data-i18n-html="cre.car3"><strong>Reenie Beanie</strong>, James Grieshaber, SIL Open Font License 1.1. The pencil notes in After hours. Licence: <a href="/assets/nero/fonts/ReenieBeanie-OFL.txt">ReenieBeanie-OFL.txt</a>.</li>
+                <li data-i18n-html="cre.car4"><strong>Permanent Marker</strong>, Font Diner, Apache License 2.0. The Warehouse marker pen. Licence: <a href="/assets/muro/PermanentMarker-Apache.txt">PermanentMarker-Apache.txt</a>.</li>
+                <li data-i18n-html="cre.car5"><strong>Fraunces</strong>, The Fraunces Project Authors (Undercase Type), SIL Open Font License 1.1. It was the heading typeface in the first versions; today it only remains in the CV. Licence: <a href="/assets/nero/fonts/Fraunces-OFL.txt">Fraunces-OFL.txt</a>. Source: <a href="https://github.com/undercasetype/Fraunces">github.com/undercasetype/Fraunces</a>.</li>
             </ul>
         </div>
     </section>
-
-    <section class="voce-crediti" id="fotografia">
-        <h2 data-i18n="cr.avatarTitle">Avatar and point sculptures</h2>
-        <div class="voce-crediti__corpo">
-            <p data-i18n="cr.avatar1">The Mii and its poses are drawings by the author, supplied for this portfolio in place of personal photographs, and served locally from the avatars/ folder.</p>
-            <p data-i18n="cr.avatar2">On the home page and in “About”, the still poses (*-still.webp, the first frame of the original animations) are read in the browser and recomposed as WebGL point clouds: the files are not modified. The organic sculpture is generated by code, with deterministic noise.</p>
+    <section id="progetti">
+        <h2 data-i18n="cre.pro">Project screenshots</h2>
+        <div>
+            <p data-i18n="cre.pro1">I took the screenshots of yag, Synk, Piko, Brat Animator, Beautify, middleManPS4 and Spinotto Felice in December 2026 from the public code, run on purpose. The customers, salons, messages and keys you can read in them are made up. The interfaces were neither rebuilt nor retouched; in Beautify’s I fixed the accented letters, which the public version saves badly.</p>
+            <p data-i18n-html="cre.pro2">The Beautify logo (<code>beautify-logo.svg</code>) is the original. Spinotto Felice’s made-up texts and images have their credits in the <a href="https://github.com/oakvx/autoOfficina#readme">project README</a>.</p>
+            <p data-i18n="cre.pro3">These materials belong to Gabriele Lucia / oakvx or were supplied for this portfolio: public availability does not grant a general licence to reuse them.</p>
         </div>
     </section>
-
-    <section class="voce-crediti" id="progetti">
-        <h2 data-i18n="cr.projTitle">Project materials</h2>
-        <div class="voce-crediti__corpo">
-            <ul>
-                <li data-i18n-html="cr.proj1">Brat Animator: a real 1440 × 1000 px screenshot of the editor, captured on 23 December 2026 from the code published at <a href="https://oakvx.github.io/bratAnimator/">oakvx.github.io/bratAnimator</a> (<code>work/brat-editor.webp</code>). The demo text typed into the editor is “gabriele lucia”, “codice e grafica”, “demo portfolio”. The interface was neither rebuilt nor retouched.</li>
-                <li data-i18n-html="cr.proj2">Synk / Synkris: promotional material supplied by the author (archive <code>synk_site.zip</code>, entry <code>synk_fixed/og-image.jpg</code>), resized from 1867 × 949 to 1600 × 813 px and encoded as WebP (<code>work/synk-cover.webp</code>). It is not a screenshot of a production management system.</li>
-                <li data-i18n-html="cr.proj3">Beautify: the original logo from the archive <code>maturita-main.zip</code> (<code>beautify-logo.svg</code>), unmodified. No authentic screenshot of the application was available.</li>
-                <li data-i18n-html="cr.proj4">Spinotto Felice: a real screenshot of the demo website (<code>work/autoofficina-cover.webp</code>).</li>
-            </ul>
-            <p data-i18n-html="cr.proj5">The <code>*-small.webp</code> variants are proportional resizes, with no content changes. Origin, dimensions and checksums are in <a href="/assets/work/sources.json">work/sources.json</a>. These materials belong to Gabriele Lucia / oakvx or were supplied for his portfolio: public availability does not grant a general licence to reuse them.</p>
+    <section id="loghi">
+        <h2 data-i18n="cre.log">Logos</h2>
+        <div>
+            <p data-i18n-html="cre.log1">The logos in About and in Style are the original ones, taken from <a href="https://devicon.dev/">Devicon</a> 2.18.0 (MIT licence) and <a href="https://simpleicons.org/">Simple Icons</a> 16.42.0 (CC0), in their own colours: light, thickness and water drops are added by the code. The marks belong to their owners.</p>
         </div>
     </section>
-
-    <section class="voce-crediti" id="fuori-orario">
-        <h2 data-i18n="cr.foTitle">After hours images</h2>
-        <div class="voce-crediti__corpo">
-            <p data-i18n="cr.fo1">The covers and consoles shown on the page are pre-existing editorial content; trademarks belong to their respective owners.</p>
+    <section id="fuori-orario">
+        <h2 data-i18n="cre.fuo">After hours</h2>
+        <div>
+            <p data-i18n="cre.fuo1">Covers and consoles are pre-existing editorial content; trademarks belong to their respective owners.</p>
             <ul>
-                <li data-i18n-html="cr.fo2">Covers: Rayman Legends and Yo-kai Watch 2: Bony Spirits from Wikipedia (en), Just Dance 2017 from ibs.it.</li>
-                <li data-i18n-html="cr.fo3">Consoles: Wii U, Wii and PlayStation 4 from Wikimedia Commons (original transparent PNGs or with the background removed); Nintendo 3DS with the background removed. Full list of sources in <a href="/assets/fuori-orario/LEGGIMI.txt">fuori-orario/LEGGIMI.txt</a>.</li>
+                <li data-i18n="cre.fuo2">Covers: Rayman Legends and Yo-kai Watch 2: Bony Spirits from Wikipedia (en), Just Dance 2017 from ibs.it.</li>
+                <li data-i18n-html="cre.fuo3">Consoles: Wii U, Wii and PlayStation 4 from Wikimedia Commons (original transparent PNGs or with the background removed); Nintendo 3DS with the background removed. Full list of sources in <a href="/assets/fuori-orario/LEGGIMI.txt">fuori-orario/LEGGIMI.txt</a>.</li>
+                <li data-i18n-html="cre.fuo4">The commits are the public GitHub totals of oakvx and oakvxish; the listening data comes from <a href="https://listenbrainz.org/">ListenBrainz</a>.</li>
             </ul>
         </div>
     </section>
-
-    <section class="voce-crediti" id="grafica">
-        <h2 data-i18n="cr.siteTitle">The site</h2>
-        <div class="voce-crediti__corpo">
-            <p data-i18n="cr.site1">Art direction, layout, transitions, cursor and point sculptures are original: HTML, CSS and JavaScript written by hand, with a small WebGL engine and no libraries. No third-party graphic assets beyond those listed here.</p>
-            <p data-i18n="cr.mascots">The black cat, the crow and the duck in the footer are hand-illustrated in SVG for this site: shading, pivots and springs live in the code.</p>
-            <p data-i18n="cr.site2">The commit counter in After hours uses a grid and pixel numerals drawn in code; the data are the public GitHub totals of oakvx and oakvxish.</p>
-            <p data-i18n-html="cr.pistol">The pistol in the page transition is <a href="https://polyhaven.com/a/service_pistol">Service Pistol</a> by Mateusz Sadek for Poly Haven, CC0 licence; geometry quantized and textures recompressed to WebP (<a href="/assets/nero/pistola/LEGGIMI.md">nero/pistola/LEGGIMI.md</a>).</p>
-            <p data-i18n-html="cr.icons">The technology logos on the home page, in About and in Style come from <a href="https://simpleicons.org/">Simple Icons</a> (CC0 licence); the Ghidra one comes from the <a href="https://github.com/NationalSecurityAgency/ghidra">Ghidra repository</a> (Apache 2.0), reduced to a silhouette. The marks belong to their owners.</p>
-            <p data-i18n-html="cr.fontMagazzino">The Warehouse has its own typeface family: <a href="https://github.com/ateliertriay/bricolage">Bricolage Grotesque</a> by Mathieu Triay, SIL Open Font Licence (<a href="/assets/magazzino/font/Bricolage-OFL.txt">magazzino/font/Bricolage-OFL.txt</a>), taken from the Fontsource package. The handwritten notes use <a href="https://github.com/googlefonts/caveat">Caveat</a> by Impallari Type (SIL Open Font, <a href="/assets/magazzino/font/Caveat-OFL.txt">magazzino/font/Caveat-OFL.txt</a>), the stamps <a href="https://fonts.google.com/specimen/Special+Elite">Special Elite</a> by Astigmatic (Apache 2.0, <a href="/assets/magazzino/font/SpecialElite-Apache.txt">magazzino/font/SpecialElite-Apache.txt</a>), also from Fontsource.</p>
-            <p data-i18n-html="cr.osteria">The Scopa tavern in 3D is built from Poly Haven models, CC0: <a href="https://polyhaven.com/a/dining_table">Dining Table</a> by Aron Łyczek, <a href="https://polyhaven.com/a/painted_wooden_chair_02">Painted Wooden Chair 02</a> by Kirill Sannikov, <a href="https://polyhaven.com/a/wine_barrel_01">Wine Barrel 01</a> by James Ray Cock, <a href="https://polyhaven.com/a/lantern_chandelier_01">Lantern Chandelier 01</a> by Kirill Sannikov, <a href="https://polyhaven.com/a/Shelf_01">Shelf 01</a> by Gabriel Radić, <a href="https://polyhaven.com/a/wine_bottles_01">Wine Bottles 01</a> by Rico Cilliers and Jurita Burger, <a href="https://polyhaven.com/a/jug_01">Jug 01</a> by Kuutti Siitonen and <a href="https://polyhaven.com/a/brass_goblets">Brass Goblets</a> by Tina; quantised geometry and 512 px WebP textures (<code>scripts/prepara_modelli_magazzino.sh</code>). The seated opponent is one of Kenney’s <a href="https://kenney.nl/assets/mini-characters">Mini Characters</a> (CC0); in a two-player game it is your friend’s avatar.</p>
-            <p data-i18n-html="cr.magazzinoProfilo">In the Warehouse, the social icons come from <a href="https://simpleicons.org/">Simple Icons</a> (CC0) and the trademarks belong to their owners; the live Discord profile comes from <a href="https://github.com/Phineas/lanyard">Lanyard</a> and the public profile on <a href="https://dcdn.dstn.to/">dstn.to</a>; the Steam game and rich presence come from the public Steam Community profile, read by a Supabase function (<code>supabase/functions/steam</code>). The cardboard of the crates and the hazard tape are <a href="https://ambientcg.com/a/Cardboard002">Cardboard002</a> and <a href="https://ambientcg.com/a/Sticker001">Sticker001</a> from ambientCG (CC0). The floor is the <a href="https://www.comedceramiche.it/notizie/item/91-mondello-blu.html">Mondello blu</a> tile by Comed Ceramiche, cropped and resized. The stencil and the stickers are made in code for this site.</p>
-            <p data-i18n="cr.carte">The Sicilian cards in Scopa and Briscola are scans of a traditional deck, cut out card by card.</p>
-            <p data-i18n-html="cr.supabase">The Warehouse accounts use <a href="https://supabase.com/">Supabase</a> with the supabase-js library (MIT licence, bundled with the site). Advanced mode runs SQLite in the browser with <a href="https://sql.js.org/">sql.js</a> (MIT licence, bundled with the site). Photo backgrounds are removed by <a href="https://github.com/google-ai-edge/mediapipe">MediaPipe</a> by Google (Apache 2.0, bundled with the site, with usage statistics switched off). The warehouse characters are <a href="https://kenney.nl/assets/mini-characters">Mini Characters</a> by Kenney (CC0).</p>
-            <p data-i18n-html="cr.muro">The home pond uses Poly Haven models and textures (CC0): the duck is <a href="https://polyhaven.com/a/rubber_duck_toy">Rubber Duck Toy</a> by Plat251, the flowering shrubs on the edges are <a href="https://polyhaven.com/a/shrub_01">Shrub 01</a> by Rico Cilliers and the bottom is <a href="https://polyhaven.com/a/river_small_rocks">River Small Rocks</a> by Rob Tuytel, all trimmed for the web. Water, waves, koi, lily pads, petals and the floating things are made in code with <a href="https://threejs.org/">three.js</a> (MIT licence). The portal gun and the crowbar are a nod to Portal and Half-Life, which belong to Valve: I modelled them from scratch, no file comes from the games. The block recalls the ones in <a href="https://scratch.mit.edu/">Scratch</a>.</p>
-            <p data-i18n-html="cr.site3">The 3D game, reachable from the Warehouse, uses <a href="https://threejs.org/">three.js</a> (MIT licence, included in the game).</p>
+    <section id="grafica">
+        <h2 data-i18n="cre.sito">The site</h2>
+        <div>
+            <p data-i18n="cre.sito1">Art direction, layout, page transitions and demos are original: HTML, CSS and JavaScript written by hand, without frameworks. The car in Spinotto Felice’s garage and the padlock in Security are modelled in code.</p>
+        </div>
+    </section>
+    <section id="magazzino">
+        <h2 data-i18n="cre.mag">The Warehouse</h2>
+        <div>
+            <p data-i18n-html="cre.mag1">The Warehouse has its own typeface family: <a href="https://github.com/ateliertriay/bricolage">Bricolage Grotesque</a> by Mathieu Triay, SIL Open Font Licence (<a href="/assets/magazzino/font/Bricolage-OFL.txt">magazzino/font/Bricolage-OFL.txt</a>), taken from the Fontsource package. The handwritten notes use <a href="https://github.com/googlefonts/caveat">Caveat</a> by Impallari Type (SIL Open Font, <a href="/assets/magazzino/font/Caveat-OFL.txt">magazzino/font/Caveat-OFL.txt</a>), the stamps <a href="https://fonts.google.com/specimen/Special+Elite">Special Elite</a> by Astigmatic (Apache 2.0, <a href="/assets/magazzino/font/SpecialElite-Apache.txt">magazzino/font/SpecialElite-Apache.txt</a>), also from Fontsource.</p>
+            <p data-i18n-html="cre.mag2">The Scopa tavern in 3D is built from Poly Haven models, CC0: <a href="https://polyhaven.com/a/dining_table">Dining Table</a> by Aron Łyczek, <a href="https://polyhaven.com/a/painted_wooden_chair_02">Painted Wooden Chair 02</a> by Kirill Sannikov, <a href="https://polyhaven.com/a/wine_barrel_01">Wine Barrel 01</a> by James Ray Cock, <a href="https://polyhaven.com/a/lantern_chandelier_01">Lantern Chandelier 01</a> by Kirill Sannikov, <a href="https://polyhaven.com/a/Shelf_01">Shelf 01</a> by Gabriel Radić, <a href="https://polyhaven.com/a/wine_bottles_01">Wine Bottles 01</a> by Rico Cilliers and Jurita Burger, <a href="https://polyhaven.com/a/jug_01">Jug 01</a> by Kuutti Siitonen and <a href="https://polyhaven.com/a/brass_goblets">Brass Goblets</a> by Tina; quantised geometry and 512 px WebP textures (<code>scripts/prepara_modelli_magazzino.sh</code>). The seated opponent is one of Kenney’s <a href="https://kenney.nl/assets/mini-characters">Mini Characters</a> (CC0); in a two-player game it is your friend’s avatar.</p>
+            <p data-i18n-html="cre.mag3">In the Warehouse, the social icons come from <a href="https://simpleicons.org/">Simple Icons</a> (CC0) and the trademarks belong to their owners; the live Discord profile comes from <a href="https://github.com/Phineas/lanyard">Lanyard</a> and the public profile on <a href="https://dcdn.dstn.to/">dstn.to</a>; the Steam game and rich presence come from the public Steam Community profile, read by a Supabase function (<code>supabase/functions/steam</code>). The cardboard of the crates and the hazard tape are <a href="https://ambientcg.com/a/Cardboard002">Cardboard002</a> and <a href="https://ambientcg.com/a/Sticker001">Sticker001</a> from ambientCG (CC0). The floor is the <a href="https://www.comedceramiche.it/notizie/item/91-mondello-blu.html">Mondello blu</a> tile by Comed Ceramiche, cropped and resized. The stencil and the stickers are made in code for this site.</p>
+            <p data-i18n="cre.mag4">The Sicilian cards in Scopa and Briscola are scans of a traditional deck, cut out card by card.</p>
+            <p data-i18n-html="cre.mag5">The Warehouse accounts use <a href="https://supabase.com/">Supabase</a> with the supabase-js library (MIT licence, bundled with the site). Advanced mode runs SQLite in the browser with <a href="https://sql.js.org/">sql.js</a> (MIT licence, bundled with the site). Photo backgrounds are removed by <a href="https://github.com/google-ai-edge/mediapipe">MediaPipe</a> by Google (Apache 2.0, bundled with the site, with usage statistics switched off). The warehouse characters are <a href="https://kenney.nl/assets/mini-characters">Mini Characters</a> by Kenney (CC0).</p>
+            <p data-i18n-html="cre.mag6">The pistol that fires between one Warehouse page and the next is <a href="https://polyhaven.com/a/service_pistol">Service Pistol</a> by Mateusz Sadek for Poly Haven, CC0 licence; geometry quantised and textures recompressed to WebP (<a href="/assets/nero/pistola/LEGGIMI.md">nero/pistola/LEGGIMI.md</a>).</p>
+            <p data-i18n="cre.mag7">The black cat, the crow and the duck in the footer are hand-illustrated in SVG for this site. The Mii and its poses are drawings by the author.</p>
+            <p data-i18n-html="cre.mag8">The 3D game uses <a href="https://threejs.org/">three.js</a> (MIT licence, bundled with the game).</p>
         </div>
     </section>
 </div>
 </main>
-
-<footer class="colophon" id="contatti">
-    <div class="colophon__testa">
-        <p class="t-meta"><span data-i18n="foot.label">Contact</span></p>
-        <h2 class="colophon__titolo" data-split data-i18n-html="foot.title">Write to <em>me.</em></h2>
-    </div>
-    <div class="colophon__corpo">
-        <p class="colophon__sotto" data-i18n="foot.sub">For a job, a project, or to tell me you don't like the site. I reply. Not right away, but I reply.</p>
-        <div class="colophon__contatto">
-            <a class="colophon__email filo" href="mailto:gabrielelucia07@gmail.com" data-cursore="Email">gabrielelucia07<span>@</span>gmail.com</a>
-            <div class="colophon__azioni t-meta">
-                <button type="button" data-copia-email data-i18n="foot.copy">Copy the address (it's quicker)</button>
-                <a href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub / oakvx <span class="freccia" aria-hidden="true"></span></a>
-            </div>
-        </div>
-    </div>
-    <div class="colophon__griglia">
-        <div>
-            <h3 class="t-meta" data-i18n="foot.index">Index</h3>
-            <ul>
-                <li><a class="filo" href="/en/" data-velo-n="01"><span data-velo-nome data-i18n="nav.home">Entrance</span></a></li>
-                <li><a class="filo" href="/en/#lavori" data-velo-n="02"><span data-velo-nome data-i18n="nav.work">Work</span></a></li>
-                <li><a class="filo" href="/en/chi-sono/" data-velo-n="03"><span data-velo-nome data-i18n="nav.about">About</span></a></li>
-                <li><a class="filo" href="/en/fuori-orario/" data-velo-n="04"><span data-velo-nome data-i18n="nav.after">After hours</span></a></li>
-                <li><a class="filo" href="/en/metodo/" data-velo-n="05"><span data-velo-nome data-i18n="nav.method">Method</span></a></li>
-                <li><a class="filo" href="/en/lavori/" data-velo-n="02"><span data-velo-nome data-i18n="nav.archive">All work</span></a></li>
-                <li><a class="filo" href="/en/servizi/" data-velo-n="06"><span data-velo-nome data-i18n="nav.services">Services</span></a></li>
-                <li><a class="filo" href="/en/sicurezza/" data-velo-n="07"><span data-velo-nome data-i18n="nav.security">Security</span></a></li>
-                <li><a class="filo" href="/en/stile/" data-velo-n="08"><span data-velo-nome data-i18n="nav.style">Style</span></a></li>
-                <li><a class="filo" href="/en/contatti/" data-velo-n="09"><span data-velo-nome data-i18n="nav.contact">Contact</span></a></li>
-            </ul>
-        </div>
-        <div>
-            <h3 class="t-meta" data-i18n="nav.elsewhere">Elsewhere</h3>
-            <ul>
-                <li><a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">github.com/oakvx</a></li>
-                <li><a class="filo" href="https://github.com/oakvxish" target="_blank" rel="noopener noreferrer">github.com/oakvxish</a></li>
-            </ul>
-        </div>
-        <div>
-            <h3 class="t-meta" data-i18n="foot.where">Where</h3>
-            <p data-i18n="foot.whereText">Sassuolo. Yes, the tiles one.</p>
-            <p class="t-meta">44.53° N — 10.78° E · <time data-ora>--:--</time></p>
-        </div>
-        <div>
-            <h3 class="t-meta" data-i18n="foot.notes">Notes</h3>
-            <ul>
-                <li><a class="filo" href="/en/crediti/" data-velo-n="N.2"><span data-velo-nome data-i18n="foot.credits">Material credits</span></a></li>
-                <li><a class="filo" href="/en/privacy/" data-velo-n="N.1"><span data-velo-nome data-i18n="foot.privacy">Privacy, i.e. almost nothing</span></a></li>
-                <li><a class="filo" href="/en/com-era/" data-velo-n="N.3"><span data-velo-nome data-i18n="foot.before">How it looked before the black</span></a></li>
-                <li><button class="filo" type="button" data-motion-toggle aria-pressed="false"><span data-motion-label>Pause animations</span></button></li>
-                <li><a class="filo" href="#main" data-i18n="foot.top">Back to top</a></li>
-            </ul>
-        </div>
-    </div>
-    <p class="colophon__firma" aria-hidden="true">oak<b>v</b>x</p>
-    <p class="colophon__fondo t-meta"><span>© 2026 Gabriele Lucia</span><span data-i18n="foot.made">Written by hand. No templates were harmed.</span></p>
+<footer class="piede">
+    <p>© 2026 Gabriele Lucia</p>
+    <ul>
+        <li><a class="sotto" href="/en/sicurezza/" data-i18n="s.sicurezza">Security</a></li>
+        <li><a class="sotto" href="/en/stile/" data-i18n="s.stile">Style</a></li>
+        <li><a class="sotto" href="/en/privacy/" data-i18n="s.privacy">Privacy</a></li>
+        <li><a class="sotto" href="/en/crediti/" data-i18n="s.crediti">Credits</a></li>
+        <li><a class="sotto" href="/en/com-era/" data-i18n="s.comera">How it was</a></li>
+        <li><button class="sotto solo-js" type="button" data-ferma aria-pressed="false" data-i18n="s.ferma">Stop the animations</button></li>
+        <li><button class="sotto" type="button" data-cursori-toggle aria-pressed="false" hidden><span data-cursori-label data-i18n="s.cursori">Hide cursors</span></button></li>
+    </ul>
 </footer>
-
+</div>
+<svg class="anello" aria-hidden="true"><path d="M 0 276 Q -109 276 -192 246 Q -275 215 -322 154 Q -369 93 -369 0 Q -369 -93 -322 -154 Q -275 -216 -192 -246 Q -109 -276 0 -276 Q 109 -276 192 -246 Q 275 -216 322 -154 Q 369 -93 369 0 Q 369 93 322 154 Q 275 215 192 246 Q 109 276 0 276 Z M 0 135 Q 49 135 79 118 Q 110 101 124 72 Q 138 44 138 10 L 138 -10 Q 138 -44 124 -72 Q 110 -101 79 -118 Q 49 -135 0 -135 Q -49 -135 -79 -118 Q -110 -101 -124 -72 Q -138 -44 -138 -10 L -138 10 Q -138 44 -124 72 Q -110 101 -79 118 Q -49 135 0 135 Z"></path></svg>
+<p class="orologio" aria-hidden="true"></p>
 </body>
 </html>

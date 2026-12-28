@@ -1,37 +1,28 @@
 <!doctype html>
-<html lang="en" class="con-lago" data-lang-en-url="/en/sicurezza/" data-static-lang="en" data-lang-it-url="/sicurezza/">
+<html lang="en" data-sito data-lang-en-url="/en/sicurezza/" data-static-lang="en" data-lang-it-url="/sicurezza/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script type="importmap">{"imports":{"three":"/gioco/vendor/three/three.module.min.js"}}</script>
 <script>/(^|[#&])(access_token|error_description)=/.test(location.hash.slice(1))&&!/^[/](en[/])?magazzino[/]/.test(location.pathname)&&location.replace('/magazzino/'+location.hash)</script>
-<script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,paused=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);try{lang=localStorage.getItem('lang');paused=localStorage.getItem('motion')==='paused'}catch{}const q=new URLSearchParams(location.search).get('lang');if(q==='it'||q==='en'){lang=q;try{localStorage.setItem('lang',q)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.dataset.staticLang!=='en'&&r.dataset.langEnUrl&&!bot){location.replace(r.dataset.langEnUrl+location.hash);return}const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||paused)r.classList.add('calm');if(paused)r.classList.add('paused');try{const e=Date.now()-Number(sessionStorage.getItem('nero-sparo'));if(!reduce&&!paused&&e>=0&&e<3000)r.classList.add('sparo-arrivo')}catch{}})();</script>
-<script>(()=>{const r=document.documentElement;try{const q=/^(\d{1,2})[:.]?(\d{2})?$/.exec(new URLSearchParams(location.search).get('ora')||'');let o;if(q)o=+q[1]+(+q[2]||0)/60;else{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),n=t=>+p.find(x=>x.type===t).value;o=n('hour')+n('minute')/60}r.dataset.momento=o<6.25||o>=19.5?'notte':o<8?'alba':o<17.5?'giorno':'tramonto';const s=JSON.parse(sessionStorage.getItem('oakvx-lago')||'null');if(s&&s.foto&&Date.now()-s.t<45000&&!r.classList.contains('calm'))r.style.setProperty('--lago-attesa','url("'+s.foto+'")')}catch{}})();</script>
+<script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,ferma=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent),q=new URLSearchParams(location.search);try{lang=localStorage.getItem('lang');ferma=localStorage.getItem('motion')==='paused'}catch{}const l=q.get('lang');if(l==='it'||l==='en'){lang=l;try{localStorage.setItem('lang',l)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.lang!=='en'&&!bot){location.replace(r.dataset.langEnUrl+location.search.replace(/([?&])lang=en&?/,'$1').replace(/[?&]$/,'')+location.hash);return}if(ferma)r.classList.add('paused');if(ferma||matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('calm','foto');if(bot)r.classList.add('foto');try{const m=/^(\d{1,2})[:.]?(\d{2})?$/.exec(q.get('ora')||'');let o;if(m)o=+m[1]+(+m[2]||0)/60;else{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),n=t=>+p.find(x=>x.type===t).value;o=n('hour')+n('minute')/60}r.dataset.momento=o<6.25||o>=19.5?'notte':o<8?'alba':o<17.5?'giorno':'tramonto'}catch{}})();</script>
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#0B2226">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/nero/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/nero/nero.css">
-<link rel="stylesheet" href="/assets/nero/carta.css">
-<script src="/assets/nero/calcoli.js" defer></script>
+<link rel="stylesheet" href="/assets/sito/base.css">
+<link rel="stylesheet" href="/assets/sito/casa.css">
+<link rel="stylesheet" href="/assets/sito/casi.css">
+<link rel="stylesheet" href="/assets/sito/io.css">
+<link rel="stylesheet" href="/assets/sito/altre.css">
 <script src="/assets/nero/cursori-calcoli.js" defer></script>
-<script src="/assets/nero/matita.js" defer></script>
-<script src="/assets/nero/carta.js" defer></script>
-<script src="/assets/nero/scia.js" defer></script>
-<script src="/assets/nero/menu-destro.js" defer></script>
-<script src="/assets/nero/proiettile.js" defer></script>
-<script src="/assets/nero/gelatina.js" defer></script>
-<script src="/assets/nero/nero.js" defer></script>
-<script src="/assets/nero/memoria.js" defer></script>
-<script src="/assets/nero/lucchetto-calcoli.js" defer></script>
-<script type="module" src="/assets/nero/lucchetto.js"></script>
+<script type="module" src="/assets/sito/avvio.js"></script>
 <script type="module" src="/assets/nero/cursori.js"></script>
-<script type="module" src="/assets/lago/sfondo.js"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Security | Gabriele Lucia (oakvx)</title>
-<meta name="description" content="How Gabriele Lucia handles data and security in his projects, with evidence from the code, and what he does not promise.">
+<title>Security | Gabriele Lucia</title>
+<meta name="description" content="How data and security are handled in Gabriele Lucia’s projects, with evidence from the code, and what is not promised.">
 <meta name="author" content="Gabriele Lucia">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://oakvx.github.io/en/sicurezza/">
@@ -40,216 +31,108 @@
 <link rel="alternate" hreflang="x-default" href="https://oakvx.github.io/sicurezza/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gabriele Lucia / oakvx">
-<meta property="og:title" content="Security | Gabriele Lucia (oakvx)">
-<meta property="og:description" content="How Gabriele Lucia handles data and security in his projects, with evidence from the code, and what he does not promise.">
+<meta property="og:title" content="Security | Gabriele Lucia">
+<meta property="og:description" content="How data and security are handled in Gabriele Lucia’s projects, with evidence from the code, and what is not promised.">
 <meta property="og:url" content="https://oakvx.github.io/en/sicurezza/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="it_IT">
-<meta property="og:image" content="https://oakvx.github.io/assets/social-sicurezza-en.png">
-<meta property="og:image:secure_url" content="https://oakvx.github.io/assets/social-sicurezza-en.png">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content="https://oakvx.github.io/assets/social-sicurezza-en.jpg">
+<meta property="og:image:secure_url" content="https://oakvx.github.io/assets/social-sicurezza-en.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Security — Gabriele Lucia / oakvx">
+<meta property="og:image:alt" content="Security | Gabriele Lucia">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Security | Gabriele Lucia (oakvx)">
-<meta name="twitter:description" content="How Gabriele Lucia handles data and security in his projects, with evidence from the code, and what he does not promise.">
-<meta name="twitter:image" content="https://oakvx.github.io/assets/social-sicurezza-en.png">
-<meta name="twitter:image:alt" content="Security — Gabriele Lucia / oakvx">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://oakvx.github.io/#person","name":"Gabriele Lucia","alternateName":"oakvx","url":"https://oakvx.github.io/en/chi-sono/","image":"https://oakvx.github.io/assets/avatars/showingoff-still.webp","sameAs":["https://github.com/oakvx","https://github.com/oakvxish","https://www.tiktok.com/@oakvx.sh","https://www.tiktok.com/@uvst.oakvx","https://www.instagram.com/oakvx.dev/","https://www.instagram.com/oakvx/"],"jobTitle":"Developer and graphic designer","worksFor":[{"@type":"Organization","name":"TecnoFerrari","address":{"@type":"PostalAddress","addressLocality":"Fiorano Modenese","addressRegion":"MO","addressCountry":"IT"}},{"@type":"Organization","name":"JEMORE","description":"Junior enterprise","url":"https://jemore.it"}],"homeLocation":{"@type":"Place","name":"Sassuolo","address":{"@type":"PostalAddress","addressLocality":"Sassuolo","addressRegion":"MO","addressCountry":"IT"}},"affiliation":{"@type":"CollegeOrUniversity","name":"Università degli Studi di Modena e Reggio Emilia","alternateName":"UNIMORE","url":"https://www.unimore.it/"},"knowsLanguage":["it","en","es","el","zh"]},{"@type":"WebSite","@id":"https://oakvx.github.io/#website","url":"https://oakvx.github.io/en/","name":"Gabriele Lucia / oakvx","alternateName":"oakvx","inLanguage":["it","en"],"publisher":{"@id":"https://oakvx.github.io/#person"}},{"@type":"WebPage","@id":"https://oakvx.github.io/en/sicurezza#webpage","url":"https://oakvx.github.io/en/sicurezza/","name":"Security | Gabriele Lucia (oakvx)","description":"How Gabriele Lucia handles data and security in his projects, with evidence from the code, and what he does not promise.","inLanguage":"en","isPartOf":{"@id":"https://oakvx.github.io/#website"},"author":{"@id":"https://oakvx.github.io/#person"},"primaryImageOfPage":{"@id":"https://oakvx.github.io/en/sicurezza#primaryimage"},"breadcrumb":{"@id":"https://oakvx.github.io/en/sicurezza#breadcrumb"}},{"@type":"ImageObject","@id":"https://oakvx.github.io/en/sicurezza#primaryimage","url":"https://oakvx.github.io/assets/social-sicurezza-en.png","contentUrl":"https://oakvx.github.io/assets/social-sicurezza-en.png","width":1200,"height":630,"caption":"Security — Gabriele Lucia / oakvx","inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://oakvx.github.io/en/sicurezza#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oakvx.github.io/en/"},{"@type":"ListItem","position":2,"name":"Security","item":"https://oakvx.github.io/en/sicurezza/"}]}]}</script>
-<script type="application/json" id="seo-translations">{"it":{"title":"Sicurezza | Gabriele Lucia (oakvx)","description":"Come Gabriele Lucia tratta dati e sicurezza nei suoi progetti, con le prove dal codice, e cosa non promette.","canonical":"https://oakvx.github.io/sicurezza/","image":"https://oakvx.github.io/assets/social-sicurezza-it.png","image_alt":"Sicurezza — Gabriele Lucia / oakvx"},"en":{"title":"Security | Gabriele Lucia (oakvx)","description":"How Gabriele Lucia handles data and security in his projects, with evidence from the code, and what he does not promise.","canonical":"https://oakvx.github.io/en/sicurezza/","image":"https://oakvx.github.io/assets/social-sicurezza-en.png","image_alt":"Security — Gabriele Lucia / oakvx"}}</script>
+<meta name="twitter:title" content="Security | Gabriele Lucia">
+<meta name="twitter:description" content="How data and security are handled in Gabriele Lucia’s projects, with evidence from the code, and what is not promised.">
+<meta name="twitter:image" content="https://oakvx.github.io/assets/social-sicurezza-en.jpg">
+<meta name="twitter:image:alt" content="Security | Gabriele Lucia">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://oakvx.github.io/#person","name":"Gabriele Lucia","alternateName":"oakvx","url":"https://oakvx.github.io/en/chi-sono/","image":"https://oakvx.github.io/assets/avatars/showingoff-still.webp","sameAs":["https://github.com/oakvx","https://github.com/oakvxish","https://www.tiktok.com/@oakvx.sh","https://www.tiktok.com/@uvst.oakvx","https://www.instagram.com/oakvx.dev/","https://www.instagram.com/oakvx/"],"jobTitle":"Software engineer","worksFor":[{"@type":"Organization","name":"TecnoFerrari"},{"@type":"Organization","name":"JEMORE","description":"Junior enterprise","url":"https://jemore.it"}],"affiliation":{"@type":"CollegeOrUniversity","name":"Università degli Studi di Modena e Reggio Emilia","alternateName":"UNIMORE","url":"https://www.unimore.it/"},"knowsLanguage":["it","en","es","el","zh"]},{"@type":"WebSite","@id":"https://oakvx.github.io/#website","url":"https://oakvx.github.io/en/","name":"Gabriele Lucia / oakvx","alternateName":"oakvx","inLanguage":["it","en"],"publisher":{"@id":"https://oakvx.github.io/#person"}},{"@type":"WebPage","@id":"https://oakvx.github.io/en/sicurezza#webpage","url":"https://oakvx.github.io/en/sicurezza/","name":"Security | Gabriele Lucia","description":"How data and security are handled in Gabriele Lucia’s projects, with evidence from the code, and what is not promised.","inLanguage":"en","isPartOf":{"@id":"https://oakvx.github.io/#website"},"author":{"@id":"https://oakvx.github.io/#person"},"primaryImageOfPage":{"@id":"https://oakvx.github.io/en/sicurezza#primaryimage"},"breadcrumb":{"@id":"https://oakvx.github.io/en/sicurezza#breadcrumb"}},{"@type":"ImageObject","@id":"https://oakvx.github.io/en/sicurezza#primaryimage","url":"https://oakvx.github.io/assets/social-sicurezza-en.jpg","contentUrl":"https://oakvx.github.io/assets/social-sicurezza-en.jpg","width":1200,"height":630,"caption":"Security | Gabriele Lucia","inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://oakvx.github.io/en/sicurezza#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oakvx.github.io/en/"},{"@type":"ListItem","position":2,"name":"Security","item":"https://oakvx.github.io/en/sicurezza/"}]}]}</script>
+<script type="application/json" id="seo-translations">{"it":{"title":"Sicurezza | Gabriele Lucia","description":"Come Gabriele Lucia tratta dati e sicurezza nei suoi progetti, con le prove dal codice, e cosa non promette.","canonical":"https://oakvx.github.io/sicurezza/","image":"https://oakvx.github.io/assets/social-sicurezza-it.jpg","image_alt":"Sicurezza | Gabriele Lucia"},"en":{"title":"Security | Gabriele Lucia","description":"How data and security are handled in Gabriele Lucia’s projects, with evidence from the code, and what is not promised.","canonical":"https://oakvx.github.io/en/sicurezza/","image":"https://oakvx.github.io/assets/social-sicurezza-en.jpg","image_alt":"Security | Gabriele Lucia"}}</script>
 </head>
 <body data-pagina="sicurezza">
-<div class="lago-avviso" data-lago-avviso role="status" hidden><p data-i18n="lago.wait">Get ready, the pond is on its way</p></div>
-<script>(()=>{const a=document.querySelector('[data-lago-avviso]');let v=null;try{v=localStorage.getItem('oakvx-lago-visto')}catch{}const casa=document.body.dataset.pagina==='index',torna=v&&!/[?&]prima\b/.test(location.search);if(/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)||(torna&&!casa)||document.documentElement.style.getPropertyValue('--lago-attesa')){a.remove();return}a.classList.toggle('torna',!!torna);a.hidden=false;const via=()=>{a.classList.add('via');setTimeout(()=>a.remove(),1200)};const t0=performance.now();a.addEventListener('oakvx:via',()=>setTimeout(via,Math.max(0,(torna?600:1600)-performance.now()+t0)),{once:true});for(const t of ['pointerdown','wheel','touchmove','keydown'])addEventListener(t,via,{once:true,passive:true});setTimeout(()=>{if(!document.querySelector('.lago--pronto'))document.documentElement.classList.add('lago-fermo');via()},10000)})();</script>
-<a class="salta" href="#main" data-i18n="ui.skip">Skip to content</a>
-<header class="testata" data-testata>
-    <a class="testata__marchio" href="/en/" data-matita aria-label="oakvx, back to the entrance" data-i18n-aria="ui.homeAria">
-        <span class="testata__nome">oak<b>v</b>x</span>
-        <span class="testata__ruolo t-meta" data-i18n="ui.role">Gabriele Lucia — development and design</span>
-    </a>
-    <div class="testata__azioni">
-        <p class="testata__ora t-meta"><span data-i18n="ui.place">Sassuolo</span> <time data-ora>--:--</time> <span data-meteo></span></p>
-        <a class="testata__magazzino" href="/en/magazzino/" data-matita data-velo-n="M"><span data-velo-nome data-i18n="nav.warehouse">Warehouse</span></a>
-        <nav class="lingue t-meta" data-matita aria-label="Language" data-i18n-aria="ui.langAria">
-            <a href="https://oakvx.github.io/sicurezza/" data-lang-switch="it" hreflang="it" lang="it" data-no-velo>IT</a><span aria-hidden="true">/</span><a href="/en/sicurezza/" data-lang-switch="en" hreflang="en" lang="en" data-no-velo>EN</a>
-        </nav>
-        <button class="testata__indice" type="button" data-matita aria-expanded="false" aria-controls="indice" data-apri-indice><span data-burger-label>Index</span><span class="testata__indice-segno" aria-hidden="true"></span></button>
-    </div>
+<a class="salta" href="#main" data-i18n="s.salta">Skip to content</a>
+<div class="acqua" data-acqua-strato aria-hidden="true"><canvas class="acqua__tela"></canvas><div class="acqua__velo"></div></div>
+<canvas class="acqua-ferma" aria-hidden="true" hidden></canvas>
+<div class="pagina piccola piccola--sicurezza" id="pagina" data-modulo="sicurezza">
+<header class="testa" data-esce>
+    <a class="testa__nome" href="/en/">Gabriele Lucia</a>
+    <nav aria-label="Pages" data-i18n-aria="s.menu">
+        <a class="sotto" href="/en/#lavori" data-i18n="s.lavori">Work</a>
+        <a class="sotto" href="/en/chi-sono/" data-i18n="s.chi">About</a>
+        <a class="sotto" href="/en/fuori-orario/" data-i18n="s.fuori">After hours</a>
+        <a class="sotto" href="/en/#contatti" data-i18n="s.contatti">Contact</a>
+        <a class="sotto" href="/assets/cv/gabriele-lucia-cv-en.pdf">CV</a>
+        <a class="sotto" href="/sicurezza/" hreflang="it" lang="it" data-lingua="it" aria-label="Italiano">IT</a><a class="sotto" href="/en/sicurezza/" hreflang="en" lang="en" data-lingua="en" aria-label="English">EN</a>
+    </nav>
 </header>
-<div class="indice" id="indice" role="dialog" aria-modal="true" aria-label="Site index" data-i18n-aria="nav.dialog" data-indice hidden>
-    <div class="indice__griglia">
-        <nav class="indice__voci" aria-label="Pages" data-i18n-aria="nav.aria">
-            <ol>
-                <li><a href="/en/" data-velo-n="01"><span class="indice__n t-meta">01</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.home">Entrance</span></a></li>
-                <li><a href="/en/#lavori" data-velo-n="02"><span class="indice__n t-meta">02</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.work">Work</span></a></li>
-                <li><a href="/en/chi-sono/" data-velo-n="03"><span class="indice__n t-meta">03</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.about">About</span></a></li>
-                <li><a href="/en/fuori-orario/" data-velo-n="04"><span class="indice__n t-meta">04</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.after">After hours</span></a></li>
-                <li><a href="/en/metodo/" data-velo-n="05"><span class="indice__n t-meta">05</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.method">Method</span></a></li>
-                <li><a href="/en/servizi/" data-velo-n="06"><span class="indice__n t-meta">06</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.services">Services</span></a></li>
-                <li><a href="/en/sicurezza/" data-velo-n="07"><span class="indice__n t-meta">07</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.security">Security</span></a></li>
-                <li><a href="/en/stile/" data-velo-n="08"><span class="indice__n t-meta">08</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.style">Style</span></a></li>
-                <li><a href="/en/contatti/" data-velo-n="09"><span class="indice__n t-meta">09</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.contact">Contact</span></a></li>
-            </ol>
-        </nav>
-        <div class="indice__lato">
-            <div>
-                <p class="t-meta" data-i18n="nav.cases">Case studies</p>
-                <ul>
-                    <li><a class="filo" href="/en/projects/yag/" data-velo-n="02.6"><span data-velo-nome>YAG</span></a></li>
-                    <li><a class="filo" href="/en/projects/piko/" data-velo-n="02.5"><span data-velo-nome>Piko</span></a></li>
-                    <li><a class="filo" href="/en/projects/synk/" data-velo-n="02.2"><span data-velo-nome>synk</span></a></li>
-                    <li><a class="filo" href="/en/projects/middleman/" data-velo-n="02.7"><span data-velo-nome>middleManPS4</span></a></li>
-                    <li><a class="filo" href="/en/projects/brat-animator/" data-velo-n="02.1"><span data-velo-nome>Brat Animator</span></a></li>
-                    <li><a class="filo" href="/en/lavori/" data-velo-n="02"><span data-velo-nome data-i18n="nav.archive">All work</span></a></li>
-                </ul>
-            </div>
-            <div>
-                <p class="t-meta" data-i18n="nav.elsewhere">Elsewhere</p>
-                <ul>
-                    <li><a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-                    <li><a class="filo" href="mailto:gabrielelucia07@gmail.com">Email</a></li>
-                </ul>
-            </div>
-            <button class="indice__animazioni t-meta" type="button" data-motion-toggle aria-pressed="false"><span data-motion-label>Pause animations</span></button>
-            <button class="indice__animazioni t-meta" type="button" data-cursori-toggle aria-pressed="false" hidden><span data-cursori-label data-i18n="cur.nascondi">Hide cursors</span></button>
-        </div>
-    </div>
-</div>
-
-<main id="main" class="pagina pagina--sicurezza">
-
-<section class="chi-apertura" aria-labelledby="sicurezza-titolo">
-    <h1 class="chi-apertura__titolo" id="sicurezza-titolo" data-split data-i18n-html="sc.title">Security isn't a badge. <em>It's a list of choices.</em></h1>
-    <p class="chi-apertura__coda rivela" style="--ritardo:.5s" data-i18n="sc.coda">Here are mine, project by project. And, further down, what I won't promise.</p>
+<main id="main">
+<section class="v-testa" aria-labelledby="t-sicurezza">
+    <h1 class="grande" id="t-sicurezza" tabindex="-1" data-i18n-html="sic.titolo">Security is not a badge. <em>It’s a list of choices.</em></h1>
+    <p class="testo" data-i18n="sic.coda">Here are mine, project by project. And, further down, what I don’t promise.</p>
 </section>
 
-<section class="sezione" aria-labelledby="sito-titolo">
-    <header class="sezione-testa">
-        <p class="t-meta"><span data-i18n="sc.siteLabel">This site</span></p>
-        <h2 class="sezione-titolo" id="sito-titolo" data-split data-i18n-html="sc.siteTitle">I start <em>with my own.</em></h2>
-    </header>
-    <div class="tracce">
-        <dl class="tracce__fatti">
-            <div class="rivela"><dt data-i18n="sc.s1">Nobody follows you</dt><dd data-i18n="sc.s1text">No analytics, no tracking cookies, no ads. Fonts are served from here, not from someone else.</dd></div>
-            <div class="rivela"><dt data-i18n="sc.s2">Few outside calls</dt><dd data-i18n="sc.s2text">The site asks a few services for data: GitHub for commits, Open-Meteo for Sassuolo’s weather, ListenBrainz for the music I play. The full list is on the Privacy page.</dd></div>
-            <div class="rivela"><dt data-i18n="sc.s4">Every version stays</dt><dd data-i18n="sc.s4text">The code is public on GitHub and every change is a commit: anything can be checked and rolled back.</dd></div>
+<section aria-labelledby="t-mio">
+    <h2 class="titolo titolo--medio" id="t-mio" data-titolo data-i18n="sic.mio">I’ll start with my own site.</h2>
+    <div class="v-due">
+        <dl class="v-fatti">
+            <div><dt data-i18n="sic.s1">Nobody follows you</dt><dd data-i18n="sic.s1t">No analytics, no tracking cookies, no ads. Fonts are served from here, not by someone else.</dd></div>
+            <div><dt data-i18n="sic.s2">Few calls outside</dt><dd data-i18n-html="sic.s2t">The site asks a handful of services for data: GitHub for projects and commits, Open-Meteo for the weather, ListenBrainz for the music I listen to. The full list is in <a class="sotto" href="/en/privacy/">Privacy</a>.</dd></div>
+            <div><dt data-i18n="sic.s4">Every version stays</dt><dd data-i18n="sic.s4t">The code is public on GitHub and every change is a commit: you can check it and go back. Including to the embarrassing ones.</dd></div>
         </dl>
-        <article class="aperta tracce__foglio rivela">
-            <h3 data-i18n="sc.s3">In your browser, right now</h3>
-            <p data-i18n="sc.s3text">This is what the site has saved on this device. You can check it yourself in the browser’s developer tools.</p>
-            <ul class="tracce__elenco" data-memoria></ul>
-        </article>
-    </div>
-</section>
-
-<section class="sezione sezione--lucchetto" aria-label="Progetti" data-lucchetto>
-    <div class="lucchetto" aria-hidden="true">
-        <div class="lucchetto__fermo">
-            <svg class="lucchetto__piatto" viewbox="0 0 100 125" focusable="false">
-                <path d="M33 60V42a17 17 0 0 1 34 0v18" fill="none" stroke="#050505" stroke-width="15" stroke-linecap="round"></path>
-                <path d="M33 60V42a17 17 0 0 1 34 0v18" fill="none" stroke="#4a4a4a" stroke-width="10" stroke-linecap="round"></path>
-                <rect x="14" y="54" width="72" height="60" rx="11" fill="#EE6B9B" stroke="#050505" stroke-width="3"></rect>
-                <circle cx="50" cy="78" r="6.5" fill="#0c0c0c"></circle>
-                <rect x="47" y="80" width="6" height="16" rx="2" fill="#0c0c0c"></rect>
-            </svg>
-            <div class="lucchetto__tela" data-lucchetto-tela></div>
+        <div class="v-memoria">
+            <h3 data-i18n="sic.s3">In your browser, right now</h3>
+            <p data-i18n="sic.s3t">This is what the site has saved on this device. You can check for yourself in the browser’s tools.</p>
+            <ul data-memoria></ul>
+            <p class="v-senzajs" data-i18n="sic.senzajs">Without JavaScript it saves nothing. Not this, not anything else.</p>
         </div>
     </div>
-    <article class="capitolo">
-        <div class="capitolo__testa"><p class="t-meta">piko</p><h3 data-i18n="sc.p1">Nothing without permission</h3></div>
-        <div class="capitolo__corpo rivela"><p data-i18n="sc.p1text">Actions only in apps granted for the session, after an approved plan. Password and credential windows refused. An API reachable only from the same computer, behind a token.</p></div>
-    </article>
-    <article class="capitolo">
-        <div class="capitolo__testa"><p class="t-meta">yag</p><h3 data-i18n="sc.p2">Secrets stay on the host</h3></div>
-        <div class="capitolo__corpo rivela"><p data-i18n="sc.p2text">The browser sees the gateway key, never the upstream ones. Revocable client keys with scopes, enforced size and connection limits, malformed requests rejected.</p></div>
-    </article>
-    <article class="capitolo">
-        <div class="capitolo__testa"><p class="t-meta">synk</p><h3 data-i18n="sc.p3">Data at the salon, backups encrypted</h3></div>
-        <div class="capitolo__corpo rivela"><p data-i18n="sc.p3text">PostgreSQL on a local PC, ports only on 127.0.0.1, CSRF-protected sessions in the dashboard, encrypted backups, privacy requests tracked without chat content.</p></div>
-    </article>
-    <article class="capitolo">
-        <div class="capitolo__testa"><p class="t-meta">middleManPS4</p><h3 data-i18n="sc.p4">Metadata, nothing else</h3></div>
-        <div class="capitolo__corpo rivela"><p data-i18n="sc.p4text">The network tools record DNS, TCP and TLS metadata only: no decryption, no credential capture. Writers never overwrite existing files.</p></div>
-    </article>
 </section>
 
-<section class="sezione" aria-labelledby="non-titolo">
-    <header class="sezione-testa">
-        <p class="t-meta"><span data-i18n="sc.notLabel">What I don't promise</span></p>
-        <h2 class="sezione-titolo" id="non-titolo" data-split data-i18n-html="sc.notTitle">I'd rather <em>say it first.</em></h2>
-    </header>
-    <div class="aperte aperte--tre">
-        <article class="aperta rivela"><h3 data-i18n="sc.n1t">Nothing is 100% secure</h3><p data-i18n="sc.n1">Anyone who promises it is selling something. I reduce risks and write down the ones left.</p></article>
-        <article class="aperta rivela"><h3 data-i18n="sc.n2t">Experimental means experimental</h3><p data-i18n="sc.n2">yag has no native TLS and shouldn't sit on an untrusted network; synk is a release candidate not meant for real client data yet. Their READMEs say so up front.</p></article>
-        <article class="aperta rivela"><h3 data-i18n="sc.n3t">One backup is not a backup</h3><p data-i18n="sc.n3">Copies need to live in more than one place, and someone has to try restoring them.</p></article>
+<section class="v-chiusi" aria-labelledby="t-chiusi" data-chiusi>
+    <h2 class="titolo titolo--medio" id="t-chiusi" data-titolo data-i18n="sic.chiusi">Then the others.</h2>
+    <div class="v-chiusi__dentro">
+        <div class="v-lucchetto" data-lucchetto aria-hidden="true">
+            <svg viewbox="0 0 100 125" focusable="false"><path d="M33 60V42a17 17 0 0 1 34 0v18" fill="none" stroke="#8D979B" stroke-width="11"></path><path d="M31 60V42a19 19 0 0 1 9-16" fill="none" stroke="#E9EEF0" stroke-width="3"></path><rect x="14" y="54" width="72" height="60" rx="9" fill="#C79A3B"></rect><rect x="14" y="54" width="72" height="17" rx="9" fill="#E6C06A"></rect><circle cx="50" cy="80" r="6.5" fill="#1c1406"></circle><path d="M47 82h6v15h-6z" fill="#1c1406"></path></svg>
+            <div data-lucchetto-tela></div>
+        </div>
+        <ol>
+            <li data-capitolo><a class="sotto" href="/en/projects/piko/">Piko</a><h3 data-i18n="sic.p1">Nothing without permission</h3><p data-i18n="sic.p1t">Actions only in the apps authorised for the session, after an approved plan. Password and credential windows refused. An API reachable only from the same computer, behind a token.</p></li>
+            <li data-capitolo><a class="sotto" href="/en/projects/yag/">yag</a><h3 data-i18n="sic.p2">Secrets stay on the host</h3><p data-i18n="sic.p2t">The browser sees the gateway’s key, never the servers’ ones. Client keys that can be revoked and limited, caps on size and connections, malformed requests refused.</p></li>
+            <li data-capitolo><a class="sotto" href="/en/projects/synk/">Synk</a><h3 data-i18n="sic.p3">Data to the salon, encrypted backups</h3><p data-i18n="sic.p3t">PostgreSQL on a local PC, ports only on 127.0.0.1, sessions protected from CSRF in the dashboard, encrypted backups, privacy requests logged without the content of the chats.</p></li>
+            <li data-capitolo><a class="sotto" href="/en/projects/middleman/">middleManPS4</a><h3 data-i18n="sic.p4">Metadata, nothing else</h3><p data-i18n="sic.p4t">The network tools log only DNS, TCP and TLS metadata: no decryption, no capturing of credentials. Existing files are never overwritten.</p></li>
+        </ol>
     </div>
 </section>
 
-<a class="prossimo" href="/en/metodo/" data-velo-n="05" data-cursore="Avanti">
-    <span class="t-meta"><span data-i18n="sc.next">The rules behind it</span><span>05</span></span>
-    <span class="prossimo__nome" data-velo-nome data-i18n="nav.method">Method</span>
-</a>
+<section aria-labelledby="t-prima">
+    <h2 class="titolo titolo--medio" id="t-prima" data-titolo data-i18n="sic.prima">What I don’t promise. I’d rather say it first.</h2>
+    <ul class="u-parti">
+        <li data-i18n-html="sic.n1"><b>Nothing is 100% secure</b>Whoever promises it is selling something. I reduce the risks and write down the ones that are left.</li>
+        <li data-i18n-html="sic.n2"><b>Experimental means experimental</b>yag has no native TLS and shouldn’t go on an untrusted network; Synk is a release candidate, not to be used with real data yet. Their READMEs say so straight away.</li>
+        <li data-i18n-html="sic.n3"><b>One backup is not a backup</b>Copies have to live in more than one place, and somebody has to try restoring them.</li>
+    </ul>
+</section>
 
+<section class="v-dopo">
+    <p data-i18n="sic.dopo">The rules behind it</p>
+    <a class="porta porta--grande" data-porta="chi" href="/en/chi-sono/#metodo"><span class="porta-o" aria-hidden="true"><i style="background-image: url(/assets/sito/foto/chi-porta.webp)"></i><svg aria-hidden="true" viewbox="-385 -290 770 580"><path d="M 0 276 Q -109 276 -192 246 Q -275 215 -322 154 Q -369 93 -369 0 Q -369 -93 -322 -154 Q -275 -216 -192 -246 Q -109 -276 0 -276 Q 109 -276 192 -246 Q 275 -216 322 -154 Q 369 -93 369 0 Q 369 93 322 154 Q 275 215 192 246 Q 109 276 0 276 Z M 0 135 Q 49 135 79 118 Q 110 101 124 72 Q 138 44 138 10 L 138 -10 Q 138 -44 124 -72 Q 110 -101 79 -118 Q 49 -135 0 -135 Q -49 -135 -79 -118 Q -110 -101 -124 -72 Q -138 -44 -138 -10 L -138 10 Q -138 44 -124 72 Q -110 101 -79 118 Q -49 135 0 135 Z"></path></svg></span><span class="prossimo" data-i18n="s.metodo">Method</span></a>
+</section>
 </main>
-
-<footer class="colophon" id="contatti">
-    <div class="colophon__testa">
-        <p class="t-meta"><span data-i18n="foot.label">Contact</span></p>
-        <h2 class="colophon__titolo" data-split data-i18n-html="foot.title">Write to <em>me.</em></h2>
-    </div>
-    <div class="colophon__corpo">
-        <p class="colophon__sotto" data-i18n="foot.sub">For a job, a project, or to tell me you don't like the site. I reply. Not right away, but I reply.</p>
-        <div class="colophon__contatto">
-            <a class="colophon__email filo" href="mailto:gabrielelucia07@gmail.com" data-cursore="Email">gabrielelucia07<span>@</span>gmail.com</a>
-            <div class="colophon__azioni t-meta">
-                <button type="button" data-copia-email data-i18n="foot.copy">Copy the address (it's quicker)</button>
-                <a href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub / oakvx <span class="freccia" aria-hidden="true"></span></a>
-            </div>
-        </div>
-    </div>
-    <div class="colophon__griglia">
-        <div>
-            <h3 class="t-meta" data-i18n="foot.index">Index</h3>
-            <ul>
-                <li><a class="filo" href="/en/" data-velo-n="01"><span data-velo-nome data-i18n="nav.home">Entrance</span></a></li>
-                <li><a class="filo" href="/en/#lavori" data-velo-n="02"><span data-velo-nome data-i18n="nav.work">Work</span></a></li>
-                <li><a class="filo" href="/en/chi-sono/" data-velo-n="03"><span data-velo-nome data-i18n="nav.about">About</span></a></li>
-                <li><a class="filo" href="/en/fuori-orario/" data-velo-n="04"><span data-velo-nome data-i18n="nav.after">After hours</span></a></li>
-                <li><a class="filo" href="/en/metodo/" data-velo-n="05"><span data-velo-nome data-i18n="nav.method">Method</span></a></li>
-                <li><a class="filo" href="/en/lavori/" data-velo-n="02"><span data-velo-nome data-i18n="nav.archive">All work</span></a></li>
-                <li><a class="filo" href="/en/servizi/" data-velo-n="06"><span data-velo-nome data-i18n="nav.services">Services</span></a></li>
-                <li><a class="filo" href="/en/sicurezza/" data-velo-n="07"><span data-velo-nome data-i18n="nav.security">Security</span></a></li>
-                <li><a class="filo" href="/en/stile/" data-velo-n="08"><span data-velo-nome data-i18n="nav.style">Style</span></a></li>
-                <li><a class="filo" href="/en/contatti/" data-velo-n="09"><span data-velo-nome data-i18n="nav.contact">Contact</span></a></li>
-            </ul>
-        </div>
-        <div>
-            <h3 class="t-meta" data-i18n="nav.elsewhere">Elsewhere</h3>
-            <ul>
-                <li><a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">github.com/oakvx</a></li>
-                <li><a class="filo" href="https://github.com/oakvxish" target="_blank" rel="noopener noreferrer">github.com/oakvxish</a></li>
-            </ul>
-        </div>
-        <div>
-            <h3 class="t-meta" data-i18n="foot.where">Where</h3>
-            <p data-i18n="foot.whereText">Sassuolo. Yes, the tiles one.</p>
-            <p class="t-meta">44.53° N — 10.78° E · <time data-ora>--:--</time></p>
-        </div>
-        <div>
-            <h3 class="t-meta" data-i18n="foot.notes">Notes</h3>
-            <ul>
-                <li><a class="filo" href="/en/crediti/" data-velo-n="N.2"><span data-velo-nome data-i18n="foot.credits">Material credits</span></a></li>
-                <li><a class="filo" href="/en/privacy/" data-velo-n="N.1"><span data-velo-nome data-i18n="foot.privacy">Privacy, i.e. almost nothing</span></a></li>
-                <li><a class="filo" href="/en/com-era/" data-velo-n="N.3"><span data-velo-nome data-i18n="foot.before">How it looked before the black</span></a></li>
-                <li><button class="filo" type="button" data-motion-toggle aria-pressed="false"><span data-motion-label>Pause animations</span></button></li>
-                <li><a class="filo" href="#main" data-i18n="foot.top">Back to top</a></li>
-            </ul>
-        </div>
-    </div>
-    <p class="colophon__firma" aria-hidden="true">oak<b>v</b>x</p>
-    <p class="colophon__fondo t-meta"><span>© 2026 Gabriele Lucia</span><span data-i18n="foot.made">Written by hand. No templates were harmed.</span></p>
+<footer class="piede">
+    <p>© 2026 Gabriele Lucia</p>
+    <ul>
+        <li><a class="sotto" href="/en/sicurezza/" data-i18n="s.sicurezza">Security</a></li>
+        <li><a class="sotto" href="/en/stile/" data-i18n="s.stile">Style</a></li>
+        <li><a class="sotto" href="/en/privacy/" data-i18n="s.privacy">Privacy</a></li>
+        <li><a class="sotto" href="/en/crediti/" data-i18n="s.crediti">Credits</a></li>
+        <li><a class="sotto" href="/en/com-era/" data-i18n="s.comera">How it was</a></li>
+        <li><button class="sotto solo-js" type="button" data-ferma aria-pressed="false" data-i18n="s.ferma">Stop the animations</button></li>
+        <li><button class="sotto" type="button" data-cursori-toggle aria-pressed="false" hidden><span data-cursori-label data-i18n="s.cursori">Hide cursors</span></button></li>
+    </ul>
 </footer>
-
+</div>
+<svg class="anello" aria-hidden="true"><path d="M 0 276 Q -109 276 -192 246 Q -275 215 -322 154 Q -369 93 -369 0 Q -369 -93 -322 -154 Q -275 -216 -192 -246 Q -109 -276 0 -276 Q 109 -276 192 -246 Q 275 -216 322 -154 Q 369 -93 369 0 Q 369 93 322 154 Q 275 215 192 246 Q 109 276 0 276 Z M 0 135 Q 49 135 79 118 Q 110 101 124 72 Q 138 44 138 10 L 138 -10 Q 138 -44 124 -72 Q 110 -101 79 -118 Q 49 -135 0 -135 Q -49 -135 -79 -118 Q -110 -101 -124 -72 Q -138 -44 -138 -10 L -138 10 Q -138 44 -124 72 Q -110 101 -79 118 Q -49 135 0 135 Z"></path></svg>
+<p class="orologio" aria-hidden="true"></p>
 </body>
 </html>

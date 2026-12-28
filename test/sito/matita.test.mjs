@@ -49,7 +49,7 @@ test('freccia: tre sottopercorsi (corpo e due tratti della punta)', () => {
     assert.equal((d.match(/M/g) || []).length, 3);
 });
 test('markup: data-matita su marchio, Magazzino, lingue e indice', async () => {
-    for (const f of ['index.html', 'chi-sono/index.html', 'en/index.html']) {
+    for (const f of ['magazzino/index.html', 'en/magazzino/index.html', 'en/magazzino/scopa/index.html']) {
         const html = await fs.readFile(new URL(`../../${f}`, import.meta.url), 'utf8');
         for (const cls of ['testata__marchio', 'testata__magazzino', 'lingue', 'testata__indice']) {
             assert.match(html, new RegExp(`class="${cls}[^"]*"[^>]*data-matita[\\s>]`), `${f}: ${cls}`);

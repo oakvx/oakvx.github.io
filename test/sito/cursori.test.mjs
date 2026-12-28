@@ -50,17 +50,10 @@ test('ogni pagina carica calcoli e modulo, anche in en/ (percorsi assoluti o esi
         assert.match(h, /type="module" src="[^"]*nero\/cursori\.js"/, f);
         assert.match(h, /data-cursori-toggle/, f);
     }
-    // le pagine dei giochi non scaricano il modulo (e 404 e contatti sì)
+    // le pagine dei giochi non scaricano il modulo (la 404 sì)
     assert.doesNotMatch(leggi('magazzino/scopa/index.html'), /nero\/cursori\.js/);
     assert.match(leggi('404.html'), /nero\/cursori\.js/);
     assert.ok(fs.existsSync(new URL('../../assets/vendor/supabase/supabase.js', import.meta.url)));
-});
-
-test('privacy: sezione cursori in IT e EN, e #vedo intatto', () => {
-    assert.match(leggi('privacy/index.html'), /id="cursori"/);
-    assert.match(leggi('en/privacy/index.html'), /id="cursori"/);
-    assert.match(leggi('assets/nero/i18n-en.js'), /'pv\.cur2'/);
-    assert.match(leggi('privacy/index.html'), /Questo riquadro non invia e non salva niente\./);
 });
 
 const C = cursoriCalcoli;
@@ -190,4 +183,39 @@ test('i battiti e le notizie usano un solo punto di invio con attesa', () => {
     assert.match(src, /const BATTITO = 5000/);
     assert.match(src, /realtime: \{ params: \{ eventsPerSecond: 10 \}/);
     assert.match(src, /dataset\.pagina === '404'/);
+});
+
+test('cambiando pagina senza ricaricare si cambia canale: si saluta il vecchio e si apre il nuovo', async () => {
+    const aperti = [], chiusi = [], sentito = {};
+    const ascolta = (n, f) => { (sentito[n] ||= []).push(f); };
+    const manda = (n, e = {}) => (sentito[n] || []).forEach(f => f(e));
+    const canale = nome => ({ nome, on() { return this; }, subscribe(f) { f('SUBSCRIBED'); return this; }, send() {} });
+    const bottone = { hidden: true, setAttribute() {}, querySelector: () => null, addEventListener() {} };
+    let inPagina = [];
+    const root = { lang: 'it', classList: { contains: () => false }, addEventListener() {} };
+    const finto = {
+        document: { documentElement: root, body: { dataset: {} }, hidden: false, addEventListener: ascolta, querySelectorAll: () => inPagina },
+        window: { OAKVX: { cursoriCalcoli: C }, supabase: { createClient: () => ({ channel(n) { aperti.push(n); return canale(n); }, removeChannel(c) { chiusi.push(c.nome); } }) } },
+        location: { pathname: '/' }, matchMedia: () => ({ matches: true }), MutationObserver: class { observe() {} },
+        addEventListener: ascolta, innerWidth: 1000, innerHeight: 800, cancelAnimationFrame() {}, requestAnimationFrame: () => 1,
+        localStorage: { getItem: () => null, setItem() {} }, setInterval: () => 0, clearInterval() {},
+    };
+    const prima = {};
+    for (const [k, v] of Object.entries(finto)) { prima[k] = Object.getOwnPropertyDescriptor(globalThis, k); Object.defineProperty(globalThis, k, { value: v, configurable: true, writable: true }); }
+    const attimo = () => new Promise(r => setTimeout(r, 5));
+    try {
+        await import('../../assets/nero/cursori.js?prova');
+        manda('pointermove', { clientX: 5, clientY: 5, pointerType: 'mouse' });
+        await attimo();
+        assert.deepEqual(aperti, ['cursori:/']);
+        finto.location.pathname = '/en/projects/yag/';
+        inPagina = [bottone];
+        manda('sito:pagina');
+        await attimo();
+        assert.deepEqual(chiusi, ['cursori:/']);
+        assert.deepEqual(aperti, ['cursori:/', 'cursori:/projects/yag/']);
+        assert.equal(bottone.hidden, false, 'il comando della pagina nuova funziona');
+    } finally {
+        for (const [k, d] of Object.entries(prima)) d ? Object.defineProperty(globalThis, k, d) : delete globalThis[k];
+    }
 });

@@ -57,3 +57,11 @@ test('minutiASassuolo usa il fuso di Roma', () => {
     // 10 luglio, 11:15 UTC = 13:15 (ora legale)
     assert.equal(minutiASassuolo(new Date('2026-07-10T11:15:00Z')), 13 * 60 + 15);
 });
+test('alba, tramonto e notte hanno i colori caldi scelti per le scene del sito', () => {
+    assert.deepEqual(MOMENTI.tramonto.diffusione, [0.34, 0.115, 0.03]);
+    assert.deepEqual(MOMENTI.alba.diffusione, [0.27, 0.13, 0.2]);
+    assert.deepEqual(MOMENTI.notte.diffusione, [0.035, 0.05, 0.27]);
+    assert.deepEqual(MOMENTI.giorno.diffusione, [0.03, 0.2, 0.14]);
+    assert.equal(MOMENTI.tramonto.esposizione, 1.3);
+    assert.equal(MOMENTI.alba.esposizione, 1.3);
+});

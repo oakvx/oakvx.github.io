@@ -1,0 +1,162 @@
+<section class="apertura" data-riva="ora" aria-label="Apertura" data-i18n-aria="casa.apertura">
+    @@foto:adesso:0:4 16 20@@
+    <div class="palco" data-palco>
+        <div class="palco__ombra" data-esce aria-hidden="true"></div>
+        <div class="palco__basso">
+            <h1 class="parola" aria-label="oakvx" tabindex="-1">@@parola@@</h1>
+            <div class="palco__sotto" data-esce>
+                <div>
+                    <p class="frase" data-i18n-html="casa.frase">Faccio software. Di solito funziona al primo colpo. <em>Di solito.</em></p>
+                    <p data-i18n="casa.ruolo">Software engineer. Lavoro in TecnoFerrari, studio Ingegneria Informatica a UNIMORE.</p>
+                </div>
+                <div class="tasti">
+                    <a class="tasto tasto--loto" href="#lavori" data-i18n="casa.quattro">Quattro progetti</a>
+                    <a class="tasto" href="/assets/cv/gabriele-lucia-cv-it.pdf">CV</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="lavori" id="lavori" data-riva="lavori" aria-labelledby="t-lavori">
+    @@foto:percorso:.3:24 12 10@@
+    <h2 class="grande" id="t-lavori" data-i18n="casa.lavori">Quattro progetti. Ne avrei altri, ma questi reggono.</h2>
+    <p data-i18n="casa.lavori2">Non sono schermate: qui sotto funzionano. Rompili pure, tanto l’ho già fatto io.</p>
+</section>
+
+<section class="riva riva--colonna" id="yag" data-riva="yag" aria-labelledby="t-yag">
+    @@foto:yag:.42:38 12 4@@
+    <div class="riva__testa">
+        <h3 class="nome" id="t-yag" data-lettere>YAG</h3>
+        <p class="frase" data-i18n="casa.yag.frase">Un gateway AI in C17. Una chiave sola davanti a tanti modelli.</p>
+    </div>
+    <div data-prova="pacchi">
+        <div class="pacchi" data-pacchi>
+            <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M4 14 C28 14 34 50 50 50 M4 50 H50 M4 86 C28 86 34 50 50 50 M50 50 C66 50 72 24 96 24"></path><path class="pacchi__verso-b" d="M50 50 C66 50 72 76 96 76"></path></svg>
+            <span class="targa targa--entra" style="top: 14%">Anthropic</span>
+            <span class="targa targa--entra" style="top: 50%">Responses</span>
+            <span class="targa targa--entra" style="top: 86%">OpenAI</span>
+            <span class="pacchi__yag foglio" data-battito>yag</span>
+            <span class="targa targa--esce" style="top: 24%" data-i18n="casa.yag.a">Modello A</span>
+            <button class="tasto pacchi__b" type="button" data-spegni aria-pressed="false" data-i18n="casa.yag.spegni">Spegni modello B</button>
+        </div>
+        <p class="riva__stato" role="status" data-stato data-i18n="casa.yag.stato">Entrano tre protocolli, ne esce uno solo. I triangoli e i quadrati diventano cerchi: è tutta lì la fatica.</p>
+    </div>
+    <div class="riva__piede">
+        <p data-i18n-html="casa.yag.difficolta"><strong>Difficoltà.</strong> Tradurre tre protocolli mentre lo stream è ancora aperto, senza che le chiavi dei server arrivino mai al browser.</p>
+        <p data-i18n-html="casa.yag.prova"><strong>Prova.</strong> Test di integrazione e fuzzing HTTP a ogni push, anche con AddressSanitizer e UBSan.</p>
+        <div>@@porta:yag:YAG@@</div>
+    </div>
+</section>
+
+<section class="riva riva--colonna" id="synk" data-riva="synk" aria-labelledby="t-synk">
+    @@foto:synk:.18:4 8 24@@
+    <div class="riva__testa riva__testa--rovescia">
+        <p class="frase" data-i18n="casa.synk.frase">Prenotazioni via WhatsApp per saloni. Database e Google Calendar devono andare d’accordo.</p>
+        <h3 class="nome" id="t-synk" data-lettere>Synk</h3>
+    </div>
+    <div class="agenda foglio zattera" data-zattera="-.5" data-prova="prenota">
+        <p data-i18n="casa.synk.scegli">Una operatrice, un pomeriggio. Scegli l’ora per un taglio da un’ora.</p>
+        <div class="agenda__ore">
+            <div class="agenda__griglia">@@ore@@</div>
+            <div data-blocchi>
+                <div class="blocco" style="left: 12.5%"><span data-i18n="casa.synk.taglio">Taglio</span></div>
+                <div class="blocco" style="left: 62.5%"><span data-i18n="casa.synk.colore">Colore</span></div>
+            </div>
+            <div class="blocco blocco--prova" data-nuovo aria-hidden="true"><span data-i18n="casa.synk.nuovo">Nuovo</span></div>
+        </div>
+        <p class="agenda__esito mono" role="status" data-esito data-i18n="casa.synk.esito">INSERT in attesa. Scegli un’ora.</p>
+    </div>
+    <div class="riva__piede">
+        <div>@@porta:synk:Synk@@</div>
+        <p data-i18n-html="casa.synk.difficolta"><strong>Difficoltà.</strong> PostgreSQL e Google non condividono una transazione. Le garanzie vanno costruite a mano.</p>
+        <p data-i18n-html="casa.synk.prova"><strong>Prova.</strong> La doppia prenotazione la rifiuta il database, non il codice. Anche se il codice sbaglia.</p>
+    </div>
+</section>
+
+<section class="riva riva--due" id="piko" data-riva="piko" aria-labelledby="t-piko">
+    @@foto:piko:.42:40 16 24@@
+    <div class="riva__testi">
+        <h3 class="nome nome--piko" id="t-piko" data-lettere>Piko</h3>
+        <p class="frase" data-i18n="casa.piko.frase">Un agente AI che usa il PC al posto tuo. Ma prima chiede.</p>
+        <p data-i18n-html="casa.piko.difficolta"><strong>Difficoltà.</strong> Farlo agire su un PC vero senza dargli le chiavi di tutto.</p>
+        <p data-i18n-html="casa.piko.prova"><strong>Prova.</strong> Confronta la finestra prima e dopo ogni azione. Se non torna, fallisce ad alta voce.</p>
+        @@porta:piko:Piko@@
+    </div>
+    <div class="scrivania foglio zattera" data-zattera="1.2" data-prova="piano">
+        <div class="scrivania__icona"><svg aria-hidden="true" width="44" height="50" viewBox="0 0 44 50"><path d="M4 2h26l10 10v36H4z" fill="#F3F0E8" stroke="#0B2226" stroke-width="2.5"></path><path d="M30 2v10h10M11 22h22M11 30h22M11 38h14" fill="none" stroke="#0B2226" stroke-width="2.5"></path></svg><br><span data-i18n="casa.piko.blocco">Blocco note</span></div>
+        <div class="scrivania__finestra" aria-hidden="true"><b data-titolo-file data-i18n="casa.piko.senza">Senza titolo</b><p class="mono"><span data-scritto></span>|</p></div>
+        <div class="scrivania__piano">
+            <p role="status" data-stato data-i18n="casa.piko.stato">Piano pronto. Aspetto il tuo sì.</p>
+            <ol>
+                <li data-i18n="casa.piko.p1">apri Blocco note</li>
+                <li data-i18n="casa.piko.p2">scrivi il testo indicato</li>
+                <li data-i18n="casa.piko.p3">salva come appunti.txt</li>
+            </ol>
+            <div class="tasti">
+                <button class="tasto tasto--basso scrivania__si" type="button" data-si data-i18n="casa.piko.si">Approva</button>
+                <button class="tasto tasto--basso scrivania__no" type="button" data-no data-i18n="casa.piko.no">Rifiuta</button>
+            </div>
+        </div>
+        <svg class="scrivania__cursore" data-cursore aria-hidden="true" width="34" height="42" viewBox="0 0 34 42"><path d="M3 2v31l8-7 5 13 7-3-5-12h11z" fill="#FFFFFF" stroke="#0B2226" stroke-width="3" stroke-linejoin="round"></path></svg>
+    </div>
+</section>
+
+<section class="riva riva--colonna" id="brat" data-riva="brat" aria-labelledby="t-brat">
+    @@foto:brat:.47:3 24 17@@
+    <h3 class="nome nome--brat" id="t-brat" data-lettere>Brat Animator</h3>
+    <div class="riva--due">
+        <div class="brat foglio zattera" data-zattera="-1.4" data-prova="testo">
+            <div class="brat__schermo" role="img" aria-label="Testo a tempo: gabriele lucia, codice e grafica, demo portfolio" data-i18n-aria="casa.brat.aria" data-schermo>
+                <div class="brat__riga" data-riga="0"><span>gabriele</span><span>lucia</span></div>
+                <div class="brat__riga brat__riga--prima" data-riga="2"><span data-i18n="casa.brat.t1">codice</span><span data-i18n="casa.brat.t2">e</span><span data-i18n="casa.brat.t3">grafica</span></div>
+                <div class="brat__riga" data-riga="4"><span>demo</span><span>portfolio</span></div>
+            </div>
+            <div class="brat__comandi">
+                <button class="tasto tasto--basso solo-js" type="button" data-suona data-i18n="casa.brat.pausa">Pausa</button>
+                <input class="solo-js" type="range" min="0" max="6" step="0.01" value="2.95" aria-label="Tempo del video" data-i18n-aria="casa.brat.tempo" data-tempo>
+            </div>
+        </div>
+        <div class="riva__testi">
+            <p class="frase" data-i18n="casa.brat.frase">Dal testo di una canzone al lyric video, senza uscire dalla scheda del browser.</p>
+            <p data-i18n-html="casa.brat.difficolta"><strong>Difficoltà.</strong> L’MP4 deve essere identico all’anteprima: stesso renderer, stesso orologio.</p>
+            @@porta:brat:Brat Animator@@
+        </div>
+    </div>
+    <p class="altri"><a class="sotto" href="/lavori/" data-i18n="casa.altri">Gli altri lavori</a></p>
+</section>
+
+<section class="riva percorso" id="percorso" data-riva="percorso" aria-labelledby="t-percorso">
+    @@foto:percorso:.46:26 8 18@@
+    <div class="percorso__testo">
+        <h2 class="grande" id="t-percorso" data-i18n="casa.percorso">Siviglia, andata e ritorno.</h2>
+        <p data-i18n="casa.percorso2">La scuola, i primi clienti, l’Erasmus in Spagna, le macchine industriali. Oggi lavoro, studio e faccio parte di una junior enterprise.</p>
+        <p><a class="sotto" href="/chi-sono/" data-i18n="casa.lunga">La versione lunga</a></p>
+    </div>
+    <ol class="tappe">
+        <li class="tappa" data-tappa>@@o@@<div><h3>2021 – 2026</h3><p data-i18n-html="casa.t1"><strong>IIS A. Volta.</strong> Informatica e Telecomunicazioni.</p></div></li>
+        <li class="tappa" data-tappa>@@o@@<div><h3>2023 – 2026</h3><p data-i18n-html="casa.t2"><strong>Sviluppo web freelance.</strong> Siti, interfacce e SEO per attività locali.</p></div></li>
+        <li class="tappa" data-tappa>@@o@@<div><h3 data-i18n="casa.t3q">mag – giu 2025</h3><p data-i18n-html="casa.t3"><strong>Starbotica, Siviglia.</strong> Erasmus+, supporto IT in inglese e spagnolo.</p></div></li>
+        <li class="tappa" data-tappa>@@o@@<div><h3 data-i18n="casa.t4q">ago – set 2026</h3><p data-i18n-html="casa.t4"><strong>Format SRL.</strong> Software e automazione: PLC e SQL Server.</p></div></li>
+        <li class="tappa" data-tappa>@@o@@<div><h3 data-i18n="casa.t5q">2026 – oggi</h3><p data-i18n-html="casa.t5"><strong>TecnoFerrari, UNIMORE, JEMORE.</strong> Software engineer, studente, junior enterprise.</p></div></li>
+    </ol>
+</section>
+
+<section class="riva contatti" id="contatti" data-riva="contatti" aria-labelledby="t-contatti">
+    @@foto:adesso:.45:4 16 20@@
+    <h2 class="nome" id="t-contatti" data-lettere data-i18n-html="casa.scrivi">Scrivimi<em>.</em></h2>
+    <div class="contatti__sotto">
+        <p data-i18n="casa.scrivi2">Per un progetto, una domanda, o per dirmi che il sito non ti piace. Rispondo. Non subito, ma rispondo.</p>
+        <form class="biglietto" action="mailto:gabrielelucia07@gmail.com" method="get" enctype="text/plain">
+            <input type="hidden" name="subject" value="Ciao dal tuo portfolio">
+            <label for="messaggio" data-i18n-html="casa.righe"><b>Bastano tre righe:</b> cos’è, perché, quando.</label>
+            <textarea id="messaggio" name="body" rows="3" required></textarea>
+            <div><button class="tasto" type="submit"><span data-i18n="casa.invia">Invia</span><i class="aereo" data-aereo aria-hidden="true"></i></button><small data-i18n="casa.lingue">Parte come email. In italiano, inglese, spagnolo, greco o cinese: rispondo nella stessa lingua.</small></div>
+        </form>
+        <div class="tasti">
+            <a class="tasto tasto--loto" href="mailto:gabrielelucia07@gmail.com" data-copia="gabrielelucia07@gmail.com"><span data-copia-testo data-i18n="casa.email">Scrivi un’email</span></a>
+            <a class="tasto" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="tasto" href="https://www.linkedin.com/in/gabrielelucia" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+    </div>
+</section>

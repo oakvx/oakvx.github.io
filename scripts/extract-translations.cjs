@@ -56,6 +56,8 @@ const dyn = objectLiteral(fs.readFileSync(corePath, 'utf8'), 'const DYN =', core
 const dictPath = path.join(root, 'assets/nero/i18n-en.js');
 const dictContext = { window: {} };
 vm.runInNewContext(fs.readFileSync(dictPath, 'utf8'), dictContext, { filename: dictPath });
-const en = Object.assign({}, dictContext.window.OAKVX_EN || {});
+// e quello delle pagine rifatte (scripts/genera_sito.py)
+const nuove = JSON.parse(fs.readFileSync(path.join(root, 'scripts/pagine/sito/inglese.json'), 'utf8'));
+const en = Object.assign({}, dictContext.window.OAKVX_EN || {}, nuove);
 
 process.stdout.write(JSON.stringify({ en, dyn: dyn.en || {} }));

@@ -18,11 +18,11 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CORPI = ROOT / 'scripts' / 'pagine' / 'corpi'
+CORPI = [ROOT / 'scripts' / 'pagine' / d for d in ('sito/corpi', 'corpi')]
 LUNGHEZZA = 5
 GIRI = ['quando la userei io', 'non subito ma rispondo', 'garanzie scadute', 'errori compresi', 'più o meno']
-# pagine che non sono testo del sito: vecchia versione e crediti
-ESCLUSE = {'classic', 'credits'}
+# i crediti elencano licenze: le formule si ripetono per forza
+ESCLUSE = {'crediti'}
 
 
 def testo(sorgente: str) -> str:
@@ -56,7 +56,7 @@ def giri_ripetuti(pagine: dict[str, str]) -> dict[str, int]:
 
 
 def main() -> int:
-    pagine = {p.stem: p.read_text(encoding='utf-8') for p in sorted(CORPI.glob('*.html')) if p.stem not in ESCLUSE}
+    pagine = {p.stem: p.read_text(encoding='utf-8') for d in CORPI for p in sorted(d.glob('*.html')) if p.stem not in ESCLUSE}
     rip = ripetizioni(pagine)
     giri = giri_ripetuti(pagine)
     for seq, nomi in sorted(rip.items(), key=lambda x: (-len(x[1]), x[0])):

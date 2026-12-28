@@ -1,35 +1,28 @@
 <!doctype html>
-<html lang="it" class="con-lago" data-lang-en-url="/en/projects/synk/">
+<html lang="it" data-sito data-lang-en-url="/en/projects/synk/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script type="importmap">{"imports":{"three":"/gioco/vendor/three/three.module.min.js"}}</script>
 <script>/(^|[#&])(access_token|error_description)=/.test(location.hash.slice(1))&&!/^[/](en[/])?magazzino[/]/.test(location.pathname)&&location.replace('/magazzino/'+location.hash)</script>
-<script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,paused=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);try{lang=localStorage.getItem('lang');paused=localStorage.getItem('motion')==='paused'}catch{}const q=new URLSearchParams(location.search).get('lang');if(q==='it'||q==='en'){lang=q;try{localStorage.setItem('lang',q)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.dataset.staticLang!=='en'&&r.dataset.langEnUrl&&!bot){location.replace(r.dataset.langEnUrl+location.hash);return}const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||paused)r.classList.add('calm');if(paused)r.classList.add('paused');try{const e=Date.now()-Number(sessionStorage.getItem('nero-sparo'));if(!reduce&&!paused&&e>=0&&e<3000)r.classList.add('sparo-arrivo')}catch{}})();</script>
-<script>(()=>{const r=document.documentElement;try{const q=/^(\d{1,2})[:.]?(\d{2})?$/.exec(new URLSearchParams(location.search).get('ora')||'');let o;if(q)o=+q[1]+(+q[2]||0)/60;else{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),n=t=>+p.find(x=>x.type===t).value;o=n('hour')+n('minute')/60}r.dataset.momento=o<6.25||o>=19.5?'notte':o<8?'alba':o<17.5?'giorno':'tramonto';const s=JSON.parse(sessionStorage.getItem('oakvx-lago')||'null');if(s&&s.foto&&Date.now()-s.t<45000&&!r.classList.contains('calm'))r.style.setProperty('--lago-attesa','url("'+s.foto+'")')}catch{}})();</script>
+<script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,ferma=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent),q=new URLSearchParams(location.search);try{lang=localStorage.getItem('lang');ferma=localStorage.getItem('motion')==='paused'}catch{}const l=q.get('lang');if(l==='it'||l==='en'){lang=l;try{localStorage.setItem('lang',l)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.lang!=='en'&&!bot){location.replace(r.dataset.langEnUrl+location.search.replace(/([?&])lang=en&?/,'$1').replace(/[?&]$/,'')+location.hash);return}if(ferma)r.classList.add('paused');if(ferma||matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('calm','foto');if(bot)r.classList.add('foto');try{const m=/^(\d{1,2})[:.]?(\d{2})?$/.exec(q.get('ora')||'');let o;if(m)o=+m[1]+(+m[2]||0)/60;else{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),n=t=>+p.find(x=>x.type===t).value;o=n('hour')+n('minute')/60}r.dataset.momento=o<6.25||o>=19.5?'notte':o<8?'alba':o<17.5?'giorno':'tramonto'}catch{}})();</script>
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#050505">
-<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../assets/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-<link rel="preload" href="../../assets/nero/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/nero/nero.css">
-<link rel="stylesheet" href="../../assets/nero/carta.css">
-<script src="../../assets/nero/calcoli.js" defer></script>
-<script src="../../assets/nero/cursori-calcoli.js" defer></script>
-<script src="../../assets/nero/matita.js" defer></script>
-<script src="../../assets/nero/carta.js" defer></script>
-<script src="../../assets/nero/scia.js" defer></script>
-<script src="../../assets/nero/menu-destro.js" defer></script>
-<script src="../../assets/nero/proiettile.js" defer></script>
-<script src="../../assets/nero/gelatina.js" defer></script>
-<script src="../../assets/nero/nero.js" defer></script>
-<script src="../../assets/nero/prenota.js" defer></script>
-<script type="module" src="../../assets/nero/cursori.js"></script>
-<script type="module" src="../../assets/lago/sfondo.js"></script>
+<meta name="theme-color" content="#0B2226">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/nero/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/sito/base.css">
+<link rel="stylesheet" href="/assets/sito/casa.css">
+<link rel="stylesheet" href="/assets/sito/casi.css">
+<link rel="stylesheet" href="/assets/sito/io.css">
+<link rel="stylesheet" href="/assets/sito/altre.css">
+<script src="/assets/nero/cursori-calcoli.js" defer></script>
+<script type="module" src="/assets/sito/avvio.js"></script>
+<script type="module" src="/assets/nero/cursori.js"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Synk: prenotazioni via WhatsApp | Gabriele Lucia</title>
-<meta name="description" content="Il progetto Synk di Gabriele Lucia: messaggi WhatsApp, stato della conversazione e prenotazioni con Node.js, Regex e PostgreSQL.">
+<meta name="description" content="Synk prende appuntamenti per i saloni via WhatsApp: PostgreSQL rifiuta le sovrapposizioni, Google Calendar viene avvisato dopo. Node.js, PHP, Docker.">
 <meta name="author" content="Gabriele Lucia">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://oakvx.github.io/projects/synk/">
@@ -39,238 +32,139 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gabriele Lucia / oakvx">
 <meta property="og:title" content="Synk: prenotazioni via WhatsApp | Gabriele Lucia">
-<meta property="og:description" content="Il progetto Synk di Gabriele Lucia: messaggi WhatsApp, stato della conversazione e prenotazioni con Node.js, Regex e PostgreSQL.">
+<meta property="og:description" content="Synk prende appuntamenti per i saloni via WhatsApp: PostgreSQL rifiuta le sovrapposizioni, Google Calendar viene avvisato dopo. Node.js, PHP, Docker.">
 <meta property="og:url" content="https://oakvx.github.io/projects/synk/">
 <meta property="og:locale" content="it_IT">
 <meta property="og:locale:alternate" content="en_GB">
-<meta property="og:image" content="https://oakvx.github.io/assets/social-synk-it.png">
-<meta property="og:image:secure_url" content="https://oakvx.github.io/assets/social-synk-it.png">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content="https://oakvx.github.io/assets/social-synk-it.jpg">
+<meta property="og:image:secure_url" content="https://oakvx.github.io/assets/social-synk-it.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Synk — progetto Node.js e PostgreSQL per gestire appuntamenti attraverso messaggi WhatsApp.">
+<meta property="og:image:alt" content="Synk: prenotazioni via WhatsApp | Gabriele Lucia">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Synk: prenotazioni via WhatsApp | Gabriele Lucia">
-<meta name="twitter:description" content="Il progetto Synk di Gabriele Lucia: messaggi WhatsApp, stato della conversazione e prenotazioni con Node.js, Regex e PostgreSQL.">
-<meta name="twitter:image" content="https://oakvx.github.io/assets/social-synk-it.png">
-<meta name="twitter:image:alt" content="Synk — progetto Node.js e PostgreSQL per gestire appuntamenti attraverso messaggi WhatsApp.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://oakvx.github.io/#person","name":"Gabriele Lucia","alternateName":"oakvx","url":"https://oakvx.github.io/chi-sono/","image":"https://oakvx.github.io/assets/avatars/showingoff-still.webp","sameAs":["https://github.com/oakvx","https://github.com/oakvxish","https://www.tiktok.com/@oakvx.sh","https://www.tiktok.com/@uvst.oakvx","https://www.instagram.com/oakvx.dev/","https://www.instagram.com/oakvx/"],"jobTitle":"Developer e graphic designer","worksFor":[{"@type":"Organization","name":"TecnoFerrari","address":{"@type":"PostalAddress","addressLocality":"Fiorano Modenese","addressRegion":"MO","addressCountry":"IT"}},{"@type":"Organization","name":"JEMORE","description":"Junior enterprise","url":"https://jemore.it"}],"homeLocation":{"@type":"Place","name":"Sassuolo","address":{"@type":"PostalAddress","addressLocality":"Sassuolo","addressRegion":"MO","addressCountry":"IT"}},"affiliation":{"@type":"CollegeOrUniversity","name":"Università degli Studi di Modena e Reggio Emilia","alternateName":"UNIMORE","url":"https://www.unimore.it/"},"knowsLanguage":["it","en","es","el","zh"]},{"@type":"WebSite","@id":"https://oakvx.github.io/#website","url":"https://oakvx.github.io/","name":"Gabriele Lucia / oakvx","alternateName":"oakvx","inLanguage":["it","en"],"publisher":{"@id":"https://oakvx.github.io/#person"}},{"@type":"WebPage","@id":"https://oakvx.github.io/projects/synk/#webpage","url":"https://oakvx.github.io/projects/synk/","name":"Synk: prenotazioni via WhatsApp | Gabriele Lucia","description":"Il progetto Synk di Gabriele Lucia: messaggi WhatsApp, stato della conversazione e prenotazioni con Node.js, Regex e PostgreSQL.","inLanguage":"it","isPartOf":{"@id":"https://oakvx.github.io/#website"},"author":{"@id":"https://oakvx.github.io/#person"},"primaryImageOfPage":{"@id":"https://oakvx.github.io/projects/synk/#primaryimage"},"mainEntity":{"@id":"https://oakvx.github.io/projects/synk/#project"},"about":{"@id":"https://oakvx.github.io/projects/synk/#project"},"breadcrumb":{"@id":"https://oakvx.github.io/projects/synk/#breadcrumb"}},{"@type":"ImageObject","@id":"https://oakvx.github.io/projects/synk/#primaryimage","url":"https://oakvx.github.io/assets/social-synk-it.png","contentUrl":"https://oakvx.github.io/assets/social-synk-it.png","width":1200,"height":630,"caption":"Synk — progetto Node.js e PostgreSQL per gestire appuntamenti attraverso messaggi WhatsApp.","inLanguage":"it"},{"@type":"CreativeWork","@id":"https://oakvx.github.io/projects/synk/#project","name":"Synk","description":"Il progetto Synk di Gabriele Lucia: messaggi WhatsApp, stato della conversazione e prenotazioni con Node.js, Regex e PostgreSQL.","creator":{"@id":"https://oakvx.github.io/#person"},"url":"https://oakvx.github.io/projects/synk/","mainEntityOfPage":{"@id":"https://oakvx.github.io/projects/synk/#webpage"}},{"@type":"BreadcrumbList","@id":"https://oakvx.github.io/projects/synk/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oakvx.github.io/"},{"@type":"ListItem","position":2,"name":"Synk","item":"https://oakvx.github.io/projects/synk/"}]}]}</script>
-<script type="application/json" id="seo-translations">{"it":{"title":"Synk: prenotazioni via WhatsApp | Gabriele Lucia","description":"Il progetto Synk di Gabriele Lucia: messaggi WhatsApp, stato della conversazione e prenotazioni con Node.js, Regex e PostgreSQL.","canonical":"https://oakvx.github.io/projects/synk/","image":"https://oakvx.github.io/assets/social-synk-it.png","image_alt":"Synk — progetto Node.js e PostgreSQL per gestire appuntamenti attraverso messaggi WhatsApp."},"en":{"title":"Synk: WhatsApp appointment booking | Gabriele Lucia","description":"Synk by Gabriele Lucia: WhatsApp messages, conversation state and appointment booking with Node.js, Regex and PostgreSQL.","canonical":"https://oakvx.github.io/en/projects/synk/","image":"https://oakvx.github.io/assets/social-synk-en.png","image_alt":"Synk — a Node.js and PostgreSQL project for managing appointments through WhatsApp messages."}}</script>
+<meta name="twitter:description" content="Synk prende appuntamenti per i saloni via WhatsApp: PostgreSQL rifiuta le sovrapposizioni, Google Calendar viene avvisato dopo. Node.js, PHP, Docker.">
+<meta name="twitter:image" content="https://oakvx.github.io/assets/social-synk-it.jpg">
+<meta name="twitter:image:alt" content="Synk: prenotazioni via WhatsApp | Gabriele Lucia">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://oakvx.github.io/#person","name":"Gabriele Lucia","alternateName":"oakvx","url":"https://oakvx.github.io/chi-sono/","image":"https://oakvx.github.io/assets/avatars/showingoff-still.webp","sameAs":["https://github.com/oakvx","https://github.com/oakvxish","https://www.tiktok.com/@oakvx.sh","https://www.tiktok.com/@uvst.oakvx","https://www.instagram.com/oakvx.dev/","https://www.instagram.com/oakvx/"],"jobTitle":"Software engineer","worksFor":[{"@type":"Organization","name":"TecnoFerrari"},{"@type":"Organization","name":"JEMORE","description":"Junior enterprise","url":"https://jemore.it"}],"affiliation":{"@type":"CollegeOrUniversity","name":"Università degli Studi di Modena e Reggio Emilia","alternateName":"UNIMORE","url":"https://www.unimore.it/"},"knowsLanguage":["it","en","es","el","zh"]},{"@type":"WebSite","@id":"https://oakvx.github.io/#website","url":"https://oakvx.github.io/","name":"Gabriele Lucia / oakvx","alternateName":"oakvx","inLanguage":["it","en"],"publisher":{"@id":"https://oakvx.github.io/#person"}},{"@type":"WebPage","@id":"https://oakvx.github.io/projects/synk/#webpage","url":"https://oakvx.github.io/projects/synk/","name":"Synk: prenotazioni via WhatsApp | Gabriele Lucia","description":"Synk prende appuntamenti per i saloni via WhatsApp: PostgreSQL rifiuta le sovrapposizioni, Google Calendar viene avvisato dopo. Node.js, PHP, Docker.","inLanguage":"it","isPartOf":{"@id":"https://oakvx.github.io/#website"},"author":{"@id":"https://oakvx.github.io/#person"},"primaryImageOfPage":{"@id":"https://oakvx.github.io/projects/synk/#primaryimage"},"breadcrumb":{"@id":"https://oakvx.github.io/projects/synk/#breadcrumb"},"mainEntity":{"@id":"https://oakvx.github.io/projects/synk/#project"},"about":{"@id":"https://oakvx.github.io/projects/synk/#project"}},{"@type":"ImageObject","@id":"https://oakvx.github.io/projects/synk/#primaryimage","url":"https://oakvx.github.io/assets/social-synk-it.jpg","contentUrl":"https://oakvx.github.io/assets/social-synk-it.jpg","width":1200,"height":630,"caption":"Synk: prenotazioni via WhatsApp | Gabriele Lucia","inLanguage":"it"},{"@type":"BreadcrumbList","@id":"https://oakvx.github.io/projects/synk/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oakvx.github.io/"},{"@type":"ListItem","position":2,"name":"Tutti i lavori","item":"https://oakvx.github.io/lavori/"},{"@type":"ListItem","position":3,"name":"Synk","item":"https://oakvx.github.io/projects/synk/"}]},{"@type":"CreativeWork","@id":"https://oakvx.github.io/projects/synk/#project","name":"Synk","description":"Synk prende appuntamenti per i saloni via WhatsApp: PostgreSQL rifiuta le sovrapposizioni, Google Calendar viene avvisato dopo. Node.js, PHP, Docker.","creator":{"@id":"https://oakvx.github.io/#person"},"url":"https://oakvx.github.io/projects/synk/","mainEntityOfPage":{"@id":"https://oakvx.github.io/projects/synk/#webpage"},"hasPart":{"@id":"https://oakvx.github.io/projects/synk/#source"}},{"@type":"SoftwareSourceCode","@id":"https://oakvx.github.io/projects/synk/#source","name":"Synk, codice sorgente","url":"https://github.com/oakvx/synkris","codeRepository":"https://github.com/oakvx/synkris","programmingLanguage":["JavaScript","PHP","SQL"],"creator":{"@id":"https://oakvx.github.io/#person"},"isPartOf":{"@id":"https://oakvx.github.io/projects/synk/#project"}}]}</script>
+<script type="application/json" id="seo-translations">{"it": {"title": "Synk: prenotazioni via WhatsApp | Gabriele Lucia", "description": "Synk prende appuntamenti per i saloni via WhatsApp: PostgreSQL rifiuta le sovrapposizioni, Google Calendar viene avvisato dopo. Node.js, PHP, Docker.", "canonical": "https://oakvx.github.io/projects/synk/", "image": "https://oakvx.github.io/assets/social-synk-it.jpg", "image_alt": "Synk: prenotazioni via WhatsApp | Gabriele Lucia"}, "en": {"title": "Synk: WhatsApp appointment booking | Gabriele Lucia", "description": "Synk books salon appointments over WhatsApp: PostgreSQL refuses overlaps, Google Calendar is told afterwards. Node.js, PHP, Docker.", "canonical": "https://oakvx.github.io/en/projects/synk/", "image": "https://oakvx.github.io/assets/social-synk-en.jpg", "image_alt": "Synk: WhatsApp appointment booking | Gabriele Lucia"}}</script>
 </head>
 <body data-pagina="synk">
-<div class="lago-avviso" data-lago-avviso role="status" hidden><p data-i18n="lago.wait">Tieniti pronto, sta arrivando il laghetto</p></div>
-<script>(()=>{const a=document.querySelector('[data-lago-avviso]');let v=null;try{v=localStorage.getItem('oakvx-lago-visto')}catch{}const casa=document.body.dataset.pagina==='index',torna=v&&!/[?&]prima\b/.test(location.search);if(/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)||(torna&&!casa)||document.documentElement.style.getPropertyValue('--lago-attesa')){a.remove();return}a.classList.toggle('torna',!!torna);a.hidden=false;const via=()=>{a.classList.add('via');setTimeout(()=>a.remove(),1200)};const t0=performance.now();a.addEventListener('oakvx:via',()=>setTimeout(via,Math.max(0,(torna?600:1600)-performance.now()+t0)),{once:true});for(const t of ['pointerdown','wheel','touchmove','keydown'])addEventListener(t,via,{once:true,passive:true});setTimeout(()=>{if(!document.querySelector('.lago--pronto'))document.documentElement.classList.add('lago-fermo');via()},10000)})();</script>
-<a class="salta" href="#main" data-i18n="ui.skip">Vai al contenuto</a>
-<header class="testata" data-testata>
-    <a class="testata__marchio" href="../../" data-matita aria-label="oakvx, torna all’ingresso" data-i18n-aria="ui.homeAria">
-        <span class="testata__nome">oak<b>v</b>x</span>
-        <span class="testata__ruolo t-meta" data-i18n="ui.role">Gabriele Lucia — sviluppo e design</span>
-    </a>
-    <div class="testata__azioni">
-        <p class="testata__ora t-meta"><span data-i18n="ui.place">Sassuolo</span> <time data-ora>--:--</time> <span data-meteo></span></p>
-        <a class="testata__magazzino" href="../../magazzino/" data-matita data-velo-n="M"><span data-velo-nome data-i18n="nav.warehouse">Magazzino</span></a>
-        <nav class="lingue t-meta" data-matita aria-label="Lingua" data-i18n-aria="ui.langAria">
-            <a href="https://oakvx.github.io/projects/synk/" data-lang-switch="it" hreflang="it" lang="it" data-no-velo>IT</a><span aria-hidden="true">/</span><a href="../../en/projects/synk/" data-lang-switch="en" hreflang="en" lang="en" data-no-velo>EN</a>
-        </nav>
-        <button class="testata__indice" type="button" data-matita aria-expanded="false" aria-controls="indice" data-apri-indice><span data-burger-label>Indice</span><span class="testata__indice-segno" aria-hidden="true"></span></button>
-    </div>
+<a class="salta" href="#main" data-i18n="s.salta">Vai al contenuto</a>
+<div class="acqua" data-acqua-strato aria-hidden="true" style="--attesa: url(/assets/sito/foto/synk.webp)"><canvas class="acqua__tela"></canvas><div class="acqua__velo"></div></div>
+<canvas class="acqua-ferma" aria-hidden="true" hidden></canvas>
+<div class="pagina caso caso--synk" id="pagina" data-modulo="synk">
+<header class="testa" data-esce>
+    <a class="sotto testa__torna" href="/#synk" data-torna data-i18n="s.torna">Torna ai lavori</a>
+    <nav aria-label="Pagine" data-i18n-aria="s.menu">
+        <a class="sotto" href="/#lavori" data-i18n="s.lavori">Lavori</a>
+        <a class="sotto" href="/chi-sono/" data-i18n="s.chi">Chi sono</a>
+        <a class="sotto" href="/fuori-orario/" data-i18n="s.fuori">Fuori orario</a>
+        <a class="sotto" href="/#contatti" data-i18n="s.contatti">Contatti</a>
+        <a class="sotto" href="/assets/cv/gabriele-lucia-cv-it.pdf">CV</a>
+        <a class="sotto" href="/projects/synk/" hreflang="it" lang="it" data-lingua="it" aria-label="Italiano">IT</a><a class="sotto" href="/en/projects/synk/" hreflang="en" lang="en" data-lingua="en" aria-label="English">EN</a>
+    </nav>
 </header>
-<div class="indice" id="indice" role="dialog" aria-modal="true" aria-label="Indice del sito" data-i18n-aria="nav.dialog" data-indice hidden>
-    <div class="indice__griglia">
-        <nav class="indice__voci" aria-label="Pagine" data-i18n-aria="nav.aria">
-            <ol>
-                <li><a href="../../" data-velo-n="01"><span class="indice__n t-meta">01</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.home">Ingresso</span></a></li>
-                <li><a href="../../#lavori" data-velo-n="02"><span class="indice__n t-meta">02</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.work">Lavori</span></a></li>
-                <li><a href="../../chi-sono/" data-velo-n="03"><span class="indice__n t-meta">03</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.about">Chi sono</span></a></li>
-                <li><a href="../../fuori-orario/" data-velo-n="04"><span class="indice__n t-meta">04</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.after">Fuori orario</span></a></li>
-                <li><a href="../../metodo/" data-velo-n="05"><span class="indice__n t-meta">05</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.method">Metodo</span></a></li>
-                <li><a href="../../servizi/" data-velo-n="06"><span class="indice__n t-meta">06</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.services">Servizi</span></a></li>
-                <li><a href="../../sicurezza/" data-velo-n="07"><span class="indice__n t-meta">07</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.security">Sicurezza</span></a></li>
-                <li><a href="../../stile/" data-velo-n="08"><span class="indice__n t-meta">08</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.style">Stile</span></a></li>
-                <li><a href="../../contatti/" data-velo-n="09"><span class="indice__n t-meta">09</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.contact">Contatti</span></a></li>
-            </ol>
-        </nav>
-        <div class="indice__lato">
-            <div>
-                <p class="t-meta" data-i18n="nav.cases">Casi studio</p>
-                <ul>
-                    <li><a class="filo" href="../../projects/yag/" data-velo-n="02.6"><span data-velo-nome>YAG</span></a></li>
-                    <li><a class="filo" href="../../projects/piko/" data-velo-n="02.5"><span data-velo-nome>Piko</span></a></li>
-                    <li><a class="filo" href="../../projects/synk/" data-velo-n="02.2"><span data-velo-nome>synk</span></a></li>
-                    <li><a class="filo" href="../../projects/middleman/" data-velo-n="02.7"><span data-velo-nome>middleManPS4</span></a></li>
-                    <li><a class="filo" href="../../projects/brat-animator/" data-velo-n="02.1"><span data-velo-nome>Brat Animator</span></a></li>
-                    <li><a class="filo" href="../../lavori/" data-velo-n="02"><span data-velo-nome data-i18n="nav.archive">Tutti i lavori</span></a></li>
-                </ul>
-            </div>
-            <div>
-                <p class="t-meta" data-i18n="nav.elsewhere">Altrove</p>
-                <ul>
-                    <li><a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-                    <li><a class="filo" href="mailto:gabrielelucia07@gmail.com">Email</a></li>
-                </ul>
-            </div>
-            <button class="indice__animazioni t-meta" type="button" data-motion-toggle aria-pressed="false"><span data-motion-label>Ferma animazioni</span></button>
-            <button class="indice__animazioni t-meta" type="button" data-cursori-toggle aria-pressed="false" hidden><span data-cursori-label data-i18n="cur.nascondi">Nascondi i cursori</span></button>
-        </div>
+<main id="main">
+<div class="caso__testa">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/synk.webp); --velo: .5; --tinta: 4 8 24; --punto: 50% 0"></div>
+    <h1 class="nome" tabindex="-1">Synk</h1>
+    <div class="caso__sotto">
+        <p class="caso__frase" data-i18n="synk.frase">Uno slot non è mai dato per libero.</p>
+        <div><dl class="caso-scheda"><dt data-i18n="caso.ruolo">Ruolo</dt><dd data-i18n="synk.ruolo">Backend, modello dati, dashboard, rilascio</dd><dt data-i18n="caso.stack">Stack</dt><dd data-i18n="synk.stack">Node.js, PHP 8.3, PostgreSQL 16, Docker</dd><dt data-i18n="caso.stato">Stato</dt><dd data-i18n="synk.stato">In collaudo, v1.2.0-rc.6</dd></dl><p class="caso__link"><a class="tasto" href="https://github.com/oakvx/synkris" target="_blank" rel="noopener noreferrer" data-i18n="caso.codice">Codice su GitHub</a></p>
+            <div class="caso-lingue" data-repo="oakvx/synkris" hidden><p><span data-i18n="caso.linguaggi">Linguaggi, da GitHub</span> <span data-repo-info></span></p><div data-repo-barra aria-hidden="true"></div><ul data-repo-lingue></ul></div></div>
     </div>
 </div>
-
-<main id="main" class="pagina pagina--caso" data-progetto="synk">
-
-<section class="caso-apertura" aria-labelledby="caso-titolo">
-    <p class="caso-apertura__meta t-meta"><span data-i18n="case.label2">Caso 02 / 07</span><span data-i18n="synk.kind">Automazione conversazionale</span><span data-i18n="synk.kind2">Applicazione web</span></p>
-    <h1 class="caso-apertura__titolo" id="caso-titolo" data-split>Synk<b>.</b></h1>
-    <div class="caso-apertura__piede">
-        <p class="caso-apertura__intro rivela" data-i18n="synk.intro">Un sistema on-premise per saloni su appuntamento: prenotazioni, WhatsApp e Google Calendar, con la consistenza resa esplicita. Gira su un PC del salone, non nel cloud di qualcun altro.</p>
-        <dl class="caso-scheda t-meta rivela" style="--ritardo:.15s">
-            <div><dt data-i18n="case.role">Il mio ruolo</dt><dd data-i18n="synk.role">Backend, modello dati, dashboard, rilascio</dd></div>
-            <div><dt>Stack</dt><dd>Node.js · PHP 8.3 · PostgreSQL 16 · Docker</dd></div>
-            <div><dt>Focus</dt><dd data-i18n="synk.focus">Consistenza, privacy, affidabilità</dd></div>
-            <div><dt data-i18n="case.project">Progetto</dt><dd data-i18n="synk.status">In collaudo · v1.2.0-rc.6</dd></div>
-        </dl>
-        <p class="caso-link rivela" style="--ritardo:.25s"><a href="https://github.com/oakvx/synkris" target="_blank" rel="noopener noreferrer">GitHub</a></p>
-        <div class="caso-repo rivela" data-repo="oakvx/synkris" hidden><p class="t-meta"><span data-i18n="case.languages">Linguaggi, da GitHub</span><span data-repo-info></span></p><span class="caso-repo__barra" data-repo-barra aria-hidden="true"></span><p class="caso-repo__lingue t-meta" data-repo-lingue></p></div>
-    </div>
-</section>
-
-<figure class="caso-figura rivela-maschera">
-    <img src="../../assets/work/synk-cover.webp" width="1600" height="813" alt="Synkris: materiale promozionale del progetto Synk" data-i18n-alt="synk.alt">
-    <figcaption class="t-meta"><span data-i18n="synk.caption">Synkris — immagine promozionale del prodotto</span><span>fig. 01</span></figcaption>
-</figure>
-
-<section class="sezione caso-capo" aria-labelledby="synk-concept">
-    <p class="t-meta">Concept</p>
-    <h2 id="synk-concept" data-split data-i18n-html="synk.conceptTitle">Uno slot non è mai <em>dato per</em> libero.</h2>
-    <div class="caso-capo__testo rivela">
-        <p data-i18n="synk.concept1">I clienti scrivono su WhatsApp con parole loro; synk capisce cosa serve e prenota. La parte difficile non è la chat: è tenere d’accordo un database locale e Google Calendar quando uno dei due non risponde.</p>
-        <p data-i18n="synk.concept2">Quindi le regole sono esplicite: se Calendar non risponde in modo affidabile, lo slot non è libero, e una richiesta in coda resta in coda finché non è sincronizzata. Ogni stato incerto si vede in dashboard e si può passare a una persona.</p>
-    </div>
-    <div class="prenota rivela" data-prenota aria-hidden="true"><canvas></canvas></div>
-    <p class="caso-capo__lato rivela" data-i18n="synk.problem">Il punto di partenza: non esiste una transazione unica fra PostgreSQL e Google. Le garanzie vanno costruite a mano.</p>
-</section>
-
-<section class="sezione" aria-labelledby="synk-flusso">
-    <div class="caso-capo">
-        <p class="t-meta"><span data-i18n="case.process">Processo</span></p>
-        <h2 id="synk-flusso" data-split data-i18n-html="synk.flowTitle">Dalla chat <em>al lavoro fatto. Senza telefonate.</em></h2>
-    </div>
-    <div class="flusso rivela" data-flusso>
-        <span class="flusso__segnale" aria-hidden="true"></span>
-        <div class="flusso__nodo">
-            <p class="t-meta">01</p>
-            <h3 data-i18n="synk.n1">Messaggio WhatsApp</h3>
-            <p data-i18n="synk.n1text">La persona scrive al salone. Il nucleo normalizza il testo, controlla i duplicati e recupera il contesto della chat.</p>
-            <p class="flusso__bolla" data-bolla data-i18n="synk.b1">Che orari fate sabato?</p>
-            <p class="flusso__bolla" data-bolla hidden data-i18n="synk.b2">Posso spostare l’appuntamento di giovedì?</p>
-            <p class="flusso__bolla" data-bolla hidden data-i18n="synk.b3">Vorrei prenotare un taglio.</p>
-        </div>
-        <div class="flusso__nodo">
-            <p class="t-meta">02</p>
-            <h3>Intent picker</h3>
-            <p data-i18n="synk.n2text">Capisce che cosa serve e seleziona il percorso adatto. Regex e logica personalizzata lavorano insieme.</p>
-        </div>
-        <div class="flusso__nodo">
-            <p class="t-meta">03</p>
-            <h3 data-i18n="synk.n3">Il flusso giusto</h3>
-            <ul class="flusso__vie">
-                <li data-i18n="synk.v1">Informazioni</li>
-                <li data-i18n="synk.v2">Modifica</li>
-                <li data-i18n="synk.v3">Nuova prenotazione</li>
-            </ul>
-        </div>
-        <div class="flusso__nodo">
-            <p class="t-meta">04</p>
-            <h3 data-i18n="synk.n4">Gestione</h3>
-            <p data-i18n="synk.n4text">Database, Google Calendar e dashboard: gli appuntamenti si ritrovano in entrambi i posti.</p>
-        </div>
-    </div>
-    <p class="t-meta caso-nota" data-i18n="synk.flowNote">Messaggi di esempio, scritti per questa pagina. Passa su una strada per sceglierla.</p>
-</section>
-
-<section class="sezione" aria-labelledby="synk-architettura">
-    <div class="caso-capo">
-        <p class="t-meta"><span data-i18n="case.architecture">Architettura</span></p>
-        <h2 id="synk-architettura" data-split data-i18n-html="synk.archTitle">Le garanzie stanno <em>nel database.</em></h2>
-        <p class="caso-capo__testo rivela" data-i18n="synk.archText">Una dashboard PHP, un backend Node.js e PostgreSQL 16 in Docker Compose, con tutte le porte su 127.0.0.1. AI locale opzionale con Ollama, spenta di default e tenuta lontana dalle note dei clienti.</p>
-    </div>
-    <ul class="moduli">
-        <li class="modulo rivela"><h3 data-i18n="synk.m1t">Niente sovrapposizioni</h3><p data-i18n="synk.m1">Un vincolo di esclusione sugli intervalli impedisce che due appuntamenti attivi della stessa operatrice si sovrappongano. Rifiuta il database, non il codice.</p><span class="modulo__file t-meta">PostgreSQL · gist</span></li>
-        <li class="modulo rivela"><h3 data-i18n="synk.m2t">Outbox transazionale</h3><p data-i18n="synk.m2">Chi modifica un appuntamento accoda il lavoro per Calendar nella stessa transazione; la chiamata avviene dopo, idempotente, con tentativi esponenziali e un token che impedisce a un worker scaduto di chiudere il lavoro di un altro.</p><span class="modulo__file t-meta">Node.js</span></li>
-        <li class="modulo rivela"><h3 data-i18n="synk.m3t">Saga di compensazione</h3><p data-i18n="synk.m3">Per le prenotazioni che partono da Calendar, un record in sospeso che non si conferma in tempo viene annullato invece di restare a metà.</p><span class="modulo__file t-meta" data-i18n="synk.m3f">Saga</span></li>
-        <li class="modulo rivela"><h3 data-i18n="synk.m4t">Privacy</h3><p data-i18n="synk.m4">Lista d’attesa con consenso che scade entro 30 giorni, richieste di accesso e cancellazione registrate con riferimento e hash, mai con il contenuto delle chat, backup cifrati.</p><span class="modulo__file t-meta">GDPR</span></li>
+<section data-acqua=".8 -.4 .42 0 .5 pioggia" aria-labelledby="t-problema">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/synk.webp); --velo: .5; --tinta: 4 8 24; --punto: 10% 20%"></div>
+    <h2 class="titolo" id="t-problema" data-i18n="caso.problema">Problema</h2>
+    <ul class="s-chat" data-chat aria-label="Messaggi di esempio" data-i18n-aria="synk.chat">
+        <li style="grid-column: 1 / span 8; font-size: clamp(25px, 4.1vw, 60px)" data-gira="-2.5" data-i18n="synk.c1">Che orari fate sabato?</li>
+        <li style="grid-column: 5 / -1; font-size: clamp(22px, 3.3vw, 48px)" data-gira="1.8" data-i18n="synk.c2">Posso spostare quello di giovedì? Anche prima, anche dopo</li>
+        <li style="grid-column: 2 / span 8; font-size: clamp(28px, 5vw, 74px)" data-gira="-1.2" data-i18n="synk.c3">Mi serve un taglio.</li>
     </ul>
+    <p class="testo testo--destra" data-i18n="synk.problema">I clienti scrivono così, e fanno bene. La parte difficile non è la chat. È tenere d’accordo due agende quando una delle due smette di rispondere.</p>
+    <div class="s-boe" data-boe>
+        <svg aria-hidden="true"><path data-corda></path><path data-corda2></path></svg>
+        <div class="s-boa foglio" data-boa style="background: #F3F0E8; color: #21108A">PostgreSQL<small data-i18n="synk.libero">giovedì, 15:00: libero</small></div>
+        <div class="s-boa foglio" data-boa style="background: #FFC531; color: #0B2226">Google Calendar<small data-google data-i18n="synk.libero">giovedì, 15:00: libero</small></div>
+    </div>
+    <div class="s-verdetto">
+        <p class="s-dice" role="status" data-verdetto data-i18n="synk.daccordo">Tutte e due dicono libero. Allora è libero.</p>
+        <button class="tasto solo-js" type="button" data-stacca aria-pressed="false" data-i18n="synk.stacca">Stacca Google</button>
+    </div>
 </section>
 
-<section class="sezione risultato" aria-labelledby="synk-risultato">
-    <p class="t-meta"><span data-i18n="case.result">Risultato</span></p>
-    <h2 class="risultato__frase" id="synk-risultato" data-split data-i18n-html="synk.result">Trentamila righe perché un messaggio <em>diventi un appuntamento.</em></h2>
-    <p class="risultato__note rivela" data-i18n="synk.resultText">Una release candidate con CI, script di installazione per Windows e una checklist di collaudo. Il README stesso dice di non usarla con clienti veri prima di chiudere i rilievi di sicurezza aperti; l’integrazione WhatsApp usa WhatsApp Web, non l’API ufficiale Business.</p>
+<section class="pin" data-pin data-acqua="0 .1 .66 60 .52 pioggia" aria-labelledby="t-scelta">
+    <div class="pin__dentro">
+        <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/synk.webp); --velo: .5; --tinta: 4 8 24; --punto: 60% 60%"></div>
+        <div>
+            <h2 class="s-sopra" id="t-scelta" data-i18n="caso.scelta">Scelta</h2>
+            <ol class="s-passi">
+                <li data-passo><h3 data-i18n="synk.p1">Ci sono due cose da fare.</h3><p class="testo" data-i18n="synk.p1t">Salvare l’appuntamento, e dirlo a Google. Una transazione che le tenga insieme non esiste: sono due sistemi, e uno non è mio.</p></li>
+                <li data-passo><h3 data-i18n="synk.p2">Allora scrivo tutte e due da me.</h3><p class="testo" data-i18n="synk.p2t">L’appuntamento e il promemoria «dillo a Google» entrano nella stessa transazione. O restano entrambi, o nessuno.</p></li>
+                <li data-passo><h3 data-i18n="synk.p3">Google può aspettare.</h3><p class="testo" data-i18n="synk.p3t">La chiamata parte dopo. Se va male si riprova, sempre più tardi. Al dodicesimo tentativo smette di insistere e chiede aiuto a una persona.</p></li>
+                <li data-passo><h3 data-i18n="synk.p4">Chi arriva tardi non firma.</h3><p class="testo" data-i18n="synk.p4t">Ogni lavoro ha un gettone che dura due minuti. Se un processo si addormenta e torna col gettone vecchio, il lavoro è già di un altro.</p></li>
+            </ol>
+        </div>
+        <div class="s-palco" data-scena aria-hidden="true">
+            <div class="s-busta" data-carta="busta"><i data-chiusa></i><span class="mono" data-busta-dice>BEGIN</span></div>
+            <div class="s-carta foglio" data-carta="google" style="background: #FFC531; color: #0B2226">Google Calendar<small data-i18n="synk.quando">risponde quando può</small></div>
+            <div class="s-carta foglio" data-carta="app" style="background: #21108A; color: #F3F0E8"><span data-i18n="casa.synk.taglio">Taglio</span><small data-i18n="synk.giovedi">giovedì, 15:00</small></div>
+            <div class="s-carta foglio" data-carta="lavoro" style="background: #EE6B9B; color: #0B2226"><span data-i18n="synk.dillo">Dillo a Google</span><small data-i18n="synk.valido">gettone valido</small></div>
+            <div class="s-carta foglio" data-carta="tardi" style="background: #6E8285; color: #0B2226"><span data-i18n="synk.eccomi">Eccomi!</span><small data-i18n="synk.scaduto">gettone scaduto</small></div>
+        </div>
+    </div>
 </section>
 
-<a class="prossimo" href="../beautify/" data-velo-n="02.3" data-cursore="Avanti">
-    <span class="t-meta"><span data-i18n="case.next">Prossimo caso</span><span>03 / 07</span></span>
-    <span class="prossimo__nome" data-velo-nome>Beautify</span>
-</a>
+<section data-acqua="-.7 .2 .5 120 .55 nebbia" aria-labelledby="t-prova">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/synk.webp); --velo: .5; --tinta: 4 8 24; --punto: 0% 90%"></div>
+    <h2 class="titolo" id="t-prova" data-titolo data-i18n="synk.prova">Prova: dice no il database, non il codice.</h2>
+    <p class="s-errore mono"><span>ERROR:</span> conflicting key value violates exclusion constraint "appointments_no_professional_overlap"</p>
+    <div class="s-ore" data-ore aria-hidden="true">
+        <div style="left: 25%; width: 37.5%; background: #F3F0E8; color: #21108A">Marta<br>14:30 – 15:15</div>
+        <div data-urto style="left: 50%; width: 25%; background: #EE6B9B; color: #0B2226; transform: translate(34%, -106%) rotate(6.5deg)">Marta<br>15:00 – 15:30</div>
+        <span>14:00</span><span style="left: 25%">14:30</span><span style="left: 50%">15:00</span><span style="left: 75%">15:30</span><span>16:00</span>
+    </div>
+    <p class="testo testo--largo s-dopo-ore" data-i18n="synk.prova2">Due clienti sulla stessa sedia, scritti direttamente nel database saltando tutto il programma. Questa è la risposta, copiata e incollata.</p>
+    <div class="riga s-dashboard">
+        <p class="nota nota--grande" style="grid-column: 1 / span 3" data-i18n="synk.dashboard">La dashboard è vera, il salone è inventato. «In coda» vuol dire che Google non l’ha ancora saputo. «Verifica tecnica» che ha smesso di insistere e aspetta qualcuno.</p>
+        <figure class="foglio schermo schermo--fuori" data-lente style="grid-column: 4 / -1; --taglio: 38% 100%"><img src="/assets/sito/schermi/synk.webp" width="2000" height="1500" loading="lazy" decoding="async" alt="La pagina Appuntamenti della dashboard di Synk: un elenco di appuntamenti di prova con cliente, operatrice, trattamento e stato della sincronizzazione." data-i18n-alt="synk.dashboard.alt"></figure>
+    </div>
+</section>
 
+<section data-acqua=".3 .8 .46 190 .5 sereno" aria-labelledby="t-manca">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/synk.webp); --velo: .5; --tinta: 4 8 24; --punto: 80% 100%"></div>
+    <h2 class="titolo titolo--destra" id="t-manca" data-titolo data-i18n="caso.manca">Cosa manca</h2>
+    <div class="s-boe19" data-boe19 role="img" aria-label="Diciannove galleggianti: undici rosa grandi per i rilievi gravi, otto gialli piccoli per quelli moderati" data-i18n-aria="synk.boe">
+        <span class="s-19">19</span><i style="left: 3%; top: 14%; --d: clamp(44px, 6vw, 88px); --c: var(--loto)"></i><i style="left: 17%; top: 52%; --d: clamp(44px, 6vw, 88px); --c: var(--loto)"></i><i style="left: 9%; top: 74%; --d: clamp(44px, 6vw, 88px); --c: var(--loto)"></i><i style="left: 31%; top: 6%; --d: clamp(44px, 6vw, 88px); --c: var(--loto)"></i><i style="left: 37%; top: 70%; --d: clamp(44px, 6vw, 88px); --c: var(--loto)"></i><i style="left: 52%; top: 82%; --d: clamp(44px, 6vw, 88px); --c: var(--loto)"></i><i style="left: 58%; top: 2%; --d: clamp(44px, 6vw, 88px); --c: var(--loto)"></i><i style="left: 69%; top: 60%; --d: clamp(44px, 6vw, 88px); --c: var(--loto)"></i><i style="left: 80%; top: 12%; --d: clamp(44px, 6vw, 88px); --c: var(--loto)"></i><i style="left: 88%; top: 44%; --d: clamp(44px, 6vw, 88px); --c: var(--loto)"></i><i style="left: 80%; top: 78%; --d: clamp(44px, 6vw, 88px); --c: var(--loto)"></i><i style="left: 21%; top: 26%; --d: clamp(24px, 3.1vw, 46px); --c: var(--giallo)"></i><i style="left: 27%; top: 84%; --d: clamp(24px, 3.1vw, 46px); --c: var(--giallo)"></i><i style="left: 45%; top: 20%; --d: clamp(24px, 3.1vw, 46px); --c: var(--giallo)"></i><i style="left: 64%; top: 34%; --d: clamp(24px, 3.1vw, 46px); --c: var(--giallo)"></i><i style="left: 72%; top: 88%; --d: clamp(24px, 3.1vw, 46px); --c: var(--giallo)"></i><i style="left: 93%; top: 76%; --d: clamp(24px, 3.1vw, 46px); --c: var(--giallo)"></i><i style="left: 2%; top: 46%; --d: clamp(24px, 3.1vw, 46px); --c: var(--giallo)"></i><i style="left: 94%; top: 22%; --d: clamp(24px, 3.1vw, 46px); --c: var(--giallo)"></i>
+    </div>
+    <div class="riga">
+        <p class="testo" style="grid-column: 1 / span 6" data-i18n-html="synk.manca1">Diciannove rilievi noti nelle dipendenze, contati l’8 novembre 2026: <b>undici gravi</b>, quelli rosa, e <b>otto moderati</b>. Finché galleggiano, niente clienti veri. Lo dice il README, e il README l’ho scritto io.</p>
+        <p class="testo" style="grid-column: 8 / -1" data-i18n="synk.manca2">Poi c’è WhatsApp: passa da WhatsApp Web e non dall’API ufficiale, e con una sessione vera non l’ho ancora provato.</p>
+    </div>
+</section>
+<section class="caso__dopo">
+    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/synk.webp); --velo: .5; --tinta: 4 8 24; --punto: 20% 100%"></div>
+    <p data-i18n="caso.dopo">Prossimo caso</p>
+    <a class="porta porta--grande" data-porta="piko" href="/projects/piko/"><span class="porta-o" aria-hidden="true"><i style="background-image: url(/assets/sito/foto/piko-porta.webp)"></i><svg aria-hidden="true" viewBox="-385 -290 770 580"><path d="M 0 276 Q -109 276 -192 246 Q -275 215 -322 154 Q -369 93 -369 0 Q -369 -93 -322 -154 Q -275 -216 -192 -246 Q -109 -276 0 -276 Q 109 -276 192 -246 Q 275 -216 322 -154 Q 369 -93 369 0 Q 369 93 322 154 Q 275 215 192 246 Q 109 276 0 276 Z M 0 135 Q 49 135 79 118 Q 110 101 124 72 Q 138 44 138 10 L 138 -10 Q 138 -44 124 -72 Q 110 -101 79 -118 Q 49 -135 0 -135 Q -49 -135 -79 -118 Q -110 -101 -124 -72 Q -138 -44 -138 -10 L -138 10 Q -138 44 -124 72 Q -110 101 -79 118 Q -49 135 0 135 Z"></path></svg></span><span class="prossimo">Piko</span></a>
+</section>
 </main>
-
-<footer class="colophon" id="contatti">
-    <div class="colophon__testa">
-        <p class="t-meta"><span data-i18n="foot.label">Contatti</span></p>
-        <h2 class="colophon__titolo" data-split data-i18n-html="foot.title">Scrivi<em>mi.</em></h2>
-    </div>
-    <div class="colophon__corpo">
-        <p class="colophon__sotto" data-i18n="foot.sub">Per un lavoro, un progetto o per dirmi che il sito non ti piace. Rispondo. Non subito, ma rispondo.</p>
-        <div class="colophon__contatto">
-            <a class="colophon__email filo" href="mailto:gabrielelucia07@gmail.com" data-cursore="Email">gabrielelucia07<span>@</span>gmail.com</a>
-            <div class="colophon__azioni t-meta">
-                <button type="button" data-copia-email data-i18n="foot.copy">Copia l’indirizzo (fa prima)</button>
-                <a href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub / oakvx <span class="freccia" aria-hidden="true"></span></a>
-            </div>
-        </div>
-    </div>
-    <div class="colophon__griglia">
-        <div>
-            <h3 class="t-meta" data-i18n="foot.index">Indice</h3>
-            <ul>
-                <li><a class="filo" href="../../" data-velo-n="01"><span data-velo-nome data-i18n="nav.home">Ingresso</span></a></li>
-                <li><a class="filo" href="../../#lavori" data-velo-n="02"><span data-velo-nome data-i18n="nav.work">Lavori</span></a></li>
-                <li><a class="filo" href="../../chi-sono/" data-velo-n="03"><span data-velo-nome data-i18n="nav.about">Chi sono</span></a></li>
-                <li><a class="filo" href="../../fuori-orario/" data-velo-n="04"><span data-velo-nome data-i18n="nav.after">Fuori orario</span></a></li>
-                <li><a class="filo" href="../../metodo/" data-velo-n="05"><span data-velo-nome data-i18n="nav.method">Metodo</span></a></li>
-                <li><a class="filo" href="../../lavori/" data-velo-n="02"><span data-velo-nome data-i18n="nav.archive">Tutti i lavori</span></a></li>
-                <li><a class="filo" href="../../servizi/" data-velo-n="06"><span data-velo-nome data-i18n="nav.services">Servizi</span></a></li>
-                <li><a class="filo" href="../../sicurezza/" data-velo-n="07"><span data-velo-nome data-i18n="nav.security">Sicurezza</span></a></li>
-                <li><a class="filo" href="../../stile/" data-velo-n="08"><span data-velo-nome data-i18n="nav.style">Stile</span></a></li>
-                <li><a class="filo" href="../../contatti/" data-velo-n="09"><span data-velo-nome data-i18n="nav.contact">Contatti</span></a></li>
-            </ul>
-        </div>
-        <div>
-            <h3 class="t-meta" data-i18n="nav.elsewhere">Altrove</h3>
-            <ul>
-                <li><a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">github.com/oakvx</a></li>
-                <li><a class="filo" href="https://github.com/oakvxish" target="_blank" rel="noopener noreferrer">github.com/oakvxish</a></li>
-            </ul>
-        </div>
-        <div>
-            <h3 class="t-meta" data-i18n="foot.where">Dove</h3>
-            <p data-i18n="foot.whereText">Sassuolo. Sì, quella delle piastrelle.</p>
-            <p class="t-meta">44.53° N — 10.78° E · <time data-ora>--:--</time></p>
-        </div>
-        <div>
-            <h3 class="t-meta" data-i18n="foot.notes">Note</h3>
-            <ul>
-                <li><a class="filo" href="../../crediti/" data-velo-n="N.2"><span data-velo-nome data-i18n="foot.credits">Crediti dei materiali</span></a></li>
-                <li><a class="filo" href="../../privacy/" data-velo-n="N.1"><span data-velo-nome data-i18n="foot.privacy">Privacy, cioè quasi niente</span></a></li>
-                <li><a class="filo" href="../../com-era/" data-velo-n="N.3"><span data-velo-nome data-i18n="foot.before">Com’era prima del nero</span></a></li>
-                <li><button class="filo" type="button" data-motion-toggle aria-pressed="false"><span data-motion-label>Ferma animazioni</span></button></li>
-                <li><a class="filo" href="#main" data-i18n="foot.top">Torna su</a></li>
-            </ul>
-        </div>
-    </div>
-    <p class="colophon__firma" aria-hidden="true">oak<b>v</b>x</p>
-    <p class="colophon__fondo t-meta"><span>© 2026 Gabriele Lucia</span><span data-i18n="foot.made">Scritto a mano. Nessun template è stato maltrattato.</span></p>
+<footer class="piede">
+    <p>© 2026 Gabriele Lucia</p>
+    <ul>
+        <li><a class="sotto" href="/sicurezza/" data-i18n="s.sicurezza">Sicurezza</a></li>
+        <li><a class="sotto" href="/stile/" data-i18n="s.stile">Stile</a></li>
+        <li><a class="sotto" href="/privacy/" data-i18n="s.privacy">Privacy</a></li>
+        <li><a class="sotto" href="/crediti/" data-i18n="s.crediti">Crediti</a></li>
+        <li><a class="sotto" href="/com-era/" data-i18n="s.comera">Com’era</a></li>
+        <li><button class="sotto solo-js" type="button" data-ferma aria-pressed="false" data-i18n="s.ferma">Ferma le animazioni</button></li>
+        <li><button class="sotto" type="button" data-cursori-toggle aria-pressed="false" hidden><span data-cursori-label data-i18n="s.cursori">Nascondi i cursori</span></button></li>
+    </ul>
 </footer>
-
+</div>
+<svg class="anello" aria-hidden="true"><path d="M 0 276 Q -109 276 -192 246 Q -275 215 -322 154 Q -369 93 -369 0 Q -369 -93 -322 -154 Q -275 -216 -192 -246 Q -109 -276 0 -276 Q 109 -276 192 -246 Q 275 -216 322 -154 Q 369 -93 369 0 Q 369 93 322 154 Q 275 215 192 246 Q 109 276 0 276 Z M 0 135 Q 49 135 79 118 Q 110 101 124 72 Q 138 44 138 10 L 138 -10 Q 138 -44 124 -72 Q 110 -101 79 -118 Q 49 -135 0 -135 Q -49 -135 -79 -118 Q -110 -101 -124 -72 Q -138 -44 -138 -10 L -138 10 Q -138 44 -124 72 Q -110 101 -79 118 Q -49 135 0 135 Z"></path></svg>
+<p class="orologio" aria-hidden="true"></p>
 </body>
 </html>

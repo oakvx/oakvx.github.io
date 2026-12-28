@@ -1,0 +1,140 @@
+/* Le pagine che vivono sul laghetto: colori, caratteri, strati, testata, fondo pagina, porte.
+   La Home sta in casa.css, i casi studio in casi.css: si caricano sempre tutti, perché fra una pagina
+   e l'altra cambia solo il contenuto (rotte.js) e uno stile in arrivo a metà farebbe un lampo. */
+@font-face { font-family: "Archivo"; src: url(/assets/nero/fonts/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: "Cascadia Code"; src: url(/assets/cascadia-code.woff2) format("woff2"); font-weight: 200 700; font-display: swap; }
+
+:root {
+    --carta: #F3F0E8; --inchiostro: #0B2226; --loto: #EE6B9B; --loto-chiaro: #F7A1C2;
+    --blu: #21108A; --viola: #5B3DF5; --giallo: #FFC531; --lime: #8ACE00;
+    --mono: "Cascadia Code", Consolas, monospace;
+    --pad: clamp(18px, 3.2vw, 48px);
+    --s: max(100svh, 560px);
+    --ombra: 14px 26px 44px rgb(2 10 12 / .42);
+}
+html[data-momento="notte"] { --adesso: url(/assets/sito/foto/adesso-notte.webp); }
+html[data-momento="alba"] { --adesso: url(/assets/sito/foto/adesso-alba.webp); }
+html, html[data-momento="giorno"] { --adesso: url(/assets/sito/foto/adesso-giorno.webp); }
+html[data-momento="tramonto"] { --adesso: url(/assets/sito/foto/adesso-tramonto.webp); }
+
+*, ::before, ::after { box-sizing: border-box; }
+html { background: var(--inchiostro); color-scheme: dark; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html.scivola:not(.calm) { scroll-behavior: smooth; }
+body { margin: 0; color: var(--carta); font: 400 18px/1.5 "Archivo", Arial, sans-serif; overflow-x: clip; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--loto); outline-offset: 4px; }
+[tabindex="-1"]:focus { outline: none; }
+.salta { position: fixed; left: 12px; top: 12px; z-index: 20; padding: 12px 18px; background: var(--carta); color: var(--inchiostro); font-weight: 800; transform: translateY(-200%); }
+.salta:focus { transform: none; }
+
+/* ------------------------------------------------ gli strati
+   0 il laghetto, 1 la copia ferma mentre si cambia pagina, 2 la pagina, 3-4 quella che arriva, 5 la «o», 6 l'ora */
+.acqua, .acqua-ferma { position: fixed; inset: 0; width: 100%; height: 100%; }
+.acqua { z-index: 0; overflow: hidden; background: var(--attesa, var(--adesso)) center / cover; }
+.acqua__tela { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .8s; }
+.viva .acqua__tela { opacity: 1; }
+.acqua__velo { position: absolute; inset: 0; pointer-events: none; }
+.acqua-ferma { z-index: 1; background: var(--attesa, var(--adesso)) center / cover; pointer-events: none; }
+/* l'ombra delle lettere ha il colore dell'acqua della pagina: è lei che regge i testi quando sotto passa un petalo chiaro */
+.pagina, .avviso-lago { --testo-ombra: 0 0 2px rgb(var(--tinta, 4 16 20) / .85), 0 0 7px rgb(var(--tinta, 4 16 20) / .8), 0 0 24px rgb(var(--tinta, 4 16 20) / .7); }
+.pagina { position: relative; z-index: 2; min-height: 100svh; overflow-x: clip; text-shadow: var(--testo-ombra); }
+.pagina--arriva, .pagina--parte { position: fixed; inset: 0; z-index: 4; overflow: hidden; }
+.pagina--arriva { pointer-events: none; }
+.anello { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; visibility: hidden; fill: var(--carta); fill-rule: evenodd; }
+.orologio {
+    position: fixed; left: 0; right: 0; top: calc(50% - .65em); z-index: 6; text-align: center; pointer-events: none;
+    font-weight: 900; font-stretch: 125%; font-size: clamp(26px, 4vw, 58px); line-height: 1.3; letter-spacing: -.02em;
+    font-variant-numeric: tabular-nums; text-shadow: 0 0 24px rgb(4 14 18 / .7);
+    opacity: 0; transform: translateY(18px); transition: opacity .4s, transform .5s cubic-bezier(.2, 1.3, .4, 1);
+}
+.orologio--su { opacity: 1; transform: none; }
+.foto .orologio, .foto .acqua { display: none; }
+
+/* senza acqua viva ogni sezione porta la foto della sua scena, sfumata in quella dopo.
+   L'indirizzo sta in --foto: il browser la scarica solo se questa regola vale. */
+[data-foto] {
+    display: none; position: absolute; left: 0; right: 0; top: calc(var(--s) * -.42); bottom: calc(var(--s) * -.42); z-index: -1; pointer-events: none;
+    -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+}
+:is(.foto, html:not(.js)) [data-foto] {
+    display: block;
+    background: linear-gradient(rgb(var(--tinta) / var(--velo)), rgb(var(--tinta) / var(--velo))), var(--foto, var(--adesso)) var(--punto, center) / cover;
+}
+/* sotto le foto: il loro colore medio, così dove sfumano una nell'altra non si vede una fascia */
+:is(.foto, html:not(.js)) .pagina { background: linear-gradient(rgb(var(--tinta, 4 16 20) / var(--velo-base, .62)), rgb(var(--tinta, 4 16 20) / var(--velo-base, .62))), var(--media, #2B4A4C); }
+html:not(.js) .acqua { display: none; }
+html:not(.js) .solo-js { visibility: hidden; }
+
+/* ------------------------------------------------ testata e fondo pagina */
+.testa { position: absolute; top: 0; left: 0; right: 0; z-index: 4; padding: 14px var(--pad); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 32px; font-weight: 600; font-size: 17px; }
+.testa a { display: inline-flex; align-items: center; min-height: 44px; }
+.testa nav { display: flex; flex-wrap: wrap; gap: 0 clamp(14px, 1.8vw, 26px); }
+.testa__nome { text-decoration: none; }
+.testa__torna { font-weight: 800; }
+.sotto { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; transition: text-underline-offset .25s, text-decoration-color .25s; }
+.sotto:hover { text-underline-offset: .45em; }
+nav .sotto:not(:hover, [aria-current]) { text-decoration-color: transparent; }
+html[lang="it"] [data-lingua="it"], html[lang="en"] [data-lingua="en"] { display: none; }
+
+.piede { position: relative; padding: 10px var(--pad) 30px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 32px; font-size: 16px; font-weight: 600; }
+.piede ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; }
+.piede :is(a, button) { display: inline-flex; align-items: center; min-height: 44px; }
+.piede button { padding: 0; background: none; border: 0; text-shadow: inherit; }
+
+/* ------------------------------------------------ pezzi che tornano */
+.tasto {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; border: 0;
+    background: var(--carta); color: var(--inchiostro); font-weight: 800; font-stretch: 112%; font-size: 18px; text-decoration: none; text-shadow: none;
+    transition: transform .35s cubic-bezier(.2, 1.6, .4, 1), background-color .2s, color .2s;
+}
+.tasto:hover { transform: translateY(-4px) rotate(-1.2deg); }
+.tasto:active { transform: scale(.96); }
+.tasto--loto { background: var(--loto); }
+.tasto--basso { min-height: 48px; padding: 0 24px; }
+.foglio { box-shadow: var(--ombra); text-shadow: none; }
+.mono { font-family: var(--mono); font-feature-settings: "calt" 0; }
+
+/* il nome scritto grande, e la sua frase */
+.nome { margin-left: -.03em; font-weight: 900; font-stretch: 125%; line-height: .92; letter-spacing: -.04em; white-space: nowrap; }
+.nome em { font-style: normal; color: var(--loto); }
+.nome i { display: inline-block; font-style: normal; white-space: pre; }
+.grande { font-weight: 900; font-stretch: 125%; line-height: .98; letter-spacing: -.025em; text-wrap: balance; }
+.frase { font-size: clamp(22px, 2.2vw, 32px); line-height: 1.2; font-weight: 700; font-stretch: 108%; text-wrap: balance; }
+
+/* la porta di un caso studio: una «o» con dentro la luce di quel progetto */
+.porta { display: inline-flex; align-items: center; gap: 22px; font-weight: 800; font-stretch: 112%; font-size: clamp(18px, 1.6vw, 23px); line-height: 1.15; text-decoration: none; }
+.porta-o { position: relative; display: block; flex: none; width: clamp(128px, 12vw, 176px); aspect-ratio: 770 / 580; transition: transform .7s cubic-bezier(.2, 1.5, .4, 1); }
+.porta-o svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; fill: var(--carta); fill-rule: evenodd; }
+.porta-o i { position: absolute; left: 30%; right: 30%; top: 25%; bottom: 25%; border-radius: 44%; background-size: 420%; background-position: 50% 50%; transition: background-size .9s cubic-bezier(.2, .8, .2, 1); }
+.porta:hover .porta-o { transform: scale(1.14) rotate(-5deg); }
+.porta:hover .porta-o i { background-size: 760%; }
+.porta:active .porta-o { transform: scale(1.02); }
+.porta--grande { gap: clamp(20px, 3vw, 48px); }
+.porta--grande .porta-o { width: clamp(128px, 20vw, 300px); }
+.porta--grande:hover .porta-o { transform: scale(1.08) rotate(-5deg); }
+
+/* quello che dicono koi e papere (lago.js) */
+.lago__dice { position: absolute; z-index: 2; width: max-content; max-width: min(300px, calc(100vw - 28px)); padding: 8px 13px; font-size: 17px; line-height: 1.35; background: var(--inchiostro); pointer-events: none; transition: opacity .35s; }
+.lago__dice.via { opacity: 0; }
+.lago__qua { position: absolute; font-weight: 800; pointer-events: none; animation: qua 1.3s forwards; }
+@keyframes qua { from { transform: translate(-50%, 0); } to { transform: translate(-50%, -40px); opacity: 0; } }
+.avviso-lago { position: fixed; left: 0; right: 0; bottom: 18px; z-index: 6; text-align: center; font-weight: 700; pointer-events: none; text-shadow: var(--testo-ombra); transition: opacity .4s; }
+.viva .avviso-lago, .foto .avviso-lago { opacity: 0; }
+
+/* i cursori degli altri visitatori (assets/nero/cursori.js) */
+.ospiti { position: fixed; inset: 0; z-index: 7; overflow: hidden; pointer-events: none; }
+.ospite { position: absolute; left: 0; top: 0; opacity: .85; transition: transform .12s linear; }
+.ospite svg { display: block; fill: var(--loto); stroke: var(--inchiostro); stroke-width: 1.4; }
+
+.solo-voce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.calm :is(.tasto, .sotto, .porta-o, .porta-o i, .orologio) { transition: none; }
+@media (forced-colors: active) { .porta-o svg { fill: CanvasText; } }
+@media (max-width: 480px) { .testa { font-size: 15px; } .testa nav { gap: 0 11px; } }
+/* con la tastiera il menu torna fuori anche in mezzo alla pagina */
+[data-esce]:focus-within { opacity: 1 !important; pointer-events: auto !important; }

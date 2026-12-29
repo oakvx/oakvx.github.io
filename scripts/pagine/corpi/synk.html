@@ -1,0 +1,98 @@
+<main id="main" class="pagina pagina--caso" data-progetto="synk">
+
+<section class="caso-apertura" aria-labelledby="caso-titolo">
+    <p class="caso-apertura__meta t-meta"><span data-i18n="case.label2">Caso 02 / 07</span><span data-i18n="synk.kind">Automazione conversazionale</span><span data-i18n="synk.kind2">Applicazione web</span></p>
+    <h1 class="caso-apertura__titolo" id="caso-titolo" data-split>Synk<b>.</b></h1>
+    <div class="caso-apertura__piede">
+        <p class="caso-apertura__intro rivela" data-i18n="synk.intro">Un sistema on-premise per saloni su appuntamento: prenotazioni, WhatsApp e Google Calendar, con la consistenza resa esplicita. Gira su un PC del salone, non nel cloud di qualcun altro.</p>
+        <dl class="caso-scheda t-meta rivela" style="--ritardo:.15s">
+            <div><dt data-i18n="case.role">Il mio ruolo</dt><dd data-i18n="synk.role">Backend, modello dati, dashboard, rilascio</dd></div>
+            <div><dt>Stack</dt><dd>Node.js · PHP 8.3 · PostgreSQL 16 · Docker</dd></div>
+            <div><dt>Focus</dt><dd data-i18n="synk.focus">Consistenza, privacy, affidabilità</dd></div>
+            <div><dt data-i18n="case.project">Progetto</dt><dd data-i18n="synk.status">In collaudo · v1.2.0-rc.6</dd></div>
+        </dl>
+        <p class="caso-link rivela" style="--ritardo:.25s"><a href="https://github.com/oakvx/synkris" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+        <div class="caso-repo rivela" data-repo="oakvx/synkris" hidden><p class="t-meta"><span data-i18n="case.languages">Linguaggi, da GitHub</span><span data-repo-info></span></p><span class="caso-repo__barra" data-repo-barra aria-hidden="true"></span><p class="caso-repo__lingue t-meta" data-repo-lingue></p></div>
+    </div>
+</section>
+
+<figure class="caso-figura rivela-maschera">
+    <img src="../../assets/work/synk-cover.webp" width="1600" height="813" alt="Synkris: materiale promozionale del progetto Synk" data-i18n-alt="synk.alt">
+    <figcaption class="t-meta"><span data-i18n="synk.caption">Synkris — immagine promozionale del prodotto</span><span>fig. 01</span></figcaption>
+</figure>
+
+<section class="sezione caso-capo" aria-labelledby="synk-concept">
+    <p class="t-meta">Concept</p>
+    <h2 id="synk-concept" data-split data-i18n-html="synk.conceptTitle">Uno slot non è mai <em>dato per</em> libero.</h2>
+    <div class="caso-capo__testo rivela">
+        <p data-i18n="synk.concept1">I clienti scrivono su WhatsApp con parole loro; synk capisce cosa serve e prenota. La parte difficile non è la chat: è tenere d’accordo un database locale e Google Calendar quando uno dei due non risponde.</p>
+        <p data-i18n="synk.concept2">Quindi le regole sono esplicite: se Calendar non risponde in modo affidabile, lo slot non è libero, e una richiesta in coda resta in coda finché non è sincronizzata. Ogni stato incerto si vede in dashboard e si può passare a una persona.</p>
+    </div>
+    <div class="prenota rivela" data-prenota aria-hidden="true"><canvas></canvas></div>
+    <p class="caso-capo__lato rivela" data-i18n="synk.problem">Il punto di partenza: non esiste una transazione unica fra PostgreSQL e Google. Le garanzie vanno costruite a mano.</p>
+</section>
+
+<section class="sezione" aria-labelledby="synk-flusso">
+    <div class="caso-capo">
+        <p class="t-meta"><span data-i18n="case.process">Processo</span></p>
+        <h2 id="synk-flusso" data-split data-i18n-html="synk.flowTitle">Dalla chat <em>al lavoro fatto. Senza telefonate.</em></h2>
+    </div>
+    <div class="flusso rivela" data-flusso>
+        <span class="flusso__segnale" aria-hidden="true"></span>
+        <div class="flusso__nodo">
+            <p class="t-meta">01</p>
+            <h3 data-i18n="synk.n1">Messaggio WhatsApp</h3>
+            <p data-i18n="synk.n1text">La persona scrive al salone. Il nucleo normalizza il testo, controlla i duplicati e recupera il contesto della chat.</p>
+            <p class="flusso__bolla" data-bolla data-i18n="synk.b1">Che orari fate sabato?</p>
+            <p class="flusso__bolla" data-bolla hidden data-i18n="synk.b2">Posso spostare l’appuntamento di giovedì?</p>
+            <p class="flusso__bolla" data-bolla hidden data-i18n="synk.b3">Vorrei prenotare un taglio.</p>
+        </div>
+        <div class="flusso__nodo">
+            <p class="t-meta">02</p>
+            <h3>Intent picker</h3>
+            <p data-i18n="synk.n2text">Capisce che cosa serve e seleziona il percorso adatto. Regex e logica personalizzata lavorano insieme.</p>
+        </div>
+        <div class="flusso__nodo">
+            <p class="t-meta">03</p>
+            <h3 data-i18n="synk.n3">Il flusso giusto</h3>
+            <ul class="flusso__vie">
+                <li data-i18n="synk.v1">Informazioni</li>
+                <li data-i18n="synk.v2">Modifica</li>
+                <li data-i18n="synk.v3">Nuova prenotazione</li>
+            </ul>
+        </div>
+        <div class="flusso__nodo">
+            <p class="t-meta">04</p>
+            <h3 data-i18n="synk.n4">Gestione</h3>
+            <p data-i18n="synk.n4text">Database, Google Calendar e dashboard: gli appuntamenti si ritrovano in entrambi i posti.</p>
+        </div>
+    </div>
+    <p class="t-meta caso-nota" data-i18n="synk.flowNote">Messaggi di esempio, scritti per questa pagina. Passa su una strada per sceglierla.</p>
+</section>
+
+<section class="sezione" aria-labelledby="synk-architettura">
+    <div class="caso-capo">
+        <p class="t-meta"><span data-i18n="case.architecture">Architettura</span></p>
+        <h2 id="synk-architettura" data-split data-i18n-html="synk.archTitle">Le garanzie stanno <em>nel database.</em></h2>
+        <p class="caso-capo__testo rivela" data-i18n="synk.archText">Una dashboard PHP, un backend Node.js e PostgreSQL 16 in Docker Compose, con tutte le porte su 127.0.0.1. AI locale opzionale con Ollama, spenta di default e tenuta lontana dalle note dei clienti.</p>
+    </div>
+    <ul class="moduli">
+        <li class="modulo rivela"><h3 data-i18n="synk.m1t">Niente sovrapposizioni</h3><p data-i18n="synk.m1">Un vincolo di esclusione sugli intervalli impedisce che due appuntamenti attivi della stessa operatrice si sovrappongano. Rifiuta il database, non il codice.</p><span class="modulo__file t-meta">PostgreSQL · gist</span></li>
+        <li class="modulo rivela"><h3 data-i18n="synk.m2t">Outbox transazionale</h3><p data-i18n="synk.m2">Chi modifica un appuntamento accoda il lavoro per Calendar nella stessa transazione; la chiamata avviene dopo, idempotente, con tentativi esponenziali e un token che impedisce a un worker scaduto di chiudere il lavoro di un altro.</p><span class="modulo__file t-meta">Node.js</span></li>
+        <li class="modulo rivela"><h3 data-i18n="synk.m3t">Saga di compensazione</h3><p data-i18n="synk.m3">Per le prenotazioni che partono da Calendar, un record in sospeso che non si conferma in tempo viene annullato invece di restare a metà.</p><span class="modulo__file t-meta" data-i18n="synk.m3f">Saga</span></li>
+        <li class="modulo rivela"><h3 data-i18n="synk.m4t">Privacy</h3><p data-i18n="synk.m4">Lista d’attesa con consenso che scade entro 30 giorni, richieste di accesso e cancellazione registrate con riferimento e hash, mai con il contenuto delle chat, backup cifrati.</p><span class="modulo__file t-meta">GDPR</span></li>
+    </ul>
+</section>
+
+<section class="sezione risultato" aria-labelledby="synk-risultato">
+    <p class="t-meta"><span data-i18n="case.result">Risultato</span></p>
+    <h2 class="risultato__frase" id="synk-risultato" data-split data-i18n-html="synk.result">Trentamila righe perché un messaggio <em>diventi un appuntamento.</em></h2>
+    <p class="risultato__note rivela" data-i18n="synk.resultText">Una release candidate con CI, script di installazione per Windows e una checklist di collaudo. Il README stesso dice di non usarla con clienti veri prima di chiudere i rilievi di sicurezza aperti; l’integrazione WhatsApp usa WhatsApp Web, non l’API ufficiale Business.</p>
+</section>
+
+<a class="prossimo" href="../beautify/" data-velo-n="02.3" data-cursore="Avanti">
+    <span class="t-meta"><span data-i18n="case.next">Prossimo caso</span><span>03 / 07</span></span>
+    <span class="prossimo__nome" data-velo-nome>Beautify</span>
+</a>
+
+</main>

@@ -1,6 +1,5 @@
-// Genera le immagini social 1200x630 (assets/social-<chiave>-<lingua>.jpg, .png per i giochi) con Playwright.
-// Uso: PLAYWRIGHT_PATH=$(npm root -g)/playwright node scripts/genera_social.mjs [chiave …]
-// La copertina del Magazzino (social-magazzino) è una schermata della pagina e non passa da qui.
+// Genera le immagini social 1200x630 (assets/social-<chiave>-<lingua>.png) con Playwright.
+// Uso: PLAYWRIGHT_PATH=$(npm root -g)/playwright node scripts/genera_social.mjs
 // Con un Chromium già sul disco: CHROMIUM=<percorso di chrome> (come per scripts/cv/genera_cv.cjs)
 import { createRequire } from 'node:module';
 import { pathToFileURL, fileURLToPath } from 'node:url';
@@ -13,45 +12,19 @@ const SITO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const url = p => pathToFileURL(path.join(SITO, p)).href;
 const FIRMA = { it: 'Gabriele Lucia, detto oakvx', en: 'Gabriele Lucia, a.k.a. oakvx' };
 
-/* Le pagine sul laghetto: [immagine, pagina, scena, quanto si scurisce, riga sotto it, riga sotto en]. Titolo e lettere sono
-   quelli veri della pagina (l'h1), la foto è quella ferma della sua scena: cambiando la pagina basta rilanciare. */
-const F = 'assets/sito/foto/';
-const LAGO = [
-    ['home', '', 'adesso-giorno', .2, 'Gabriele Lucia, software engineer', 'Gabriele Lucia, software engineer'],
-    ['yag', 'projects/yag/', 'yag', .42, 'Un gateway AI in C17. Una chiave sola davanti a tanti modelli.', 'An AI gateway in C17. One key in front of many models.'],
-    ['synk', 'projects/synk/', 'synk', .2, 'Prenotazioni via WhatsApp per saloni.', 'WhatsApp bookings for hair salons.'],
-    ['piko', 'projects/piko/', 'piko', .42, 'Un agente AI che usa il PC al posto tuo. Ma prima chiede.', 'An AI agent that uses the PC for you. But it asks first.'],
-    ['brat-animator', 'projects/brat-animator/', 'brat', .45, 'Dal testo di una canzone al lyric video, nel browser.', 'From the lyrics of a song to a lyric video, in the browser.'],
-    ['beautify', 'projects/beautify/', 'beautify', .4, 'Più saloni, un gestionale solo.', 'Many salons, one system.'],
-    ['autoofficina', 'projects/autoofficina/', 'spinotto', .45, 'Il negozio è finto, il sito no.', 'The shop is fake, the site isn’t.'],
-    ['middleman', 'projects/middleman/', 'middle', .4, 'Un laboratorio di ricerca sulla PS4.', 'A PS4 research lab.'],
-    ['about', 'chi-sono/', 'chi', .2, 'Gabriele Lucia, detto oakvx', 'Gabriele Lucia, a.k.a. oakvx'],
-    ['fuori-orario', 'fuori-orario/', 'fuori', .15, 'Quello che faccio quando nessuno guarda.', 'What I do when nobody’s looking.'],
-    ['lavori', 'lavori/', 'lavori', .42, 'Tutti i lavori', 'All work'],
-    ['sicurezza', 'sicurezza/', 'adesso-notte', .3, 'Sicurezza', 'Security'],
-    ['stile', 'stile/', 'adesso-tramonto', .4, 'La guida grafica del sito', 'The design guide of the site'],
-    ['privacy', 'privacy/', 'adesso-alba', .45, 'Niente cookie, niente statistiche', 'No cookies, no analytics'],
-    ['crediti', 'crediti/', 'adesso-giorno', .45, 'Licenze e provenienza dei materiali', 'Licences and origin of the materials'],
-    ['com-era', 'com-era/', 'adesso-tramonto', .45, 'Com’era', 'As it was'],
-];
-const laghetto = ([, , scena, velo, ...sotto], pagina, i) => {
-    const h1 = pagina.match(/<h1[^>]*>([^]*?)<\/h1>/)[1], parola = /<svg/.test(h1);
-    return `<!doctype html><meta charset="utf-8"><style>
-@font-face{font-family:A;src:url(${url('assets/archivo.woff2')});font-weight:100 900;font-stretch:62% 125%}
-*{margin:0;box-sizing:border-box}
-body{width:1200px;height:630px;position:relative;overflow:hidden;color:#F4F0E6;font-family:A;background:url(${url(F + scena + '.webp')}) center/cover}
-body::before{content:"";position:absolute;inset:0;background:linear-gradient(rgb(4 14 18/${velo}),rgb(4 14 18/${velo}) 40%,rgb(4 14 18/${Math.min(.82, velo + .36)}))}
-div{position:absolute;left:56px;right:56px;bottom:48px;text-shadow:0 0 28px rgb(4 14 18/.6)}
-h1{font:900 236px/.96 A;font-stretch:118%;letter-spacing:-.045em;text-wrap:balance}
-em{font-style:normal;color:#F7A1C2}
-svg{display:block;width:100%;overflow:visible;filter:drop-shadow(0 6px 22px rgb(4 14 18/.5))} path{fill:#F4F0E6} .punto{fill:#EE6B9B}
-p{margin-top:${parola ? 34 : 26}px;font-weight:600;font-size:32px;line-height:1.25}
-b{position:absolute;left:56px;top:46px;font-weight:700;font-size:24px;text-shadow:0 0 20px rgb(4 14 18/.7)} b+b{left:auto;right:56px}
-</style><b>Gabriele Lucia</b><b>oakvx.github.io</b><div><h1>${h1}</h1><p>${sotto[i]}</p></div>`;
-};
-
-// i giochi del Magazzino. chiave: [etichetta it, etichetta en, titolo it, titolo en, sotto it, sotto en] (<em> = cremisi corsivo)
+// chiave: [etichetta it, etichetta en, titolo it, titolo en, sotto it, sotto en] (<em> = cremisi corsivo)
 const PAGINE = {
+    crediti: ['(N.2) NOTE', '(N.2) NOTES', 'Chi ha fatto <em>cosa.</em>', 'Who made <em>what.</em>', 'Licenze e provenienza dei materiali', 'Licences and origin of the materials'],
+    privacy: ['(N.1) NOTE', '(N.1) NOTES', 'Cosa so di te. <em>Quasi niente.</em>', 'What I know about you. <em>Almost nothing.</em>', 'Niente cookie, niente statistiche', 'No cookies, no analytics'],
+    'com-era': ['(N.3) NOTE', '(N.3) NOTES', 'Prima del nero, <em>c’era l’azzurro.</em>', 'Before the black, <em>there was blue.</em>', 'Il sito fino al 26 novembre 2026', 'The site until 26 November 2026'],
+    contatti: ['(09) CONTATTI', '(09) CONTACT', 'Dimmi cosa ti serve. <em>Ti dico se posso.</em>', 'Tell me what you need. <em>I’ll tell you if I can.</em>'],
+    lavori: ['(02) TUTTI I LAVORI', '(02) ALL WORK', 'Tutto quello che ho fatto. <em>Anche le cose piccole.</em>', 'Everything I’ve built. <em>Including the small stuff.</em>'],
+    metodo: ['(05) METODO', '(05) METHOD', 'Non ho un manifesto. <em>Ho dei repository.</em>', 'I don’t have a manifesto. <em>I have repositories.</em>'],
+    servizi: ['(06) SERVIZI', '(06) SERVICES', 'Cosa faccio. <em>E cosa ti arriva.</em>', 'What I do. <em>And what you get.</em>'],
+    sicurezza: ['(07) SICUREZZA', '(07) SECURITY', 'La sicurezza non è un bollino. <em>È un elenco di scelte.</em>', 'Security isn’t a badge. <em>It’s a list of choices.</em>'],
+    stile: ['(08) STILE', '(08) STYLE', 'Quattro colori, tre caratteri. <em>E una pistola.</em>', 'Four colours, three typefaces. <em>And a pistol.</em>'],
+    'fuori-orario': ['(04) FUORI ORARIO', '(04) AFTER HOURS', 'Fuori <em>orario.</em>', 'After <em>hours.</em>'],
+    magazzino: ['(M) MAGAZZINO', '(M) WAREHOUSE', 'Il Magazzino. <em>Roba da giocare, non da guardare.</em>', 'The Warehouse. <em>Stuff to play, not to look at.</em>'],
     blackjack: ['(M.1) MAGAZZINO', '(M.1) WAREHOUSE', 'Black<em>jack.</em>', 'Black<em>jack.</em>', 'Contro il banco, con gettoni finti', 'Against the dealer, with fake chips'],
     briscola: ['(M.2) MAGAZZINO', '(M.2) WAREHOUSE', 'Bris<em>cola.</em>', 'Bris<em>cola.</em>', 'Carte siciliane, uno contro uno', 'Sicilian cards, one on one'],
     scopa: ['(M.3) MAGAZZINO', '(M.3) WAREHOUSE', 'Sco<em>pa.</em>', 'Sco<em>pa.</em>', 'Settebello, primiera, fino a 11', 'Settebello, primiera, first to 11'],
@@ -62,6 +35,9 @@ const PAGINE = {
     'sudoku': ['(M.7) MAGAZZINO', '(M.7) WAREHOUSE', 'Su<em>doku.</em>', 'Su<em>doku.</em>', 'Una soluzione sola, la matita c’è', 'One solution, pencil included'],
     'campo-minato': ['(M.6) MAGAZZINO', '(M.6) WAREHOUSE', 'Campo <em>minato.</em>', 'Mine<em>sweeper.</em>', 'Tre livelli, il primo tocco è gratis', 'Three levels, the first tap is free'],
     'solitario': ['(M.5) MAGAZZINO', '(M.5) WAREHOUSE', 'Soli<em>tario.</em>', 'Soli<em>taire.</em>', 'Klondike, sette colonne, con calma', 'Klondike, seven columns, no rush'],
+    middleman: ['(02.7) PROGETTO', '(02.7) PROJECT', 'middleMan<em>PS4</em>', 'middleMan<em>PS4</em>', 'Ricerca su PS4, ogni affermazione con la sua etichetta', 'PS4 research, every claim tagged'],
+    piko: ['(02.5) PROGETTO', '(02.5) PROJECT', 'piko<em>.</em>', 'piko<em>.</em>', 'Un agente locale che chiede il permesso', 'A local agent that asks first'],
+    yag: ['(02.6) PROGETTO', '(02.6) PROJECT', 'yag<em>.</em>', 'yag<em>.</em>', 'Un gateway AI in C17', 'An AI gateway in C17'],
 };
 
 const html = (etichetta, titolo, sotto) => `<!doctype html><meta charset="utf-8"><style>
@@ -84,24 +60,15 @@ em{font-style:italic;color:#C81035}
 
 const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-const solo = process.argv.slice(2);   // senza nomi si rifanno tutte
-const immagini = [...LAGO.map(v => [v[0], (i, l) => laghetto(v, fs.readFileSync(path.join(SITO, l === 'en' ? 'en' : '', v[1], 'index.html'), 'utf8'), i)]),
-    ...Object.entries(PAGINE).map(([chiave, v]) => [chiave, (i, l) => html(v[i], v[2 + i], v[4] ? v[4 + i] : FIRMA[l])])].filter(([chiave]) => !solo.length || solo.includes(chiave));
-for (const [chiave, scrivi] of immagini) {
+for (const [chiave, v] of Object.entries(PAGINE)) {
     for (const [i, lingua] of ['it', 'en'].entries()) {
+        const sotto = v[4] ? v[4 + i] : FIRMA[lingua];
         const tmp = path.join(os.tmpdir(), `social-${chiave}-${lingua}.html`);
-        fs.writeFileSync(tmp, scrivi(i, lingua));
+        fs.writeFileSync(tmp, html(v[i], v[2 + i], sotto));
         await page.goto(pathToFileURL(tmp).href);
         await page.evaluate(() => document.fonts.ready);
-        // sul laghetto il titolo è grande quanto ci sta, senza uscire e senza coprire la riga in alto
-        await page.evaluate(() => {
-            const h = document.querySelector('div > h1');
-            if (h && !h.querySelector('svg')) for (let px = 236; px > 40 && (h.scrollWidth > 1088 || h.offsetHeight > 390); px -= 4) h.style.fontSize = px + 'px';
-        });
-        // le foto dell'acqua in PNG peserebbero otto volte tanto
-        const foto = LAGO.some(v => v[0] === chiave);
-        await page.screenshot({ path: path.join(SITO, `assets/social-${chiave}-${lingua}.${foto ? 'jpg' : 'png'}`), ...(foto && { type: 'jpeg', quality: 84 }) });
+        await page.screenshot({ path: path.join(SITO, `assets/social-${chiave}-${lingua}.png`) });
     }
 }
 await browser.close();
-console.log('ok', immagini.length * 2, 'immagini');
+console.log('ok', Object.keys(PAGINE).length * 2, 'immagini');

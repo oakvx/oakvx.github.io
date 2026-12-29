@@ -1,28 +1,36 @@
 <!doctype html>
-<html lang="it" data-sito data-lang-en-url="/en/projects/autoofficina/">
+<html lang="it" class="con-lago" data-lang-en-url="/en/projects/autoofficina/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script type="importmap">{"imports":{"three":"/gioco/vendor/three/three.module.min.js"}}</script>
 <script>/(^|[#&])(access_token|error_description)=/.test(location.hash.slice(1))&&!/^[/](en[/])?magazzino[/]/.test(location.pathname)&&location.replace('/magazzino/'+location.hash)</script>
-<script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,ferma=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent),q=new URLSearchParams(location.search);try{lang=localStorage.getItem('lang');ferma=localStorage.getItem('motion')==='paused'}catch{}const l=q.get('lang');if(l==='it'||l==='en'){lang=l;try{localStorage.setItem('lang',l)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.lang!=='en'&&!bot){location.replace(r.dataset.langEnUrl+location.search.replace(/([?&])lang=en&?/,'$1').replace(/[?&]$/,'')+location.hash);return}if(ferma)r.classList.add('paused');if(ferma||matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('calm','foto');if(bot)r.classList.add('foto');try{const m=/^(\d{1,2})[:.]?(\d{2})?$/.exec(q.get('ora')||'');let o;if(m)o=+m[1]+(+m[2]||0)/60;else{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),n=t=>+p.find(x=>x.type===t).value;o=n('hour')+n('minute')/60}r.dataset.momento=o<6.25||o>=19.5?'notte':o<8?'alba':o<17.5?'giorno':'tramonto'}catch{}})();</script>
+<script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,paused=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);try{lang=localStorage.getItem('lang');paused=localStorage.getItem('motion')==='paused'}catch{}const q=new URLSearchParams(location.search).get('lang');if(q==='it'||q==='en'){lang=q;try{localStorage.setItem('lang',q)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.dataset.staticLang!=='en'&&r.dataset.langEnUrl&&!bot){location.replace(r.dataset.langEnUrl+location.hash);return}const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||paused)r.classList.add('calm');if(paused)r.classList.add('paused');try{const e=Date.now()-Number(sessionStorage.getItem('nero-sparo'));if(!reduce&&!paused&&e>=0&&e<3000)r.classList.add('sparo-arrivo')}catch{}})();</script>
+<script>(()=>{const r=document.documentElement;try{const q=/^(\d{1,2})[:.]?(\d{2})?$/.exec(new URLSearchParams(location.search).get('ora')||'');let o;if(q)o=+q[1]+(+q[2]||0)/60;else{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),n=t=>+p.find(x=>x.type===t).value;o=n('hour')+n('minute')/60}r.dataset.momento=o<6.25||o>=19.5?'notte':o<8?'alba':o<17.5?'giorno':'tramonto';const s=JSON.parse(sessionStorage.getItem('oakvx-lago')||'null');if(s&&s.foto&&Date.now()-s.t<45000&&!r.classList.contains('calm'))r.style.setProperty('--lago-attesa','url("'+s.foto+'")')}catch{}})();</script>
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0B2226">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/assets/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preload" href="/assets/nero/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/sito/base.css">
-<link rel="stylesheet" href="/assets/sito/casa.css">
-<link rel="stylesheet" href="/assets/sito/casi.css">
-<link rel="stylesheet" href="/assets/sito/io.css">
-<link rel="stylesheet" href="/assets/sito/altre.css">
-<script src="/assets/nero/cursori-calcoli.js" defer></script>
-<script type="module" src="/assets/sito/avvio.js"></script>
-<script type="module" src="/assets/nero/cursori.js"></script>
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/nero/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/nero/nero.css">
+<link rel="stylesheet" href="../../assets/nero/carta.css">
+<script src="../../assets/nero/calcoli.js" defer></script>
+<script src="../../assets/nero/cursori-calcoli.js" defer></script>
+<script src="../../assets/nero/matita.js" defer></script>
+<script src="../../assets/nero/carta.js" defer></script>
+<script src="../../assets/nero/scia.js" defer></script>
+<script src="../../assets/nero/menu-destro.js" defer></script>
+<script src="../../assets/nero/proiettile.js" defer></script>
+<script src="../../assets/nero/gelatina.js" defer></script>
+<script src="../../assets/nero/nero.js" defer></script>
+<script src="../../assets/nero/garage-calcoli.js" defer></script>
+<script type="module" src="../../assets/nero/garage.js"></script>
+<script type="module" src="../../assets/nero/cursori.js"></script>
+<script type="module" src="../../assets/lago/sfondo.js"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Spinotto Felice: un sito vero per un negozio finto | Gabriele Lucia</title>
-<meta name="description" content="Un modello di sito vetrina provato su un negozio inventato di accessori per auto elettriche: due temi, tutto in una pagina, HTML, CSS e JavaScript.">
+<title>Spinotto Felice: sito vetrina automotive | Gabriele Lucia</title>
+<meta name="description" content="Struttura e stile originali di un sito automotive di Gabriele Lucia, in HTML, CSS e JavaScript. Scopri la demo pubblica Spinotto Felice.">
 <meta name="author" content="Gabriele Lucia">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://oakvx.github.io/projects/autoofficina/">
@@ -31,136 +39,219 @@
 <link rel="alternate" hreflang="x-default" href="https://oakvx.github.io/projects/autoofficina/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gabriele Lucia / oakvx">
-<meta property="og:title" content="Spinotto Felice: un sito vero per un negozio finto | Gabriele Lucia">
-<meta property="og:description" content="Un modello di sito vetrina provato su un negozio inventato di accessori per auto elettriche: due temi, tutto in una pagina, HTML, CSS e JavaScript.">
+<meta property="og:title" content="Spinotto Felice: sito vetrina automotive | Gabriele Lucia">
+<meta property="og:description" content="Struttura e stile originali di un sito automotive di Gabriele Lucia, in HTML, CSS e JavaScript. Scopri la demo pubblica Spinotto Felice.">
 <meta property="og:url" content="https://oakvx.github.io/projects/autoofficina/">
 <meta property="og:locale" content="it_IT">
 <meta property="og:locale:alternate" content="en_GB">
-<meta property="og:image" content="https://oakvx.github.io/assets/social-autoofficina-it.jpg">
-<meta property="og:image:secure_url" content="https://oakvx.github.io/assets/social-autoofficina-it.jpg">
-<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image" content="https://oakvx.github.io/assets/social-autoofficina-it.png">
+<meta property="og:image:secure_url" content="https://oakvx.github.io/assets/social-autoofficina-it.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Spinotto Felice: un sito vero per un negozio finto | Gabriele Lucia">
+<meta property="og:image:alt" content="Spinotto Felice — sito vetrina automotive in HTML, CSS e JavaScript.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Spinotto Felice: un sito vero per un negozio finto | Gabriele Lucia">
-<meta name="twitter:description" content="Un modello di sito vetrina provato su un negozio inventato di accessori per auto elettriche: due temi, tutto in una pagina, HTML, CSS e JavaScript.">
-<meta name="twitter:image" content="https://oakvx.github.io/assets/social-autoofficina-it.jpg">
-<meta name="twitter:image:alt" content="Spinotto Felice: un sito vero per un negozio finto | Gabriele Lucia">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://oakvx.github.io/#person","name":"Gabriele Lucia","alternateName":"oakvx","url":"https://oakvx.github.io/chi-sono/","image":"https://oakvx.github.io/assets/avatars/showingoff-still.webp","sameAs":["https://github.com/oakvx","https://github.com/oakvxish","https://www.tiktok.com/@oakvx.sh","https://www.tiktok.com/@uvst.oakvx","https://www.instagram.com/oakvx.dev/","https://www.instagram.com/oakvx/"],"jobTitle":"Software engineer","worksFor":[{"@type":"Organization","name":"TecnoFerrari"},{"@type":"Organization","name":"JEMORE","description":"Junior enterprise","url":"https://jemore.it"}],"affiliation":{"@type":"CollegeOrUniversity","name":"Università degli Studi di Modena e Reggio Emilia","alternateName":"UNIMORE","url":"https://www.unimore.it/"},"knowsLanguage":["it","en","es","el","zh"]},{"@type":"WebSite","@id":"https://oakvx.github.io/#website","url":"https://oakvx.github.io/","name":"Gabriele Lucia / oakvx","alternateName":"oakvx","inLanguage":["it","en"],"publisher":{"@id":"https://oakvx.github.io/#person"}},{"@type":"WebPage","@id":"https://oakvx.github.io/projects/autoofficina/#webpage","url":"https://oakvx.github.io/projects/autoofficina/","name":"Spinotto Felice: un sito vero per un negozio finto | Gabriele Lucia","description":"Un modello di sito vetrina provato su un negozio inventato di accessori per auto elettriche: due temi, tutto in una pagina, HTML, CSS e JavaScript.","inLanguage":"it","isPartOf":{"@id":"https://oakvx.github.io/#website"},"author":{"@id":"https://oakvx.github.io/#person"},"primaryImageOfPage":{"@id":"https://oakvx.github.io/projects/autoofficina/#primaryimage"},"breadcrumb":{"@id":"https://oakvx.github.io/projects/autoofficina/#breadcrumb"},"mainEntity":{"@id":"https://oakvx.github.io/projects/autoofficina/#project"},"about":{"@id":"https://oakvx.github.io/projects/autoofficina/#project"}},{"@type":"ImageObject","@id":"https://oakvx.github.io/projects/autoofficina/#primaryimage","url":"https://oakvx.github.io/assets/social-autoofficina-it.jpg","contentUrl":"https://oakvx.github.io/assets/social-autoofficina-it.jpg","width":1200,"height":630,"caption":"Spinotto Felice: un sito vero per un negozio finto | Gabriele Lucia","inLanguage":"it"},{"@type":"BreadcrumbList","@id":"https://oakvx.github.io/projects/autoofficina/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oakvx.github.io/"},{"@type":"ListItem","position":2,"name":"Tutti i lavori","item":"https://oakvx.github.io/lavori/"},{"@type":"ListItem","position":3,"name":"Spinotto Felice","item":"https://oakvx.github.io/projects/autoofficina/"}]},{"@type":"CreativeWork","@id":"https://oakvx.github.io/projects/autoofficina/#project","name":"Spinotto Felice","description":"Un modello di sito vetrina provato su un negozio inventato di accessori per auto elettriche: due temi, tutto in una pagina, HTML, CSS e JavaScript.","creator":{"@id":"https://oakvx.github.io/#person"},"url":"https://oakvx.github.io/projects/autoofficina/","mainEntityOfPage":{"@id":"https://oakvx.github.io/projects/autoofficina/#webpage"},"hasPart":{"@id":"https://oakvx.github.io/projects/autoofficina/#source"}},{"@type":"SoftwareSourceCode","@id":"https://oakvx.github.io/projects/autoofficina/#source","name":"Spinotto Felice, codice sorgente","url":"https://github.com/oakvx/autoOfficina","codeRepository":"https://github.com/oakvx/autoOfficina","programmingLanguage":["HTML","CSS","JavaScript"],"creator":{"@id":"https://oakvx.github.io/#person"},"isPartOf":{"@id":"https://oakvx.github.io/projects/autoofficina/#project"}}]}</script>
-<script type="application/json" id="seo-translations">{"it": {"title": "Spinotto Felice: un sito vero per un negozio finto | Gabriele Lucia", "description": "Un modello di sito vetrina provato su un negozio inventato di accessori per auto elettriche: due temi, tutto in una pagina, HTML, CSS e JavaScript.", "canonical": "https://oakvx.github.io/projects/autoofficina/", "image": "https://oakvx.github.io/assets/social-autoofficina-it.jpg", "image_alt": "Spinotto Felice: un sito vero per un negozio finto | Gabriele Lucia"}, "en": {"title": "Spinotto Felice: a real site for a fake shop | Gabriele Lucia", "description": "A showcase site template, tested on a made-up shop for electric car accessories: two themes, one page, HTML, CSS and JavaScript.", "canonical": "https://oakvx.github.io/en/projects/autoofficina/", "image": "https://oakvx.github.io/assets/social-autoofficina-en.jpg", "image_alt": "Spinotto Felice: a real site for a fake shop | Gabriele Lucia"}}</script>
+<meta name="twitter:title" content="Spinotto Felice: sito vetrina automotive | Gabriele Lucia">
+<meta name="twitter:description" content="Struttura e stile originali di un sito automotive di Gabriele Lucia, in HTML, CSS e JavaScript. Scopri la demo pubblica Spinotto Felice.">
+<meta name="twitter:image" content="https://oakvx.github.io/assets/social-autoofficina-it.png">
+<meta name="twitter:image:alt" content="Spinotto Felice — sito vetrina automotive in HTML, CSS e JavaScript.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://oakvx.github.io/#person","name":"Gabriele Lucia","alternateName":"oakvx","url":"https://oakvx.github.io/chi-sono/","image":"https://oakvx.github.io/assets/avatars/showingoff-still.webp","sameAs":["https://github.com/oakvx","https://github.com/oakvxish","https://www.tiktok.com/@oakvx.sh","https://www.tiktok.com/@uvst.oakvx","https://www.instagram.com/oakvx.dev/","https://www.instagram.com/oakvx/"],"jobTitle":"Developer e graphic designer","worksFor":[{"@type":"Organization","name":"TecnoFerrari","address":{"@type":"PostalAddress","addressLocality":"Fiorano Modenese","addressRegion":"MO","addressCountry":"IT"}},{"@type":"Organization","name":"JEMORE","description":"Junior enterprise","url":"https://jemore.it"}],"homeLocation":{"@type":"Place","name":"Sassuolo","address":{"@type":"PostalAddress","addressLocality":"Sassuolo","addressRegion":"MO","addressCountry":"IT"}},"affiliation":{"@type":"CollegeOrUniversity","name":"Università degli Studi di Modena e Reggio Emilia","alternateName":"UNIMORE","url":"https://www.unimore.it/"},"knowsLanguage":["it","en","es","el","zh"]},{"@type":"WebSite","@id":"https://oakvx.github.io/#website","url":"https://oakvx.github.io/","name":"Gabriele Lucia / oakvx","alternateName":"oakvx","inLanguage":["it","en"],"publisher":{"@id":"https://oakvx.github.io/#person"}},{"@type":"WebPage","@id":"https://oakvx.github.io/projects/autoofficina/#webpage","url":"https://oakvx.github.io/projects/autoofficina/","name":"Spinotto Felice: sito vetrina automotive | Gabriele Lucia","description":"Struttura e stile originali di un sito automotive di Gabriele Lucia, in HTML, CSS e JavaScript. Scopri la demo pubblica Spinotto Felice.","inLanguage":"it","isPartOf":{"@id":"https://oakvx.github.io/#website"},"author":{"@id":"https://oakvx.github.io/#person"},"primaryImageOfPage":{"@id":"https://oakvx.github.io/projects/autoofficina/#primaryimage"},"mainEntity":{"@id":"https://oakvx.github.io/projects/autoofficina/#project"},"about":{"@id":"https://oakvx.github.io/projects/autoofficina/#project"},"breadcrumb":{"@id":"https://oakvx.github.io/projects/autoofficina/#breadcrumb"}},{"@type":"ImageObject","@id":"https://oakvx.github.io/projects/autoofficina/#primaryimage","url":"https://oakvx.github.io/assets/social-autoofficina-it.png","contentUrl":"https://oakvx.github.io/assets/social-autoofficina-it.png","width":1200,"height":630,"caption":"Spinotto Felice — sito vetrina automotive in HTML, CSS e JavaScript.","inLanguage":"it"},{"@type":"CreativeWork","@id":"https://oakvx.github.io/projects/autoofficina/#project","name":"Spinotto Felice","description":"Struttura e stile originali di un sito automotive di Gabriele Lucia, in HTML, CSS e JavaScript. Scopri la demo pubblica Spinotto Felice.","creator":{"@id":"https://oakvx.github.io/#person"},"url":"https://oakvx.github.io/autoOfficina/","mainEntityOfPage":{"@id":"https://oakvx.github.io/projects/autoofficina/#webpage"}},{"@type":"BreadcrumbList","@id":"https://oakvx.github.io/projects/autoofficina/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oakvx.github.io/"},{"@type":"ListItem","position":2,"name":"Spinotto Felice","item":"https://oakvx.github.io/projects/autoofficina/"}]}]}</script>
+<script type="application/json" id="seo-translations">{"it":{"title":"Spinotto Felice: sito vetrina automotive | Gabriele Lucia","description":"Struttura e stile originali di un sito automotive di Gabriele Lucia, in HTML, CSS e JavaScript. Scopri la demo pubblica Spinotto Felice.","canonical":"https://oakvx.github.io/projects/autoofficina/","image":"https://oakvx.github.io/assets/social-autoofficina-it.png","image_alt":"Spinotto Felice — sito vetrina automotive in HTML, CSS e JavaScript."},"en":{"title":"Spinotto Felice: automotive business website | Gabriele Lucia","description":"Original structure and styling of an automotive website by Gabriele Lucia, in HTML, CSS and JavaScript. Explore the public Spinotto Felice demo.","canonical":"https://oakvx.github.io/en/projects/autoofficina/","image":"https://oakvx.github.io/assets/social-autoofficina-en.png","image_alt":"Spinotto Felice — an automotive business website in HTML, CSS and JavaScript."}}</script>
 </head>
-<body data-pagina="spinotto">
-<a class="salta" href="#main" data-i18n="s.salta">Vai al contenuto</a>
-<div class="acqua" data-acqua-strato aria-hidden="true" style="--attesa: url(/assets/sito/foto/spinotto.webp)"><canvas class="acqua__tela"></canvas><div class="acqua__velo"></div></div>
-<canvas class="acqua-ferma" aria-hidden="true" hidden></canvas>
-<div class="pagina caso caso--spinotto" id="pagina" data-modulo="spinotto">
-<header class="testa" data-esce>
-    <a class="sotto testa__torna" href="/lavori/" data-torna data-i18n="s.torna">Torna ai lavori</a>
-    <nav aria-label="Pagine" data-i18n-aria="s.menu">
-        <a class="sotto" href="/#lavori" data-i18n="s.lavori">Lavori</a>
-        <a class="sotto" href="/chi-sono/" data-i18n="s.chi">Chi sono</a>
-        <a class="sotto" href="/fuori-orario/" data-i18n="s.fuori">Fuori orario</a>
-        <a class="sotto" href="/#contatti" data-i18n="s.contatti">Contatti</a>
-        <a class="sotto" href="/assets/cv/gabriele-lucia-cv-it.pdf">CV</a>
-        <a class="sotto" href="/projects/autoofficina/" hreflang="it" lang="it" data-lingua="it" aria-label="Italiano">IT</a><a class="sotto" href="/en/projects/autoofficina/" hreflang="en" lang="en" data-lingua="en" aria-label="English">EN</a>
-    </nav>
+<body data-pagina="autoofficina">
+<div class="lago-avviso" data-lago-avviso role="status" hidden><p data-i18n="lago.wait">Tieniti pronto, sta arrivando il laghetto</p></div>
+<script>(()=>{const a=document.querySelector('[data-lago-avviso]');let v=null;try{v=localStorage.getItem('oakvx-lago-visto')}catch{}const casa=document.body.dataset.pagina==='index',torna=v&&!/[?&]prima\b/.test(location.search);if(/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)||(torna&&!casa)||document.documentElement.style.getPropertyValue('--lago-attesa')){a.remove();return}a.classList.toggle('torna',!!torna);a.hidden=false;const via=()=>{a.classList.add('via');setTimeout(()=>a.remove(),1200)};const t0=performance.now();a.addEventListener('oakvx:via',()=>setTimeout(via,Math.max(0,(torna?600:1600)-performance.now()+t0)),{once:true});for(const t of ['pointerdown','wheel','touchmove','keydown'])addEventListener(t,via,{once:true,passive:true});setTimeout(()=>{if(!document.querySelector('.lago--pronto'))document.documentElement.classList.add('lago-fermo');via()},10000)})();</script>
+<a class="salta" href="#main" data-i18n="ui.skip">Vai al contenuto</a>
+<header class="testata" data-testata>
+    <a class="testata__marchio" href="../../" data-matita aria-label="oakvx, torna all’ingresso" data-i18n-aria="ui.homeAria">
+        <span class="testata__nome">oak<b>v</b>x</span>
+        <span class="testata__ruolo t-meta" data-i18n="ui.role">Gabriele Lucia — sviluppo e design</span>
+    </a>
+    <div class="testata__azioni">
+        <p class="testata__ora t-meta"><span data-i18n="ui.place">Sassuolo</span> <time data-ora>--:--</time> <span data-meteo></span></p>
+        <a class="testata__magazzino" href="../../magazzino/" data-matita data-velo-n="M"><span data-velo-nome data-i18n="nav.warehouse">Magazzino</span></a>
+        <nav class="lingue t-meta" data-matita aria-label="Lingua" data-i18n-aria="ui.langAria">
+            <a href="https://oakvx.github.io/projects/autoofficina/" data-lang-switch="it" hreflang="it" lang="it" data-no-velo>IT</a><span aria-hidden="true">/</span><a href="../../en/projects/autoofficina/" data-lang-switch="en" hreflang="en" lang="en" data-no-velo>EN</a>
+        </nav>
+        <button class="testata__indice" type="button" data-matita aria-expanded="false" aria-controls="indice" data-apri-indice><span data-burger-label>Indice</span><span class="testata__indice-segno" aria-hidden="true"></span></button>
+    </div>
 </header>
-<main id="main">
-<div class="caso__testa">
-    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/spinotto.webp); --velo: .5; --tinta: 5 26 18; --punto: 50% 0"></div>
-    <h1 class="nome" tabindex="-1">Spinotto Felice</h1>
-    <div class="caso__sotto">
-        <p class="caso__frase" data-i18n="spinotto.frase">Il negozio è finto, il sito no.</p>
-        <div><dl class="caso-scheda"><dt data-i18n="caso.ruolo">Ruolo</dt><dd data-i18n="spinotto.ruolo">Struttura e stile</dd><dt data-i18n="caso.stack">Stack</dt><dd data-i18n="spinotto.stack">HTML, CSS, JavaScript</dd><dt data-i18n="caso.stato">Stato</dt><dd data-i18n="spinotto.stato">Demo pubblica</dd></dl><p class="caso__link"><a class="tasto tasto--loto" href="https://oakvx.github.io/autoOfficina/" target="_blank" rel="noopener noreferrer" data-i18n="caso.visita">Visita il sito</a><a class="tasto" href="https://github.com/oakvx/autoOfficina" target="_blank" rel="noopener noreferrer" data-i18n="caso.codice">Codice su GitHub</a></p>
-            <div class="caso-lingue" data-repo="oakvx/autoOfficina" hidden><p><span data-i18n="caso.linguaggi">Linguaggi, da GitHub</span> <span data-repo-info></span></p><div data-repo-barra aria-hidden="true"></div><ul data-repo-lingue></ul></div></div>
-    </div>
-</div>
-<section class="n-problema" data-acqua=".2 -.3 .42 0 .5" aria-labelledby="t-problema">
-    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/spinotto.webp); --velo: .5; --tinta: 5 26 18; --punto: 20% 30%"></div>
-    <div class="riga">
-        <h2 class="titolo" id="t-problema" style="grid-column: 1 / span 6" data-i18n="caso.problema">Problema</h2>
-        <p class="testo" style="grid-column: 7 / -1" data-i18n="spinotto.problema">Volevo un modello di sito vetrina da riusare per ogni attività. Per provarlo serviva un negozio, e io un negozio non ce l’ho.</p>
-    </div>
-    <div class="n-scena">
-        <figure class="foglio n-luce" data-luce>
-            <img src="/assets/sito/schermi/spinotto-giorno.webp" width="2000" height="1250" loading="lazy" decoding="async" alt="La pagina iniziale di Spinotto Felice: il nome in verde, un’auto elettrica in carica e la striscia gialla «Sito dimostrativo · attività, persone, prezzi e recensioni sono inventati»." data-i18n-alt="spinotto.alt">
-            <img class="n-notte" src="/assets/sito/schermi/spinotto-notte.webp" width="2000" height="1250" loading="lazy" decoding="async" alt="" aria-hidden="true">
-        </figure>
-        <button class="n-interruttore solo-js" type="button" role="switch" aria-checked="true" data-interruttore><i aria-hidden="true"></i><span data-interruttore-testo data-i18n="spinotto.spegni">Spegni la luce</span></button>
-        <div class="n-garage" data-garage aria-hidden="true">
-            <svg class="n-garage__piatto" viewBox="0 0 160 100" focusable="false"><ellipse cx="80" cy="81" rx="66" ry="7" fill="#0b1512"/><path d="M22 72V60q2-9 16-11l14-2 18-14q6-4 14-4h22q9 0 15 7l10 12 11 3q6 2 6 9v12z" fill="#DDE8E0"/><path d="M58 47l15-11q4-3 11-3h5v14zM93 33h13q7 0 11 5l7 9H93z" fill="#16251f"/><circle cx="48" cy="72" r="11" fill="#141414"/><circle cx="48" cy="72" r="5" fill="#9aa8a2"/><circle cx="118" cy="72" r="11" fill="#141414"/><circle cx="118" cy="72" r="5" fill="#9aa8a2"/><path d="M22 58h8v5h-8z" fill="#fff1c9"/><path d="M142 55h6v4h-6z" fill="#d3203a"/></svg>
-            <div class="n-garage__tela" data-garage-tela></div>
-            <div class="n-serranda"><span data-i18n="spinotto.serranda">Si apre a luce spenta</span></div>
-        </div>
-    </div>
-    <p class="nota" data-i18n="spinotto.luce">Il sito vero ha un tema chiaro e uno scuro, e si ricorda quale hai scelto. L’interruttore qui sopra è un omaggio: spegne anche il laghetto, e col buio il puntatore fa da torcia.</p>
-</section>
-
-<section data-acqua="-.6 .2 .5 40 .54" aria-labelledby="t-scelta">
-    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/spinotto.webp); --velo: .54; --tinta: 5 26 18; --punto: 70% 80%"></div>
-    <h2 class="titolo titolo--medio" id="t-scelta" data-titolo data-i18n="spinotto.scelta">Scelta: inventare tutto, e dirlo.</h2>
-    <ul class="n-finti" data-finti>
-        <li><span>1.234 clienti</span><b data-i18n="spinotto.t1">Immaginari</b></li>
-        <li><span>000 000 0000</span><b data-i18n="spinotto.t2">Non risponde</b></li>
-        <li><span>Via dei Cavi Immaginari, 0</span><b data-i18n="spinotto.t3">Non esiste</b></li>
-        <li><span data-i18n="spinotto.voto">4,6 su 5</span><b data-i18n="spinotto.t4">Voto finto</b></li>
-        <li><span>Elettricisti Immaginari S.r.l.</span><b data-i18n="spinotto.t5">Neanche loro</b></li>
-    </ul>
-    <p class="testo testo--destra" data-i18n="spinotto.scelta2">Vende cavi e tappetini per auto elettriche a gente che non esiste. Prezzi, recensioni, indirizzo: ogni cosa finta c’è scritto che è finta. È il negozio più sincero che conosca.</p>
-</section>
-
-<section data-acqua=".7 -.1 .5 90 .54" aria-labelledby="t-prova">
-    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/spinotto.webp); --velo: .54; --tinta: 5 26 18; --punto: 100% 50%"></div>
-    <div class="riga n-giro">
-        <div class="n-giro__testi" style="grid-column: 1 / span 4">
-            <h2 class="titolo titolo--medio" id="t-prova" data-titolo data-i18n="caso.prova">Prova</h2>
-            <p class="testo" data-i18n="spinotto.prova">Una pagina sola, tutta raggiungibile dal menu. Questa è la vera, dall’inizio alla fine.</p>
-            <ol class="n-tappe solo-js" data-tappe>
-                <li><button type="button" data-y=".161" data-i18n="spinotto.v1">Servizi</button></li>
-                <li><button type="button" data-y=".319" data-i18n="spinotto.v2">Approccio</button></li>
-                <li><button type="button" data-y=".435" data-i18n="spinotto.v3">Recensioni</button></li>
-                <li><button type="button" data-y=".652" data-i18n="spinotto.v4">Domande frequenti</button></li>
-                <li><button type="button" data-y=".760" data-i18n="spinotto.v5">Contatti</button></li>
+<div class="indice" id="indice" role="dialog" aria-modal="true" aria-label="Indice del sito" data-i18n-aria="nav.dialog" data-indice hidden>
+    <div class="indice__griglia">
+        <nav class="indice__voci" aria-label="Pagine" data-i18n-aria="nav.aria">
+            <ol>
+                <li><a href="../../" data-velo-n="01"><span class="indice__n t-meta">01</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.home">Ingresso</span></a></li>
+                <li><a href="../../#lavori" data-velo-n="02"><span class="indice__n t-meta">02</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.work">Lavori</span></a></li>
+                <li><a href="../../chi-sono/" data-velo-n="03"><span class="indice__n t-meta">03</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.about">Chi sono</span></a></li>
+                <li><a href="../../fuori-orario/" data-velo-n="04"><span class="indice__n t-meta">04</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.after">Fuori orario</span></a></li>
+                <li><a href="../../metodo/" data-velo-n="05"><span class="indice__n t-meta">05</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.method">Metodo</span></a></li>
+                <li><a href="../../servizi/" data-velo-n="06"><span class="indice__n t-meta">06</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.services">Servizi</span></a></li>
+                <li><a href="../../sicurezza/" data-velo-n="07"><span class="indice__n t-meta">07</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.security">Sicurezza</span></a></li>
+                <li><a href="../../stile/" data-velo-n="08"><span class="indice__n t-meta">08</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.style">Stile</span></a></li>
+                <li><a href="../../contatti/" data-velo-n="09"><span class="indice__n t-meta">09</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.contact">Contatti</span></a></li>
             </ol>
+        </nav>
+        <div class="indice__lato">
+            <div>
+                <p class="t-meta" data-i18n="nav.cases">Casi studio</p>
+                <ul>
+                    <li><a class="filo" href="../../projects/yag/" data-velo-n="02.6"><span data-velo-nome>YAG</span></a></li>
+                    <li><a class="filo" href="../../projects/piko/" data-velo-n="02.5"><span data-velo-nome>Piko</span></a></li>
+                    <li><a class="filo" href="../../projects/synk/" data-velo-n="02.2"><span data-velo-nome>synk</span></a></li>
+                    <li><a class="filo" href="../../projects/middleman/" data-velo-n="02.7"><span data-velo-nome>middleManPS4</span></a></li>
+                    <li><a class="filo" href="../../projects/brat-animator/" data-velo-n="02.1"><span data-velo-nome>Brat Animator</span></a></li>
+                    <li><a class="filo" href="../../lavori/" data-velo-n="02"><span data-velo-nome data-i18n="nav.archive">Tutti i lavori</span></a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="t-meta" data-i18n="nav.elsewhere">Altrove</p>
+                <ul>
+                    <li><a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                    <li><a class="filo" href="mailto:gabrielelucia07@gmail.com">Email</a></li>
+                </ul>
+            </div>
+            <button class="indice__animazioni t-meta" type="button" data-motion-toggle aria-pressed="false"><span data-motion-label>Ferma animazioni</span></button>
+            <button class="indice__animazioni t-meta" type="button" data-cursori-toggle aria-pressed="false" hidden><span data-cursori-label data-i18n="cur.nascondi">Nascondi i cursori</span></button>
         </div>
-        <figure class="foglio n-finestra" data-finestra style="grid-column: 5 / -1"><img src="/assets/sito/schermi/spinotto-tutta.webp" width="1000" height="7503" loading="lazy" decoding="async" alt="La pagina intera di Spinotto Felice: presentazione, prodotti, numeri, approccio, recensioni inventate, chi siamo, domande frequenti e contatti." data-i18n-alt="spinotto.tutta"></figure>
     </div>
-    <p class="testo testo--largo n-dopo" data-i18n="spinotto.prova2">Si adatta a ogni schermo. Di JavaScript c’è il necessario: il menu, le domande a fisarmonica, il tema e le animazioni di ingresso.</p>
+</div>
+
+<main id="main" class="pagina pagina--caso" data-progetto="spinotto">
+
+<section class="caso-apertura" aria-labelledby="caso-titolo">
+    <p class="caso-apertura__meta t-meta"><span data-i18n="case.label4">Caso 04 / 07</span><span data-i18n="spinotto.kind">Sito vetrina · demo pubblica</span><span>2026</span></p>
+    <h1 class="caso-apertura__titolo" id="caso-titolo" data-split data-i18n-html="spinotto.title">Spinotto <em>Felice.</em></h1>
+    <div class="caso-apertura__piede">
+        <p class="caso-apertura__intro rivela" data-i18n="spinotto.intro">Un sito vetrina automotive in HTML, CSS e JavaScript. Struttura e stile sono miei; la versione pubblica vende accessori per auto elettriche a clienti che non esistono. Il negozio è finto, il sito no.</p>
+        <dl class="caso-scheda t-meta rivela" style="--ritardo:.15s">
+            <div><dt data-i18n="case.roleShort">Ruolo</dt><dd data-i18n="spinotto.role">Struttura e stile originali</dd></div>
+            <div><dt>Stack</dt><dd>HTML / CSS / JavaScript</dd></div>
+            <div><dt data-i18n="spinotto.typeK">Tipo</dt><dd data-i18n="spinotto.type">Sito vetrina</dd></div>
+            <div><dt data-i18n="spinotto.versionK">Versione</dt><dd data-i18n="spinotto.version">Demo pubblica</dd></div>
+        </dl>
+        <p class="caso-link rivela" style="--ritardo:.25s"><a href="https://oakvx.github.io/autoOfficina/" target="_blank" rel="noopener noreferrer" data-i18n="spinotto.visit">Visita il sito</a><a href="https://github.com/oakvx/autoOfficina" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+        <div class="caso-repo rivela" data-repo="oakvx/autoOfficina" hidden><p class="t-meta"><span data-i18n="case.languages">Linguaggi, da GitHub</span><span data-repo-info></span></p><span class="caso-repo__barra" data-repo-barra aria-hidden="true"></span><p class="caso-repo__lingue t-meta" data-repo-lingue></p></div>
+    </div>
 </section>
 
-<section class="n-fine" data-acqua="-.2 .7 .44 140 .54" aria-labelledby="t-manca">
-    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/spinotto.webp); --velo: .54; --tinta: 5 26 18; --punto: 40% 100%"></div>
-    <h2 class="titolo" id="t-manca" data-titolo data-i18n="caso.manca">Cosa manca</h2>
-    <div class="riga">
-        <button class="n-cartello" type="button" data-cartello aria-pressed="false" style="grid-column: 1 / span 6"><svg aria-hidden="true" viewBox="0 0 400 130"><path d="M30 130 200 14 370 130" fill="none" stroke="#D8C9A8" stroke-width="5"/><circle cx="200" cy="12" r="9" fill="#8C979B"/></svg><span data-cartello-testo data-i18n="spinotto.torno">Torno subito</span></button>
-        <div style="grid-column: 8 / -1">
-            <p class="n-negozio" data-i18n="spinotto.negozio">Il negozio.</p>
-            <p class="testo" data-i18n="spinotto.manca">Niente acquisti, niente prenotazioni, nessuna delusione. Per un’attività vera si cambiano nome, foto e numero: il resto c’è già.</p>
-            <p class="nota u-nota" data-i18n="spinotto.crediti">Struttura e stile sono miei. I testi e le immagini inventate no: di chi sono c’è scritto nel README.</p>
+<figure class="rivela-maschera">
+    <div class="garage-coppia">
+        <div class="luce" data-luce data-cursore="Luce">
+            <img src="../../assets/work/autoofficina-cover.webp" width="1440" height="1000" alt="Spinotto Felice: homepage del sito dimostrativo" data-i18n-alt="spinotto.alt">
+        </div>
+        <div class="garage" data-garage aria-hidden="true">
+            <svg class="garage__piatto" viewBox="0 0 160 100" focusable="false">
+                <ellipse cx="80" cy="80" rx="70" ry="11" fill="#2a2a2a" stroke="#050505" stroke-width="2"/>
+                <path d="M52 47 L64 33 H96 L110 47 Z" fill="#0c0c0c" stroke="#050505" stroke-width="2" stroke-linejoin="round"/>
+                <rect x="30" y="46" width="100" height="22" rx="3" fill="#EE6B9B" stroke="#050505" stroke-width="2.5"/>
+                <rect x="124" y="50" width="6" height="5" fill="#fff1c9" stroke="#050505" stroke-width="1.2"/>
+                <rect x="30" y="50" width="4" height="5" fill="#7a0f1d" stroke="#050505" stroke-width="1.2"/>
+                <circle cx="52" cy="70" r="10" fill="#0c0c0c" stroke="#050505" stroke-width="2"/>
+                <circle cx="52" cy="70" r="4" fill="#4a4a4a"/>
+                <circle cx="108" cy="70" r="10" fill="#0c0c0c" stroke="#050505" stroke-width="2"/>
+                <circle cx="108" cy="70" r="4" fill="#4a4a4a"/>
+            </svg>
+            <div class="garage__tela" data-garage-tela></div>
+            <div class="garage__serranda"></div>
         </div>
     </div>
+    <figcaption class="luce__barra t-meta">
+        <span data-i18n="spinotto.caption">Spinotto Felice — schermata reale del sito dimostrativo</span>
+        <button class="luce__interruttore t-meta" type="button" data-interruttore aria-pressed="false"><i aria-hidden="true"></i><span data-interruttore-testo data-i18n="spinotto.light">Accendi la luce</span></button>
+    </figcaption>
+</figure>
+
+<section class="sezione caso-capo" aria-labelledby="spinotto-concept">
+    <p class="t-meta">Concept</p>
+    <h2 id="spinotto-concept" data-split data-i18n-html="spinotto.conceptTitle">Dal sito automotive <em>alla demo. Con un nome serio.</em></h2>
+    <div class="caso-capo__testo rivela">
+        <p data-i18n="spinotto.concept1">Il progetto riunisce presentazione dei servizi, approccio, recensioni dimostrative, domande frequenti e contatti in una pagina con navigazione per sezioni.</p>
+    </div>
+    <p class="caso-capo__lato rivela" data-i18n="spinotto.problem">Il punto di partenza: un modello di sito vetrina da riusare per ogni attività. Spinotto Felice è inventata: niente acquisti, niente prenotazioni, nessuna delusione.</p>
 </section>
-<section class="caso__dopo">
-    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/spinotto.webp); --velo: .5; --tinta: 5 26 18; --punto: 20% 100%"></div>
-    <p data-i18n="caso.dopo">Prossimo caso</p>
-    <a class="porta porta--grande" data-porta="middle" href="/projects/middleman/"><span class="porta-o" aria-hidden="true"><i style="background-image: url(/assets/sito/foto/middle-porta.webp)"></i><svg aria-hidden="true" viewBox="-385 -290 770 580"><path d="M 0 276 Q -109 276 -192 246 Q -275 215 -322 154 Q -369 93 -369 0 Q -369 -93 -322 -154 Q -275 -216 -192 -246 Q -109 -276 0 -276 Q 109 -276 192 -246 Q 275 -216 322 -154 Q 369 -93 369 0 Q 369 93 322 154 Q 275 215 192 246 Q 109 276 0 276 Z M 0 135 Q 49 135 79 118 Q 110 101 124 72 Q 138 44 138 10 L 138 -10 Q 138 -44 124 -72 Q 110 -101 79 -118 Q 49 -135 0 -135 Q -49 -135 -79 -118 Q -110 -101 -124 -72 Q -138 -44 -138 -10 L -138 10 Q -138 44 -124 72 Q -110 101 -79 118 Q -49 135 0 135 Z"></path></svg></span><span class="prossimo">middleManPS4</span></a>
+
+<section class="sezione" aria-labelledby="spinotto-processo">
+    <div class="caso-capo">
+        <p class="t-meta"><span data-i18n="case.process">Processo</span></p>
+        <h2 id="spinotto-processo" data-split data-i18n-html="spinotto.processTitle">Navigazione <em>e interazioni.</em></h2>
+    </div>
+    <ol class="passi">
+        <li class="passo rivela"><span class="passo__n" aria-hidden="true">i.</span><h3 data-i18n="spinotto.s1">Per sezioni</h3><p data-i18n="spinotto.s1text">Servizi, approccio, recensioni, domande frequenti e contatti in un’unica pagina, raggiungibili dal menu.</p></li>
+        <li class="passo rivela"><span class="passo__n" aria-hidden="true">ii.</span><h3 data-i18n="spinotto.s2">Desktop e mobile</h3><p data-i18n="spinotto.s2text">Il layout si adatta a ogni schermo. JavaScript gestisce il menu, le FAQ a fisarmonica e le animazioni di ingresso.</p></li>
+        <li class="passo rivela"><span class="passo__n" aria-hidden="true">iii.</span><h3 data-i18n="spinotto.s3">Chiaro e scuro</h3><p data-i18n="spinotto.s3text">Il passaggio tra tema chiaro e scuro ricorda la preferenza nel browser. L’interruttore qui sopra è un piccolo omaggio, e funziona pure.</p></li>
+    </ol>
 </section>
+
+<section class="sezione risultato" aria-labelledby="spinotto-risultato">
+    <p class="t-meta"><span data-i18n="case.result">Risultato</span></p>
+    <h2 class="risultato__frase" id="spinotto-risultato" data-split data-i18n-html="spinotto.result">Un modello <em>che si riusa</em> per ogni attività. Anche per quelle vere.</h2>
+    <p class="risultato__note rivela" data-i18n="spinotto.resultText">La demo è pubblica e il codice è su GitHub: due temi, menu, FAQ e animazioni di ingresso, su desktop e mobile.</p>
+</section>
+
+<a class="prossimo" href="../piko/" data-velo-n="02.5" data-cursore="Avanti">
+    <span class="t-meta"><span data-i18n="case.next">Prossimo caso</span><span>05 / 07</span></span>
+    <span class="prossimo__nome" data-velo-nome>piko</span>
+</a>
+
 </main>
-<footer class="piede">
-    <p>© 2026 Gabriele Lucia</p>
-    <ul>
-        <li><a class="sotto" href="/sicurezza/" data-i18n="s.sicurezza">Sicurezza</a></li>
-        <li><a class="sotto" href="/stile/" data-i18n="s.stile">Stile</a></li>
-        <li><a class="sotto" href="/privacy/" data-i18n="s.privacy">Privacy</a></li>
-        <li><a class="sotto" href="/crediti/" data-i18n="s.crediti">Crediti</a></li>
-        <li><a class="sotto" href="/com-era/" data-i18n="s.comera">Com’era</a></li>
-        <li><button class="sotto solo-js" type="button" data-ferma aria-pressed="false" data-i18n="s.ferma">Ferma le animazioni</button></li>
-        <li><button class="sotto" type="button" data-cursori-toggle aria-pressed="false" hidden><span data-cursori-label data-i18n="s.cursori">Nascondi i cursori</span></button></li>
-    </ul>
+
+<footer class="colophon" id="contatti">
+    <div class="colophon__testa">
+        <p class="t-meta"><span data-i18n="foot.label">Contatti</span></p>
+        <h2 class="colophon__titolo" data-split data-i18n-html="foot.title">Scrivi<em>mi.</em></h2>
+    </div>
+    <div class="colophon__corpo">
+        <p class="colophon__sotto" data-i18n="foot.sub">Per un lavoro, un progetto o per dirmi che il sito non ti piace. Rispondo. Non subito, ma rispondo.</p>
+        <div class="colophon__contatto">
+            <a class="colophon__email filo" href="mailto:gabrielelucia07@gmail.com" data-cursore="Email">gabrielelucia07<span>@</span>gmail.com</a>
+            <div class="colophon__azioni t-meta">
+                <button type="button" data-copia-email data-i18n="foot.copy">Copia l’indirizzo (fa prima)</button>
+                <a href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub / oakvx <span class="freccia" aria-hidden="true"></span></a>
+            </div>
+        </div>
+    </div>
+    <div class="colophon__griglia">
+        <div>
+            <h3 class="t-meta" data-i18n="foot.index">Indice</h3>
+            <ul>
+                <li><a class="filo" href="../../" data-velo-n="01"><span data-velo-nome data-i18n="nav.home">Ingresso</span></a></li>
+                <li><a class="filo" href="../../#lavori" data-velo-n="02"><span data-velo-nome data-i18n="nav.work">Lavori</span></a></li>
+                <li><a class="filo" href="../../chi-sono/" data-velo-n="03"><span data-velo-nome data-i18n="nav.about">Chi sono</span></a></li>
+                <li><a class="filo" href="../../fuori-orario/" data-velo-n="04"><span data-velo-nome data-i18n="nav.after">Fuori orario</span></a></li>
+                <li><a class="filo" href="../../metodo/" data-velo-n="05"><span data-velo-nome data-i18n="nav.method">Metodo</span></a></li>
+                <li><a class="filo" href="../../lavori/" data-velo-n="02"><span data-velo-nome data-i18n="nav.archive">Tutti i lavori</span></a></li>
+                <li><a class="filo" href="../../servizi/" data-velo-n="06"><span data-velo-nome data-i18n="nav.services">Servizi</span></a></li>
+                <li><a class="filo" href="../../sicurezza/" data-velo-n="07"><span data-velo-nome data-i18n="nav.security">Sicurezza</span></a></li>
+                <li><a class="filo" href="../../stile/" data-velo-n="08"><span data-velo-nome data-i18n="nav.style">Stile</span></a></li>
+                <li><a class="filo" href="../../contatti/" data-velo-n="09"><span data-velo-nome data-i18n="nav.contact">Contatti</span></a></li>
+            </ul>
+        </div>
+        <div>
+            <h3 class="t-meta" data-i18n="nav.elsewhere">Altrove</h3>
+            <ul>
+                <li><a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">github.com/oakvx</a></li>
+                <li><a class="filo" href="https://github.com/oakvxish" target="_blank" rel="noopener noreferrer">github.com/oakvxish</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3 class="t-meta" data-i18n="foot.where">Dove</h3>
+            <p data-i18n="foot.whereText">Sassuolo. Sì, quella delle piastrelle.</p>
+            <p class="t-meta">44.53° N — 10.78° E · <time data-ora>--:--</time></p>
+        </div>
+        <div>
+            <h3 class="t-meta" data-i18n="foot.notes">Note</h3>
+            <ul>
+                <li><a class="filo" href="../../crediti/" data-velo-n="N.2"><span data-velo-nome data-i18n="foot.credits">Crediti dei materiali</span></a></li>
+                <li><a class="filo" href="../../privacy/" data-velo-n="N.1"><span data-velo-nome data-i18n="foot.privacy">Privacy, cioè quasi niente</span></a></li>
+                <li><a class="filo" href="../../com-era/" data-velo-n="N.3"><span data-velo-nome data-i18n="foot.before">Com’era prima del nero</span></a></li>
+                <li><button class="filo" type="button" data-motion-toggle aria-pressed="false"><span data-motion-label>Ferma animazioni</span></button></li>
+                <li><a class="filo" href="#main" data-i18n="foot.top">Torna su</a></li>
+            </ul>
+        </div>
+    </div>
+    <p class="colophon__firma" aria-hidden="true">oak<b>v</b>x</p>
+    <p class="colophon__fondo t-meta"><span>© 2026 Gabriele Lucia</span><span data-i18n="foot.made">Scritto a mano. Nessun template è stato maltrattato.</span></p>
 </footer>
-</div>
-<svg class="anello" aria-hidden="true"><path d="M 0 276 Q -109 276 -192 246 Q -275 215 -322 154 Q -369 93 -369 0 Q -369 -93 -322 -154 Q -275 -216 -192 -246 Q -109 -276 0 -276 Q 109 -276 192 -246 Q 275 -216 322 -154 Q 369 -93 369 0 Q 369 93 322 154 Q 275 215 192 246 Q 109 276 0 276 Z M 0 135 Q 49 135 79 118 Q 110 101 124 72 Q 138 44 138 10 L 138 -10 Q 138 -44 124 -72 Q 110 -101 79 -118 Q 49 -135 0 -135 Q -49 -135 -79 -118 Q -110 -101 -124 -72 Q -138 -44 -138 -10 L -138 10 Q -138 44 -124 72 Q -110 101 -79 118 Q -49 135 0 135 Z"></path></svg>
-<p class="orologio" aria-hidden="true"></p>
+
 </body>
 </html>

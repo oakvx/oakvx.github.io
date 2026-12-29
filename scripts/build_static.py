@@ -32,13 +32,17 @@ PAGE_FILES = [
     "privacy/index.html",
     "com-era/index.html",
     "fuori-orario/index.html",
+    "fuori-orario/classic/index.html",
     "404.html",
+    "metodo/index.html",
     "lavori/index.html",
     "projects/piko/index.html",
     "projects/yag/index.html",
     "projects/middleman/index.html",
+    "servizi/index.html",
     "sicurezza/index.html",
     "stile/index.html",
+    "contatti/index.html",
     "magazzino/index.html",
     "magazzino/scala-40/index.html",
     "magazzino/scopa/index.html",
@@ -66,12 +70,15 @@ SITEMAP_FILES = [
     "privacy/index.html",
     "com-era/index.html",
     "fuori-orario/index.html",
+    "metodo/index.html",
     "lavori/index.html",
     "projects/piko/index.html",
     "projects/yag/index.html",
     "projects/middleman/index.html",
+    "servizi/index.html",
     "sicurezza/index.html",
     "stile/index.html",
+    "contatti/index.html",
     "magazzino/index.html",
     "magazzino/scala-40/index.html",
     "magazzino/scopa/index.html",
@@ -320,13 +327,28 @@ def get_seo(root: Element, route: str) -> dict[str, str]:
         except (json.JSONDecodeError, TypeError):
             translations = {}
     seo = dict(translations.get("en", {}))
+    if route == "/fuori-orario/":
+        seo.update({
+            "title": "After hours | Gabriele Lucia — Developer & Graphic Designer",
+            "description": "After hours: the channel for what stays open after I log off. Personal projects, consoles, games, languages and curiosities by Gabriele Lucia (oakvx).",
+            "image": ORIGIN + "/assets/social-fuori-orario-en.png",
+            "image_alt": "Gabriele Lucia / oakvx — After Hours.",
+        })
+    elif route == "/fuori-orario/classic/":
+        seo.update({
+            "title": "After Hours | Gabriele Lucia — Developer & Graphic Designer",
+            "description": "The classic AFTER HOURS page: projects, consoles, games, languages and curiosities by Gabriele Lucia (oakvx).",
+            "image": ORIGIN + "/assets/social-home-en.png",
+            "image_alt": "Gabriele Lucia / oakvx — After Hours.",
+        })
     if not seo:
         title = next((inner_text(n) for n in walk(root) if n.tag == "title"), "Gabriele Lucia / oakvx")
         description = next((n.get("content", "") for n in walk(root) if n.tag == "meta" and n.get("name", "").lower() == "description"), "")
-        seo = {"title": title, "description": description, "image": ORIGIN + "/assets/social-home-en.jpg", "image_alt": "Gabriele Lucia / oakvx — portfolio."}
+        seo = {"title": title, "description": description, "image": ORIGIN + "/assets/social-home-en.png", "image_alt": "Gabriele Lucia / oakvx — portfolio."}
     en_route = ROUTE_TO_EN[route]
-    seo["canonical"] = public(en_route)
-    seo.setdefault("image", ORIGIN + "/assets/social-home-en.jpg")
+    canonical_en_route = ROUTE_TO_EN["/fuori-orario/"] if route == "/fuori-orario/classic/" else en_route
+    seo["canonical"] = public(canonical_en_route)
+    seo.setdefault("image", ORIGIN + "/assets/social-home-en.png")
     seo.setdefault("image_alt", "Gabriele Lucia / oakvx — portfolio.")
     return seo
 
@@ -340,10 +362,17 @@ SCHEMA_TEXT_EN = {
     "Fuori orario": "After hours",
     "Crediti dei materiali": "Materials credits",
     "Com’era": "As it was",
+    "Metodo": "Method",
     "Tutti i lavori": "All work",
+    "Servizi": "Services",
     "Sicurezza": "Security",
     "Stile": "Style",
+    "Contatti": "Contact",
     "Magazzino": "Warehouse",
+    "Siti web": "Websites",
+    "Software e backend": "Software and backend",
+    "Grafica e social": "Graphics and social media",
+    "Assistenza informatica": "IT support",
     "Gioco di carte": "Card game",
 }
 SOURCE_SUFFIX = (" — codice sorgente", " — source code")
@@ -442,8 +471,6 @@ def translate_document(doc: Element, source_file: str, en: dict[str, str], dyn: 
         placeholder_key = node.get("data-i18n-placeholder")
         if placeholder_key and placeholder_key in en:
             node.set("placeholder", str(en[placeholder_key]))
-        if node.has("data-numero"):
-            set_text(node, inner_text(node).replace(",", "."))
         if node.has("data-burger-label"):
             set_text(node, str(dyn.get("menuOpen", "Open menu")))
         if node.has("data-motion-label"):
@@ -506,9 +533,11 @@ def translate_document(doc: Element, source_file: str, en: dict[str, str], dyn: 
                 node.set("href", seo["canonical"])
                 continue
             if "alternate" in rel and hreflang in {"it", "en", "x-default"}:
-                node.set("href", public(ROUTE_TO_EN[route] if hreflang == "en" else route))
+                alternate_route = "/fuori-orario/" if route == "/fuori-orario/classic/" else route
+                alternate_en_route = ROUTE_TO_EN[alternate_route]
+                node.set("href", public(alternate_en_route if hreflang == "en" else alternate_route))
                 continue
-        if node.tag == "a" and node.get("href") and node.get("data-lingua") != "it":   # il cambio di lingua resta sull'italiano
+        if node.tag == "a" and node.get("href"):
             original = node.get("href") or ""
             resolved = resolve_local(original, route)
             if resolved:

@@ -1,28 +1,35 @@
 <!doctype html>
-<html lang="en" data-sito data-lang-en-url="/en/lavori/" data-static-lang="en" data-lang-it-url="/lavori/">
+<html lang="en" class="con-lago" data-lang-en-url="/en/lavori/" data-static-lang="en" data-lang-it-url="/lavori/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script type="importmap">{"imports":{"three":"/gioco/vendor/three/three.module.min.js"}}</script>
 <script>/(^|[#&])(access_token|error_description)=/.test(location.hash.slice(1))&&!/^[/](en[/])?magazzino[/]/.test(location.pathname)&&location.replace('/magazzino/'+location.hash)</script>
-<script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,ferma=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent),q=new URLSearchParams(location.search);try{lang=localStorage.getItem('lang');ferma=localStorage.getItem('motion')==='paused'}catch{}const l=q.get('lang');if(l==='it'||l==='en'){lang=l;try{localStorage.setItem('lang',l)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.lang!=='en'&&!bot){location.replace(r.dataset.langEnUrl+location.search.replace(/([?&])lang=en&?/,'$1').replace(/[?&]$/,'')+location.hash);return}if(ferma)r.classList.add('paused');if(ferma||matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('calm','foto');if(bot)r.classList.add('foto');try{const m=/^(\d{1,2})[:.]?(\d{2})?$/.exec(q.get('ora')||'');let o;if(m)o=+m[1]+(+m[2]||0)/60;else{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),n=t=>+p.find(x=>x.type===t).value;o=n('hour')+n('minute')/60}r.dataset.momento=o<6.25||o>=19.5?'notte':o<8?'alba':o<17.5?'giorno':'tramonto'}catch{}})();</script>
+<script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,paused=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);try{lang=localStorage.getItem('lang');paused=localStorage.getItem('motion')==='paused'}catch{}const q=new URLSearchParams(location.search).get('lang');if(q==='it'||q==='en'){lang=q;try{localStorage.setItem('lang',q)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.dataset.staticLang!=='en'&&r.dataset.langEnUrl&&!bot){location.replace(r.dataset.langEnUrl+location.hash);return}const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||paused)r.classList.add('calm');if(paused)r.classList.add('paused');try{const e=Date.now()-Number(sessionStorage.getItem('nero-sparo'));if(!reduce&&!paused&&e>=0&&e<3000)r.classList.add('sparo-arrivo')}catch{}})();</script>
+<script>(()=>{const r=document.documentElement;try{const q=/^(\d{1,2})[:.]?(\d{2})?$/.exec(new URLSearchParams(location.search).get('ora')||'');let o;if(q)o=+q[1]+(+q[2]||0)/60;else{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),n=t=>+p.find(x=>x.type===t).value;o=n('hour')+n('minute')/60}r.dataset.momento=o<6.25||o>=19.5?'notte':o<8?'alba':o<17.5?'giorno':'tramonto';const s=JSON.parse(sessionStorage.getItem('oakvx-lago')||'null');if(s&&s.foto&&Date.now()-s.t<45000&&!r.classList.contains('calm'))r.style.setProperty('--lago-attesa','url("'+s.foto+'")')}catch{}})();</script>
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0B2226">
+<meta name="theme-color" content="#050505">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/nero/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/sito/base.css">
-<link rel="stylesheet" href="/assets/sito/casa.css">
-<link rel="stylesheet" href="/assets/sito/casi.css">
-<link rel="stylesheet" href="/assets/sito/io.css">
-<link rel="stylesheet" href="/assets/sito/altre.css">
+<link rel="stylesheet" href="/assets/nero/nero.css">
+<link rel="stylesheet" href="/assets/nero/carta.css">
+<script src="/assets/nero/calcoli.js" defer></script>
 <script src="/assets/nero/cursori-calcoli.js" defer></script>
-<script type="module" src="/assets/sito/avvio.js"></script>
+<script src="/assets/nero/matita.js" defer></script>
+<script src="/assets/nero/carta.js" defer></script>
+<script src="/assets/nero/scia.js" defer></script>
+<script src="/assets/nero/menu-destro.js" defer></script>
+<script src="/assets/nero/proiettile.js" defer></script>
+<script src="/assets/nero/gelatina.js" defer></script>
+<script src="/assets/nero/nero.js" defer></script>
+<script src="/assets/nero/anteprima.js" defer></script>
 <script type="module" src="/assets/nero/cursori.js"></script>
+<script type="module" src="/assets/lago/sfondo.js"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>All work | Gabriele Lucia</title>
-<meta name="description" content="Every project by Gabriele Lucia (oakvx), in order of weight: case studies, tools, research and experiments, and how finished they really are.">
+<title>Portfolio: all work | Gabriele Lucia (oakvx)</title>
+<meta name="description" content="Every project by Gabriele Lucia: case studies, tools, research and experiments, with status and technologies.">
 <meta name="author" content="Gabriele Lucia">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://oakvx.github.io/en/lavori/">
@@ -31,93 +38,184 @@
 <link rel="alternate" hreflang="x-default" href="https://oakvx.github.io/lavori/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gabriele Lucia / oakvx">
-<meta property="og:title" content="All work | Gabriele Lucia">
-<meta property="og:description" content="Every project by Gabriele Lucia (oakvx), in order of weight: case studies, tools, research and experiments, and how finished they really are.">
+<meta property="og:title" content="Portfolio: all work | Gabriele Lucia (oakvx)">
+<meta property="og:description" content="Every project by Gabriele Lucia: case studies, tools, research and experiments, with status and technologies.">
 <meta property="og:url" content="https://oakvx.github.io/en/lavori/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="it_IT">
-<meta property="og:image" content="https://oakvx.github.io/assets/social-lavori-en.jpg">
-<meta property="og:image:secure_url" content="https://oakvx.github.io/assets/social-lavori-en.jpg">
-<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image" content="https://oakvx.github.io/assets/social-lavori-en.png">
+<meta property="og:image:secure_url" content="https://oakvx.github.io/assets/social-lavori-en.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="All work | Gabriele Lucia">
+<meta property="og:image:alt" content="Portfolio: all work — Gabriele Lucia / oakvx">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="All work | Gabriele Lucia">
-<meta name="twitter:description" content="Every project by Gabriele Lucia (oakvx), in order of weight: case studies, tools, research and experiments, and how finished they really are.">
-<meta name="twitter:image" content="https://oakvx.github.io/assets/social-lavori-en.jpg">
-<meta name="twitter:image:alt" content="All work | Gabriele Lucia">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://oakvx.github.io/#person","name":"Gabriele Lucia","alternateName":"oakvx","url":"https://oakvx.github.io/en/chi-sono/","image":"https://oakvx.github.io/assets/avatars/showingoff-still.webp","sameAs":["https://github.com/oakvx","https://github.com/oakvxish","https://www.tiktok.com/@oakvx.sh","https://www.tiktok.com/@uvst.oakvx","https://www.instagram.com/oakvx.dev/","https://www.instagram.com/oakvx/"],"jobTitle":"Software engineer","worksFor":[{"@type":"Organization","name":"TecnoFerrari"},{"@type":"Organization","name":"JEMORE","description":"Junior enterprise","url":"https://jemore.it"}],"affiliation":{"@type":"CollegeOrUniversity","name":"Università degli Studi di Modena e Reggio Emilia","alternateName":"UNIMORE","url":"https://www.unimore.it/"},"knowsLanguage":["it","en","es","el","zh"]},{"@type":"WebSite","@id":"https://oakvx.github.io/#website","url":"https://oakvx.github.io/en/","name":"Gabriele Lucia / oakvx","alternateName":"oakvx","inLanguage":["it","en"],"publisher":{"@id":"https://oakvx.github.io/#person"}},{"@type":"CollectionPage","@id":"https://oakvx.github.io/en/lavori#webpage","url":"https://oakvx.github.io/en/lavori/","name":"All work | Gabriele Lucia","description":"Every project by Gabriele Lucia (oakvx), in order of weight: case studies, tools, research and experiments, and how finished they really are.","inLanguage":"en","isPartOf":{"@id":"https://oakvx.github.io/#website"},"author":{"@id":"https://oakvx.github.io/#person"},"primaryImageOfPage":{"@id":"https://oakvx.github.io/en/lavori#primaryimage"},"breadcrumb":{"@id":"https://oakvx.github.io/en/lavori#breadcrumb"}},{"@type":"ImageObject","@id":"https://oakvx.github.io/en/lavori#primaryimage","url":"https://oakvx.github.io/assets/social-lavori-en.jpg","contentUrl":"https://oakvx.github.io/assets/social-lavori-en.jpg","width":1200,"height":630,"caption":"All work | Gabriele Lucia","inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://oakvx.github.io/en/lavori#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oakvx.github.io/en/"},{"@type":"ListItem","position":2,"name":"All work","item":"https://oakvx.github.io/en/lavori/"}]}]}</script>
-<script type="application/json" id="seo-translations">{"it":{"title":"Tutti i lavori | Gabriele Lucia","description":"Tutti i progetti di Gabriele Lucia (oakvx), in ordine di peso: casi studio, strumenti, ricerca ed esperimenti, con quanto sono davvero finiti.","canonical":"https://oakvx.github.io/lavori/","image":"https://oakvx.github.io/assets/social-lavori-it.jpg","image_alt":"Tutti i lavori | Gabriele Lucia"},"en":{"title":"All work | Gabriele Lucia","description":"Every project by Gabriele Lucia (oakvx), in order of weight: case studies, tools, research and experiments, and how finished they really are.","canonical":"https://oakvx.github.io/en/lavori/","image":"https://oakvx.github.io/assets/social-lavori-en.jpg","image_alt":"All work | Gabriele Lucia"}}</script>
+<meta name="twitter:title" content="Portfolio: all work | Gabriele Lucia (oakvx)">
+<meta name="twitter:description" content="Every project by Gabriele Lucia: case studies, tools, research and experiments, with status and technologies.">
+<meta name="twitter:image" content="https://oakvx.github.io/assets/social-lavori-en.png">
+<meta name="twitter:image:alt" content="Portfolio: all work — Gabriele Lucia / oakvx">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://oakvx.github.io/#person","name":"Gabriele Lucia","alternateName":"oakvx","url":"https://oakvx.github.io/en/chi-sono/","image":"https://oakvx.github.io/assets/avatars/showingoff-still.webp","sameAs":["https://github.com/oakvx","https://github.com/oakvxish","https://www.tiktok.com/@oakvx.sh","https://www.tiktok.com/@uvst.oakvx","https://www.instagram.com/oakvx.dev/","https://www.instagram.com/oakvx/"],"jobTitle":"Developer and graphic designer","worksFor":[{"@type":"Organization","name":"TecnoFerrari","address":{"@type":"PostalAddress","addressLocality":"Fiorano Modenese","addressRegion":"MO","addressCountry":"IT"}},{"@type":"Organization","name":"JEMORE","description":"Junior enterprise","url":"https://jemore.it"}],"homeLocation":{"@type":"Place","name":"Sassuolo","address":{"@type":"PostalAddress","addressLocality":"Sassuolo","addressRegion":"MO","addressCountry":"IT"}},"affiliation":{"@type":"CollegeOrUniversity","name":"Università degli Studi di Modena e Reggio Emilia","alternateName":"UNIMORE","url":"https://www.unimore.it/"},"knowsLanguage":["it","en","es","el","zh"]},{"@type":"WebSite","@id":"https://oakvx.github.io/#website","url":"https://oakvx.github.io/en/","name":"Gabriele Lucia / oakvx","alternateName":"oakvx","inLanguage":["it","en"],"publisher":{"@id":"https://oakvx.github.io/#person"}},{"@type":"CollectionPage","@id":"https://oakvx.github.io/en/lavori#webpage","url":"https://oakvx.github.io/en/lavori/","name":"Portfolio: all work | Gabriele Lucia (oakvx)","description":"Every project by Gabriele Lucia: case studies, tools, research and experiments, with status and technologies.","inLanguage":"en","isPartOf":{"@id":"https://oakvx.github.io/#website"},"author":{"@id":"https://oakvx.github.io/#person"},"primaryImageOfPage":{"@id":"https://oakvx.github.io/en/lavori#primaryimage"},"breadcrumb":{"@id":"https://oakvx.github.io/en/lavori#breadcrumb"}},{"@type":"ImageObject","@id":"https://oakvx.github.io/en/lavori#primaryimage","url":"https://oakvx.github.io/assets/social-lavori-en.png","contentUrl":"https://oakvx.github.io/assets/social-lavori-en.png","width":1200,"height":630,"caption":"Portfolio: all work — Gabriele Lucia / oakvx","inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://oakvx.github.io/en/lavori#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oakvx.github.io/en/"},{"@type":"ListItem","position":2,"name":"All work","item":"https://oakvx.github.io/en/lavori/"}]}]}</script>
+<script type="application/json" id="seo-translations">{"it":{"title":"Portfolio: tutti i lavori | Gabriele Lucia (oakvx)","description":"Tutti i progetti di Gabriele Lucia: casi studio, strumenti, ricerca ed esperimenti, con stato e tecnologie.","canonical":"https://oakvx.github.io/lavori/","image":"https://oakvx.github.io/assets/social-lavori-it.png","image_alt":"Portfolio: tutti i lavori — Gabriele Lucia / oakvx"},"en":{"title":"Portfolio: all work | Gabriele Lucia (oakvx)","description":"Every project by Gabriele Lucia: case studies, tools, research and experiments, with status and technologies.","canonical":"https://oakvx.github.io/en/lavori/","image":"https://oakvx.github.io/assets/social-lavori-en.png","image_alt":"Portfolio: all work — Gabriele Lucia / oakvx"}}</script>
 </head>
 <body data-pagina="lavori">
-<a class="salta" href="#main" data-i18n="s.salta">Skip to content</a>
-<div class="acqua" data-acqua-strato aria-hidden="true" style="--attesa: url(/assets/sito/foto/lavori.webp)"><canvas class="acqua__tela"></canvas><div class="acqua__velo"></div></div>
-<canvas class="acqua-ferma" aria-hidden="true" hidden></canvas>
-<div class="pagina archivio" id="pagina" data-modulo="lavori">
-<header class="testa" data-esce>
-    <a class="testa__nome" href="/en/">Gabriele Lucia</a>
-    <nav aria-label="Pages" data-i18n-aria="s.menu">
-        <a class="sotto" href="/en/#lavori" data-i18n="s.lavori">Work</a>
-        <a class="sotto" href="/en/chi-sono/" data-i18n="s.chi">About</a>
-        <a class="sotto" href="/en/fuori-orario/" data-i18n="s.fuori">After hours</a>
-        <a class="sotto" href="/en/#contatti" data-i18n="s.contatti">Contact</a>
-        <a class="sotto" href="/assets/cv/gabriele-lucia-cv-en.pdf">CV</a>
-        <a class="sotto" href="/lavori/" hreflang="it" lang="it" data-lingua="it" aria-label="Italiano">IT</a><a class="sotto" href="/en/lavori/" hreflang="en" lang="en" data-lingua="en" aria-label="English">EN</a>
-    </nav>
+<div class="lago-avviso" data-lago-avviso role="status" hidden><p data-i18n="lago.wait">Get ready, the pond is on its way</p></div>
+<script>(()=>{const a=document.querySelector('[data-lago-avviso]');let v=null;try{v=localStorage.getItem('oakvx-lago-visto')}catch{}const casa=document.body.dataset.pagina==='index',torna=v&&!/[?&]prima\b/.test(location.search);if(/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)||(torna&&!casa)||document.documentElement.style.getPropertyValue('--lago-attesa')){a.remove();return}a.classList.toggle('torna',!!torna);a.hidden=false;const via=()=>{a.classList.add('via');setTimeout(()=>a.remove(),1200)};const t0=performance.now();a.addEventListener('oakvx:via',()=>setTimeout(via,Math.max(0,(torna?600:1600)-performance.now()+t0)),{once:true});for(const t of ['pointerdown','wheel','touchmove','keydown'])addEventListener(t,via,{once:true,passive:true});setTimeout(()=>{if(!document.querySelector('.lago--pronto'))document.documentElement.classList.add('lago-fermo');via()},10000)})();</script>
+<a class="salta" href="#main" data-i18n="ui.skip">Skip to content</a>
+<header class="testata" data-testata>
+    <a class="testata__marchio" href="/en/" data-matita aria-label="oakvx, back to the entrance" data-i18n-aria="ui.homeAria">
+        <span class="testata__nome">oak<b>v</b>x</span>
+        <span class="testata__ruolo t-meta" data-i18n="ui.role">Gabriele Lucia — development and design</span>
+    </a>
+    <div class="testata__azioni">
+        <p class="testata__ora t-meta"><span data-i18n="ui.place">Sassuolo</span> <time data-ora>--:--</time> <span data-meteo></span></p>
+        <a class="testata__magazzino" href="/en/magazzino/" data-matita data-velo-n="M"><span data-velo-nome data-i18n="nav.warehouse">Warehouse</span></a>
+        <nav class="lingue t-meta" data-matita aria-label="Language" data-i18n-aria="ui.langAria">
+            <a href="https://oakvx.github.io/lavori/" data-lang-switch="it" hreflang="it" lang="it" data-no-velo>IT</a><span aria-hidden="true">/</span><a href="/en/lavori/" data-lang-switch="en" hreflang="en" lang="en" data-no-velo>EN</a>
+        </nav>
+        <button class="testata__indice" type="button" data-matita aria-expanded="false" aria-controls="indice" data-apri-indice><span data-burger-label>Index</span><span class="testata__indice-segno" aria-hidden="true"></span></button>
+    </div>
 </header>
-<main id="main">
-<section class="l-testa" aria-labelledby="t-lavori">
-    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/lavori.webp); --velo: .42; --tinta: 6 20 26; --punto: 50% 0"></div>
-    <h1 class="grande" id="t-lavori" tabindex="-1" data-i18n-html="lav.titolo">Everything I’ve made. <em>Even the small things.</em></h1>
-    <p class="testo" data-i18n="lav.coda">By weight, not by date. For each one: what it is, what it runs on and how finished it really is.</p>
-</section>
-
-<section class="l-casi" aria-labelledby="t-casi" data-casi>
-    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/lavori.webp); --velo: .46; --tinta: 6 20 26; --punto: 50% 60%"></div>
-    <h2 id="t-casi" data-i18n="lav.casi">The ones with a page of their own</h2>
-    <ul>
-        <li><a href="/en/projects/synk/" data-porta="synk" data-anteprima="/assets/sito/schermi/mini/synk.webp"><b>Synk</b><span class="l-dati"><span data-i18n="lav.synkD">Node.js, PHP, PostgreSQL. Release candidate</span><span data-stelle="oakvx/synkris"></span></span><span data-i18n="lav.synk">On-premise bookings for salons: WhatsApp, Google Calendar and a database that never lets two appointments overlap.</span></a></li>
-        <li><a href="/en/projects/yag/" data-porta="yag" data-anteprima="/assets/sito/schermi/mini/yag.webp"><b>YAG</b><span class="l-dati"><span data-i18n="lav.yagD">C17, React, TypeScript. Experimental</span><span data-stelle="oakvx/yag"></span></span><span data-i18n="lav.yag">An AI gateway: one key in front of many models, translating between OpenAI, Responses and Anthropic.</span></a></li>
-        <li><a href="/en/projects/piko/" data-porta="piko" data-anteprima="/assets/sito/schermi/mini/piko.webp"><b>Piko</b><span class="l-dati"><span data-i18n="lav.pikoD">Python, React, Tauri. Alpha</span><span data-stelle="oakvx/piko">, ★ 10</span></span><span data-i18n="lav.piko">A Windows agent with a local model: nothing moves without your yes.</span></a></li>
-        <li><a href="/en/projects/brat-animator/" data-porta="brat" data-anteprima="/assets/sito/schermi/mini/brat.webp"><b>Brat Animator</b><span class="l-dati"><span data-i18n="lav.bratD">JavaScript, Canvas, WebCodecs. Online, v5</span><span data-stelle="oakvx/bratAnimator">, ★ 4</span></span><span data-i18n="lav.brat">A lyric video studio that lives in a browser tab. No backend, no uploads.</span></a></li>
-        <li><a href="/en/projects/middleman/" data-porta="middle" data-anteprima="/assets/sito/schermi/mini/middle.webp"><b>middleManPS4</b><span class="l-dati"><span data-i18n="lav.middleD">C, Python. Research, v0.17</span><span data-stelle="oakvx/middleManPS4"></span></span><span data-i18n="lav.middle">A PS4 research lab where every claim carries a label: proven, not proven, not implemented.</span></a></li>
-        <li><a href="/en/projects/beautify/" data-porta="beautify" data-anteprima="/assets/sito/schermi/mini/beautify.webp"><b>Beautify</b><span class="l-dati"><span data-i18n="lav.beautifyD">PHP, MySQL. Diploma project</span><span data-stelle="oakvxish/maturita">, ★ 2</span></span><span data-i18n="lav.beautify">A management app for several salons. Synk’s ancestor.</span></a></li>
-        <li><a href="/en/projects/autoofficina/" data-porta="spinotto" data-anteprima="/assets/sito/schermi/mini/spinotto.webp"><b>Spinotto Felice</b><span class="l-dati"><span data-i18n="lav.spinottoD">HTML, CSS, JavaScript. Public demo</span><span data-stelle="oakvx/autoOfficina"></span></span><span data-i18n="lav.spinotto">A template for a business website, tried out on a made-up shop.</span></a></li>
-    </ul>
-</section>
-
-<section class="l-piccoli" aria-labelledby="t-piccoli">
-    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/lavori.webp); --velo: .5; --tinta: 6 20 26; --punto: 30% 100%"></div>
-    <h2 class="titolo titolo--medio" id="t-piccoli" data-titolo data-i18n="lav.piccoli">Smaller. Still mine.</h2>
-    <ul>
-        <li><a href="https://github.com/oakvxish/Lenovo-Ideapad-3-15ITL6-Hackintosh-EFI" target="_blank" rel="noopener noreferrer"><b>Hackintosh EFI</b><span class="l-dati">EFI, 2024<span data-stelle="oakvxish/Lenovo-Ideapad-3-15ITL6-Hackintosh-EFI">, ★ 4</span></span><span data-i18n="lav.efi">macOS Catalina on a Lenovo IdeaPad 3 15ITL6: the kexts and the settings that make it boot.</span></a></li>
-        <li><a href="https://github.com/oakvx/oakvx.github.io" target="_blank" rel="noopener noreferrer" data-anteprima="/assets/work/repo-portfolio-512.webp"><b>oakvx.github.io</b><span class="l-dati" data-i18n="lav.sitoD">HTML, CSS, JavaScript, WebGL</span><span data-i18n="lav.sito">The site you’re reading, plus a 3D game hidden in the Warehouse.</span></a></li>
-        <li><a href="https://github.com/oakvx/oakvx" target="_blank" rel="noopener noreferrer" data-anteprima="/assets/work/repo-profile-512.webp"><b data-i18n="lav.profiloN">GitHub profile</b><span class="l-dati">Markdown</span><span data-i18n="lav.profilo">The profile README, with images drawn from scratch.</span></a></li>
-        <li><a href="https://github.com/oakvx/topGun" target="_blank" rel="noopener noreferrer" data-anteprima="/assets/work/repo-topgun-512.webp"><b>topGun</b><span class="l-dati">HTML, demo</span><span data-i18n="lav.topgun">An unofficial landing page for a flight school, in a single HTML file.</span></a></li>
-        <li><a href="https://github.com/oakvxish/pyorganizer" target="_blank" rel="noopener noreferrer"><b>pyorganizer</b><span class="l-dati">Python, 2023</span><span data-i18n="lav.pyorg">Sorts files into folders by name. One of the first things I ever wrote. You have to start somewhere.</span></a></li>
-    </ul>
-</section>
-
-<section class="l-dopo">
-    <p data-i18n="lav.dopo">What they have in common</p>
-    <a class="porta porta--grande" data-porta="chi" href="/en/chi-sono/#metodo"><span class="porta-o" aria-hidden="true"><i style="background-image: url(/assets/sito/foto/chi-porta.webp)"></i><svg aria-hidden="true" viewbox="-385 -290 770 580"><path d="M 0 276 Q -109 276 -192 246 Q -275 215 -322 154 Q -369 93 -369 0 Q -369 -93 -322 -154 Q -275 -216 -192 -246 Q -109 -276 0 -276 Q 109 -276 192 -246 Q 275 -216 322 -154 Q 369 -93 369 0 Q 369 93 322 154 Q 275 215 192 246 Q 109 276 0 276 Z M 0 135 Q 49 135 79 118 Q 110 101 124 72 Q 138 44 138 10 L 138 -10 Q 138 -44 124 -72 Q 110 -101 79 -118 Q 49 -135 0 -135 Q -49 -135 -79 -118 Q -110 -101 -124 -72 Q -138 -44 -138 -10 L -138 10 Q -138 44 -124 72 Q -110 101 -79 118 Q -49 135 0 135 Z"></path></svg></span><span class="prossimo" data-i18n="s.metodo">Method</span></a>
-</section>
-</main>
-<footer class="piede">
-    <p>© 2026 Gabriele Lucia</p>
-    <ul>
-        <li><a class="sotto" href="/en/sicurezza/" data-i18n="s.sicurezza">Security</a></li>
-        <li><a class="sotto" href="/en/stile/" data-i18n="s.stile">Style</a></li>
-        <li><a class="sotto" href="/en/privacy/" data-i18n="s.privacy">Privacy</a></li>
-        <li><a class="sotto" href="/en/crediti/" data-i18n="s.crediti">Credits</a></li>
-        <li><a class="sotto" href="/en/com-era/" data-i18n="s.comera">How it was</a></li>
-        <li><button class="sotto solo-js" type="button" data-ferma aria-pressed="false" data-i18n="s.ferma">Stop the animations</button></li>
-        <li><button class="sotto" type="button" data-cursori-toggle aria-pressed="false" hidden><span data-cursori-label data-i18n="s.cursori">Hide cursors</span></button></li>
-    </ul>
-</footer>
+<div class="indice" id="indice" role="dialog" aria-modal="true" aria-label="Site index" data-i18n-aria="nav.dialog" data-indice hidden>
+    <div class="indice__griglia">
+        <nav class="indice__voci" aria-label="Pages" data-i18n-aria="nav.aria">
+            <ol>
+                <li><a href="/en/" data-velo-n="01"><span class="indice__n t-meta">01</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.home">Entrance</span></a></li>
+                <li><a href="/en/#lavori" data-velo-n="02"><span class="indice__n t-meta">02</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.work">Work</span></a></li>
+                <li><a href="/en/chi-sono/" data-velo-n="03"><span class="indice__n t-meta">03</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.about">About</span></a></li>
+                <li><a href="/en/fuori-orario/" data-velo-n="04"><span class="indice__n t-meta">04</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.after">After hours</span></a></li>
+                <li><a href="/en/metodo/" data-velo-n="05"><span class="indice__n t-meta">05</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.method">Method</span></a></li>
+                <li><a href="/en/servizi/" data-velo-n="06"><span class="indice__n t-meta">06</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.services">Services</span></a></li>
+                <li><a href="/en/sicurezza/" data-velo-n="07"><span class="indice__n t-meta">07</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.security">Security</span></a></li>
+                <li><a href="/en/stile/" data-velo-n="08"><span class="indice__n t-meta">08</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.style">Style</span></a></li>
+                <li><a href="/en/contatti/" data-velo-n="09"><span class="indice__n t-meta">09</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.contact">Contact</span></a></li>
+            </ol>
+        </nav>
+        <div class="indice__lato">
+            <div>
+                <p class="t-meta" data-i18n="nav.cases">Case studies</p>
+                <ul>
+                    <li><a class="filo" href="/en/projects/yag/" data-velo-n="02.6"><span data-velo-nome>YAG</span></a></li>
+                    <li><a class="filo" href="/en/projects/piko/" data-velo-n="02.5"><span data-velo-nome>Piko</span></a></li>
+                    <li><a class="filo" href="/en/projects/synk/" data-velo-n="02.2"><span data-velo-nome>synk</span></a></li>
+                    <li><a class="filo" href="/en/projects/middleman/" data-velo-n="02.7"><span data-velo-nome>middleManPS4</span></a></li>
+                    <li><a class="filo" href="/en/projects/brat-animator/" data-velo-n="02.1"><span data-velo-nome>Brat Animator</span></a></li>
+                    <li><a class="filo" href="/en/lavori/" data-velo-n="02"><span data-velo-nome data-i18n="nav.archive">All work</span></a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="t-meta" data-i18n="nav.elsewhere">Elsewhere</p>
+                <ul>
+                    <li><a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                    <li><a class="filo" href="mailto:gabrielelucia07@gmail.com">Email</a></li>
+                </ul>
+            </div>
+            <button class="indice__animazioni t-meta" type="button" data-motion-toggle aria-pressed="false"><span data-motion-label>Pause animations</span></button>
+            <button class="indice__animazioni t-meta" type="button" data-cursori-toggle aria-pressed="false" hidden><span data-cursori-label data-i18n="cur.nascondi">Hide cursors</span></button>
+        </div>
+    </div>
 </div>
-<svg class="anello" aria-hidden="true"><path d="M 0 276 Q -109 276 -192 246 Q -275 215 -322 154 Q -369 93 -369 0 Q -369 -93 -322 -154 Q -275 -216 -192 -246 Q -109 -276 0 -276 Q 109 -276 192 -246 Q 275 -216 322 -154 Q 369 -93 369 0 Q 369 93 322 154 Q 275 215 192 246 Q 109 276 0 276 Z M 0 135 Q 49 135 79 118 Q 110 101 124 72 Q 138 44 138 10 L 138 -10 Q 138 -44 124 -72 Q 110 -101 79 -118 Q 49 -135 0 -135 Q -49 -135 -79 -118 Q -110 -101 -124 -72 Q -138 -44 -138 -10 L -138 10 Q -138 44 -124 72 Q -110 101 -79 118 Q -49 135 0 135 Z"></path></svg>
-<p class="orologio" aria-hidden="true"></p>
+
+<main id="main" class="pagina pagina--lavori">
+
+<section class="chi-apertura" aria-labelledby="lavori-titolo">
+    <h1 class="chi-apertura__titolo" id="lavori-titolo" data-split data-i18n-html="lv.title">Everything I've built. <em>Including the small stuff.</em></h1>
+    <p class="chi-apertura__coda rivela" style="--ritardo:.5s" data-i18n="lv.coda">Sorted by weight, not by date. Each one with what it is, what it runs on and how finished it really is.</p>
+</section>
+
+<section class="sezione" aria-labelledby="casi-titolo">
+    <header class="sezione-testa">
+        <p class="t-meta"><span data-i18n="lv.casesLabel">Case studies</span></p>
+        <h2 class="sezione-titolo" id="casi-titolo" data-split data-i18n-html="lv.casesTitle">The ones with <em>a page of their own.</em></h2>
+    </header>
+    <ul class="archivio__elenco archivio__elenco--tutti archivio__elenco--casi">
+        <li class="repo"><a href="/en/projects/synk/" data-anteprima="/assets/work/synk-cover-small.webp" data-velo-n="02.2"><span class="repo__dati t-meta" data-i18n="lv.synkD">Node.js · PHP · PostgreSQL — release candidate</span><span class="repo__nome" data-velo-nome>synk</span><span class="repo__desc" data-i18n="lv.synk">On-premise bookings for salons: WhatsApp, Google Calendar and a database that never double-books.</span></a></li>
+        <li class="repo"><a href="/en/projects/yag/" data-velo-n="02.6"><span class="repo__dati t-meta" data-i18n="lv.yagD">C17 · React · TypeScript — experimental</span><span class="repo__nome" data-velo-nome>yag</span><span class="repo__desc" data-i18n="lv.yag">An AI gateway: one key in front of many models, translating between OpenAI, Responses and Anthropic.</span></a></li>
+        <li class="repo"><a href="/en/projects/piko/" data-velo-n="02.5"><span class="repo__dati t-meta" data-i18n="lv.pikoD">Python · React · Tauri — alpha, ★ 10</span><span class="repo__nome" data-velo-nome>piko</span><span class="repo__desc" data-i18n="lv.piko">A Windows agent with a local model: nothing moves without your yes.</span></a></li>
+        <li class="repo"><a href="/en/projects/brat-animator/" data-anteprima="/assets/work/brat-editor-small.webp" data-velo-n="02.1"><span class="repo__dati t-meta" data-i18n="lv.bratD">JavaScript · Canvas · WebCodecs — v5, ★ 4</span><span class="repo__nome" data-velo-nome>Brat Animator</span><span class="repo__desc" data-i18n="lv.brat">A lyric-video studio that lives in the browser tab. No backend, no uploads.</span></a></li>
+        <li class="repo"><a href="/en/projects/middleman/" data-velo-n="02.7"><span class="repo__dati t-meta" data-i18n="lv.mmD">C · Python — research, v0.17</span><span class="repo__nome" data-velo-nome>middleManPS4</span><span class="repo__desc" data-i18n="lv.mm">A PS4 research lab where every claim carries a tag: tested, untested, not implemented.</span></a></li>
+        <li class="repo"><a href="/en/projects/beautify/" data-velo-n="02.3"><span class="repo__dati t-meta" data-i18n="lv.beautifyD">PHP · MySQL — diploma project, ★ 2</span><span class="repo__nome" data-velo-nome>Beautify</span><span class="repo__desc" data-i18n="lv.beautify">A management system for several salons. The ancestor of synk.</span></a></li>
+        <li class="repo"><a href="/en/projects/autoofficina/" data-anteprima="/assets/work/autoofficina-cover-small.webp" data-velo-n="02.4"><span class="repo__dati t-meta" data-i18n="lv.spinD">HTML · CSS · JavaScript — public demo</span><span class="repo__nome" data-velo-nome>Spinotto Felice</span><span class="repo__desc" data-i18n="lv.spin">A showcase site template, tried out on a made-up shop.</span></a></li>
+    </ul>
+</section>
+
+<section class="sezione" aria-labelledby="altro-titolo">
+    <header class="sezione-testa">
+        <p class="t-meta"><span data-i18n="lv.otherLabel">Elsewhere on GitHub</span></p>
+        <h2 class="sezione-titolo" id="altro-titolo" data-split data-i18n-html="lv.otherTitle">Smaller. <em>Still mine.</em></h2>
+    </header>
+    <ul class="archivio__elenco archivio__elenco--tutti archivio__elenco--cinque">
+        <li class="repo"><a href="https://github.com/oakvxish/Lenovo-Ideapad-3-15ITL6-Hackintosh-EFI" target="_blank" rel="noopener noreferrer"><span class="repo__dati t-meta">EFI — 2024, ★ 4</span><span class="repo__nome">Hackintosh EFI</span><span class="repo__desc" data-i18n="lv.efi">macOS Catalina on a Lenovo IdeaPad 3 15ITL6: the kexts and configuration to make it boot.</span></a></li>
+        <li class="repo"><a href="https://github.com/oakvx/oakvx.github.io" data-anteprima="/assets/work/repo-portfolio-512.webp" target="_blank" rel="noopener noreferrer"><span class="repo__dati t-meta" data-i18n="lv.siteD">HTML · CSS · JS · WebGL — this site</span><span class="repo__nome">oakvx.github.io</span><span class="repo__desc" data-i18n="lv.site">The site you're reading, plus a 3D game hidden in the Warehouse.</span></a></li>
+        <li class="repo"><a href="https://github.com/oakvx/oakvx" data-anteprima="/assets/work/repo-profile-512.webp" target="_blank" rel="noopener noreferrer"><span class="repo__dati t-meta">Markdown</span><span class="repo__nome" data-i18n="lv.profileN">GitHub profile</span><span class="repo__desc" data-i18n="lv.profile">The profile README, with images drawn from scratch.</span></a></li>
+        <li class="repo"><a href="https://github.com/oakvx/topGun" data-anteprima="/assets/work/repo-topgun-512.webp" target="_blank" rel="noopener noreferrer"><span class="repo__dati t-meta" data-i18n="lv.topgunD">HTML — demo</span><span class="repo__nome">topGun</span><span class="repo__desc" data-i18n="lv.topgun">An unofficial landing page for a flight school, in a single HTML file.</span></a></li>
+        <li class="repo"><a href="https://github.com/oakvxish/pyorganizer" target="_blank" rel="noopener noreferrer"><span class="repo__dati t-meta">Python — 2023</span><span class="repo__nome">pyorganizer</span><span class="repo__desc" data-i18n="lv.pyorg">Sorts files into folders by name. One of the first things I wrote. We all start somewhere.</span></a></li>
+    </ul>
+</section>
+
+<a class="prossimo" href="/en/metodo/" data-velo-n="05" data-cursore="Avanti">
+    <span class="t-meta"><span data-i18n="lv.next">What they have in common</span><span>05</span></span>
+    <span class="prossimo__nome" data-velo-nome data-i18n="nav.method">Method</span>
+</a>
+
+</main>
+
+<footer class="colophon" id="contatti">
+    <div class="colophon__testa">
+        <p class="t-meta"><span data-i18n="foot.label">Contact</span></p>
+        <h2 class="colophon__titolo" data-split data-i18n-html="foot.title">Write to <em>me.</em></h2>
+    </div>
+    <div class="colophon__corpo">
+        <p class="colophon__sotto" data-i18n="foot.sub">For a job, a project, or to tell me you don't like the site. I reply. Not right away, but I reply.</p>
+        <div class="colophon__contatto">
+            <a class="colophon__email filo" href="mailto:gabrielelucia07@gmail.com" data-cursore="Email">gabrielelucia07<span>@</span>gmail.com</a>
+            <div class="colophon__azioni t-meta">
+                <button type="button" data-copia-email data-i18n="foot.copy">Copy the address (it's quicker)</button>
+                <a href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub / oakvx <span class="freccia" aria-hidden="true"></span></a>
+            </div>
+        </div>
+    </div>
+    <div class="colophon__griglia">
+        <div>
+            <h3 class="t-meta" data-i18n="foot.index">Index</h3>
+            <ul>
+                <li><a class="filo" href="/en/" data-velo-n="01"><span data-velo-nome data-i18n="nav.home">Entrance</span></a></li>
+                <li><a class="filo" href="/en/#lavori" data-velo-n="02"><span data-velo-nome data-i18n="nav.work">Work</span></a></li>
+                <li><a class="filo" href="/en/chi-sono/" data-velo-n="03"><span data-velo-nome data-i18n="nav.about">About</span></a></li>
+                <li><a class="filo" href="/en/fuori-orario/" data-velo-n="04"><span data-velo-nome data-i18n="nav.after">After hours</span></a></li>
+                <li><a class="filo" href="/en/metodo/" data-velo-n="05"><span data-velo-nome data-i18n="nav.method">Method</span></a></li>
+                <li><a class="filo" href="/en/lavori/" data-velo-n="02"><span data-velo-nome data-i18n="nav.archive">All work</span></a></li>
+                <li><a class="filo" href="/en/servizi/" data-velo-n="06"><span data-velo-nome data-i18n="nav.services">Services</span></a></li>
+                <li><a class="filo" href="/en/sicurezza/" data-velo-n="07"><span data-velo-nome data-i18n="nav.security">Security</span></a></li>
+                <li><a class="filo" href="/en/stile/" data-velo-n="08"><span data-velo-nome data-i18n="nav.style">Style</span></a></li>
+                <li><a class="filo" href="/en/contatti/" data-velo-n="09"><span data-velo-nome data-i18n="nav.contact">Contact</span></a></li>
+            </ul>
+        </div>
+        <div>
+            <h3 class="t-meta" data-i18n="nav.elsewhere">Elsewhere</h3>
+            <ul>
+                <li><a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">github.com/oakvx</a></li>
+                <li><a class="filo" href="https://github.com/oakvxish" target="_blank" rel="noopener noreferrer">github.com/oakvxish</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3 class="t-meta" data-i18n="foot.where">Where</h3>
+            <p data-i18n="foot.whereText">Sassuolo. Yes, the tiles one.</p>
+            <p class="t-meta">44.53° N — 10.78° E · <time data-ora>--:--</time></p>
+        </div>
+        <div>
+            <h3 class="t-meta" data-i18n="foot.notes">Notes</h3>
+            <ul>
+                <li><a class="filo" href="/en/crediti/" data-velo-n="N.2"><span data-velo-nome data-i18n="foot.credits">Material credits</span></a></li>
+                <li><a class="filo" href="/en/privacy/" data-velo-n="N.1"><span data-velo-nome data-i18n="foot.privacy">Privacy, i.e. almost nothing</span></a></li>
+                <li><a class="filo" href="/en/com-era/" data-velo-n="N.3"><span data-velo-nome data-i18n="foot.before">How it looked before the black</span></a></li>
+                <li><button class="filo" type="button" data-motion-toggle aria-pressed="false"><span data-motion-label>Pause animations</span></button></li>
+                <li><a class="filo" href="#main" data-i18n="foot.top">Back to top</a></li>
+            </ul>
+        </div>
+    </div>
+    <p class="colophon__firma" aria-hidden="true">oak<b>v</b>x</p>
+    <p class="colophon__fondo t-meta"><span>© 2026 Gabriele Lucia</span><span data-i18n="foot.made">Written by hand. No templates were harmed.</span></p>
+</footer>
+
 </body>
 </html>

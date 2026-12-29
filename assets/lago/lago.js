@@ -638,22 +638,10 @@ export function mount(canvas, opts = {}) {
 
     /* misure: il lato corto del laghetto vale sempre almeno ~6,5 unità */
     let W = 1, Hh = 1, hx = 1, hz = 1, zSu = -1, zGiu = 1, xSu = 1, xGiu = 1;
-    /* l'inquadratura: x e z da -1 a 1 dentro il laghetto, k quanto se ne vede (1 = tutto).
-       Si muove solo la camera: pesci e ninfee continuano a vivere nel laghetto intero. */
-    let lontano = 1;
-    const vista = { x: 0, z: 0, k: 1 };
-    const inquadra = () => {
-        const cx = vista.x * hx * (1 - vista.k), cz = vista.z * hz * (1 - vista.k), d = lontano * vista.k;
-        camera.position.set(cx, d * Math.cos(INCLINA), cz + d * Math.sin(INCLINA));
-        camera.lookAt(cx, 0, cz);
-        camera.updateMatrixWorld();
-        acqua.u.vp.value.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
-    };
     const misura = (w, h) => {
         W = Math.max(1, w); Hh = Math.max(1, h);
         const asp = W / Hh;
         const d = Math.max(3.4, 2.5 / asp) / TAN;
-        lontano = d;
         camera.aspect = asp;
         camera.position.set(0, d * Math.cos(INCLINA), d * Math.sin(INCLINA));
         camera.lookAt(0, 0, 0);
@@ -1163,7 +1151,7 @@ export function mount(canvas, opts = {}) {
     const annulla = () => { premuto = null; };
     const nienteSelezione = e => { if (premuto?.versa) e.preventDefault(); };
     // sopra testi e altre tele tenere premuto serve ad altro (selezionare, trascinare)
-    const NON_ACQUA = '.foglio, p, h1, h2, h3, h4, h5, li, dt, dd, blockquote, figure, figcaption, pre, code, table, img, svg, video, canvas, dialog, [draggable="true"]';
+    const NON_ACQUA = 'p, h1, h2, h3, h4, h5, li, dt, dd, blockquote, figure, figcaption, pre, code, table, img, svg, video, canvas, dialog, [draggable="true"]';
     const esci = () => { cursore.attivo = false; };
     const tocca = e => {
         if (e.button > 0 || e.target.closest?.('a, button, input, textarea, select, label, summary, [contenteditable], [role="button"], .indice')) return;
@@ -1893,7 +1881,6 @@ export function mount(canvas, opts = {}) {
     function resize(w, h) {
         misura(w, h);
         costruisci();
-        inquadra();
         risoluzione();
         if (fermo) disegnaSeFermo();
     }
@@ -1935,25 +1922,6 @@ export function mount(canvas, opts = {}) {
         },
         /** pixel scorsi dalla pagina: le lucciole arrivano più spesso */
         scorri(px) { scorsoIl = performance.now(); energia += Math.abs(px) / Math.max(1, Hh); },
-        /** cosa si guarda del laghetto: x, z da -1 a 1 e k, la quota che entra nello schermo */
-        vista(x, z, k) { vista.x = x; vista.z = z; vista.k = k; inquadra(); },
-        /** un'onda in un punto dello schermo */
-        goccia(cx, cy, raggio = 0.3, forza = 0.05) { const m = mondo(cx, cy); if (m) goccia(m[0], m[1], raggio, forza); },
-        /** briciole in un punto dello schermo: i koi arrivano */
-        briciola(cx, cy, n = 6) {
-            const m = mondo(cx, cy);
-            if (!m) return;
-            for (let i = 0; i < n && cibo.length < MAX_BRICIOLE; i++) cibo.push({ x: m[0] + rand(-0.3, 0.3), z: m[1] + rand(-0.3, 0.3), y: rand(0.7, 1.5), v: 0, eta: 0, rot: rand(0, 6), s: rand(0.7, 1.3) });
-        },
-        /** copia il fotogramma di adesso su un'altra tela */
-        copia(c, scala = 1) {
-            disegna();
-            c.width = Math.max(1, Math.round(canvas.width * scala)); c.height = Math.max(1, Math.round(canvas.height * scala));
-            c.getContext('2d').drawImage(canvas, 0, 0, c.width, c.height);
-        },
-        /** fa passare del tempo senza aspettarlo: serve alle foto (scripts/foto_scene.cjs) */
-        avanti(secondi) { for (let t = 0; t < secondi; t += 1 / 60) { ora += 1 / 60; aggiorna(1 / 60); passoSim(); } },
-        get pronto() { return caldo; },
         stato, riprendi, istantanea, luciSchermo,
         dispose() {
             via = true;

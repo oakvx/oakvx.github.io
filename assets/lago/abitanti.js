@@ -58,8 +58,8 @@ export const OGGETTI = [
     },
     {
         id: 'piastrella', posto: [-0.8, -0.48], raggio: 0.3, giro: 0.25,
-        it: ['Dalle mie parti si piastrella tutto. Il laghetto è il prossimo.'],
-        en: ['Around here they tile everything. The pond is next.']
+        it: ['A Sassuolo si piastrella tutto. Il laghetto è il prossimo.'],
+        en: ['In Sassuolo they tile everything. The pond is next.']
     }
 ];
 

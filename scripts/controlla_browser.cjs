@@ -2,16 +2,13 @@
 /*
  * Controlla il sito in un browser vero (Playwright, solo in locale: non gira in CI).
  *
- *   node scripts/controlla_browser.cjs [--screenshot CARTELLA] [--solo /percorso/,/altro/] [--vista desktop|telefono] [--acqua]
+ *   node scripts/controlla_browser.cjs [--screenshot CARTELLA] [--solo /percorso/,/altro/]
  *
  * Serve il sito su http://localhost:8765 (avvia `python3 -m http.server` se la porta è libera),
  * visita ogni pagina di ENTRY_PAGES in scripts/check_site.py, in italiano e in inglese,
  * a 1440×900 e a 390×844 con touch, con le animazioni accese (le comparse vanno provate),
  * scorre fino in fondo e stampa i problemi in JSON.
  * Esce con 1 se ne trova almeno uno.
- *
- * Senza --acqua WebGL è spento e si vedono le foto: disegnare il laghetto senza scheda grafica rallenta tutto, e qui
- * si guardano struttura ed errori.
  *
  * Codici: js, console, http, trabocca, invisibile, h1, salto, piccolo.
  */
@@ -27,7 +24,7 @@ const BASE = `http://localhost:${PORTA}/`;
 const VISTE = [
     { nome: 'desktop', viewport: { width: 1440, height: 900 } },
     { nome: 'telefono', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
-].filter(v => !process.argv.includes('--vista') || process.argv[process.argv.indexOf('--vista') + 1] === v.nome);
+];
 // open-meteo è bloccato in alcuni ambienti; l'API di GitHub ha un limite orario che il controllo stesso consuma
 const IGNORA = /open-meteo|ERR_TUNNEL_CONNECTION_FAILED|api\.github\.com|rate limit exceeded/;
 
@@ -129,10 +126,6 @@ async function main() {
                     sessionStorage.setItem('oakvx-ingresso', '1');
                     localStorage.setItem('lang', location.pathname.startsWith('/en/') ? 'en' : 'it');
                 } catch {}
-            });
-            if (!args.includes('--acqua')) await contesto.addInitScript(() => {
-                const g = HTMLCanvasElement.prototype.getContext;
-                HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : g.call(this, t, ...a); };
             });
             // quattro pagine alla volta
             for (let i = 0; i < rotte.length; i += 4) {

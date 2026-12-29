@@ -1,28 +1,35 @@
 <!doctype html>
-<html lang="en" data-sito data-lang-en-url="/en/projects/yag/" data-static-lang="en" data-lang-it-url="/projects/yag/">
+<html lang="en" class="con-lago" data-lang-en-url="/en/projects/yag/" data-static-lang="en" data-lang-it-url="/projects/yag/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script type="importmap">{"imports":{"three":"/gioco/vendor/three/three.module.min.js"}}</script>
 <script>/(^|[#&])(access_token|error_description)=/.test(location.hash.slice(1))&&!/^[/](en[/])?magazzino[/]/.test(location.pathname)&&location.replace('/magazzino/'+location.hash)</script>
-<script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,ferma=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent),q=new URLSearchParams(location.search);try{lang=localStorage.getItem('lang');ferma=localStorage.getItem('motion')==='paused'}catch{}const l=q.get('lang');if(l==='it'||l==='en'){lang=l;try{localStorage.setItem('lang',l)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.lang!=='en'&&!bot){location.replace(r.dataset.langEnUrl+location.search.replace(/([?&])lang=en&?/,'$1').replace(/[?&]$/,'')+location.hash);return}if(ferma)r.classList.add('paused');if(ferma||matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('calm','foto');if(bot)r.classList.add('foto');try{const m=/^(\d{1,2})[:.]?(\d{2})?$/.exec(q.get('ora')||'');let o;if(m)o=+m[1]+(+m[2]||0)/60;else{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),n=t=>+p.find(x=>x.type===t).value;o=n('hour')+n('minute')/60}r.dataset.momento=o<6.25||o>=19.5?'notte':o<8?'alba':o<17.5?'giorno':'tramonto'}catch{}})();</script>
+<script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,paused=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);try{lang=localStorage.getItem('lang');paused=localStorage.getItem('motion')==='paused'}catch{}const q=new URLSearchParams(location.search).get('lang');if(q==='it'||q==='en'){lang=q;try{localStorage.setItem('lang',q)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.dataset.staticLang!=='en'&&r.dataset.langEnUrl&&!bot){location.replace(r.dataset.langEnUrl+location.hash);return}const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||paused)r.classList.add('calm');if(paused)r.classList.add('paused');try{const e=Date.now()-Number(sessionStorage.getItem('nero-sparo'));if(!reduce&&!paused&&e>=0&&e<3000)r.classList.add('sparo-arrivo')}catch{}})();</script>
+<script>(()=>{const r=document.documentElement;try{const q=/^(\d{1,2})[:.]?(\d{2})?$/.exec(new URLSearchParams(location.search).get('ora')||'');let o;if(q)o=+q[1]+(+q[2]||0)/60;else{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),n=t=>+p.find(x=>x.type===t).value;o=n('hour')+n('minute')/60}r.dataset.momento=o<6.25||o>=19.5?'notte':o<8?'alba':o<17.5?'giorno':'tramonto';const s=JSON.parse(sessionStorage.getItem('oakvx-lago')||'null');if(s&&s.foto&&Date.now()-s.t<45000&&!r.classList.contains('calm'))r.style.setProperty('--lago-attesa','url("'+s.foto+'")')}catch{}})();</script>
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0B2226">
+<meta name="theme-color" content="#050505">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/nero/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/sito/base.css">
-<link rel="stylesheet" href="/assets/sito/casa.css">
-<link rel="stylesheet" href="/assets/sito/casi.css">
-<link rel="stylesheet" href="/assets/sito/io.css">
-<link rel="stylesheet" href="/assets/sito/altre.css">
+<link rel="stylesheet" href="/assets/nero/nero.css">
+<link rel="stylesheet" href="/assets/nero/carta.css">
+<script src="/assets/nero/calcoli.js" defer></script>
 <script src="/assets/nero/cursori-calcoli.js" defer></script>
-<script type="module" src="/assets/sito/avvio.js"></script>
+<script src="/assets/nero/matita.js" defer></script>
+<script src="/assets/nero/carta.js" defer></script>
+<script src="/assets/nero/scia.js" defer></script>
+<script src="/assets/nero/menu-destro.js" defer></script>
+<script src="/assets/nero/proiettile.js" defer></script>
+<script src="/assets/nero/gelatina.js" defer></script>
+<script src="/assets/nero/nero.js" defer></script>
+<script src="/assets/nero/pacchetti.js" defer></script>
 <script type="module" src="/assets/nero/cursori.js"></script>
+<script type="module" src="/assets/lago/sfondo.js"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>yag: an AI gateway in C17 | Gabriele Lucia</title>
-<meta name="description" content="yag sits between programs and models: it translates Chat Completions, Responses and Anthropic, and keeps the keys away from the browser. One C17 binary.">
+<meta name="description" content="Yet Another Gateway: authentication, routing and translation between OpenAI, Responses and Anthropic in one C17 binary.">
 <meta name="author" content="Gabriele Lucia">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://oakvx.github.io/en/projects/yag/">
@@ -32,128 +39,199 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gabriele Lucia / oakvx">
 <meta property="og:title" content="yag: an AI gateway in C17 | Gabriele Lucia">
-<meta property="og:description" content="yag sits between programs and models: it translates Chat Completions, Responses and Anthropic, and keeps the keys away from the browser. One C17 binary.">
+<meta property="og:description" content="Yet Another Gateway: authentication, routing and translation between OpenAI, Responses and Anthropic in one C17 binary.">
 <meta property="og:url" content="https://oakvx.github.io/en/projects/yag/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="it_IT">
-<meta property="og:image" content="https://oakvx.github.io/assets/social-yag-en.jpg">
-<meta property="og:image:secure_url" content="https://oakvx.github.io/assets/social-yag-en.jpg">
-<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image" content="https://oakvx.github.io/assets/social-yag-en.png">
+<meta property="og:image:secure_url" content="https://oakvx.github.io/assets/social-yag-en.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="yag: an AI gateway in C17 | Gabriele Lucia">
+<meta property="og:image:alt" content="yag: an AI gateway in C17 — Gabriele Lucia / oakvx">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="yag: an AI gateway in C17 | Gabriele Lucia">
-<meta name="twitter:description" content="yag sits between programs and models: it translates Chat Completions, Responses and Anthropic, and keeps the keys away from the browser. One C17 binary.">
-<meta name="twitter:image" content="https://oakvx.github.io/assets/social-yag-en.jpg">
-<meta name="twitter:image:alt" content="yag: an AI gateway in C17 | Gabriele Lucia">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://oakvx.github.io/#person","name":"Gabriele Lucia","alternateName":"oakvx","url":"https://oakvx.github.io/en/chi-sono/","image":"https://oakvx.github.io/assets/avatars/showingoff-still.webp","sameAs":["https://github.com/oakvx","https://github.com/oakvxish","https://www.tiktok.com/@oakvx.sh","https://www.tiktok.com/@uvst.oakvx","https://www.instagram.com/oakvx.dev/","https://www.instagram.com/oakvx/"],"jobTitle":"Software engineer","worksFor":[{"@type":"Organization","name":"TecnoFerrari"},{"@type":"Organization","name":"JEMORE","description":"Junior enterprise","url":"https://jemore.it"}],"affiliation":{"@type":"CollegeOrUniversity","name":"Università degli Studi di Modena e Reggio Emilia","alternateName":"UNIMORE","url":"https://www.unimore.it/"},"knowsLanguage":["it","en","es","el","zh"]},{"@type":"WebSite","@id":"https://oakvx.github.io/#website","url":"https://oakvx.github.io/en/","name":"Gabriele Lucia / oakvx","alternateName":"oakvx","inLanguage":["it","en"],"publisher":{"@id":"https://oakvx.github.io/#person"}},{"@type":"WebPage","@id":"https://oakvx.github.io/en/projects/yag#webpage","url":"https://oakvx.github.io/en/projects/yag/","name":"yag: an AI gateway in C17 | Gabriele Lucia","description":"yag sits between programs and models: it translates Chat Completions, Responses and Anthropic, and keeps the keys away from the browser. One C17 binary.","inLanguage":"en","isPartOf":{"@id":"https://oakvx.github.io/#website"},"author":{"@id":"https://oakvx.github.io/#person"},"primaryImageOfPage":{"@id":"https://oakvx.github.io/en/projects/yag#primaryimage"},"breadcrumb":{"@id":"https://oakvx.github.io/en/projects/yag#breadcrumb"},"mainEntity":{"@id":"https://oakvx.github.io/en/projects/yag#project"},"about":{"@id":"https://oakvx.github.io/en/projects/yag#project"}},{"@type":"ImageObject","@id":"https://oakvx.github.io/en/projects/yag#primaryimage","url":"https://oakvx.github.io/assets/social-yag-en.jpg","contentUrl":"https://oakvx.github.io/assets/social-yag-en.jpg","width":1200,"height":630,"caption":"yag: an AI gateway in C17 | Gabriele Lucia","inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://oakvx.github.io/en/projects/yag#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oakvx.github.io/en/"},{"@type":"ListItem","position":2,"name":"All work","item":"https://oakvx.github.io/en/lavori/"},{"@type":"ListItem","position":3,"name":"YAG","item":"https://oakvx.github.io/en/projects/yag/"}]},{"@type":"CreativeWork","@id":"https://oakvx.github.io/en/projects/yag#project","name":"YAG","description":"yag sits between programs and models: it translates Chat Completions, Responses and Anthropic, and keeps the keys away from the browser. One C17 binary.","creator":{"@id":"https://oakvx.github.io/#person"},"url":"https://oakvx.github.io/en/projects/yag/","mainEntityOfPage":{"@id":"https://oakvx.github.io/en/projects/yag#webpage"},"hasPart":{"@id":"https://oakvx.github.io/en/projects/yag#source"}},{"@type":"SoftwareSourceCode","@id":"https://oakvx.github.io/en/projects/yag#source","name":"YAG, codice sorgente","url":"https://github.com/oakvx/yag","codeRepository":"https://github.com/oakvx/yag","programmingLanguage":["C","TypeScript"],"creator":{"@id":"https://oakvx.github.io/#person"},"isPartOf":{"@id":"https://oakvx.github.io/en/projects/yag#project"}}]}</script>
-<script type="application/json" id="seo-translations">{"it":{"title":"yag: un gateway AI in C17 | Gabriele Lucia","description":"yag sta in mezzo fra i programmi e i modelli: traduce Chat Completions, Responses e Anthropic, e tiene le chiavi lontane dal browser. Un solo binario in C17.","canonical":"https://oakvx.github.io/projects/yag/","image":"https://oakvx.github.io/assets/social-yag-it.jpg","image_alt":"yag: un gateway AI in C17 | Gabriele Lucia"},"en":{"title":"yag: an AI gateway in C17 | Gabriele Lucia","description":"yag sits between programs and models: it translates Chat Completions, Responses and Anthropic, and keeps the keys away from the browser. One C17 binary.","canonical":"https://oakvx.github.io/en/projects/yag/","image":"https://oakvx.github.io/assets/social-yag-en.jpg","image_alt":"yag: an AI gateway in C17 | Gabriele Lucia"}}</script>
+<meta name="twitter:description" content="Yet Another Gateway: authentication, routing and translation between OpenAI, Responses and Anthropic in one C17 binary.">
+<meta name="twitter:image" content="https://oakvx.github.io/assets/social-yag-en.png">
+<meta name="twitter:image:alt" content="yag: an AI gateway in C17 — Gabriele Lucia / oakvx">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://oakvx.github.io/#person","name":"Gabriele Lucia","alternateName":"oakvx","url":"https://oakvx.github.io/en/chi-sono/","image":"https://oakvx.github.io/assets/avatars/showingoff-still.webp","sameAs":["https://github.com/oakvx","https://github.com/oakvxish","https://www.tiktok.com/@oakvx.sh","https://www.tiktok.com/@uvst.oakvx","https://www.instagram.com/oakvx.dev/","https://www.instagram.com/oakvx/"],"jobTitle":"Developer and graphic designer","worksFor":[{"@type":"Organization","name":"TecnoFerrari","address":{"@type":"PostalAddress","addressLocality":"Fiorano Modenese","addressRegion":"MO","addressCountry":"IT"}},{"@type":"Organization","name":"JEMORE","description":"Junior enterprise","url":"https://jemore.it"}],"homeLocation":{"@type":"Place","name":"Sassuolo","address":{"@type":"PostalAddress","addressLocality":"Sassuolo","addressRegion":"MO","addressCountry":"IT"}},"affiliation":{"@type":"CollegeOrUniversity","name":"Università degli Studi di Modena e Reggio Emilia","alternateName":"UNIMORE","url":"https://www.unimore.it/"},"knowsLanguage":["it","en","es","el","zh"]},{"@type":"WebSite","@id":"https://oakvx.github.io/#website","url":"https://oakvx.github.io/en/","name":"Gabriele Lucia / oakvx","alternateName":"oakvx","inLanguage":["it","en"],"publisher":{"@id":"https://oakvx.github.io/#person"}},{"@type":"WebPage","@id":"https://oakvx.github.io/en/projects/yag#webpage","url":"https://oakvx.github.io/en/projects/yag/","name":"yag: an AI gateway in C17 | Gabriele Lucia","description":"Yet Another Gateway: authentication, routing and translation between OpenAI, Responses and Anthropic in one C17 binary.","inLanguage":"en","isPartOf":{"@id":"https://oakvx.github.io/#website"},"author":{"@id":"https://oakvx.github.io/#person"},"primaryImageOfPage":{"@id":"https://oakvx.github.io/en/projects/yag#primaryimage"},"breadcrumb":{"@id":"https://oakvx.github.io/en/projects/yag#breadcrumb"},"mainEntity":{"@id":"https://oakvx.github.io/en/projects/yag#project"},"about":{"@id":"https://oakvx.github.io/en/projects/yag#project"}},{"@type":"ImageObject","@id":"https://oakvx.github.io/en/projects/yag#primaryimage","url":"https://oakvx.github.io/assets/social-yag-en.png","contentUrl":"https://oakvx.github.io/assets/social-yag-en.png","width":1200,"height":630,"caption":"yag: an AI gateway in C17 — Gabriele Lucia / oakvx","inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://oakvx.github.io/en/projects/yag#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oakvx.github.io/en/"},{"@type":"ListItem","position":2,"name":"yag","item":"https://oakvx.github.io/en/projects/yag/"}]},{"@type":"CreativeWork","@id":"https://oakvx.github.io/en/projects/yag#project","name":"yag","description":"Yet Another Gateway: authentication, routing and translation between OpenAI, Responses and Anthropic in one C17 binary.","creator":{"@id":"https://oakvx.github.io/#person"},"url":"https://oakvx.github.io/en/projects/yag/","mainEntityOfPage":{"@id":"https://oakvx.github.io/en/projects/yag#webpage"},"hasPart":{"@id":"https://oakvx.github.io/en/projects/yag#source"}},{"@type":"SoftwareSourceCode","@id":"https://oakvx.github.io/en/projects/yag#source","name":"yag — source code","url":"https://github.com/oakvx/yag","codeRepository":"https://github.com/oakvx/yag","programmingLanguage":["C"],"creator":{"@id":"https://oakvx.github.io/#person"},"isPartOf":{"@id":"https://oakvx.github.io/en/projects/yag#project"}}]}</script>
+<script type="application/json" id="seo-translations">{"it":{"title":"yag: un gateway AI in C17 | Gabriele Lucia","description":"Yet Another Gateway: autenticazione, instradamento e traduzione fra OpenAI, Responses e Anthropic in un binario C17.","canonical":"https://oakvx.github.io/projects/yag/","image":"https://oakvx.github.io/assets/social-yag-it.png","image_alt":"yag: un gateway AI in C17 — Gabriele Lucia / oakvx"},"en":{"title":"yag: an AI gateway in C17 | Gabriele Lucia","description":"Yet Another Gateway: authentication, routing and translation between OpenAI, Responses and Anthropic in one C17 binary.","canonical":"https://oakvx.github.io/en/projects/yag/","image":"https://oakvx.github.io/assets/social-yag-en.png","image_alt":"yag: an AI gateway in C17 — Gabriele Lucia / oakvx"}}</script>
 </head>
 <body data-pagina="yag">
-<a class="salta" href="#main" data-i18n="s.salta">Skip to content</a>
-<div class="acqua" data-acqua-strato aria-hidden="true" style="--attesa: url(/assets/sito/foto/yag.webp)"><canvas class="acqua__tela"></canvas><div class="acqua__velo"></div></div>
-<canvas class="acqua-ferma" aria-hidden="true" hidden></canvas>
-<div class="pagina caso caso--yag" id="pagina" data-modulo="yag">
-<header class="testa" data-esce>
-    <a class="sotto testa__torna" href="/en/#yag" data-torna data-i18n="s.torna">Back to the work</a>
-    <nav aria-label="Pages" data-i18n-aria="s.menu">
-        <a class="sotto" href="/en/#lavori" data-i18n="s.lavori">Work</a>
-        <a class="sotto" href="/en/chi-sono/" data-i18n="s.chi">About</a>
-        <a class="sotto" href="/en/fuori-orario/" data-i18n="s.fuori">After hours</a>
-        <a class="sotto" href="/en/#contatti" data-i18n="s.contatti">Contact</a>
-        <a class="sotto" href="/assets/cv/gabriele-lucia-cv-en.pdf">CV</a>
-        <a class="sotto" href="/projects/yag/" hreflang="it" lang="it" data-lingua="it" aria-label="Italiano">IT</a><a class="sotto" href="/en/projects/yag/" hreflang="en" lang="en" data-lingua="en" aria-label="English">EN</a>
-    </nav>
+<div class="lago-avviso" data-lago-avviso role="status" hidden><p data-i18n="lago.wait">Get ready, the pond is on its way</p></div>
+<script>(()=>{const a=document.querySelector('[data-lago-avviso]');let v=null;try{v=localStorage.getItem('oakvx-lago-visto')}catch{}const casa=document.body.dataset.pagina==='index',torna=v&&!/[?&]prima\b/.test(location.search);if(/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)||(torna&&!casa)||document.documentElement.style.getPropertyValue('--lago-attesa')){a.remove();return}a.classList.toggle('torna',!!torna);a.hidden=false;const via=()=>{a.classList.add('via');setTimeout(()=>a.remove(),1200)};const t0=performance.now();a.addEventListener('oakvx:via',()=>setTimeout(via,Math.max(0,(torna?600:1600)-performance.now()+t0)),{once:true});for(const t of ['pointerdown','wheel','touchmove','keydown'])addEventListener(t,via,{once:true,passive:true});setTimeout(()=>{if(!document.querySelector('.lago--pronto'))document.documentElement.classList.add('lago-fermo');via()},10000)})();</script>
+<a class="salta" href="#main" data-i18n="ui.skip">Skip to content</a>
+<header class="testata" data-testata>
+    <a class="testata__marchio" href="/en/" data-matita aria-label="oakvx, back to the entrance" data-i18n-aria="ui.homeAria">
+        <span class="testata__nome">oak<b>v</b>x</span>
+        <span class="testata__ruolo t-meta" data-i18n="ui.role">Gabriele Lucia — development and design</span>
+    </a>
+    <div class="testata__azioni">
+        <p class="testata__ora t-meta"><span data-i18n="ui.place">Sassuolo</span> <time data-ora>--:--</time> <span data-meteo></span></p>
+        <a class="testata__magazzino" href="/en/magazzino/" data-matita data-velo-n="M"><span data-velo-nome data-i18n="nav.warehouse">Warehouse</span></a>
+        <nav class="lingue t-meta" data-matita aria-label="Language" data-i18n-aria="ui.langAria">
+            <a href="https://oakvx.github.io/projects/yag/" data-lang-switch="it" hreflang="it" lang="it" data-no-velo>IT</a><span aria-hidden="true">/</span><a href="/en/projects/yag/" data-lang-switch="en" hreflang="en" lang="en" data-no-velo>EN</a>
+        </nav>
+        <button class="testata__indice" type="button" data-matita aria-expanded="false" aria-controls="indice" data-apri-indice><span data-burger-label>Index</span><span class="testata__indice-segno" aria-hidden="true"></span></button>
+    </div>
 </header>
-<main id="main">
-<div class="caso__testa">
-    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/yag.webp); --velo: .5; --tinta: 38 12 4; --punto: 50% 0"></div>
-    <h1 class="nome" tabindex="-1">YAG</h1>
-    <div class="caso__sotto">
-        <p class="caso__frase" data-i18n="yag.frase">One host, many models, every interface.</p>
-        <div><dl class="caso-scheda"><dt data-i18n="caso.ruolo">Role</dt><dd data-i18n="yag.ruolo">Host, console and desktop client</dd><dt data-i18n="caso.stack">Stack</dt><dd data-i18n="yag.stack">C17, libcurl, pthreads, React, TypeScript</dd><dt data-i18n="caso.stato">Status</dt><dd data-i18n="yag.stato">Experimental, v0.1.0-rc.2</dd></dl><p class="caso__link"><a class="tasto" href="https://github.com/oakvx/yag" target="_blank" rel="noopener noreferrer" data-i18n="caso.codice">Code on GitHub</a></p>
-            <div class="caso-lingue" data-repo="oakvx/yag" hidden><p><span data-i18n="caso.linguaggi">Languages, from GitHub</span> <span data-repo-info></span></p><div data-repo-barra aria-hidden="true"></div><ul data-repo-lingue></ul></div></div>
-    </div>
-</div>
-<section data-acqua="-.7 -.35 .42 0 .5" aria-labelledby="t-problema">
-    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/yag.webp); --velo: .5; --tinta: 38 12 4; --punto: 20% 30%"></div>
-    <h2 class="titolo" id="t-problema" data-i18n="caso.problema">Problem</h2>
-    <div class="y-nastri" data-nastri aria-hidden="true">
-        <div class="y-nastro" data-nastro="-7" style="background: #F3F0E8"><div class="mono">POST /v1/chat/completions  {"model":"qwen2.5:0.5b","messages":[{"role":"user","content":"<b data-i18n="yag.ciao">hello</b>"}],"stream":true}</div></div>
-        <div class="y-nastro" data-nastro="5" style="background: #EE6B9B"><div class="mono">POST /v1/responses  {"model":"qwen2.5:0.5b","stream":true,"instructions":"","input":"<b data-i18n="yag.ciao">hello</b>","store":false}</div></div>
-        <div class="y-nastro" data-nastro="-3" style="background: #FFC531"><div class="mono">POST /v1/messages  {"model":"qwen2.5:0.5b","max_tokens":60,"messages":[{"role":"user","content":"<b data-i18n="yag.ciao">hello</b>"}],"stream":true}</div></div>
-    </div>
-    <div class="riga">
-        <p class="testo" style="grid-column: 6 / -1" data-i18n="yag.problema">Chat Completions, Responses, Anthropic: three ways to say hello, and every program knows only one. yag sits in the middle, understands all three and passes the message on to the model you keep at home. The servers’ keys stay behind it: they never reach the browser.</p>
-    </div>
-</section>
-
-<section data-acqua=".1 .5 .62 35 .5" aria-labelledby="t-scelta">
-    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/yag.webp); --velo: .5; --tinta: 38 12 4; --punto: 70% 80%"></div>
-    <h2 class="titolo" id="t-scelta" data-titolo data-i18n="yag.scelta">Choice: a door, not a room.</h2>
-    <div class="riga y-soglia">
-        <div style="grid-column: 1 / span 6">
-            <p class="testo" data-i18n="yag.scelta2">It does not run models, it does not run tools, and it never will. It is a single C17 binary with its limits built in: 32 connections at once at most, headers up to 16 KiB, and a door as wide as you see.</p>
-            <div class="y-peso">
-                <label for="peso" data-i18n="yag.peso">How heavy your request is</label><output for="peso" data-peso-quanto data-numero>1.9 MiB</output>
-                <input class="solo-js" id="peso" data-peso-cursore type="range" min="0" max="1" step="0.002" value="0.775">
+<div class="indice" id="indice" role="dialog" aria-modal="true" aria-label="Site index" data-i18n-aria="nav.dialog" data-indice hidden>
+    <div class="indice__griglia">
+        <nav class="indice__voci" aria-label="Pages" data-i18n-aria="nav.aria">
+            <ol>
+                <li><a href="/en/" data-velo-n="01"><span class="indice__n t-meta">01</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.home">Entrance</span></a></li>
+                <li><a href="/en/#lavori" data-velo-n="02"><span class="indice__n t-meta">02</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.work">Work</span></a></li>
+                <li><a href="/en/chi-sono/" data-velo-n="03"><span class="indice__n t-meta">03</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.about">About</span></a></li>
+                <li><a href="/en/fuori-orario/" data-velo-n="04"><span class="indice__n t-meta">04</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.after">After hours</span></a></li>
+                <li><a href="/en/metodo/" data-velo-n="05"><span class="indice__n t-meta">05</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.method">Method</span></a></li>
+                <li><a href="/en/servizi/" data-velo-n="06"><span class="indice__n t-meta">06</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.services">Services</span></a></li>
+                <li><a href="/en/sicurezza/" data-velo-n="07"><span class="indice__n t-meta">07</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.security">Security</span></a></li>
+                <li><a href="/en/stile/" data-velo-n="08"><span class="indice__n t-meta">08</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.style">Style</span></a></li>
+                <li><a href="/en/contatti/" data-velo-n="09"><span class="indice__n t-meta">09</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.contact">Contact</span></a></li>
+            </ol>
+        </nav>
+        <div class="indice__lato">
+            <div>
+                <p class="t-meta" data-i18n="nav.cases">Case studies</p>
+                <ul>
+                    <li><a class="filo" href="/en/projects/yag/" data-velo-n="02.6"><span data-velo-nome>YAG</span></a></li>
+                    <li><a class="filo" href="/en/projects/piko/" data-velo-n="02.5"><span data-velo-nome>Piko</span></a></li>
+                    <li><a class="filo" href="/en/projects/synk/" data-velo-n="02.2"><span data-velo-nome>synk</span></a></li>
+                    <li><a class="filo" href="/en/projects/middleman/" data-velo-n="02.7"><span data-velo-nome>middleManPS4</span></a></li>
+                    <li><a class="filo" href="/en/projects/brat-animator/" data-velo-n="02.1"><span data-velo-nome>Brat Animator</span></a></li>
+                    <li><a class="filo" href="/en/lavori/" data-velo-n="02"><span data-velo-nome data-i18n="nav.archive">All work</span></a></li>
+                </ul>
             </div>
-            <p class="y-esito" data-peso-esito data-i18n="yag.allarga">413 Request too large. It fits only if you widen the door yourself.</p>
+            <div>
+                <p class="t-meta" data-i18n="nav.elsewhere">Elsewhere</p>
+                <ul>
+                    <li><a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                    <li><a class="filo" href="mailto:gabrielelucia07@gmail.com">Email</a></li>
+                </ul>
+            </div>
+            <button class="indice__animazioni t-meta" type="button" data-motion-toggle aria-pressed="false"><span data-motion-label>Pause animations</span></button>
+            <button class="indice__animazioni t-meta" type="button" data-cursori-toggle aria-pressed="false" hidden><span data-cursori-label data-i18n="cur.nascondi">Hide cursors</span></button>
         </div>
-        <div class="y-porta" data-soglia aria-hidden="true">
-            <div class="y-pacco" data-pacco-peso></div>
-            <div class="y-otto"><span data-i18n-html="yag.otto">8 MiB, the most<br>you can grant it</span></div>
-            <div class="y-uno"></div>
-            <span class="y-parti" data-i18n-html="yag.uno">1 MiB,<br>to begin with</span>
-        </div>
     </div>
-</section>
-
-<section data-acqua=".75 .1 .5 70 .55" aria-labelledby="t-prova">
-    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/yag.webp); --velo: .5; --tinta: 38 12 4; --punto: 100% 50%"></div>
-    <div class="riga">
-        <h2 class="titolo titolo--medio" id="t-prova" style="grid-column: 1 / span 4" data-titolo data-i18n="caso.prova">Proof</h2>
-        <p class="testo testo--largo" style="grid-column: 6 / -1" data-i18n="yag.prova">Twenty-four tests, all passed in 11.88 seconds on the public code. They are all down here: the bigger the name, the longer it took.</p>
-    </div>
-    <ul class="y-prove" data-prove><li style="font-size: clamp(20px, 2.12vw, 32px)">release candidate policy <small data-numero>0.12 s</small></li><li style="font-size: clamp(24px, 3.53vw, 53px)">rate limit <small data-numero>0.76 s</small></li><li style="font-size: clamp(26px, 4.14vw, 62px)">proxy isolation <small data-numero>1.21 s</small></li><li style="font-size: clamp(26px, 4.12vw, 62px)">runtime shapes <small data-numero>1.20 s</small></li><li style="font-size: clamp(26px, 4.10vw, 61px)">fallback <small data-numero>1.18 s</small></li><li style="font-size: clamp(21px, 2.42vw, 36px)">load smoke <small data-numero>0.21 s</small></li><li style="font-size: clamp(27px, 4.67vw, 70px)">anthropic <small data-numero>1.69 s</small></li><li style="font-size: clamp(24px, 3.40vw, 51px)">circuit breaker <small data-numero>0.68 s</small></li><li style="font-size: clamp(24px, 3.48vw, 52px)">capability policy <small data-numero>0.73 s</small></li><li style="font-size: clamp(21px, 2.39vw, 36px)">lan manager <small data-numero>0.20 s</small></li><li style="font-size: clamp(30px, 5.41vw, 81px)">responses <small data-numero>2.49 s</small></li><li style="font-size: clamp(20px, 2.23vw, 34px)">lan operations <small data-numero>0.15 s</small></li><li style="font-size: clamp(20px, 2.30vw, 35px)">lan recovery <small data-numero>0.17 s</small></li><li style="font-size: clamp(24px, 3.63vw, 54px)">lan bootstrap <small data-numero>0.83 s</small></li><li style="font-size: clamp(26px, 4.10vw, 61px)">real provider config <small data-numero>1.18 s</small></li><li style="font-size: clamp(23px, 3.27vw, 49px)">admin audit <small data-numero>0.60 s</small></li><li style="font-size: clamp(20px, 2.09vw, 31px)">mdns advertise <small data-numero>0.11 s</small></li><li style="font-size: clamp(29px, 5.13vw, 77px)">http fuzz <small data-numero>2.17 s</small></li><li style="font-size: clamp(30px, 5.53vw, 83px)">shutdown <small data-numero>2.63 s</small></li><li style="font-size: clamp(28px, 4.80vw, 72px)">provider manager <small data-numero>1.82 s</small></li><li style="font-size: clamp(36px, 7.46vw, 112px)">integration <small data-numero>5.50 s</small></li><li style="font-size: clamp(32px, 6.13vw, 92px)">control plane <small data-numero>3.41 s</small></li><li style="font-size: clamp(38px, 8.20vw, 123px)">startup <small data-numero>6.87 s</small></li><li style="font-size: clamp(41px, 9.20vw, 138px)">resource pool <small data-numero>8.98 s</small></li></ul>
-    <div class="riga y-console">
-        <figure class="foglio schermo" data-lente style="grid-column: 1 / span 9; --taglio: 42% 0"><img src="/assets/sito/schermi/yag.webp" width="2000" height="1250" loading="lazy" decoding="async" alt="The yag console: a chat where the qwen2.5 model answers with three Linux commands. At the top, the path of the request: You, YAG, This computer." data-i18n-alt="yag.console.alt"></figure>
-        <p class="nota nota--grande" style="grid-column: 10 / -1" data-i18n="yag.console">The console, with a real model behind it. It is tiny, and the answers give it away. At the top is the road the message takes: you, yag, this computer. End of the road.</p>
-    </div>
-</section>
-
-<section class="y-fine" data-acqua="-.3 .75 .46 115 .56" data-manca aria-labelledby="t-manca">
-    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/yag.webp); --velo: .5; --tinta: 38 12 4; --punto: 40% 100%"></div>
-    <h2 class="titolo y-manca-titolo" id="t-manca" aria-label="What’s missing" data-i18n-aria="caso.manca" data-i18n-html="yag.manca.titolo">What’s missin<span class="y-buco" aria-hidden="true"><span>g</span><span class="y-a" data-a>g</span></span></h2>
-    <button class="tasto solo-js" type="button" data-ripesca data-i18n="yag.ripesca">Fish the letter out</button>
-    <ul class="y-manca riga">
-        <li style="grid-column: 1 / span 5" data-i18n-html="yag.m1"><b>Big models and GPUs</b>So far it has worked with small models, on the CPU. With those it held up under Claude Code, and Codex too, but only with very precise instructions.</li>
-        <li class="y-giu" style="grid-column: 7 / span 5" data-i18n-html="yag.m2"><b>vLLM and LM Studio</b>They should work. “Should” is not a test.</li>
-        <li style="grid-column: 2 / span 5" data-i18n-html="yag.m3"><b>TLS</b>It has none. Keep it off the internet, and on a network put something in front of it that encrypts.</li>
-        <li class="y-giu" style="grid-column: 8 / span 5" data-i18n-html="yag.m4"><b>Someone else’s eyes</b>Nobody independent has checked its security. I looked at it, and I don’t count.</li>
-    </ul>
-</section>
-<section class="caso__dopo">
-    <div data-foto aria-hidden="true" style="--foto: url(/assets/sito/foto/yag.webp); --velo: .5; --tinta: 38 12 4; --punto: 20% 100%"></div>
-    <p data-i18n="caso.dopo">Next case</p>
-    <a class="porta porta--grande" data-porta="synk" href="/en/projects/synk/"><span class="porta-o" aria-hidden="true"><i style="background-image: url(/assets/sito/foto/synk-porta.webp)"></i><svg aria-hidden="true" viewbox="-385 -290 770 580"><path d="M 0 276 Q -109 276 -192 246 Q -275 215 -322 154 Q -369 93 -369 0 Q -369 -93 -322 -154 Q -275 -216 -192 -246 Q -109 -276 0 -276 Q 109 -276 192 -246 Q 275 -216 322 -154 Q 369 -93 369 0 Q 369 93 322 154 Q 275 215 192 246 Q 109 276 0 276 Z M 0 135 Q 49 135 79 118 Q 110 101 124 72 Q 138 44 138 10 L 138 -10 Q 138 -44 124 -72 Q 110 -101 79 -118 Q 49 -135 0 -135 Q -49 -135 -79 -118 Q -110 -101 -124 -72 Q -138 -44 -138 -10 L -138 10 Q -138 44 -124 72 Q -110 101 -79 118 Q -49 135 0 135 Z"></path></svg></span><span class="prossimo">Synk</span></a>
-</section>
-</main>
-<footer class="piede">
-    <p>© 2026 Gabriele Lucia</p>
-    <ul>
-        <li><a class="sotto" href="/en/sicurezza/" data-i18n="s.sicurezza">Security</a></li>
-        <li><a class="sotto" href="/en/stile/" data-i18n="s.stile">Style</a></li>
-        <li><a class="sotto" href="/en/privacy/" data-i18n="s.privacy">Privacy</a></li>
-        <li><a class="sotto" href="/en/crediti/" data-i18n="s.crediti">Credits</a></li>
-        <li><a class="sotto" href="/en/com-era/" data-i18n="s.comera">How it was</a></li>
-        <li><button class="sotto solo-js" type="button" data-ferma aria-pressed="false" data-i18n="s.ferma">Stop the animations</button></li>
-        <li><button class="sotto" type="button" data-cursori-toggle aria-pressed="false" hidden><span data-cursori-label data-i18n="s.cursori">Hide cursors</span></button></li>
-    </ul>
-</footer>
 </div>
-<svg class="anello" aria-hidden="true"><path d="M 0 276 Q -109 276 -192 246 Q -275 215 -322 154 Q -369 93 -369 0 Q -369 -93 -322 -154 Q -275 -216 -192 -246 Q -109 -276 0 -276 Q 109 -276 192 -246 Q 275 -216 322 -154 Q 369 -93 369 0 Q 369 93 322 154 Q 275 215 192 246 Q 109 276 0 276 Z M 0 135 Q 49 135 79 118 Q 110 101 124 72 Q 138 44 138 10 L 138 -10 Q 138 -44 124 -72 Q 110 -101 79 -118 Q 49 -135 0 -135 Q -49 -135 -79 -118 Q -110 -101 -124 -72 Q -138 -44 -138 -10 L -138 10 Q -138 44 -124 72 Q -110 101 -79 118 Q -49 135 0 135 Z"></path></svg>
-<p class="orologio" aria-hidden="true"></p>
+
+<main id="main" class="pagina pagina--caso" data-progetto="yag">
+
+<section class="caso-apertura" aria-labelledby="caso-titolo">
+    <p class="caso-apertura__meta t-meta"><span data-i18n="yg.label">Case 06 / 07</span><span data-i18n="yg.kind">AI gateway · infrastructure</span><span>2026</span></p>
+    <h1 class="caso-apertura__titolo" id="caso-titolo" data-split><span>yag</span></h1>
+    <div class="caso-apertura__piede">
+        <p class="caso-apertura__intro rivela" data-i18n="yg.intro">Yet Another Gateway. One host, many models, every interface. Your servers do the inference; yag owns everything around it: authentication, routing, protocol translation, limits.</p>
+        <dl class="caso-scheda t-meta rivela" style="--ritardo:.15s">
+            <div><dt data-i18n="case.role">My role</dt><dd data-i18n="yg.role">Host, console and desktop client</dd></div>
+            <div><dt>Stack</dt><dd>C17 · libcurl · pthreads · React · TypeScript</dd></div>
+            <div><dt>Focus</dt><dd data-i18n="yg.focus">Protocols, security boundaries</dd></div>
+            <div><dt data-i18n="case.project">Project</dt><dd data-i18n="yg.status">Experimental · v0.1.0-rc.2</dd></div>
+        </dl>
+        <p class="caso-link rivela" style="--ritardo:.25s"><a href="https://github.com/oakvx/yag" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+        <div class="caso-repo rivela" data-repo="oakvx/yag" hidden><p class="t-meta"><span data-i18n="case.languages">Languages, from GitHub</span><span data-repo-info></span></p><span class="caso-repo__barra" data-repo-barra aria-hidden="true"></span><p class="caso-repo__lingue t-meta" data-repo-lingue></p></div>
+    </div>
+</section>
+
+<section class="sezione caso-capo" aria-labelledby="yg-concept">
+    <p class="t-meta">Concept</p>
+    <h2 id="yg-concept" data-split data-i18n-html="yg.conceptTitle">A router, a translator and a bouncer. <em>It does few things, and does them well.</em></h2>
+    <div class="caso-capo__testo rivela">
+        <p data-i18n="yg.concept1">You run OpenAI-compatible servers; clients speak OpenAI, Responses or Anthropic. yag sits in the middle and makes the two ends meet.</p>
+        <p data-i18n="yg.concept2">It doesn't run models or tools, and it never will: it's the door, not the room.</p>
+    </div>
+    <div class="pacchetti rivela" data-pacchetti aria-hidden="true"><canvas></canvas></div>
+    <p class="caso-capo__lato rivela" data-i18n="yg.problem">The starting point: one key in front of many backends, without upstream credentials ever reaching the browser.</p>
+</section>
+
+<section class="sezione" aria-labelledby="yg-architettura">
+    <div class="caso-capo">
+        <p class="t-meta"><span data-i18n="case.architecture">Architecture</span></p>
+        <h2 id="yg-architettura" data-split data-i18n-html="yg.archTitle">One C17 binary, <em>four jobs.</em></h2>
+    </div>
+    <ul class="moduli">
+        <li class="modulo rivela"><h3 data-i18n="yg.m1t">Authentication</h3><p data-i18n="yg.m1">One primary key plus up to 16 extra keys, with revocable client keys and scopes. Upstream secrets stay on the host. Always.</p><span class="modulo__file t-meta">C17</span></li>
+        <li class="modulo rivela"><h3 data-i18n="yg.m2t">Protocols</h3><p data-i18n="yg.m2">Chat Completions passthrough, Responses to Chat, Anthropic Messages to Chat, with streaming and function tools.</p><span class="modulo__file t-meta">SSE · yyjson</span></li>
+        <li class="modulo rivela"><h3 data-i18n="yg.m3t">Routing</h3><p data-i18n="yg.m3">A default upstream plus up to 16 exact-model routes, with an opt-in circuit breaker for failing routes.</p><span class="modulo__file t-meta">libcurl</span></li>
+        <li class="modulo rivela"><h3 data-i18n="yg.m4t">Limits</h3><p data-i18n="yg.m4">1 MiB body, 16 KiB headers, 32 connections, bounded timeouts. Enforced, not suggested.</p><span class="modulo__file t-meta">pthreads</span></li>
+    </ul>
+    <div class="tecnologie">
+        <article class="tecnologia"><p class="t-meta">Console</p><h3>React</h3><p data-i18n="yg.t1">Served by the host itself: status, model discovery, text chat with cancellation.</p></article>
+        <article class="tecnologia"><p class="t-meta">Desktop</p><h3 data-i18n="yg.t2t">YAG Desktop</h3><p data-i18n="yg.t2">A native chat workspace for Windows, macOS and Linux that connects to the host on the LAN with a scoped key.</p></article>
+        <article class="tecnologia"><p class="t-meta" data-i18n="yg.t3k">Automation</p><h3>GitHub Actions</h3><p data-i18n="yg.t3">Tests for host, console and desktop, CodeQL, installers for three systems, releases with SHA-256 checksums.</p></article>
+    </div>
+</section>
+
+<section class="sezione risultato" aria-labelledby="yg-risultato">
+    <p class="t-meta"><span data-i18n="case.result">Result</span></p>
+    <h2 class="risultato__frase" id="yg-risultato" data-split data-i18n-html="yg.result">A foundation, <em>not a fortress.</em> Its own words.</h2>
+    <p class="risultato__note rivela" data-i18n="yg.resultText">Codex CLI and Claude Code complete text and tool cycles against a mock backend; compatibility with real models is still unverified, there's no native TLS, and the README says not to expose it on an untrusted network.</p>
+</section>
+
+<a class="prossimo" href="/en/projects/middleman/" data-velo-n="02.7" data-cursore="Avanti">
+    <span class="t-meta"><span data-i18n="case.next">Next case</span><span>07 / 07</span></span>
+    <span class="prossimo__nome" data-velo-nome>middleManPS4</span>
+</a>
+
+</main>
+
+<footer class="colophon" id="contatti">
+    <div class="colophon__testa">
+        <p class="t-meta"><span data-i18n="foot.label">Contact</span></p>
+        <h2 class="colophon__titolo" data-split data-i18n-html="foot.title">Write to <em>me.</em></h2>
+    </div>
+    <div class="colophon__corpo">
+        <p class="colophon__sotto" data-i18n="foot.sub">For a job, a project, or to tell me you don't like the site. I reply. Not right away, but I reply.</p>
+        <div class="colophon__contatto">
+            <a class="colophon__email filo" href="mailto:gabrielelucia07@gmail.com" data-cursore="Email">gabrielelucia07<span>@</span>gmail.com</a>
+            <div class="colophon__azioni t-meta">
+                <button type="button" data-copia-email data-i18n="foot.copy">Copy the address (it's quicker)</button>
+                <a href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub / oakvx <span class="freccia" aria-hidden="true"></span></a>
+            </div>
+        </div>
+    </div>
+    <div class="colophon__griglia">
+        <div>
+            <h3 class="t-meta" data-i18n="foot.index">Index</h3>
+            <ul>
+                <li><a class="filo" href="/en/" data-velo-n="01"><span data-velo-nome data-i18n="nav.home">Entrance</span></a></li>
+                <li><a class="filo" href="/en/#lavori" data-velo-n="02"><span data-velo-nome data-i18n="nav.work">Work</span></a></li>
+                <li><a class="filo" href="/en/chi-sono/" data-velo-n="03"><span data-velo-nome data-i18n="nav.about">About</span></a></li>
+                <li><a class="filo" href="/en/fuori-orario/" data-velo-n="04"><span data-velo-nome data-i18n="nav.after">After hours</span></a></li>
+                <li><a class="filo" href="/en/metodo/" data-velo-n="05"><span data-velo-nome data-i18n="nav.method">Method</span></a></li>
+                <li><a class="filo" href="/en/lavori/" data-velo-n="02"><span data-velo-nome data-i18n="nav.archive">All work</span></a></li>
+                <li><a class="filo" href="/en/servizi/" data-velo-n="06"><span data-velo-nome data-i18n="nav.services">Services</span></a></li>
+                <li><a class="filo" href="/en/sicurezza/" data-velo-n="07"><span data-velo-nome data-i18n="nav.security">Security</span></a></li>
+                <li><a class="filo" href="/en/stile/" data-velo-n="08"><span data-velo-nome data-i18n="nav.style">Style</span></a></li>
+                <li><a class="filo" href="/en/contatti/" data-velo-n="09"><span data-velo-nome data-i18n="nav.contact">Contact</span></a></li>
+            </ul>
+        </div>
+        <div>
+            <h3 class="t-meta" data-i18n="nav.elsewhere">Elsewhere</h3>
+            <ul>
+                <li><a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">github.com/oakvx</a></li>
+                <li><a class="filo" href="https://github.com/oakvxish" target="_blank" rel="noopener noreferrer">github.com/oakvxish</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3 class="t-meta" data-i18n="foot.where">Where</h3>
+            <p data-i18n="foot.whereText">Sassuolo. Yes, the tiles one.</p>
+            <p class="t-meta">44.53° N — 10.78° E · <time data-ora>--:--</time></p>
+        </div>
+        <div>
+            <h3 class="t-meta" data-i18n="foot.notes">Notes</h3>
+            <ul>
+                <li><a class="filo" href="/en/crediti/" data-velo-n="N.2"><span data-velo-nome data-i18n="foot.credits">Material credits</span></a></li>
+                <li><a class="filo" href="/en/privacy/" data-velo-n="N.1"><span data-velo-nome data-i18n="foot.privacy">Privacy, i.e. almost nothing</span></a></li>
+                <li><a class="filo" href="/en/com-era/" data-velo-n="N.3"><span data-velo-nome data-i18n="foot.before">How it looked before the black</span></a></li>
+                <li><button class="filo" type="button" data-motion-toggle aria-pressed="false"><span data-motion-label>Pause animations</span></button></li>
+                <li><a class="filo" href="#main" data-i18n="foot.top">Back to top</a></li>
+            </ul>
+        </div>
+    </div>
+    <p class="colophon__firma" aria-hidden="true">oak<b>v</b>x</p>
+    <p class="colophon__fondo t-meta"><span>© 2026 Gabriele Lucia</span><span data-i18n="foot.made">Written by hand. No templates were harmed.</span></p>
+</footer>
+
 </body>
 </html>

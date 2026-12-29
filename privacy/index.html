@@ -1,27 +1,34 @@
 <!doctype html>
-<html lang="it" data-sito data-lang-en-url="/en/privacy/">
+<html lang="it" class="con-lago" data-lang-en-url="/en/privacy/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script type="importmap">{"imports":{"three":"/gioco/vendor/three/three.module.min.js"}}</script>
 <script>/(^|[#&])(access_token|error_description)=/.test(location.hash.slice(1))&&!/^[/](en[/])?magazzino[/]/.test(location.pathname)&&location.replace('/magazzino/'+location.hash)</script>
-<script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,ferma=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent),q=new URLSearchParams(location.search);try{lang=localStorage.getItem('lang');ferma=localStorage.getItem('motion')==='paused'}catch{}const l=q.get('lang');if(l==='it'||l==='en'){lang=l;try{localStorage.setItem('lang',l)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.lang!=='en'&&!bot){location.replace(r.dataset.langEnUrl+location.search.replace(/([?&])lang=en&?/,'$1').replace(/[?&]$/,'')+location.hash);return}if(ferma)r.classList.add('paused');if(ferma||matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('calm','foto');if(bot)r.classList.add('foto');try{const m=/^(\d{1,2})[:.]?(\d{2})?$/.exec(q.get('ora')||'');let o;if(m)o=+m[1]+(+m[2]||0)/60;else{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),n=t=>+p.find(x=>x.type===t).value;o=n('hour')+n('minute')/60}r.dataset.momento=o<6.25||o>=19.5?'notte':o<8?'alba':o<17.5?'giorno':'tramonto'}catch{}})();</script>
+<script>(()=>{const r=document.documentElement;r.classList.add('js');let lang=null,paused=false;const bot=/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|lighthouse/i.test(navigator.userAgent);try{lang=localStorage.getItem('lang');paused=localStorage.getItem('motion')==='paused'}catch{}const q=new URLSearchParams(location.search).get('lang');if(q==='it'||q==='en'){lang=q;try{localStorage.setItem('lang',q)}catch{}}if(!lang&&!bot&&(navigator.language||'').toLowerCase().startsWith('en'))lang='en';if(lang==='en'&&r.dataset.staticLang!=='en'&&r.dataset.langEnUrl&&!bot){location.replace(r.dataset.langEnUrl+location.hash);return}const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||paused)r.classList.add('calm');if(paused)r.classList.add('paused');try{const e=Date.now()-Number(sessionStorage.getItem('nero-sparo'));if(!reduce&&!paused&&e>=0&&e<3000)r.classList.add('sparo-arrivo')}catch{}})();</script>
+<script>(()=>{const r=document.documentElement;try{const q=/^(\d{1,2})[:.]?(\d{2})?$/.exec(new URLSearchParams(location.search).get('ora')||'');let o;if(q)o=+q[1]+(+q[2]||0)/60;else{const p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),n=t=>+p.find(x=>x.type===t).value;o=n('hour')+n('minute')/60}r.dataset.momento=o<6.25||o>=19.5?'notte':o<8?'alba':o<17.5?'giorno':'tramonto';const s=JSON.parse(sessionStorage.getItem('oakvx-lago')||'null');if(s&&s.foto&&Date.now()-s.t<45000&&!r.classList.contains('calm'))r.style.setProperty('--lago-attesa','url("'+s.foto+'")')}catch{}})();</script>
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0B2226">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/assets/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preload" href="/assets/nero/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/sito/base.css">
-<link rel="stylesheet" href="/assets/sito/casa.css">
-<link rel="stylesheet" href="/assets/sito/casi.css">
-<link rel="stylesheet" href="/assets/sito/io.css">
-<link rel="stylesheet" href="/assets/sito/altre.css">
-<script src="/assets/nero/cursori-calcoli.js" defer></script>
-<script type="module" src="/assets/sito/avvio.js"></script>
-<script type="module" src="/assets/nero/cursori.js"></script>
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/nero/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/nero/nero.css">
+<link rel="stylesheet" href="../assets/nero/carta.css">
+<script src="../assets/nero/calcoli.js" defer></script>
+<script src="../assets/nero/cursori-calcoli.js" defer></script>
+<script src="../assets/nero/matita.js" defer></script>
+<script src="../assets/nero/carta.js" defer></script>
+<script src="../assets/nero/scia.js" defer></script>
+<script src="../assets/nero/menu-destro.js" defer></script>
+<script src="../assets/nero/proiettile.js" defer></script>
+<script src="../assets/nero/gelatina.js" defer></script>
+<script src="../assets/nero/nero.js" defer></script>
+<script src="../assets/nero/vedo.js" defer></script>
+<script type="module" src="../assets/nero/cursori.js"></script>
+<script type="module" src="../assets/lago/sfondo.js"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Privacy | Gabriele Lucia</title>
+<title>Privacy | Gabriele Lucia (oakvx)</title>
 <meta name="description" content="Il sito di Gabriele Lucia non usa cookie né statistiche: cosa resta nel browser, quali servizi vedono la visita e cosa succede se gli scrivi.">
 <meta name="author" content="Gabriele Lucia">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -31,139 +38,236 @@
 <link rel="alternate" hreflang="x-default" href="https://oakvx.github.io/privacy/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gabriele Lucia / oakvx">
-<meta property="og:title" content="Privacy | Gabriele Lucia">
+<meta property="og:title" content="Privacy | Gabriele Lucia (oakvx)">
 <meta property="og:description" content="Il sito di Gabriele Lucia non usa cookie né statistiche: cosa resta nel browser, quali servizi vedono la visita e cosa succede se gli scrivi.">
 <meta property="og:url" content="https://oakvx.github.io/privacy/">
 <meta property="og:locale" content="it_IT">
 <meta property="og:locale:alternate" content="en_GB">
-<meta property="og:image" content="https://oakvx.github.io/assets/social-privacy-it.jpg">
-<meta property="og:image:secure_url" content="https://oakvx.github.io/assets/social-privacy-it.jpg">
-<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image" content="https://oakvx.github.io/assets/social-privacy-it.png">
+<meta property="og:image:secure_url" content="https://oakvx.github.io/assets/social-privacy-it.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Privacy | Gabriele Lucia">
+<meta property="og:image:alt" content="Privacy — Gabriele Lucia / oakvx">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Privacy | Gabriele Lucia">
+<meta name="twitter:title" content="Privacy | Gabriele Lucia (oakvx)">
 <meta name="twitter:description" content="Il sito di Gabriele Lucia non usa cookie né statistiche: cosa resta nel browser, quali servizi vedono la visita e cosa succede se gli scrivi.">
-<meta name="twitter:image" content="https://oakvx.github.io/assets/social-privacy-it.jpg">
-<meta name="twitter:image:alt" content="Privacy | Gabriele Lucia">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://oakvx.github.io/#person","name":"Gabriele Lucia","alternateName":"oakvx","url":"https://oakvx.github.io/chi-sono/","image":"https://oakvx.github.io/assets/avatars/showingoff-still.webp","sameAs":["https://github.com/oakvx","https://github.com/oakvxish","https://www.tiktok.com/@oakvx.sh","https://www.tiktok.com/@uvst.oakvx","https://www.instagram.com/oakvx.dev/","https://www.instagram.com/oakvx/"],"jobTitle":"Software engineer","worksFor":[{"@type":"Organization","name":"TecnoFerrari"},{"@type":"Organization","name":"JEMORE","description":"Junior enterprise","url":"https://jemore.it"}],"affiliation":{"@type":"CollegeOrUniversity","name":"Università degli Studi di Modena e Reggio Emilia","alternateName":"UNIMORE","url":"https://www.unimore.it/"},"knowsLanguage":["it","en","es","el","zh"]},{"@type":"WebSite","@id":"https://oakvx.github.io/#website","url":"https://oakvx.github.io/","name":"Gabriele Lucia / oakvx","alternateName":"oakvx","inLanguage":["it","en"],"publisher":{"@id":"https://oakvx.github.io/#person"}},{"@type":"WebPage","@id":"https://oakvx.github.io/privacy/#webpage","url":"https://oakvx.github.io/privacy/","name":"Privacy | Gabriele Lucia","description":"Il sito di Gabriele Lucia non usa cookie né statistiche: cosa resta nel browser, quali servizi vedono la visita e cosa succede se gli scrivi.","inLanguage":"it","isPartOf":{"@id":"https://oakvx.github.io/#website"},"author":{"@id":"https://oakvx.github.io/#person"},"primaryImageOfPage":{"@id":"https://oakvx.github.io/privacy/#primaryimage"},"breadcrumb":{"@id":"https://oakvx.github.io/privacy/#breadcrumb"}},{"@type":"ImageObject","@id":"https://oakvx.github.io/privacy/#primaryimage","url":"https://oakvx.github.io/assets/social-privacy-it.jpg","contentUrl":"https://oakvx.github.io/assets/social-privacy-it.jpg","width":1200,"height":630,"caption":"Privacy | Gabriele Lucia","inLanguage":"it"},{"@type":"BreadcrumbList","@id":"https://oakvx.github.io/privacy/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oakvx.github.io/"},{"@type":"ListItem","position":2,"name":"Privacy","item":"https://oakvx.github.io/privacy/"}]}]}</script>
-<script type="application/json" id="seo-translations">{"it": {"title": "Privacy | Gabriele Lucia", "description": "Il sito di Gabriele Lucia non usa cookie né statistiche: cosa resta nel browser, quali servizi vedono la visita e cosa succede se gli scrivi.", "canonical": "https://oakvx.github.io/privacy/", "image": "https://oakvx.github.io/assets/social-privacy-it.jpg", "image_alt": "Privacy | Gabriele Lucia"}, "en": {"title": "Privacy | Gabriele Lucia", "description": "Gabriele Lucia’s site uses no cookies and no analytics: what stays in your browser, which services see your visit and what happens if you write.", "canonical": "https://oakvx.github.io/en/privacy/", "image": "https://oakvx.github.io/assets/social-privacy-en.jpg", "image_alt": "Privacy | Gabriele Lucia"}}</script>
+<meta name="twitter:image" content="https://oakvx.github.io/assets/social-privacy-it.png">
+<meta name="twitter:image:alt" content="Privacy — Gabriele Lucia / oakvx">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://oakvx.github.io/#person","name":"Gabriele Lucia","alternateName":"oakvx","url":"https://oakvx.github.io/chi-sono/","image":"https://oakvx.github.io/assets/avatars/showingoff-still.webp","sameAs":["https://github.com/oakvx","https://github.com/oakvxish","https://www.tiktok.com/@oakvx.sh","https://www.tiktok.com/@uvst.oakvx","https://www.instagram.com/oakvx.dev/","https://www.instagram.com/oakvx/"],"jobTitle":"Developer e graphic designer","worksFor":[{"@type":"Organization","name":"TecnoFerrari","address":{"@type":"PostalAddress","addressLocality":"Fiorano Modenese","addressRegion":"MO","addressCountry":"IT"}},{"@type":"Organization","name":"JEMORE","description":"Junior enterprise","url":"https://jemore.it"}],"homeLocation":{"@type":"Place","name":"Sassuolo","address":{"@type":"PostalAddress","addressLocality":"Sassuolo","addressRegion":"MO","addressCountry":"IT"}},"affiliation":{"@type":"CollegeOrUniversity","name":"Università degli Studi di Modena e Reggio Emilia","alternateName":"UNIMORE","url":"https://www.unimore.it/"},"knowsLanguage":["it","en","es","el","zh"]},{"@type":"WebSite","@id":"https://oakvx.github.io/#website","url":"https://oakvx.github.io/","name":"Gabriele Lucia / oakvx","alternateName":"oakvx","inLanguage":["it","en"],"publisher":{"@id":"https://oakvx.github.io/#person"}},{"@type":"WebPage","@id":"https://oakvx.github.io/privacy/#webpage","url":"https://oakvx.github.io/privacy/","name":"Privacy | Gabriele Lucia (oakvx)","description":"Il sito di Gabriele Lucia non usa cookie né statistiche: cosa resta nel browser, quali servizi vedono la visita e cosa succede se gli scrivi.","inLanguage":"it","isPartOf":{"@id":"https://oakvx.github.io/#website"},"author":{"@id":"https://oakvx.github.io/#person"},"primaryImageOfPage":{"@id":"https://oakvx.github.io/privacy/#primaryimage"},"breadcrumb":{"@id":"https://oakvx.github.io/privacy/#breadcrumb"}},{"@type":"ImageObject","@id":"https://oakvx.github.io/privacy/#primaryimage","url":"https://oakvx.github.io/assets/social-privacy-it.png","contentUrl":"https://oakvx.github.io/assets/social-privacy-it.png","width":1200,"height":630,"caption":"Privacy — Gabriele Lucia / oakvx","inLanguage":"it"},{"@type":"BreadcrumbList","@id":"https://oakvx.github.io/privacy/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oakvx.github.io/"},{"@type":"ListItem","position":2,"name":"Privacy","item":"https://oakvx.github.io/privacy/"}]}]}</script>
+<script type="application/json" id="seo-translations">{"it": {"title": "Privacy | Gabriele Lucia (oakvx)", "description": "Il sito di Gabriele Lucia non usa cookie né statistiche: cosa resta nel browser, quali servizi vedono la visita e cosa succede se gli scrivi.", "canonical": "https://oakvx.github.io/privacy/", "image": "https://oakvx.github.io/assets/social-privacy-it.png", "image_alt": "Privacy — Gabriele Lucia / oakvx"}, "en": {"title": "Privacy | Gabriele Lucia (oakvx)", "description": "Gabriele Lucia’s site uses no cookies and no analytics: what stays in your browser, which services see your visit and what happens if you write.", "canonical": "https://oakvx.github.io/en/privacy/", "image": "https://oakvx.github.io/assets/social-privacy-en.png", "image_alt": "Privacy — Gabriele Lucia / oakvx"}}</script>
 </head>
 <body data-pagina="privacy">
-<a class="salta" href="#main" data-i18n="s.salta">Vai al contenuto</a>
-<div class="acqua" data-acqua-strato aria-hidden="true"><canvas class="acqua__tela"></canvas><div class="acqua__velo"></div></div>
-<canvas class="acqua-ferma" aria-hidden="true" hidden></canvas>
-<div class="pagina piccola piccola--privacy" id="pagina" data-modulo="privacy">
-<header class="testa" data-esce>
-    <a class="testa__nome" href="/">Gabriele Lucia</a>
-    <nav aria-label="Pagine" data-i18n-aria="s.menu">
-        <a class="sotto" href="/#lavori" data-i18n="s.lavori">Lavori</a>
-        <a class="sotto" href="/chi-sono/" data-i18n="s.chi">Chi sono</a>
-        <a class="sotto" href="/fuori-orario/" data-i18n="s.fuori">Fuori orario</a>
-        <a class="sotto" href="/#contatti" data-i18n="s.contatti">Contatti</a>
-        <a class="sotto" href="/assets/cv/gabriele-lucia-cv-it.pdf">CV</a>
-        <a class="sotto" href="/privacy/" hreflang="it" lang="it" data-lingua="it" aria-label="Italiano">IT</a><a class="sotto" href="/en/privacy/" hreflang="en" lang="en" data-lingua="en" aria-label="English">EN</a>
-    </nav>
+<div class="lago-avviso" data-lago-avviso role="status" hidden><p data-i18n="lago.wait">Tieniti pronto, sta arrivando il laghetto</p></div>
+<script>(()=>{const a=document.querySelector('[data-lago-avviso]');let v=null;try{v=localStorage.getItem('oakvx-lago-visto')}catch{}const casa=document.body.dataset.pagina==='index',torna=v&&!/[?&]prima\b/.test(location.search);if(/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)||(torna&&!casa)||document.documentElement.style.getPropertyValue('--lago-attesa')){a.remove();return}a.classList.toggle('torna',!!torna);a.hidden=false;const via=()=>{a.classList.add('via');setTimeout(()=>a.remove(),1200)};const t0=performance.now();a.addEventListener('oakvx:via',()=>setTimeout(via,Math.max(0,(torna?600:1600)-performance.now()+t0)),{once:true});for(const t of ['pointerdown','wheel','touchmove','keydown'])addEventListener(t,via,{once:true,passive:true});setTimeout(()=>{if(!document.querySelector('.lago--pronto'))document.documentElement.classList.add('lago-fermo');via()},10000)})();</script>
+<a class="salta" href="#main" data-i18n="ui.skip">Vai al contenuto</a>
+<header class="testata" data-testata>
+    <a class="testata__marchio" href="../" data-matita aria-label="oakvx, torna all’ingresso" data-i18n-aria="ui.homeAria">
+        <span class="testata__nome">oak<b>v</b>x</span>
+        <span class="testata__ruolo t-meta" data-i18n="ui.role">Gabriele Lucia — sviluppo e design</span>
+    </a>
+    <div class="testata__azioni">
+        <p class="testata__ora t-meta"><span data-i18n="ui.place">Sassuolo</span> <time data-ora>--:--</time> <span data-meteo></span></p>
+        <a class="testata__magazzino" href="../magazzino/" data-matita data-velo-n="M"><span data-velo-nome data-i18n="nav.warehouse">Magazzino</span></a>
+        <nav class="lingue t-meta" data-matita aria-label="Lingua" data-i18n-aria="ui.langAria">
+            <a href="https://oakvx.github.io/privacy/" data-lang-switch="it" hreflang="it" lang="it" data-no-velo>IT</a><span aria-hidden="true">/</span><a href="../en/privacy/" data-lang-switch="en" hreflang="en" lang="en" data-no-velo>EN</a>
+        </nav>
+        <button class="testata__indice" type="button" data-matita aria-expanded="false" aria-controls="indice" data-apri-indice><span data-burger-label>Indice</span><span class="testata__indice-segno" aria-hidden="true"></span></button>
+    </div>
 </header>
-<main id="main">
-<section class="v-testa" aria-labelledby="t-privacy">
-    <h1 class="grande" id="t-privacy" tabindex="-1" data-i18n-html="pri.titolo">Cosa so di te. <em>Quasi niente.</em></h1>
-    <p class="testo" data-i18n="pri.coda">Niente cookie, niente statistiche, niente pubblicità. Qui c’è esattamente cosa resta nel tuo browser e chi vede la tua visita.</p>
+<div class="indice" id="indice" role="dialog" aria-modal="true" aria-label="Indice del sito" data-i18n-aria="nav.dialog" data-indice hidden>
+    <div class="indice__griglia">
+        <nav class="indice__voci" aria-label="Pagine" data-i18n-aria="nav.aria">
+            <ol>
+                <li><a href="../" data-velo-n="01"><span class="indice__n t-meta">01</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.home">Ingresso</span></a></li>
+                <li><a href="../#lavori" data-velo-n="02"><span class="indice__n t-meta">02</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.work">Lavori</span></a></li>
+                <li><a href="../chi-sono/" data-velo-n="03"><span class="indice__n t-meta">03</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.about">Chi sono</span></a></li>
+                <li><a href="../fuori-orario/" data-velo-n="04"><span class="indice__n t-meta">04</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.after">Fuori orario</span></a></li>
+                <li><a href="../metodo/" data-velo-n="05"><span class="indice__n t-meta">05</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.method">Metodo</span></a></li>
+                <li><a href="../servizi/" data-velo-n="06"><span class="indice__n t-meta">06</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.services">Servizi</span></a></li>
+                <li><a href="../sicurezza/" data-velo-n="07"><span class="indice__n t-meta">07</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.security">Sicurezza</span></a></li>
+                <li><a href="../stile/" data-velo-n="08"><span class="indice__n t-meta">08</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.style">Stile</span></a></li>
+                <li><a href="../contatti/" data-velo-n="09"><span class="indice__n t-meta">09</span><span class="indice__nome" data-matita-sotto="passaggio" data-velo-nome data-i18n="nav.contact">Contatti</span></a></li>
+            </ol>
+        </nav>
+        <div class="indice__lato">
+            <div>
+                <p class="t-meta" data-i18n="nav.cases">Casi studio</p>
+                <ul>
+                    <li><a class="filo" href="../projects/yag/" data-velo-n="02.6"><span data-velo-nome>YAG</span></a></li>
+                    <li><a class="filo" href="../projects/piko/" data-velo-n="02.5"><span data-velo-nome>Piko</span></a></li>
+                    <li><a class="filo" href="../projects/synk/" data-velo-n="02.2"><span data-velo-nome>synk</span></a></li>
+                    <li><a class="filo" href="../projects/middleman/" data-velo-n="02.7"><span data-velo-nome>middleManPS4</span></a></li>
+                    <li><a class="filo" href="../projects/brat-animator/" data-velo-n="02.1"><span data-velo-nome>Brat Animator</span></a></li>
+                    <li><a class="filo" href="../lavori/" data-velo-n="02"><span data-velo-nome data-i18n="nav.archive">Tutti i lavori</span></a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="t-meta" data-i18n="nav.elsewhere">Altrove</p>
+                <ul>
+                    <li><a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                    <li><a class="filo" href="mailto:gabrielelucia07@gmail.com">Email</a></li>
+                </ul>
+            </div>
+            <button class="indice__animazioni t-meta" type="button" data-motion-toggle aria-pressed="false"><span data-motion-label>Ferma animazioni</span></button>
+            <button class="indice__animazioni t-meta" type="button" data-cursori-toggle aria-pressed="false" hidden><span data-cursori-label data-i18n="cur.nascondi">Nascondi i cursori</span></button>
+        </div>
+    </div>
+</div>
+
+<main id="main" class="pagina">
+<section class="crediti-apertura" aria-labelledby="privacy-titolo">
+    <p class="t-meta">(N.1) <span data-i18n="pv.label">Note — privacy</span></p>
+    <h1 id="privacy-titolo" data-split data-i18n-html="pv.title">Cosa so di te. <em>Quasi niente.</em></h1>
+    <p class="rivela" data-i18n="pv.intro">Niente cookie, niente statistiche, niente pubblicità. Qui c’è esattamente cosa resta nel tuo browser e chi vede la tua visita.</p>
 </section>
 
-<section class="v-vedo" id="vedo" aria-labelledby="t-vedo" data-vedo>
-    <h2 id="t-vedo" data-i18n="pri.vedo">Cosa vedo di te, adesso</h2>
-    <p class="testo" data-i18n="pri.vedo2">Il tuo browser lo dice a ogni sito. Qui lo vedi tu, io non ricevo niente. Questo riquadro non invia e non salva.</p>
-    <p class="v-senzajs" data-i18n="pri.senzajs">Per leggerlo serve JavaScript. Senza, siamo pari: non lo vedi nemmeno tu.</p>
-    <dl class="solo-js">
-        <div><dt data-i18n="pri.lingua">Lingua</dt><dd data-vedo-valore="lingua">?</dd></div>
-        <div><dt data-i18n="pri.fuso">Fuso orario</dt><dd data-vedo-valore="fuso">?</dd></div>
-        <div><dt data-i18n="pri.schermo">Schermo</dt><dd data-vedo-valore="schermo">?</dd></div>
-        <div><dt data-i18n="pri.ora">Ora locale</dt><dd data-vedo-valore="ora">?</dd></div>
-        <div><dt data-i18n="pri.schema">Schema di colore</dt><dd data-vedo-valore="schema">?</dd></div>
-        <div><dt data-i18n="pri.core">Core del processore</dt><dd data-vedo-valore="core">?</dd></div>
-    </dl>
-</section>
-
-<div class="v-voci">
-    <section id="cookie">
-        <h2 data-i18n="pri.cookie">Cookie e statistiche</h2>
-        <div><p data-i18n="pri.cookie2">Il sito non imposta cookie e non usa statistiche, pixel o pubblicità. I caratteri sono serviti dal sito stesso, non da servizi esterni. Per questo non c’è nessun banner da accettare.</p></div>
+<div class="contenitore" style="padding-bottom:clamp(5rem,10vw,9rem)">
+    <section class="voce-crediti" id="cookie">
+        <h2 data-i18n="pv.cookieTitle">Cookie e statistiche</h2>
+        <div class="voce-crediti__corpo">
+            <p data-i18n="pv.cookie1">Il sito non imposta cookie e non usa statistiche, pixel o pubblicità. I caratteri sono serviti dal sito stesso, non da servizi esterni. Per questo non c’è nessun banner da accettare.</p>
+        </div>
     </section>
-    <section id="browser">
-        <h2 data-i18n="pri.resta">Cosa resta nel tuo browser</h2>
-        <div>
-            <p data-i18n-html="pri.resta2">Qualche preferenza, salvata sul tuo dispositivo e mai inviata a nessuno. Quelle che hai adesso le trovi in <a class="sotto" href="/sicurezza/">Sicurezza</a>.</p>
-            <dl class="v-chiavi">
-                <dt>lang</dt><dd data-i18n="pri.k1">La lingua che hai scelto.</dd>
-                <dt>motion</dt><dd data-i18n="pri.k2">Se hai fermato le animazioni.</dd>
-                <dt>cursori</dt><dd data-i18n="pri.k3">Se hai nascosto i cursori degli altri visitatori.</dd>
-                <dt>oakvx-api-…</dt><dd data-i18n="pri.k4">Una copia, valida un’ora, dei dati pubblici di GitHub e del meteo, per non richiederli a ogni pagina.</dd>
-                <dt>oakvx-public-…</dt><dd data-i18n="pri.k5">L’ultimo totale dei miei commit pubblici, per averlo pronto quando GitHub fa scena muta.</dd>
-                <dt>oakvx-lago-…</dt><dd data-i18n="pri.k6">Se il laghetto l’hai già visto e a che qualità lo regge il tuo computer. Nella memoria del browser c’è anche una copia delle sue immagini e del suo motore 3D, per non riscaricarli ogni volta.</dd>
-                <dt>gioco-…</dt><dd data-i18n="pri.k7">Lingua, audio e impostazioni del gioco in 3D e dei giochi del Magazzino, col saldo dei gettoni finti.</dd>
-                <dt>oakvx-statistiche-v1</dt><dd data-i18n="pri.k8">Quante partite hai giocato e vinto nel Magazzino, e i tuoi tempi migliori.</dd>
-                <dt>oakvx-personaggio</dt><dd data-i18n="pri.k9">La foto del tuo personaggio, se ne carichi una. Non esce da questo dispositivo.</dd>
-                <dt>oakvx.tessera</dt><dd data-i18n="pri.k10">Una per profilo: nome, personaggio, numero e scelte della tessera del Magazzino.</dd>
-                <dt>oakvx-sql-storico-v1</dt><dd data-i18n="pri.k11">Le ultime query che hai scritto nella Modalità avanzata.</dd>
-                <dt>nero-sparo, oakvx-lago</dt><dd data-i18n="pri.k12">Solo nel Magazzino e solo finché la scheda resta aperta: se hai già visto la transizione e dove stavano i pesci.</dd>
+
+    <section class="voce-crediti" id="browser">
+        <h2 data-i18n="pv.storeTitle">Cosa resta nel tuo browser</h2>
+        <div class="voce-crediti__corpo">
+            <p data-i18n="pv.store1">Qualche preferenza, salvata sul tuo dispositivo e mai inviata a nessuno:</p>
+            <ul>
+                <li data-i18n-html="pv.store2"><code>lang</code>: la lingua che hai scelto.</li>
+                <li data-i18n-html="pv.store3"><code>motion</code>: se hai fermato le animazioni.</li>
+                <li data-i18n-html="pv.store4"><code>oakvx-api-…</code>: una copia, valida un’ora, dei dati pubblici di GitHub e del meteo, per non richiederli a ogni pagina.</li>
+                <li data-i18n-html="pv.store5"><code>gioco-…</code> e il saldo dei gettoni finti: lingua, audio e impostazioni del gioco in 3D e dei giochi del Magazzino.</li>
+                <li data-i18n-html="pv.store9"><code>oakvx-statistiche-v1</code>: quante partite hai giocato e vinto ai giochi del Magazzino, e i tuoi tempi migliori.</li>
+                <li data-i18n-html="pv.store11"><code>oakvx-personaggio</code>: la foto del tuo personaggio, se ne carichi una. Non esce da questo dispositivo.</li>
+                <li data-i18n-html="pv.store12"><code>oakvx-lago</code>: una copia delle immagini e del motore 3D del laghetto, per non riscaricarli a ogni visita. Finché la scheda è aperta, anche dove stavano i pesci.</li>
+                <li data-i18n-html="pv.card"><code>oakvx.tessera</code> (una per profilo) salva nome, personaggio, numero e scelte della tessera del Magazzino in questo browser.</li>
+                <li data-i18n-html="pv.store10"><code>oakvx-sql-storico-v1</code>: le ultime query che hai scritto nella Modalità avanzata.</li>
+                <li data-i18n-html="pv.store8"><code>cursori</code>: se hai nascosto i cursori degli altri visitatori.</li>
+                <li data-i18n-html="pv.store6"><code>nero-sparo</code>, solo finché la scheda resta aperta: se hai già visto la transizione fra le pagine.</li>
+            </ul>
+            <p data-i18n="pv.store7">Puoi cancellare tutto dalle impostazioni del browser: il sito continua a funzionare.</p>
+        </div>
+    </section>
+
+    <section class="voce-crediti" id="servizi-esterni">
+        <h2 data-i18n="pv.thirdTitle">Chi altro vede la visita</h2>
+        <div class="voce-crediti__corpo">
+            <p data-i18n-html="pv.third1">Il sito è ospitato su GitHub Pages: come qualsiasi server, GitHub riceve il tuo indirizzo IP e i dati tecnici della richiesta (<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">informativa di GitHub</a>).</p>
+            <p data-i18n-html="pv.third2">Alcuni dati pubblici li chiede direttamente il tuo browser: <code>api.github.com</code> per i commit e le statistiche, <code>api.open-meteo.com</code> per il meteo di Sassuolo in alto e <code>api.listenbrainz.org</code> per l'ultimo brano che ho ascoltato, in home e nel Magazzino, dove la copertina arriva da <code>coverartarchive.org</code>. Anche questi servizi vedono indirizzo IP e browser, ma non la tua posizione: le coordinate inviate sono quelle di Sassuolo.</p>
+        </div>
+    </section>
+
+    <section class="voce-crediti" id="cursori">
+        <h2 data-i18n="pv.curTitle">Cursori degli altri visitatori</h2>
+        <div class="voce-crediti__corpo">
+            <p data-i18n="pv.cur1">Con il mouse, sulle pagine che non sono giochi, vedi come piccole frecce i puntatori di chi sta guardando la tua stessa pagina. Il tuo, per loro, è una freccia uguale.</p>
+            <p data-i18n="pv.cur2">Per farlo il tuo browser manda la posizione del puntatore come due numeri fra 0 e 1 (a che punto della finestra sei), il percorso della pagina e un codice a caso che cambia a ogni pagina che apri. Il ritmo è al massimo dieci invii al secondo, e solo se in quel momento c’è un altro visitatore sulla stessa pagina; da solo ne parte uno ogni cinque secondi circa. Niente nome, niente conto, niente altro. Passa dal servizio Realtime di Supabase, che gira a parte e vede anche il tuo indirizzo IP come ogni server: i messaggi vengono inoltrati agli altri visitatori collegati e non vengono salvati, né da me né nel database.</p>
+            <p data-i18n="pv.cur3">Non parte niente su schermi touch o senza mouse, con le animazioni ferme, nei giochi e nelle schede nascoste. Per spegnerli del tutto usa «Nascondi i cursori» nel menu in alto o nel menu col tasto destro: la scelta resta sul tuo dispositivo e, da quel momento, il browser non si collega più al canale.</p>
+        </div>
+    </section>
+
+    <section class="voce-crediti" id="conto">
+        <h2 data-i18n="pv.contoTitle">Il conto del Magazzino</h2>
+        <div class="voce-crediti__corpo">
+            <p data-i18n="pv.conto1">Il conto è facoltativo: senza, si gioca lo stesso e i numeri restano nel tuo browser. Se lo apri, Supabase conserva l’email (o il collegamento a Discord), il nome che scegli, l’avatar, il saldo dei gettoni e, per ogni gioco, partite giocate, vinte e tempo migliore.</p>
+            <p data-i18n="pv.conto2">Nome, avatar, gettoni e risultati per gioco compaiono nelle classifiche, che chiunque può vedere. L’email no. Per cancellare il conto scrivimi dalla pagina dei contatti.</p>
+        </div>
+    </section>
+
+    <section class="voce-crediti" id="file">
+        <h2 data-i18n="pv.fileTitle">I file che apri qui</h2>
+        <div class="voce-crediti__corpo">
+            <p data-i18n-html="pv.file1">Lo zip di Spotify che dai a <a href="../magazzino/wrapped/">Wrapped</a> lo apre e lo conta il tuo browser. Non viene caricato da nessuna parte, non viene salvato, e quando chiudi la pagina sparisce. Anche le immagini delle schede nascono sul tuo dispositivo.</p>
+            <p data-i18n="pv.file2">Se premi «Aggiungi copertine e generi», il browser manda titolo e artista dei tuoi brani più ascoltati (una ventina) al catalogo di Apple, e gli identificativi Spotify di quei brani a Spotify, per avere copertine, generi e anni di uscita. Le richieste partono dal tuo dispositivo e vanno direttamente a loro, senza passare da me. Se non premi, non parte niente.</p>
+        </div>
+    </section>
+
+    <section class="voce-crediti vedo" id="vedo" data-vedo aria-labelledby="vedo-titolo">
+        <h2 id="vedo-titolo" data-i18n="pv.vedoTitle">Cosa vedo di te, adesso</h2>
+        <div class="voce-crediti__corpo">
+            <p data-i18n="pv.vedoIntro">Il tuo browser lo dice a ogni sito. Qui lo vedi tu, io non ricevo niente.</p>
+            <p class="vedo__senzajs" data-vedo-senzajs data-i18n="pv.vedoSenzaJs">Questo riquadro ha bisogno di JavaScript per leggere i dati del tuo browser.</p>
+            <dl class="vedo__lista" data-vedo-lista hidden>
+                <div><dt data-i18n="pv.vedoLingua">Lingua</dt><dd data-vedo-valore="lingua">—</dd></div>
+                <div><dt data-i18n="pv.vedoFuso">Fuso orario</dt><dd data-vedo-valore="fuso">—</dd></div>
+                <div><dt data-i18n="pv.vedoSchermo">Schermo</dt><dd data-vedo-valore="schermo">—</dd></div>
+                <div><dt data-i18n="pv.vedoOra">Ora locale</dt><dd data-vedo-valore="ora">—</dd></div>
+                <div><dt data-i18n="pv.vedoSchema">Schema di colore</dt><dd data-vedo-valore="schema">—</dd></div>
+                <div><dt data-i18n="pv.vedoCore">Core del processore</dt><dd data-vedo-valore="core">—</dd></div>
             </dl>
-            <p data-i18n="pri.resta3">Puoi cancellare tutto dalle impostazioni del browser: il sito continua a funzionare, e non se la prende.</p>
+            <p class="t-meta" data-i18n="pv.vedoNiente">Questo riquadro non invia e non salva niente.</p>
         </div>
     </section>
-    <section id="servizi-esterni">
-        <h2 data-i18n="pri.altri">Chi altro vede la visita</h2>
-        <div>
-            <p data-i18n-html="pri.altri1">Il sito è ospitato su GitHub Pages: come qualsiasi server, GitHub riceve il tuo indirizzo IP e i dati tecnici della richiesta (<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">informativa di GitHub</a>).</p>
-            <p data-i18n-html="pri.altri2">Alcuni dati pubblici li chiede direttamente il tuo browser: <code>api.github.com</code> per i commit, le stelle e i linguaggi dei progetti, <code>api.open-meteo.com</code> per il tempo che fa sul laghetto e <code>api.listenbrainz.org</code> per l’ultimo brano che ho ascoltato, in Fuori orario e nel Magazzino, dove la copertina arriva da <code>coverartarchive.org</code>. Anche questi servizi vedono indirizzo IP e browser, ma non la tua posizione: le coordinate del meteo sono le mie, uguali per tutti.</p>
-        </div>
-    </section>
-    <section id="cursori">
-        <h2 data-i18n="pri.cur">Cursori degli altri visitatori</h2>
-        <div>
-            <p data-i18n="pri.cur1">Con il mouse, sulle pagine che non sono giochi, vedi come piccole frecce i puntatori di chi sta guardando la tua stessa pagina. Il tuo, per loro, è una freccia uguale.</p>
-            <p data-i18n="pri.cur2">Per farlo il tuo browser manda la posizione del puntatore come due numeri fra 0 e 1 (a che punto della finestra sei), il percorso della pagina e un codice a caso che cambia a ogni pagina che apri. Il ritmo è al massimo dieci invii al secondo, e solo se in quel momento c’è un altro visitatore sulla stessa pagina; da solo ne parte uno ogni cinque secondi circa. Niente nome, niente conto, niente altro. Passa dal servizio Realtime di Supabase, che gira a parte e vede anche il tuo indirizzo IP come ogni server: i messaggi vengono inoltrati agli altri visitatori collegati e non vengono salvati, né da me né nel database.</p>
-            <p data-i18n="pri.cur3">Non parte niente su schermi touch o senza mouse, con le animazioni ferme, nei giochi e nelle schede nascoste. Per spegnerli del tutto usa «Nascondi i cursori» in fondo alla pagina: la scelta resta sul tuo dispositivo e, da quel momento, il browser non si collega più al canale.</p>
-        </div>
-    </section>
-    <section id="conto">
-        <h2 data-i18n="pri.conto">Il conto del Magazzino</h2>
-        <div>
-            <p data-i18n="pri.conto1">Il conto è facoltativo: senza, si gioca lo stesso e i numeri restano nel tuo browser. Se lo apri, Supabase conserva l’email (o il collegamento a Discord), il nome che scegli, l’avatar, il saldo dei gettoni e, per ogni gioco, partite giocate, vinte e tempo migliore.</p>
-            <p data-i18n-html="pri.conto2">Nome, avatar, gettoni e risultati per gioco compaiono nelle classifiche, che chiunque può vedere. L’email no. Per cancellare il conto <a class="sotto" href="/#contatti">scrivimi</a>.</p>
-        </div>
-    </section>
-    <section id="file">
-        <h2 data-i18n="pri.file">I file che apri qui</h2>
-        <div>
-            <p data-i18n-html="pri.file1">Lo zip di Spotify che dai a <a class="sotto" href="/magazzino/wrapped/">Wrapped</a> lo apre e lo conta il tuo browser. Non viene caricato da nessuna parte, non viene salvato, e quando chiudi la pagina sparisce. Anche le immagini delle schede nascono sul tuo dispositivo.</p>
-            <p data-i18n="pri.file2">Se premi «Aggiungi copertine e generi», il browser manda titolo e artista dei tuoi brani più ascoltati (una ventina) al catalogo di Apple, e gli identificativi Spotify di quei brani a Spotify, per avere copertine, generi e anni di uscita. Le richieste partono dal tuo dispositivo e vanno direttamente a loro, senza passare da me. Se non premi, non parte niente.</p>
-        </div>
-    </section>
-    <section id="email">
-        <h2 data-i18n="pri.mail">Se mi scrivi</h2>
-        <div>
-            <p data-i18n="pri.mail1">Il tuo indirizzo e il messaggio restano nella mia casella email e li uso solo per risponderti. Se vuoi che li cancelli, basta chiederlo.</p>
-            <p class="v-data" data-i18n="pri.data">Aggiornata il 27 dicembre 2026</p>
+
+    <section class="voce-crediti" id="email">
+        <h2 data-i18n="pv.mailTitle">Se mi scrivi</h2>
+        <div class="voce-crediti__corpo">
+            <p data-i18n="pv.mail1">Il tuo indirizzo e il messaggio restano nella mia casella email e li uso solo per risponderti. Se vuoi che li cancelli, basta chiederlo.</p>
+            <p class="t-meta" data-i18n="pv.updated">Aggiornata l’8 dicembre 2026</p>
         </div>
     </section>
 </div>
 </main>
-<footer class="piede">
-    <p>© 2026 Gabriele Lucia</p>
-    <ul>
-        <li><a class="sotto" href="/sicurezza/" data-i18n="s.sicurezza">Sicurezza</a></li>
-        <li><a class="sotto" href="/stile/" data-i18n="s.stile">Stile</a></li>
-        <li><a class="sotto" href="/privacy/" data-i18n="s.privacy">Privacy</a></li>
-        <li><a class="sotto" href="/crediti/" data-i18n="s.crediti">Crediti</a></li>
-        <li><a class="sotto" href="/com-era/" data-i18n="s.comera">Com’era</a></li>
-        <li><button class="sotto solo-js" type="button" data-ferma aria-pressed="false" data-i18n="s.ferma">Ferma le animazioni</button></li>
-        <li><button class="sotto" type="button" data-cursori-toggle aria-pressed="false" hidden><span data-cursori-label data-i18n="s.cursori">Nascondi i cursori</span></button></li>
-    </ul>
+
+<footer class="colophon" id="contatti">
+    <div class="colophon__testa">
+        <p class="t-meta"><span data-i18n="foot.label">Contatti</span></p>
+        <h2 class="colophon__titolo" data-split data-i18n-html="foot.title">Scrivi<em>mi.</em></h2>
+    </div>
+    <div class="colophon__corpo">
+        <p class="colophon__sotto" data-i18n="foot.sub">Per un lavoro, un progetto o per dirmi che il sito non ti piace. Rispondo. Non subito, ma rispondo.</p>
+        <div class="colophon__contatto">
+            <a class="colophon__email filo" href="mailto:gabrielelucia07@gmail.com" data-cursore="Email">gabrielelucia07<span>@</span>gmail.com</a>
+            <div class="colophon__azioni t-meta">
+                <button type="button" data-copia-email data-i18n="foot.copy">Copia l’indirizzo (fa prima)</button>
+                <a href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">GitHub / oakvx <span class="freccia" aria-hidden="true"></span></a>
+            </div>
+        </div>
+    </div>
+    <div class="colophon__griglia">
+        <div>
+            <h3 class="t-meta" data-i18n="foot.index">Indice</h3>
+            <ul>
+                <li><a class="filo" href="../" data-velo-n="01"><span data-velo-nome data-i18n="nav.home">Ingresso</span></a></li>
+                <li><a class="filo" href="../#lavori" data-velo-n="02"><span data-velo-nome data-i18n="nav.work">Lavori</span></a></li>
+                <li><a class="filo" href="../chi-sono/" data-velo-n="03"><span data-velo-nome data-i18n="nav.about">Chi sono</span></a></li>
+                <li><a class="filo" href="../fuori-orario/" data-velo-n="04"><span data-velo-nome data-i18n="nav.after">Fuori orario</span></a></li>
+                <li><a class="filo" href="../metodo/" data-velo-n="05"><span data-velo-nome data-i18n="nav.method">Metodo</span></a></li>
+                <li><a class="filo" href="../lavori/" data-velo-n="02"><span data-velo-nome data-i18n="nav.archive">Tutti i lavori</span></a></li>
+                <li><a class="filo" href="../servizi/" data-velo-n="06"><span data-velo-nome data-i18n="nav.services">Servizi</span></a></li>
+                <li><a class="filo" href="../sicurezza/" data-velo-n="07"><span data-velo-nome data-i18n="nav.security">Sicurezza</span></a></li>
+                <li><a class="filo" href="../stile/" data-velo-n="08"><span data-velo-nome data-i18n="nav.style">Stile</span></a></li>
+                <li><a class="filo" href="../contatti/" data-velo-n="09"><span data-velo-nome data-i18n="nav.contact">Contatti</span></a></li>
+            </ul>
+        </div>
+        <div>
+            <h3 class="t-meta" data-i18n="nav.elsewhere">Altrove</h3>
+            <ul>
+                <li><a class="filo" href="https://github.com/oakvx" target="_blank" rel="noopener noreferrer">github.com/oakvx</a></li>
+                <li><a class="filo" href="https://github.com/oakvxish" target="_blank" rel="noopener noreferrer">github.com/oakvxish</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3 class="t-meta" data-i18n="foot.where">Dove</h3>
+            <p data-i18n="foot.whereText">Sassuolo. Sì, quella delle piastrelle.</p>
+            <p class="t-meta">44.53° N — 10.78° E · <time data-ora>--:--</time></p>
+        </div>
+        <div>
+            <h3 class="t-meta" data-i18n="foot.notes">Note</h3>
+            <ul>
+                <li><a class="filo" href="../crediti/" data-velo-n="N.2"><span data-velo-nome data-i18n="foot.credits">Crediti dei materiali</span></a></li>
+                <li><a class="filo" href="../privacy/" data-velo-n="N.1"><span data-velo-nome data-i18n="foot.privacy">Privacy, cioè quasi niente</span></a></li>
+                <li><a class="filo" href="../com-era/" data-velo-n="N.3"><span data-velo-nome data-i18n="foot.before">Com’era prima del nero</span></a></li>
+                <li><button class="filo" type="button" data-motion-toggle aria-pressed="false"><span data-motion-label>Ferma animazioni</span></button></li>
+                <li><a class="filo" href="#main" data-i18n="foot.top">Torna su</a></li>
+            </ul>
+        </div>
+    </div>
+    <p class="colophon__firma" aria-hidden="true">oak<b>v</b>x</p>
+    <p class="colophon__fondo t-meta"><span>© 2026 Gabriele Lucia</span><span data-i18n="foot.made">Scritto a mano. Nessun template è stato maltrattato.</span></p>
 </footer>
-</div>
-<svg class="anello" aria-hidden="true"><path d="M 0 276 Q -109 276 -192 246 Q -275 215 -322 154 Q -369 93 -369 0 Q -369 -93 -322 -154 Q -275 -216 -192 -246 Q -109 -276 0 -276 Q 109 -276 192 -246 Q 275 -216 322 -154 Q 369 -93 369 0 Q 369 93 322 154 Q 275 215 192 246 Q 109 276 0 276 Z M 0 135 Q 49 135 79 118 Q 110 101 124 72 Q 138 44 138 10 L 138 -10 Q 138 -44 124 -72 Q 110 -101 79 -118 Q 49 -135 0 -135 Q -49 -135 -79 -118 Q -110 -101 -124 -72 Q -138 -44 -138 -10 L -138 10 Q -138 44 -124 72 Q -110 101 -79 118 Q -49 135 0 135 Z"></path></svg>
-<p class="orologio" aria-hidden="true"></p>
+
 </body>
 </html>

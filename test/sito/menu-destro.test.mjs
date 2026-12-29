@@ -48,10 +48,10 @@ test('fileCv: un PDF per lingua, dalla radice del sito, e il file esiste', () =>
     for (const l of ['it', 'en']) assert.ok(fs.existsSync(new URL('../..' + menuDestro.fileCv(l), import.meta.url)));
 });
 
-test('menu: ogni lingua rimanda al suo CV', () => {
+test('pagina Contatti: ogni lingua rimanda al suo CV', () => {
     const pagina = f => fs.readFileSync(new URL('../../' + f, import.meta.url), 'utf8');
-    assert.match(pagina('index.html'), /href="\/assets\/cv\/gabriele-lucia-cv-it\.pdf"/);
-    assert.match(pagina('en/index.html'), /href="\/assets\/cv\/gabriele-lucia-cv-en\.pdf"/);
+    assert.match(pagina('contatti/index.html'), /href="\.\.\/assets\/cv\/gabriele-lucia-cv-it\.pdf"/);
+    assert.match(pagina('en/contatti/index.html'), /href="\/assets\/cv\/gabriele-lucia-cv-en\.pdf"/);
 });
 
 test('vecchio indirizzo del CV: stesso file della versione inglese', () => {

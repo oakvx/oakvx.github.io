@@ -1,5 +1,10 @@
 [
  {
+  "titolo": "Love?",
+  "artista": "Jennifer Lopez",
+  "copertina": "6321bcdb-18d2-4575-bad5-b9af7b35c7de.jpg"
+ },
+ {
   "titolo": "Treasure",
   "artista": "Cocteau Twins",
   "copertina": "bc6dee20-448c-387d-8eb4-a7cb737ae1b7.jpg"
@@ -113,10 +118,5 @@
   "titolo": "Submarine",
   "artista": "The Marías",
   "copertina": "15e32d00-a602-4513-b46f-37c940270636.jpg"
- },
- {
-  "titolo": "Teleiosame",
-  "artista": "Marseaux, Solmeister, Brando",
-  "copertina": null
  }
 ]

@@ -1,5 +1,15 @@
 [
  {
+  "titolo": "Dangerously In Love",
+  "artista": "Beyoncé",
+  "copertina": null
+ },
+ {
+  "titolo": "Rio (Collector's Edition)",
+  "artista": "Duran Duran",
+  "copertina": "6e3eb4d6-f2e6-4c8e-9c54-3ae318300d78.jpg"
+ },
+ {
   "titolo": "Love?",
   "artista": "Jennifer Lopez",
   "copertina": "6321bcdb-18d2-4575-bad5-b9af7b35c7de.jpg"
@@ -108,15 +118,5 @@
   "titolo": "El Taxi (Video Version)",
   "artista": "Osmani Garcia \"La Voz\", DJ Unic",
   "copertina": null
- },
- {
-  "titolo": "Delincuente",
-  "artista": "Tokischa, Anuel AA, Ñengo Flow",
-  "copertina": "0d961913-2043-4764-8471-1843963816e2.jpg"
- },
- {
-  "titolo": "Submarine",
-  "artista": "The Marías",
-  "copertina": "15e32d00-a602-4513-b46f-37c940270636.jpg"
  }
 ]

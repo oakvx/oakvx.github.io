@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-30T00:35:33.411Z",
+ "aggiornato": "2026-12-30T07:53:01.234Z",
  "account": {
   "tiktok:oakvx.sh": {
    "piattaforma": "tiktok",
@@ -152,16 +152,20 @@
     [
      "2026-12-30T00:35:33.411Z",
      17176
+    ],
+    [
+     "2026-12-30T07:53:01.234Z",
+     17175
     ]
    ],
    "nome": "γκαμπρή 💤",
-   "follower": 17176,
+   "follower": 17175,
    "seguiti": 210,
-   "miPiace": 3539283,
+   "miPiace": 3539284,
    "video": 27,
    "privato": false,
    "avatar": "assets/social/avatar-oakvx-sh.jpg",
-   "aggiornato": "2026-12-30T00:35:33.411Z",
+   "aggiornato": "2026-12-30T07:53:01.234Z",
    "errore": null
   },
   "tiktok:uvst.oakvx": {

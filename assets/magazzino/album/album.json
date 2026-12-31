@@ -1,13 +1,43 @@
 [
  {
-  "titolo": "(What's The Story) Morning Glory? (Deluxe Remastered Edition)",
-  "artista": "Oasis",
-  "copertina": "d3c1b721-8075-4abf-a04a-76a061243b8c.jpg"
+  "titolo": "Black Panther The Album Music From And Inspired By",
+  "artista": "Kendrick Lamar, SZA",
+  "copertina": null
+ },
+ {
+  "titolo": "Bar Mediterraneo",
+  "artista": "Nu Genea",
+  "copertina": "ab3d16bd-69e2-4a2b-b4e0-b584d61012fd.jpg"
+ },
+ {
+  "titolo": "El Dorado",
+  "artista": "Shakira",
+  "copertina": "86078d9c-f6d7-47f4-809f-13b862e24e7f.jpg"
+ },
+ {
+  "titolo": "Radical Optimism",
+  "artista": "Dua Lipa",
+  "copertina": "9bb53a04-cba7-48b5-a760-97b673e599ed.jpg"
  },
  {
   "titolo": "DeBÍ TiRAR MáS FOToS",
   "artista": "Bad Bunny",
   "copertina": "c9e6b642-a6d9-4b22-8ec1-16c47b6143fc.jpg"
+ },
+ {
+  "titolo": "The Moon and the Melodies",
+  "artista": "Cocteau Twins, Harold Budd",
+  "copertina": "8a5f5b70-2775-42d7-b479-06572a8a7cf2.jpg"
+ },
+ {
+  "titolo": "Heaven or Las Vegas",
+  "artista": "Cocteau Twins",
+  "copertina": "8d8bd2c6-f879-48a2-b632-fcce973df5f6.jpg"
+ },
+ {
+  "titolo": "(What's The Story) Morning Glory? (Deluxe Remastered Edition)",
+  "artista": "Oasis",
+  "copertina": "d3c1b721-8075-4abf-a04a-76a061243b8c.jpg"
  },
  {
   "titolo": "Stereo Love",
@@ -40,19 +70,9 @@
   "copertina": "f6b923e9-e32c-4e60-a6dc-b5e09bad860b.jpg"
  },
  {
-  "titolo": "Heaven or Las Vegas",
-  "artista": "Cocteau Twins",
-  "copertina": "8d8bd2c6-f879-48a2-b632-fcce973df5f6.jpg"
- },
- {
   "titolo": "French Exit",
   "artista": "TV Girl",
   "copertina": "e461c1b4-4eb5-46c2-8eb1-1b29e1befdf4.jpg"
- },
- {
-  "titolo": "The Moon and the Melodies",
-  "artista": "Cocteau Twins, Harold Budd",
-  "copertina": "8a5f5b70-2775-42d7-b479-06572a8a7cf2.jpg"
  },
  {
   "titolo": "Confesiones",
@@ -98,25 +118,5 @@
   "titolo": "El Efecto",
   "artista": "Rauw Alejandro, Chencho Corleone",
   "copertina": "d381019c-4b8e-4ac2-a7c0-5b1d9279539d.jpg"
- },
- {
-  "titolo": "Dimmi cosa succede sulla terra (Remastered Version)",
-  "artista": "Pino Daniele",
-  "copertina": "8d2e538b-ddb8-406a-9fa6-d84e7df417f5.jpg"
- },
- {
-  "titolo": "Odisea",
-  "artista": "Ozuna",
-  "copertina": "7e4e2d91-ea71-4ec2-8924-6ead1a9aa9a9.jpg"
- },
- {
-  "titolo": "Le Roi Est Mort, Vive Le Roi!",
-  "artista": "Enigma",
-  "copertina": "8dadf404-5cc3-4bec-8d9a-ddc9dccbfecf.jpg"
- },
- {
-  "titolo": "Vente Pa' Ca (feat. Maluma)",
-  "artista": "Ricky Martin",
-  "copertina": "9205abbc-caec-4e94-bcf4-e8faa219bd81.jpg"
  }
 ]

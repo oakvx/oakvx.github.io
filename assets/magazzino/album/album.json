@@ -1,5 +1,20 @@
 [
  {
+  "titolo": "(What's The Story) Morning Glory? (Deluxe Remastered Edition)",
+  "artista": "Oasis",
+  "copertina": "d3c1b721-8075-4abf-a04a-76a061243b8c.jpg"
+ },
+ {
+  "titolo": "DeBÍ TiRAR MáS FOToS",
+  "artista": "Bad Bunny",
+  "copertina": "c9e6b642-a6d9-4b22-8ec1-16c47b6143fc.jpg"
+ },
+ {
+  "titolo": "Stereo Love",
+  "artista": "Edward Maya, Vika Jigulina",
+  "copertina": "aec736de-431f-470d-be62-23019c1e23c4.jpg"
+ },
+ {
   "titolo": "Dangerously In Love",
   "artista": "Beyoncé",
   "copertina": null
@@ -103,20 +118,5 @@
   "titolo": "Vente Pa' Ca (feat. Maluma)",
   "artista": "Ricky Martin",
   "copertina": "9205abbc-caec-4e94-bcf4-e8faa219bd81.jpg"
- },
- {
-  "titolo": "DeBÍ TiRAR MáS FOToS",
-  "artista": "Bad Bunny",
-  "copertina": "c9e6b642-a6d9-4b22-8ec1-16c47b6143fc.jpg"
- },
- {
-  "titolo": "El Dorado",
-  "artista": "Shakira",
-  "copertina": "86078d9c-f6d7-47f4-809f-13b862e24e7f.jpg"
- },
- {
-  "titolo": "El Taxi (Video Version)",
-  "artista": "Osmani Garcia \"La Voz\", DJ Unic",
-  "copertina": null
  }
 ]

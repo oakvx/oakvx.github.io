@@ -1,13 +1,53 @@
 [
  {
-  "titolo": "Black Panther The Album Music From And Inspired By",
-  "artista": "Kendrick Lamar, SZA",
-  "copertina": null
+  "titolo": "Charm",
+  "artista": "Clairo",
+  "copertina": "15cece06-36f3-41c7-857f-95b87428ff44.jpg"
+ },
+ {
+  "titolo": "Heaven or Las Vegas",
+  "artista": "Cocteau Twins",
+  "copertina": "8d8bd2c6-f879-48a2-b632-fcce973df5f6.jpg"
+ },
+ {
+  "titolo": "Future Nostalgia",
+  "artista": "Dua Lipa",
+  "copertina": "57bc5762-baa9-48d8-93ec-7858d8350880.jpg"
+ },
+ {
+  "titolo": "Finesse (Remix) [feat. Cardi B]",
+  "artista": "Bruno Mars, Cardi B",
+  "copertina": "9cc7b0c2-3e14-4755-ac7b-15e5030b2841.jpg"
+ },
+ {
+  "titolo": "Love?",
+  "artista": "Jennifer Lopez",
+  "copertina": "6321bcdb-18d2-4575-bad5-b9af7b35c7de.jpg"
+ },
+ {
+  "titolo": "Fancy Some More?",
+  "artista": "PinkPantheress",
+  "copertina": "e30fca64-3f79-49f5-84d3-e6086fb7b80c.jpg"
  },
  {
   "titolo": "Bar Mediterraneo",
   "artista": "Nu Genea",
-  "copertina": "ab3d16bd-69e2-4a2b-b4e0-b584d61012fd.jpg"
+  "copertina": "f6878f56-cb6a-43ee-9fd5-c2e0453d86d3.jpg"
+ },
+ {
+  "titolo": "Pretty Boy, Dirty Boy",
+  "artista": "Maluma",
+  "copertina": "f9cb0220-7ddc-4d19-a5fe-2e84b8873f1e.jpg"
+ },
+ {
+  "titolo": "Vente Pa' Ca (feat. Maluma)",
+  "artista": "Ricky Martin",
+  "copertina": "9205abbc-caec-4e94-bcf4-e8faa219bd81.jpg"
+ },
+ {
+  "titolo": "Black Panther The Album Music From And Inspired By",
+  "artista": "Kendrick Lamar, SZA",
+  "copertina": null
  },
  {
   "titolo": "El Dorado",
@@ -30,11 +70,6 @@
   "copertina": "8a5f5b70-2775-42d7-b479-06572a8a7cf2.jpg"
  },
  {
-  "titolo": "Heaven or Las Vegas",
-  "artista": "Cocteau Twins",
-  "copertina": "8d8bd2c6-f879-48a2-b632-fcce973df5f6.jpg"
- },
- {
   "titolo": "(What's The Story) Morning Glory? (Deluxe Remastered Edition)",
   "artista": "Oasis",
   "copertina": "d3c1b721-8075-4abf-a04a-76a061243b8c.jpg"
@@ -53,11 +88,6 @@
   "titolo": "Rio (Collector's Edition)",
   "artista": "Duran Duran",
   "copertina": "6e3eb4d6-f2e6-4c8e-9c54-3ae318300d78.jpg"
- },
- {
-  "titolo": "Love?",
-  "artista": "Jennifer Lopez",
-  "copertina": "6321bcdb-18d2-4575-bad5-b9af7b35c7de.jpg"
  },
  {
   "titolo": "Treasure",
@@ -88,35 +118,5 @@
   "titolo": "The Boy Who Played the Harp",
   "artista": "Dave",
   "copertina": null
- },
- {
-  "titolo": "Currents",
-  "artista": "Tame Impala",
-  "copertina": "8e7746ca-7832-41b2-a731-de5b0010f37d.jpg"
- },
- {
-  "titolo": "Massive Luxury Overdose (Swedish Version)",
-  "artista": "Army Of Lovers",
-  "copertina": "8a901dee-a9ec-4ca9-9ea1-666004db0fc2.jpg"
- },
- {
-  "titolo": "Views",
-  "artista": "Drake",
-  "copertina": "c0b81c58-6fcf-44b0-ac90-f32bbfbd3ce5.jpg"
- },
- {
-  "titolo": "Con Altura",
-  "artista": "ROSALÍA, J Balvin",
-  "copertina": "d5d25908-c5b9-4718-af6a-2e4990b4f432.jpg"
- },
- {
-  "titolo": "Show Me Love",
-  "artista": "Robin S",
-  "copertina": "e4a48b30-d3f2-3968-8f2b-79f939afea14.jpg"
- },
- {
-  "titolo": "El Efecto",
-  "artista": "Rauw Alejandro, Chencho Corleone",
-  "copertina": "d381019c-4b8e-4ac2-a7c0-5b1d9279539d.jpg"
  }
 ]

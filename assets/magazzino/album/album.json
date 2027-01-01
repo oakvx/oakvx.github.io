@@ -1,8 +1,18 @@
 [
  {
+  "titolo": "beerbongs & bentleys",
+  "artista": "Post Malone",
+  "copertina": "32ebdd0a-0c4a-4968-8c46-63ed02d3170d.jpg"
+ },
+ {
+  "titolo": "Believe",
+  "artista": "Justin Bieber",
+  "copertina": "f5e453a5-fd52-4d39-9a92-3e54527b722f.jpg"
+ },
+ {
   "titolo": "Zerolandia",
   "artista": "Renato Zero",
-  "copertina": "c86e5181-1883-4f14-b0fc-af7f6b82aec9.jpg"
+  "copertina": "c6a72783-6c83-4666-ae95-4e7c41b69de6.jpg"
  },
  {
   "titolo": "Charm",
@@ -108,15 +118,5 @@
   "titolo": "French Exit",
   "artista": "TV Girl",
   "copertina": "e461c1b4-4eb5-46c2-8eb1-1b29e1befdf4.jpg"
- },
- {
-  "titolo": "Confesiones",
-  "artista": "Monchy & Alexandra",
-  "copertina": "97a5e004-c3ef-411b-a2bc-3cc82d475a79.jpg"
- },
- {
-  "titolo": "Ahora Más Que Nunca",
-  "artista": "Adolescent's Orquesta",
-  "copertina": "55fda86f-424b-4337-992d-c304725647e3.jpg"
  }
 ]

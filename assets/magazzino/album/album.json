@@ -1,5 +1,10 @@
 [
  {
+  "titolo": "Zerolandia",
+  "artista": "Renato Zero",
+  "copertina": "c86e5181-1883-4f14-b0fc-af7f6b82aec9.jpg"
+ },
+ {
   "titolo": "Charm",
   "artista": "Clairo",
   "copertina": "15cece06-36f3-41c7-857f-95b87428ff44.jpg"
@@ -113,10 +118,5 @@
   "titolo": "Ahora Más Que Nunca",
   "artista": "Adolescent's Orquesta",
   "copertina": "55fda86f-424b-4337-992d-c304725647e3.jpg"
- },
- {
-  "titolo": "The Boy Who Played the Harp",
-  "artista": "Dave",
-  "copertina": null
  }
 ]

@@ -1,5 +1,40 @@
 [
  {
+  "titolo": "Pink Friday",
+  "artista": "Nicki Minaj",
+  "copertina": "6bb61400-5238-46e3-801a-7f20e246f70e.jpg"
+ },
+ {
+  "titolo": "Plain Jane REMIX (feat. Nicki Minaj)",
+  "artista": "A$AP Ferg",
+  "copertina": null
+ },
+ {
+  "titolo": "Dangerous Woman",
+  "artista": "Ariana Grande",
+  "copertina": "2c9c4a74-b52d-475d-b42b-3106c432b7dc.jpg"
+ },
+ {
+  "titolo": "Dreams Worth More Than Money",
+  "artista": "Meek Mill",
+  "copertina": "736b385d-798f-4bad-a579-440d0a24e2f9.jpg"
+ },
+ {
+  "titolo": "Barbie World (with Aqua) [From Barbie The Album]",
+  "artista": "Nicki Minaj, Ice Spice, Aqua",
+  "copertina": null
+ },
+ {
+  "titolo": "Sweet Talker (Deluxe Version)",
+  "artista": "Jessie J",
+  "copertina": "b884c5eb-b8d0-4e8e-a36c-ab936909175f.jpg"
+ },
+ {
+  "titolo": "Princess Diana (with Nicki Minaj)",
+  "artista": "Ice Spice, Nicki Minaj",
+  "copertina": null
+ },
+ {
   "titolo": "beerbongs & bentleys",
   "artista": "Post Malone",
   "copertina": "32ebdd0a-0c4a-4968-8c46-63ed02d3170d.jpg"
@@ -83,40 +118,5 @@
   "titolo": "The Moon and the Melodies",
   "artista": "Cocteau Twins, Harold Budd",
   "copertina": "8a5f5b70-2775-42d7-b479-06572a8a7cf2.jpg"
- },
- {
-  "titolo": "(What's The Story) Morning Glory? (Deluxe Remastered Edition)",
-  "artista": "Oasis",
-  "copertina": "d3c1b721-8075-4abf-a04a-76a061243b8c.jpg"
- },
- {
-  "titolo": "Stereo Love",
-  "artista": "Edward Maya, Vika Jigulina",
-  "copertina": "aec736de-431f-470d-be62-23019c1e23c4.jpg"
- },
- {
-  "titolo": "Dangerously In Love",
-  "artista": "Beyoncé",
-  "copertina": null
- },
- {
-  "titolo": "Rio (Collector's Edition)",
-  "artista": "Duran Duran",
-  "copertina": "6e3eb4d6-f2e6-4c8e-9c54-3ae318300d78.jpg"
- },
- {
-  "titolo": "Treasure",
-  "artista": "Cocteau Twins",
-  "copertina": "bc6dee20-448c-387d-8eb4-a7cb737ae1b7.jpg"
- },
- {
-  "titolo": "Milk & Kisses",
-  "artista": "Cocteau Twins",
-  "copertina": "f6b923e9-e32c-4e60-a6dc-b5e09bad860b.jpg"
- },
- {
-  "titolo": "French Exit",
-  "artista": "TV Girl",
-  "copertina": "e461c1b4-4eb5-46c2-8eb1-1b29e1befdf4.jpg"
  }
 ]

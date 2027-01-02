@@ -1,5 +1,15 @@
 [
  {
+  "titolo": "Four-Calendar Café (Remastered 2024)",
+  "artista": "Cocteau Twins",
+  "copertina": null
+ },
+ {
+  "titolo": "Heaven or Las Vegas",
+  "artista": "Cocteau Twins",
+  "copertina": "8d8bd2c6-f879-48a2-b632-fcce973df5f6.jpg"
+ },
+ {
   "titolo": "Pink Friday",
   "artista": "Nicki Minaj",
   "copertina": "6bb61400-5238-46e3-801a-7f20e246f70e.jpg"
@@ -55,11 +65,6 @@
   "copertina": "15cece06-36f3-41c7-857f-95b87428ff44.jpg"
  },
  {
-  "titolo": "Heaven or Las Vegas",
-  "artista": "Cocteau Twins",
-  "copertina": "8d8bd2c6-f879-48a2-b632-fcce973df5f6.jpg"
- },
- {
   "titolo": "Future Nostalgia",
   "artista": "Dua Lipa",
   "copertina": "57bc5762-baa9-48d8-93ec-7858d8350880.jpg"
@@ -113,10 +118,5 @@
   "titolo": "DeBÍ TiRAR MáS FOToS",
   "artista": "Bad Bunny",
   "copertina": "c9e6b642-a6d9-4b22-8ec1-16c47b6143fc.jpg"
- },
- {
-  "titolo": "The Moon and the Melodies",
-  "artista": "Cocteau Twins, Harold Budd",
-  "copertina": "8a5f5b70-2775-42d7-b479-06572a8a7cf2.jpg"
  }
 ]
